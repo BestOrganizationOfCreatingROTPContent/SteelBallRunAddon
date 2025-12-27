@@ -1,4 +1,4 @@
-# ROTP Addon Template
+# ROTP SBRAddon
 > This is a template repository for creating addons for the [Ripples of The Past](https://github.com/StandoByte/Ripples-Of-The-Past-Kiwami)
 
 ## License
