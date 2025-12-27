@@ -1,5 +1,16 @@
 {
-  "example_addon": [
-    "ripples_addon:example_addon"
-  ]
+  "spray": {
+    "subtitle": "ripples_balls.subtitle.spay",
+    "sounds": [ "ripples_balls:cream_starter/spray_ph","ripples_balls:cream_starter/spray_ph_2","ripples_balls:cream_starter/spray_ph_3",
+      "ripples_balls:cream_starter/spray_ph_4","ripples_balls:cream_starter/spray_ph_5"
+    ]
+  },
+  "shake": {
+    "subtitle": "ripples_balls.subtitle.shake",
+    "sounds": [ "ripples_balls:cream_starter/spray_shake"]
+  },
+  "absorb": {
+    "subtitle": "ripples_balls.subtitle.absorb",
+    "sounds": [ "ripples_balls:cream_starter/cs_absorb"]
+  }
 }

@@ -1,3 +1,23 @@
 {
+  "stand.ripples_balls.cream_starter": "Cream Starter",
+  "stand.ripples_balls.cream_starter.desc": "A power-type item Stand, This spray can it's able to convert the meat into a cream to let it available for whatever the user needs",
 
+  "item.ripples_balls.cream_starter": "Cream Starter",
+
+  "jojo_ripples.ability.cs_mode": "Mode: %s",
+  "jojo_ripples.skill.cs_mode": "Change mode",
+  "jojo_ripples.skill.cs_mode.desc": "This move allow you to change your Cream Starter to Healing or Damaging the target",
+  "jojo_ripples.skill.cs_mode.controls": "Click to change the mode",
+  "jojo_ripples.ability.cs_fill_item": "Item Fill",
+  "jojo_ripples.skill.cs_fill_item": "Item Fill",
+  "jojo_ripples.skill.cs_fill_item.desc": "Fill your Cream Starter with the item in your main hand or off hand",
+  "jojo_ripples.skill.cs_fill_item.controls": "Hold to fill your cream Starter",
+  "jojo_ripples.ability.cs_auto_heal": "Auto Heal",
+  "jojo_ripples.skill.cs_auto_heal": "Auto Heal",
+  "jojo_ripples.skill.cs_auto_heal.desc": "Heal yourself with your cream starter",
+  "jojo_ripples.skill.cs_auto_heal.controls": "Hold to heal yourself",
+
+  "ripples_balls.mode.healing": "Healing",
+  "ripples_balls.mode.damage": "Damage",
+  "ripples_balls.subtitle.absorb": "Absorbing meat"
 }

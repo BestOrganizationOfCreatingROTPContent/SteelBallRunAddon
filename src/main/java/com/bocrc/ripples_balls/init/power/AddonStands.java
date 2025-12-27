@@ -1,18 +1,51 @@
 package com.bocrc.ripples_balls.init.power;
 
-import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.powersystem.type.TwentyCenturyBoyPowerType;
+import com.bocrc.ripples_balls.SteelBallRipplesAddon;
+import com.bocrc.ripples_balls.powersystem.standpower.type.CreamStarterType;
 import com.github.standobyte.jojo.core.JojoRegistries;
 import com.github.standobyte.jojo.powersystem.MovesetBuilder;
+import com.github.standobyte.jojo.powersystem.ability.controls.InputKey;
+import com.github.standobyte.jojo.powersystem.ability.controls.InputMethod;
 import com.github.standobyte.jojo.powersystem.standpower.StandStats;
+import com.github.standobyte.jojo.powersystem.standpower.StandUnlockableSkill;
 import com.github.standobyte.jojo.powersystem.standpower.type.StandType;
 
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public class AddonStands {
-	public static final DeferredRegister<StandType> STANDS = DeferredRegister.create(JojoRegistries.DEFAULT_STANDS_REG, RipplesAddon.MOD_ID);
+	public static final DeferredRegister<StandType> STANDS = DeferredRegister.create(JojoRegistries.DEFAULT_STANDS_REG, SteelBallRipplesAddon.MOD_ID);
+	
+	public static final DeferredHolder<StandType, CreamStarterType> CREAM_STARTER = STANDS.register(
+			"cream_starter", id ->
+			new CreamStarterType(
+					new StandStats.Builder()
+							.power(6)
+							.speed(10)
+							.range(9, 9)
+							.durability(16)
+							.precision(2)
+							.build(),
+                    new MovesetBuilder()
+                        .makeHotbar(0, InputKey.X, InputKey.C)
+
+                        .addAbility("cs_mode", AddonStandAbilities.CHANGE_MODE)
+                        .inHotbar(0, InputMethod.CLICK)
+
+                        .addAbility("cs_fill_item", AddonStandAbilities.FILL)
+                        .inHotbar(0, InputMethod.HOLD)
+
+                        .addAbility("cs_auto_heal", AddonStandAbilities.AUTO_HEAL)
+                        .inHotbar(0, InputMethod.CLICK)
+
+
+                        .addSkill(StandUnlockableSkill.unlockableAbility("cs_mode",1))
+                        .addSkill(StandUnlockableSkill.unlockableAbility("cs_fill_item",1))
+                        .addSkill(StandUnlockableSkill.unlockableAbility("cs_auto_heal",1).prerequisiteSkill("cs_mode"))
+            id));
+
 
     /*
      * "A" - 14+

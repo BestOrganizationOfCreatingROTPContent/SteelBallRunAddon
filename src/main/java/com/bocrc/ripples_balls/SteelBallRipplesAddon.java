@@ -15,12 +15,12 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import org.slf4j.Logger;
 
-@Mod(RipplesAddon.MOD_ID)
-public class RipplesAddon {
+@Mod(SteelBallRipplesAddon.MOD_ID)
+public class SteelBallRipplesAddon {
     public static final String MOD_ID = "ripples_balls";
     public static final Logger LOGGER = LogUtils.getLogger();
 
-    public RipplesAddon(IEventBus modEventBus, ModContainer modContainer) {
+    public SteelBallRipplesAddon(IEventBus modEventBus, ModContainer modContainer) {
         modEventBus.register(this);
 
         AddonPlayerPowers.PLAYER_POWERS.register(modEventBus);
@@ -32,6 +32,7 @@ public class RipplesAddon {
         AddonEntityTypes.ENTITY_TYPES.register(modEventBus);
         AddonDataAttachmentTypes.ATTACHMENT_TYPES.register(modEventBus);
         AddonItems.ITEMS.register(modEventBus);
+        SteelComponents.DATA_COMPONENT_TYPES.register(modEventBus);
         AddonSoundEvents.SOUNDS.register(modEventBus);
     }
 
