@@ -1,6 +1,6 @@
-package com.yourname.ripples_addon.init;
+package com.bocrc.ripples_balls.init;
 
-import com.yourname.ripples_addon.RipplesAddon;
+import com.bocrc.ripples_balls.RipplesAddon;
 import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;

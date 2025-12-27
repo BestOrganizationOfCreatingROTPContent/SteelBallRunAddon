@@ -1,9 +1,9 @@
-package com.yourname.ripples_addon.init.power;
+package com.bocrc.ripples_balls.init.power;
 
+import com.bocrc.ripples_balls.RipplesAddon;
 import com.github.standobyte.jojo.core.JojoRegistries;
 
 import com.github.standobyte.jojo.powersystem.standpower.effect.StandEffectType;
-import com.yourname.ripples_addon.RipplesAddon;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class AddonStandEffects {

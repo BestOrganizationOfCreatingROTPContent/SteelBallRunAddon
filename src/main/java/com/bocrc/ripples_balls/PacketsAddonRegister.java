@@ -1,4 +1,4 @@
-package com.yourname.ripples_addon;
+package com.bocrc.ripples_balls;
 
 import com.github.standobyte.jojo.core.PacketsRegister.PacketCodecHandler;
 import com.github.standobyte.jojo.core.PacketsRegister.PacketOGHandler;

@@ -1,6 +1,6 @@
-package com.yourname.ripples_addon.init;
+package com.bocrc.ripples_balls.init;
 
-import com.yourname.ripples_addon.RipplesAddon;
+import com.bocrc.ripples_balls.RipplesAddon;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class AddonBlocks {

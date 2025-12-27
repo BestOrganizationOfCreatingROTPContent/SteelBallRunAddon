@@ -1,4 +1,4 @@
-package com.yourname.ripples_addon.init.power;
+package com.bocrc.ripples_balls.init.power;
 
 import static com.github.standobyte.jojo.core.JojoRegistries.ABILITY_TYPES;
 

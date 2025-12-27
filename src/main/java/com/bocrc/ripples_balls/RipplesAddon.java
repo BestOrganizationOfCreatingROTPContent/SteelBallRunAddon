@@ -1,11 +1,11 @@
-package com.yourname.ripples_addon;
+package com.bocrc.ripples_balls;
 
+import com.bocrc.ripples_balls.init.*;
 import com.mojang.logging.LogUtils;
-import com.yourname.ripples_addon.init.*;
-import com.yourname.ripples_addon.init.power.AddonPlayerPowers;
-import com.yourname.ripples_addon.init.power.AddonStandAbilities;
-import com.yourname.ripples_addon.init.power.AddonStandEffects;
-import com.yourname.ripples_addon.init.power.AddonStands;
+import com.bocrc.ripples_balls.init.power.AddonPlayerPowers;
+import com.bocrc.ripples_balls.init.power.AddonStandAbilities;
+import com.bocrc.ripples_balls.init.power.AddonStandEffects;
+import com.bocrc.ripples_balls.init.power.AddonStands;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -17,7 +17,7 @@ import org.slf4j.Logger;
 
 @Mod(RipplesAddon.MOD_ID)
 public class RipplesAddon {
-    public static final String MOD_ID = "ripples_addon";
+    public static final String MOD_ID = "ripples_balls";
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public RipplesAddon(IEventBus modEventBus, ModContainer modContainer) {
