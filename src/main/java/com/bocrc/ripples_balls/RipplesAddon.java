@@ -27,7 +27,6 @@ public class RipplesAddon {
         AddonStandAbilities.load();
         AddonStandEffects.STAND_EFFECT_TYPES.register(modEventBus);
         AddonStands.STANDS.register(modEventBus);
-
         AddonBlocks.BLOCKS.register(modEventBus);
         AddonEntityTypes.ENTITY_TYPES.register(modEventBus);
         AddonDataAttachmentTypes.ATTACHMENT_TYPES.register(modEventBus);

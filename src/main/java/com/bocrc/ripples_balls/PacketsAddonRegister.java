@@ -1,5 +1,6 @@
 package com.bocrc.ripples_balls;
 
+import com.bocrc.ripples_balls.network.SpinChargePacket;
 import com.github.standobyte.jojo.core.PacketsRegister.PacketCodecHandler;
 import com.github.standobyte.jojo.core.PacketsRegister.PacketOGHandler;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -17,14 +18,7 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 public class PacketsAddonRegister {
     public static void register(RegisterPayloadHandlersEvent event) {
         PayloadRegistrar registrar = event.registrar("1");
-
-        // Some examples from the base mod, uncomment and modify as needed:
-
-        // Server packets:
-        // registerPacket(registrar, PayloadRegistrar::playToServer, new ClAbilityInputPacket.Handler(JojoMod.resLoc("clkey")));
-
-        // Client packets:
-        // registerPacket(registrar, PayloadRegistrar::playToClient, new DatapackStandsPacket.Handler(JojoMod.resLoc("datastands")));
+        registerPacket(registrar, PayloadRegistrar::playToClient, new SpinChargePacket.Handler(RipplesAddon.resLoc("stamina")));
     }
 
     public static interface PacketHandler<T extends CustomPacketPayload> {

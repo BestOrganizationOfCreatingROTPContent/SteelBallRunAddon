@@ -89,7 +89,9 @@ public class AddonStands {
                                     .precision(5)
                                     .build(),
 
-                            new MovesetBuilder(),
+                            new MovesetBuilder()
+                                    .addAbility("give_spin", AddonStandAbilities._PLACEHOLDER)
+                                    .withBind(InputMethod.CLICK, InputKey.C),
                             AddonEntityTypes.TWENTY_CENTURY_BOY.get(),
                             id));
 }
