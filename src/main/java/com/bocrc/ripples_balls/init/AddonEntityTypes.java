@@ -1,30 +1,40 @@
 package com.bocrc.ripples_balls.init;
 
 import com.bocrc.ripples_balls.RipplesAddon;
+import com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.TwentyCenturyBoyEntity;
+import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 @EventBusSubscriber(modid = RipplesAddon.MOD_ID)
 public final class AddonEntityTypes {
 	public static final DeferredRegister<EntityType<?>> ENTITY_TYPES = DeferredRegister.create(Registries.ENTITY_TYPE, RipplesAddon.MOD_ID);
-	
-	@SubscribeEvent
-	public static void registerAttributes(EntityAttributeCreationEvent event) {
-//		event.put(EXAMPLE.get(), ArmorStand.createAttributes().build());
-	}
 
-//	public static final DeferredHolder<EntityType<?>, EntityType<MannequinEntity>> EXAMPLE = ENTITY_TYPES.register("example", key ->
-//			EntityType.Builder.<MannequinEntity>of(MannequinEntity::new, MobCategory.MISC)
-//			.sized(0.5F, 1.975F)
-//			.eyeHeight(1.7775F)
-//			.clientTrackingRange(10)
-//			.build(createIDFor(key)));
-	
+
+    @SubscribeEvent
+    public static void registerAttributes(EntityAttributeCreationEvent event) {
+        event.put(TWENTY_CENTURY_BOY.get(), TwentyCenturyBoyEntity.createAttributes().build());
+    }
+
+    public static final DeferredHolder<EntityType<?>, EntityType<StandEntity>> TWENTY_CENTURY_BOY = ENTITY_TYPES.register("twenty_century_boy_stand", key ->
+            EntityType.Builder.of(StandEntity::new, MobCategory.MISC)
+                    .noSave()
+                    .noSummon()
+                    .sized(0.6F, 1.8F)
+                    .eyeHeight(1.62F)
+                    .vehicleAttachment(Player.DEFAULT_VEHICLE_ATTACHMENT)
+                    .clientTrackingRange(32)
+                    .updateInterval(2)
+                    .build(createIDFor(key)));
+
 	public static String createIDFor(ResourceLocation key) {
 		return key.toString();
 	}

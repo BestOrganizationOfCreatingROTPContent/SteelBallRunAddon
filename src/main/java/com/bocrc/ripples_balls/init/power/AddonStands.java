@@ -1,12 +1,11 @@
 package com.bocrc.ripples_balls.init.power;
 
 import com.bocrc.ripples_balls.RipplesAddon;
+import com.bocrc.ripples_balls.init.AddonEntityTypes;
+import com.bocrc.ripples_balls.powersystem.type.TwentyCenturyBoyPowerType;
 import com.github.standobyte.jojo.core.JojoRegistries;
 import com.github.standobyte.jojo.powersystem.MovesetBuilder;
-import com.github.standobyte.jojo.powersystem.ability.controls.InputKey;
-import com.github.standobyte.jojo.powersystem.ability.controls.InputMethod;
 import com.github.standobyte.jojo.powersystem.standpower.StandStats;
-import com.github.standobyte.jojo.powersystem.standpower.entity.EntityStandType;
 import com.github.standobyte.jojo.powersystem.standpower.type.StandType;
 
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -14,25 +13,28 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 public class AddonStands {
 	public static final DeferredRegister<StandType> STANDS = DeferredRegister.create(JojoRegistries.DEFAULT_STANDS_REG, RipplesAddon.MOD_ID);
-	
-	public static final DeferredHolder<StandType, EntityStandType> EXAMPLE = STANDS.register(
-			"example", id ->
-			new EntityStandType(
-					new StandStats.Builder()
-					.power(18.5)
-					.speed(19)
-					.range(2, 10)
-					.durability(20)
-					.precision(20)
-					.build(),
 
-					new MovesetBuilder()
+    /*
+     * "A" - 14+
+     * "B" - 11-14
+     * "C" - 8-11
+     * "D" - 5-8
+     * "E" - 0-5
+     * "∅" - 0
+     */
 
-					.addHumanoidStandStuff()
-					.makeHotbar(0, InputKey.X, InputKey.C)
-					
-					.addAbility("placeholder1", AddonStandAbilities._PLACEHOLDER)
-					.inHotbar(0, InputMethod.CLICK)
+    public static final DeferredHolder<StandType, TwentyCenturyBoyPowerType> TWENTY_CENTURY_BOY = STANDS.register(
+            "twenty_century_boy", id ->
+                    new TwentyCenturyBoyPowerType(
+                            new StandStats.Builder()
+                                    .power(0)
+                                    .speed(10)
+                                    .range(0,0)
+                                    .durability(14)
+                                    .precision(5)
+                                    .build(),
 
-					, id));
+                            new MovesetBuilder(),
+                            AddonEntityTypes.TWENTY_CENTURY_BOY.get(),
+                            id));
 }
