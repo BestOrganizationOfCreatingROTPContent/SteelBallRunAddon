@@ -1,6 +1,6 @@
 {
 	"credit": "Made with Blockbench",
-	"parent": "minecraft:item/handheld",
+	"parent": "cream_starter",
 	"texture_size": [32, 32],
 	"textures": {
 		"0": "ripples_balls:item/cream_starter"
