@@ -4,7 +4,6 @@ import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile.*;
 import com.bocrc.ripples_balls.entity.SteelBallProjectile;
 import com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.TwentyCenturyBoyEntity;
-import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
@@ -49,8 +48,8 @@ public final class AddonEntityTypes {
         event.put(TWENTY_CENTURY_BOY.get(), TwentyCenturyBoyEntity.createAttributes().build());
     }
 
-    public static final DeferredHolder<EntityType<?>, EntityType<StandEntity>> TWENTY_CENTURY_BOY = ENTITY_TYPES.register("twenty_century_boy_stand", key ->
-            EntityType.Builder.of(StandEntity::new, MobCategory.MISC)
+    public static final DeferredHolder<EntityType<?>, EntityType<TwentyCenturyBoyEntity>> TWENTY_CENTURY_BOY = ENTITY_TYPES.register("twenty_century_boy_stand", key ->
+            EntityType.Builder.of(TwentyCenturyBoyEntity::new, MobCategory.MISC)
                     .noSave()
                     .noSummon()
                     .sized(0.6F, 1.8F)

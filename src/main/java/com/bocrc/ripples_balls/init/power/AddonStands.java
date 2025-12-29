@@ -93,5 +93,6 @@ public class AddonStands {
                                     .addAbility("give_spin", AddonStandAbilities._PLACEHOLDER)
                                     .withBind(InputMethod.CLICK, InputKey.C),
                             AddonEntityTypes.TWENTY_CENTURY_BOY.get(),
-                            id));
+                            id)
+                    .discTooltipWIP());
 }
