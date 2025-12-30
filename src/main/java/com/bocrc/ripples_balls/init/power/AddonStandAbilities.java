@@ -25,4 +25,8 @@ public final class AddonStandAbilities {
 
 	public static final DeferredHolder<AbilityType<?>, AbilityType<SelfDeformAction>> SELF_DEFORM = ABILITY_TYPES.register(
 			"cs_selfdeform", key -> new AbilityType<>(key, SelfDeformAction::new));
+
+
+
+
 }

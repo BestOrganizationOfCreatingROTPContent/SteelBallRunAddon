@@ -2,6 +2,7 @@ package com.bocrc.ripples_balls.init;
 
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.jojoimp.stands.cream_starter.item.component.CreamStarterData;
+import com.bocrc.ripples_balls.jojoimp.stands.cream_starter.item.component.MeatMaskComponent;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -14,5 +15,11 @@ public class SteelComponents {
     public static final Supplier<DataComponentType<CreamStarterData>> CREAM_STARTER = DATA_COMPONENT_TYPES.registerComponentType("cream_starter",
             builder->builder.persistent(CreamStarterData.CODEC).networkSynchronized(CreamStarterData.STREAM_CODEC).cacheEncoding());
 
-
+    public static final Supplier<DataComponentType<MeatMaskComponent>> MEAT_MASK = DATA_COMPONENT_TYPES.register("meat_mask",
+            () -> DataComponentType.<MeatMaskComponent>builder()
+                    .persistent(MeatMaskComponent.CODEC)
+                    .networkSynchronized(MeatMaskComponent.STREAM_CODEC)
+                    .cacheEncoding()
+                    .build()
+    );
 }

@@ -6,6 +6,7 @@
 
 
   "item.ripples_balls.cream_starter": "Cream Starter",
+  "item.ripples_balls.meat_mask": "Meat Mask",
 
   "jojo_ripples.ability.cs_self_deform": "Self Deform",
   "jojo_ripples.skill.cs_self_deform": "Self Deform",
@@ -29,5 +30,9 @@
   "ripples_balls.subtitle.absorb": "Absorbing meat",
 
   "ripples_balls.mode.healing": "Healing",
-  "ripples_balls.mode.damage": "Damage"
+  "ripples_balls.mode.damage": "Damage",
+
+
+
+  "item.jojo_ripples.stand_disc.stand_author": "Stand created by %s"
 }

@@ -9,13 +9,16 @@ import com.github.standobyte.jojo.powersystem.MovesetBuilder;
 import com.github.standobyte.jojo.powersystem.PowerClass;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.powersystem.standpower.StandStats;
+import com.github.standobyte.jojo.powersystem.standpower.type.StandCreationSource;
 import com.github.standobyte.jojo.powersystem.standpower.type.StandType;
 import com.github.standobyte.jojo.powersystem.standpower.type.SummonedStand;
 import com.mojang.blaze3d.platform.Lighting;
 import com.mojang.blaze3d.systems.RenderSystem;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Zombie;
@@ -79,4 +82,13 @@ public class CreamStarterType extends StandType {
         };
     }
 
+    @Override
+    public void addAddonCredits() {
+        super.addAddonCredits();
+        if (createdIn == StandCreationSource.REGISTRY){
+            discExtraTooltip.add(
+                    Component.translatable("item.jojo_ripples.stand_disc.stand_author", "Makuta Zeml")
+                            .withStyle(ChatFormatting.ITALIC).withColor(0x008E3C));
+        }
+    }
 }
