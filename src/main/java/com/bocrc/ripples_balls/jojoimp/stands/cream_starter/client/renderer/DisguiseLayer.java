@@ -47,7 +47,10 @@ public class DisguiseLayer <T extends LivingEntity, M extends HumanoidModel<T>> 
         ResolvableProfile profile = stack.get(DataComponents.PROFILE);
         Minecraft mc = Minecraft.getInstance();
         EntityRenderDispatcher entityRendererManager = mc.getEntityRenderDispatcher();
-        poseStack.pushPose();
+
+        RipplesAddon.getLogger().debug("Sex {} {}", data,profile);
+
+
         M parentModel = getParentModel();
         if(profile != null){
             HumanoidModel<LivingEntity> model =  new PlayerModel<>(getParentModel().hat,isSlimSkin(profile.gameProfile()));
@@ -57,29 +60,27 @@ public class DisguiseLayer <T extends LivingEntity, M extends HumanoidModel<T>> 
             EntityRenderState.resetPose(model);
             VertexConsumer ivertexbuilder = buffer.getBuffer(RenderType.entityCutoutNoCull(mc.getSkinManager().getInsecureSkin(profile.gameProfile()).texture()));
             model.renderToBuffer(poseStack,ivertexbuilder,packedLight, OverlayTexture.NO_OVERLAY);
-        }else if(data != null){
+        }
+        if(data != null){
             Optional<EntityType<?>> entityOp = EntityType.byString(data.getEntity().replace("entity.","")
                     .replace(".",":"));
             if(entityOp.isPresent()){
-                RipplesAddon.getLogger().debug("Sex");
-
                 Entity newEntity = entityOp.get().create(mc.level);
                 EntityRenderer<Entity> renderer = (EntityRenderer<Entity>) entityRendererManager.getRenderer(newEntity);
                 if(renderer instanceof HumanoidMobRenderer<?,?> humanoidMobRenderer){
-
-
-
                     M humanModel = (M) humanoidMobRenderer.getModel();
                     humanModel.young = false;
                     humanModel.setupAnim((T) newEntity,limbSwing,limbSwingAmount,ageInTicks,netHeadYaw,headPitch);
+
+
                     ResourceLocation texture =renderer.getTextureLocation(newEntity);
                     VertexConsumer vertex = buffer.getBuffer(RenderType.entityTranslucent(texture));
                     humanModel.renderToBuffer(poseStack,vertex,packedLight,OverlayTexture.NO_OVERLAY);
+
                 }
             }
 
         }
-
     }
 
 

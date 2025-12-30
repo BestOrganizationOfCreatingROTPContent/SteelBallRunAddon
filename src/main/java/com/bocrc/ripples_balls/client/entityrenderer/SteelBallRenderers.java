@@ -28,6 +28,7 @@ public class SteelBallRenderers {
     @SubscribeEvent
     public static void addLayers(EntityRenderersEvent.AddLayers event) {
         var renderers = Minecraft.getInstance().getEntityRenderDispatcher();
+
         for (var renderer : renderers.renderers.values()) {
             castToHumanoid(renderer).ifPresent(SteelBallRenderers::addHumanoidLayers);
         }

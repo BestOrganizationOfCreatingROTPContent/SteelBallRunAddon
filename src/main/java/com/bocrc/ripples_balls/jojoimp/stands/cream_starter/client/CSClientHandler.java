@@ -33,29 +33,20 @@ public class CSClientHandler {
             ItemStack head =  entity.getItemBySlot(EquipmentSlot.HEAD);
             MeatMaskComponent data = head.get(SteelComponents.MEAT_MASK);
             if(data != null || (head.get(DataComponents.PROFILE) != null  && head == AddonItems.MEAT_MASK.toStack())){
-                renderLivingEvent.setCanceled(true);
-                Optional<EntityType<?>> entityOp = EntityType.byString(data.getEntity().replace("entity.","")
-                        .replace(".",":"));
-                RipplesAddon.getLogger().debug("Is present? {}", entityOp);
-                //entityOp.ifPresent(entityType -> renderDisguisedPlayer(renderLivingEvent, entityType));
+                model.setAllVisible(false);
             }
         }
     }
 
-    private static void renderDisguisedPlayer(RenderLivingEvent.Pre event, EntityType<?> entityType) {
-        Minecraft mc = Minecraft.getInstance();
-        Entity entity = entityType.create(event.getEntity().level());
-
-        if (entity instanceof LivingEntity livingEntity) {
-            if(entity instanceof Mob mob) mob.setNoAi(true);
-
-
-            EntityRenderDispatcher renderer = mc.getEntityRenderDispatcher();
-            renderer.setRenderShadow(false);
-            renderer.render(livingEntity, 0, 0, 0,
-                    event.getEntity().getYRot(), event.getPartialTick(),
-                    event.getPoseStack(), event.getMultiBufferSource(),
-                    event.getPackedLight());
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void onRenderPost(RenderLivingEvent.Post renderLivingEvent){
+        LivingEntity entity = renderLivingEvent.getEntity();
+        if(renderLivingEvent.getRenderer().getModel() instanceof HumanoidModel<?> model){
+            ItemStack head =  entity.getItemBySlot(EquipmentSlot.HEAD);
+            MeatMaskComponent data = head.get(SteelComponents.MEAT_MASK);
+            if(data != null || (head.get(DataComponents.PROFILE) != null  && head == AddonItems.MEAT_MASK.toStack())){
+                model.setAllVisible(false);
+            }
         }
     }
 }
