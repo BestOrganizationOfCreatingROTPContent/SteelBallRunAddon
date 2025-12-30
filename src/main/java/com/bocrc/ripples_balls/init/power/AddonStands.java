@@ -29,6 +29,9 @@ public class AddonStands {
 							.precision(2)
 							.build(),
                     new MovesetBuilder()
+                        .addAbility("cs_self_deform",AddonStandAbilities.SELF_DEFORM)
+                        .withBind(InputMethod.HOLD, InputKey.LMB)
+
                         .makeHotbar(0, InputKey.X, InputKey.C)
 
                         .addAbility("cs_mode", AddonStandAbilities.CHANGE_MODE)
@@ -43,7 +46,8 @@ public class AddonStands {
 
                         .addSkill(StandUnlockableSkill.unlockableAbility("cs_mode",1))
                         .addSkill(StandUnlockableSkill.unlockableAbility("cs_fill_item",1))
-                        .addSkill(StandUnlockableSkill.unlockableAbility("cs_auto_heal",1).prerequisiteSkill("cs_mode")),
+                        .addSkill(StandUnlockableSkill.unlockableAbility("cs_auto_heal",1).prerequisiteSkill("cs_mode"))
+                        .addSkill(StandUnlockableSkill.unlockableAbility("cs_self_deform",1))
             id));
 
     /*
@@ -65,6 +69,10 @@ public class AddonStands {
                                     .durability(14)
                                     .precision(5)
                                     .build(),
+<<<<<<< HEAD
+=======
+
+>>>>>>> 4128726 (adjusted)
 
                             new MovesetBuilder(),
                             AddonEntityTypes.TWENTY_CENTURY_BOY.get(),

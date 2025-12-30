@@ -36,7 +36,6 @@ public final class AddonEntityTypes {
 					.updateInterval(10)
 					.build(createIDFor(key)));
 
-
     @SubscribeEvent
     public static void registerAttributes(EntityAttributeCreationEvent event) {
         event.put(TWENTY_CENTURY_BOY.get(), TwentyCenturyBoyEntity.createAttributes().build());
