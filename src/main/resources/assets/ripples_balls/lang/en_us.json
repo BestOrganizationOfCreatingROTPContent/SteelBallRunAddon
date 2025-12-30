@@ -4,6 +4,10 @@
 
   "item.ripples_balls.cream_starter": "Cream Starter",
 
+  "jojo_ripples.ability.cs_self_deform": "Self Deform",
+  "jojo_ripples.skill.cs_self_deform": "Self Deform",
+  "jojo_ripples.skill.cs_self_deform.desc": "Melt yourself through non solid blocks with your Stand",
+  "jojo_ripples.skill.cs_self_deform.controls": "Hold \uEAFD",
   "jojo_ripples.ability.cs_mode": "Mode: %s",
   "jojo_ripples.skill.cs_mode": "Change mode",
   "jojo_ripples.skill.cs_mode.desc": "This move allow you to change your Cream Starter to Healing or Damaging the target",

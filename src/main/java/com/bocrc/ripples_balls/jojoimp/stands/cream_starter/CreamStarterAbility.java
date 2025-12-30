@@ -7,14 +7,24 @@ import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 import com.github.standobyte.jojo.powersystem.ability.EntityActionAbility;
 import com.github.standobyte.jojo.powersystem.ability.condition.ConditionCheck;
+import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
+import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
+
+import java.util.function.Function;
 
 public class CreamStarterAbility extends EntityActionAbility {
 
 
     public CreamStarterAbility(AbilityType<?> abilityType, AbilityId abilityId) {
         super(abilityType, abilityId);
+
+    }
+
+    public CreamStarterAbility (AbilityType<?> abilityType, AbilityId abilityId,
+                         Function<EntityActionType, ? extends EntityActionInstance> createActionObj){
+        super(abilityType, abilityId, createActionObj);
 
     }
 

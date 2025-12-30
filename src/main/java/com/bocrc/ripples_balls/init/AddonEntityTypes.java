@@ -2,7 +2,7 @@ package com.bocrc.ripples_balls.init;
 
 import com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.TwentyCenturyBoyEntity;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntity;
-import com.bocrc.ripples_balls.SteelBallRipplesAddon;
+import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.jojoimp.stands.cream_starter.entity.projectile.MeatHarmEntity;
 import com.bocrc.ripples_balls.jojoimp.stands.cream_starter.entity.projectile.MeatHealEntity;
 import net.minecraft.core.registries.Registries;
@@ -16,9 +16,9 @@ import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-@EventBusSubscriber(modid = SteelBallRipplesAddon.MOD_ID)
+@EventBusSubscriber(modid = RipplesAddon.MOD_ID)
 public final class AddonEntityTypes {
-	public static final DeferredRegister<EntityType<?>> ENTITY_TYPES = DeferredRegister.create(Registries.ENTITY_TYPE, SteelBallRipplesAddon.MOD_ID);
+	public static final DeferredRegister<EntityType<?>> ENTITY_TYPES = DeferredRegister.create(Registries.ENTITY_TYPE, RipplesAddon.MOD_ID);
 
 	public static final DeferredHolder<EntityType<?>, EntityType<MeatHarmEntity>> MEAT_HARM = ENTITY_TYPES.register("meat_harm", key ->
 			EntityType.Builder.<MeatHarmEntity>of(MeatHarmEntity::new, MobCategory.MISC)

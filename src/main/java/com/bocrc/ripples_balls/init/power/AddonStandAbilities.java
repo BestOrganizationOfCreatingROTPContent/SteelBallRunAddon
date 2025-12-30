@@ -5,6 +5,7 @@ import static com.github.standobyte.jojo.core.JojoRegistries.ABILITY_TYPES;
 import com.bocrc.ripples_balls.jojoimp.stands.cream_starter.AutoHealAbility;
 import com.bocrc.ripples_balls.jojoimp.stands.cream_starter.ChangeModeAbility;
 import com.bocrc.ripples_balls.jojoimp.stands.cream_starter.FillAbility;
+import com.bocrc.ripples_balls.jojoimp.stands.cream_starter.SelfDeformAction;
 import com.github.standobyte.jojo.powersystem.ability.Ability;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 
@@ -21,4 +22,7 @@ public final class AddonStandAbilities {
 
 	public static final DeferredHolder<AbilityType<?>, AbilityType<FillAbility>> FILL = ABILITY_TYPES.register(
 			"cs_fill", key -> new AbilityType<>(key, FillAbility::new));
+
+	public static final DeferredHolder<AbilityType<?>, AbilityType<SelfDeformAction>> SELF_DEFORM = ABILITY_TYPES.register(
+			"cs_selfdeform", key -> new AbilityType<>(key, SelfDeformAction::new));
 }

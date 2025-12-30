@@ -1,6 +1,5 @@
 package com.bocrc.ripples_balls.jojoimp.stands.cream_starter.item;
 
-import com.bocrc.ripples_balls.SteelBallRipplesAddon;
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.AddonSoundEvents;
 import com.bocrc.ripples_balls.init.AddonTags;
@@ -93,7 +92,6 @@ public class CreamStarterItem extends Item {
         if(!level.isClientSide){
             CreamStarterData data = stack.get(SteelComponents.CREAM_STARTER);
             if(data!= null){
-                SteelBallRipplesAddon.getLogger().debug("DATA {}", data);
                 if(data.getUser().isPresent()){
                     Entity owner = ((ServerLevel) level).getEntity(data.getUser().get());
                     if(owner instanceof LivingEntity user && StandPower.get(user) != null && StandPower.get(user).hasPower()){
