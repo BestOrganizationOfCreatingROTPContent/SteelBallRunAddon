@@ -6,6 +6,7 @@ import com.bocrc.ripples_balls.init.SteelComponents;
 import com.bocrc.ripples_balls.jojoimp.stands.cream_starter.item.component.CreamStarterData;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
@@ -45,5 +46,12 @@ public class CreamStarterUtil {
             return user.getItemInHand(InteractionHand.OFF_HAND);
         }
         return ItemStack.EMPTY;
+    }
+
+    public static boolean isLeft(LivingEntity user){
+        if(user.getMainArm() == HumanoidArm.LEFT){
+            return user.getItemInHand(InteractionHand.MAIN_HAND).get(SteelComponents.CREAM_STARTER) != null;
+        }
+        return user.getItemInHand(InteractionHand.MAIN_HAND).get(SteelComponents.CREAM_STARTER) == null;
     }
 }

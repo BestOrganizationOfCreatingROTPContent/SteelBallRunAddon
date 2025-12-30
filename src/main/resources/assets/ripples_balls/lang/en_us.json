@@ -1,6 +1,9 @@
 {
   "stand.ripples_balls.cream_starter": "Cream Starter",
   "stand.ripples_balls.cream_starter.desc": "A power-type item Stand, this spray can can turn meat into a type of cream that allows its user to use it in the most convenient way. Unlike other stands it can be seen and used by no-Stand Users",
+  "stand.ripples_balls.twenty_century_boy": "20th Century BOY",
+  "stand.ripples_balls.twenty_century_boy.desc": "A power-type stand which deflect any kind of damage received in to the ground while the user immobile on his knees",
+
 
   "item.ripples_balls.cream_starter": "Cream Starter",
 
@@ -21,7 +24,10 @@
   "jojo_ripples.skill.cs_auto_heal.desc": "Heal yourself with your cream starter",
   "jojo_ripples.skill.cs_auto_heal.controls": "Hold to heal yourself",
 
+  "ripples_balls.subtitle.spay": "Cream Starter Spray",
+  "ripples_balls.subtitle.shake": "Cream Starter being shook",
+  "ripples_balls.subtitle.absorb": "Absorbing meat",
+
   "ripples_balls.mode.healing": "Healing",
-  "ripples_balls.mode.damage": "Damage",
-  "ripples_balls.subtitle.absorb": "Absorbing meat"
+  "ripples_balls.mode.damage": "Damage"
 }

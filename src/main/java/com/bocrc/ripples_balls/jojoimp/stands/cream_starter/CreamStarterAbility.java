@@ -1,5 +1,6 @@
 package com.bocrc.ripples_balls.jojoimp.stands.cream_starter;
 
+import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.SteelComponents;
 import com.bocrc.ripples_balls.jojoimp.stands.cream_starter.item.component.CreamStarterData;
 import com.github.standobyte.jojo.powersystem.Power;
@@ -7,8 +8,10 @@ import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 import com.github.standobyte.jojo.powersystem.ability.EntityActionAbility;
 import com.github.standobyte.jojo.powersystem.ability.condition.ConditionCheck;
+import com.github.standobyte.jojo.powersystem.entityaction.ActionAnimIdentifier;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 
@@ -43,6 +46,13 @@ public class CreamStarterAbility extends EntityActionAbility {
         return ConditionCheck.NEGATIVE;
     }
 
+    @Override
+    public ActionAnimIdentifier getEntityAnim(EntityActionInstance action) {
+        if(action.getPowerUser() instanceof LivingEntity livingEntity && CreamStarterUtil.isLeft(livingEntity)){
+            return ActionAnimIdentifier.getOrCreate(abilityId.nameInMoveset().concat("_l"),false);
+        }
+        return super.getEntityAnim(action);
+    }
 
     public int meatNeeded() {
         return 0;

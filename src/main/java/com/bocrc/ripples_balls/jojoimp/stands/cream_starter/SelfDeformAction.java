@@ -1,6 +1,9 @@
 package com.bocrc.ripples_balls.jojoimp.stands.cream_starter;
 
+import com.bocrc.ripples_balls.init.AddonSoundEvents;
 import com.bocrc.ripples_balls.init.AddonTags;
+import com.github.standobyte.jojo.client.sound.ClientsideSoundsHelper;
+import com.github.standobyte.jojo.client.sound.sounds.EntityLingeringSoundInstance;
 import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
@@ -9,6 +12,7 @@ import com.github.standobyte.jojo.powersystem.ability.condition.ConditionCheck;
 import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
+import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.util.target.HitResultUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -30,6 +34,7 @@ public class SelfDeformAction extends CreamStarterAbility{
         usageGroup = AbilityUsageGroup.UTILITY;
         setDefaultPhaseLength(ActionPhase.BUTTON_CHARGE, 15);
         setDefaultPhaseLength(ActionPhase.PERFORM, 1);
+        setDefaultPhaseLength(ActionPhase.RECOVERY,5);
     }
 
     @Override
@@ -78,6 +83,19 @@ public class SelfDeformAction extends CreamStarterAbility{
         }
 
         @Override
+        public void actionTick() {
+            if(phase == ActionPhase.RECOVERY){
+                StandPower power = StandPower.get(performer);
+                if(power != null){
+                    EntityLingeringSoundInstance sound = new EntityLingeringSoundInstance(ClientsideSoundsHelper.withStandSkin(
+                            AddonSoundEvents.SPRAY.get(), power),
+                            performer.getSoundSource(), 1, 1, performer, level());
+                    ClientsideSoundsHelper.playNonVanillaClassSound(sound);
+                }
+            }
+        }
+
+        @Override
         public void actionPerformStart() {
             if(!level().isClientSide){
                 Vec3 to = performer.getLookAngle().normalize().scale(3);
@@ -100,10 +118,6 @@ public class SelfDeformAction extends CreamStarterAbility{
 
 
         }
-    }
-
-    private static boolean isUp(LivingEntity user, BlockPos blockPos){
-        return isVertical(user,blockPos) && user.getXRot()<0;
     }
 
     private boolean rightAngleAndTarget(BlockPos blockPos, LivingEntity user){
