@@ -1,8 +1,14 @@
 {
   "required": true,
   "compatibilityLevel": "JAVA_21",
-  "package": "com.yourname.ripples_addon.mixin",
-  "refmap": "mixins.ripples_addon.refmap.json",
+  "package": "com.bocrc.ripples_balls.mixin",
+  "refmap": "mixins.ripples_balls.refmap.json",
   "minVersion": "0.8.5",
-  "mixins": []
+  "mixins": [
+    "LivingEntityMixin"
+  ],
+  "client": [
+    "HumanoindArmorLayerMixin",
+    "ItemInHandLayerMixin"
+  ]
 }

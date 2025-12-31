@@ -4,9 +4,11 @@ import com.bocrc.ripples_balls.init.AddonSoundEvents;
 import com.bocrc.ripples_balls.init.SteelComponents;
 import com.bocrc.ripples_balls.jojoimp.stands.cream_starter.item.component.CreamStarterData;
 import com.github.standobyte.jojo.client.sound.ClientsideSoundsHelper;
+import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 import com.github.standobyte.jojo.powersystem.ability.AbilityUsageGroup;
+import com.github.standobyte.jojo.powersystem.ability.condition.ConditionCheck;
 import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
@@ -15,7 +17,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 
 public class AutoHealAbility extends CreamStarterAbility{
-
+    public static int meatNeeded = 5;
     public AutoHealAbility(AbilityType<?> abilityType, AbilityId abilityId) {
         super(abilityType, abilityId);
         this.usageGroup = AbilityUsageGroup.UTILITY;
@@ -27,7 +29,7 @@ public class AutoHealAbility extends CreamStarterAbility{
 
     @Override
     public int meatNeeded(){
-        return 5;
+        return meatNeeded;
     }
 
     @Override
@@ -49,9 +51,9 @@ public class AutoHealAbility extends CreamStarterAbility{
                     ItemStack stack = CreamStarterUtil.hasCreamStarterOnHand(user);
                     CreamStarterData data = stack.get(SteelComponents.CREAM_STARTER);
                     if(data != null){
-                        int meat = 5;
+                        int meat = AutoHealAbility.meatNeeded;
                         if(data.getMeat() >= meat && user.getHealth() < user.getMaxHealth()){
-                            data.setMeat(data.getMeat()-meat);
+                            CreamStarterUtil.updateMeat(user,meat);
                             if(!user.level().isClientSide){
                                 user.heal(.25F);
                             }else {

@@ -1,6 +1,7 @@
 package com.bocrc.ripples_balls.jojoimp.stands.cream_starter;
 
 import com.bocrc.ripples_balls.RipplesAddon;
+import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.SteelComponents;
 import com.bocrc.ripples_balls.jojoimp.stands.cream_starter.item.component.CreamStarterData;
 import com.github.standobyte.jojo.powersystem.Power;
@@ -57,4 +58,8 @@ public class CreamStarterAbility extends EntityActionAbility {
     public int meatNeeded() {
         return 0;
     }
+
+
+
+
 }

@@ -33,9 +33,10 @@ public class AddonStands {
                         .withBind(InputMethod.HOLD, InputKey.LMB)
 
                         .makeHotbar(0, InputKey.X, InputKey.C)
-
                         .addAbility("cs_mode", AddonStandAbilities.CHANGE_MODE)
-                        .inHotbar(0, InputMethod.CLICK)
+                        .withBind(InputMethod.CLICK, InputKey.LMB)
+                        .addAbility("cs_self_deform",AddonStandAbilities.SELF_DEFORM)
+                        .withBind(InputMethod.HOLD, InputKey.LMB)
 
                         .addAbility("cs_fill_item", AddonStandAbilities.FILL)
                         .inHotbar(0, InputMethod.HOLD)
@@ -43,12 +44,15 @@ public class AddonStands {
                         .addAbility("cs_auto_heal", AddonStandAbilities.AUTO_HEAL)
                         .inHotbar(0, InputMethod.CLICK)
 
+                        .addAbility("meat_mask", AddonStandAbilities.MEAT_MASK)
+                        .inHotbar(0, InputMethod.CLICK)
 
                         .addSkill(StandUnlockableSkill.unlockableAbility("cs_mode",1))
                         .addSkill(StandUnlockableSkill.unlockableAbility("cs_fill_item",1))
                         .addSkill(StandUnlockableSkill.unlockableAbility("cs_auto_heal",1).prerequisiteSkill("cs_mode"))
                         .addSkill(StandUnlockableSkill.unlockableAbility("cs_self_deform",1))
-            id));
+                        .addSkill(StandUnlockableSkill.unlockableAbility("meat_mask",1))
+            ,id));
 
     /*
      * "A" - 14+
@@ -69,10 +73,6 @@ public class AddonStands {
                                     .durability(14)
                                     .precision(5)
                                     .build(),
-<<<<<<< HEAD
-=======
-
->>>>>>> 4128726 (adjusted)
 
                             new MovesetBuilder(),
                             AddonEntityTypes.TWENTY_CENTURY_BOY.get(),

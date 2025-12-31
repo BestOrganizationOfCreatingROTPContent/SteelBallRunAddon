@@ -10,6 +10,7 @@ import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Optional;
 
@@ -35,7 +36,6 @@ public class CreamStarterUtil {
         }
     }
 
-
     public static ItemStack hasCreamStarterOnHand(LivingEntity user){
         CreamStarterData mainData = user.getItemInHand(InteractionHand.MAIN_HAND).get(SteelComponents.CREAM_STARTER);
         if(mainData != null && mainData.getUser().isPresent() && mainData.getUser().equals(Optional.of(user.getUUID()))){
@@ -48,10 +48,37 @@ public class CreamStarterUtil {
         return ItemStack.EMPTY;
     }
 
+    @Nullable
+    public static InteractionHand whichHand(LivingEntity user){
+        CreamStarterData mainData = user.getItemInHand(InteractionHand.MAIN_HAND).get(SteelComponents.CREAM_STARTER);
+        if(mainData != null && mainData.getUser().isPresent() && mainData.getUser().equals(Optional.of(user.getUUID()))){
+            return InteractionHand.MAIN_HAND;
+        }
+        CreamStarterData offData = user.getItemInHand(InteractionHand.OFF_HAND).get(SteelComponents.CREAM_STARTER);
+        if(offData != null && offData.getUser().isPresent() && offData.getUser().equals(Optional.of(user.getUUID()))){
+            return InteractionHand.OFF_HAND;
+        }
+        return null;
+    }
+
     public static boolean isLeft(LivingEntity user){
         if(user.getMainArm() == HumanoidArm.LEFT){
             return user.getItemInHand(InteractionHand.MAIN_HAND).get(SteelComponents.CREAM_STARTER) != null;
         }
         return user.getItemInHand(InteractionHand.MAIN_HAND).get(SteelComponents.CREAM_STARTER) == null;
     }
+
+    public static void updateMeat(LivingEntity user, int meatNeeded){
+        if(!user.level().isClientSide){
+            int curMeat = user.getData(AddonDataAttachmentTypes.MEAT)- meatNeeded;
+            user.setData(AddonDataAttachmentTypes.MEAT,curMeat);
+            ItemStack creamStarter = CreamStarterUtil.hasCreamStarterOnHand(user);
+            CreamStarterData data = creamStarter.get(SteelComponents.CREAM_STARTER);
+            if(data != null){
+                data.setMeat(curMeat);
+            }
+        }
+
+    }
+
 }

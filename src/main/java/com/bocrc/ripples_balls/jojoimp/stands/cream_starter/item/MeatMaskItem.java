@@ -30,23 +30,23 @@ public class MeatMaskItem extends Item {
         if(stack.get(DataComponents.PROFILE) == null && data == null){
             boolean side = player.level().isClientSide;
             if(!side){
-                MeatMaskComponent meatMaskComponent = new MeatMaskComponent(interactionTarget.getType().getDescriptionId(),interactionTarget.getClassification(false)==MobCategory.MONSTER);
-                ItemStack newStack = stack.copyAndClear();
-                newStack.set(SteelComponents.MEAT_MASK.get(),meatMaskComponent);
-                player.setItemInHand(usedHand,newStack);
+                if(interactionTarget instanceof Player target){
+                    ResolvableProfile profile = new ResolvableProfile(target.getGameProfile());
+                    ItemStack newStack = stack.copyAndClear();
+                    newStack.set(DataComponents.PROFILE,profile);
+                    player.setItemInHand(usedHand,newStack);
+                }else {
+                    MeatMaskComponent meatMaskComponent = new MeatMaskComponent(interactionTarget.getType().getDescriptionId(),interactionTarget.getClassification(false)==MobCategory.MONSTER);
+                    ItemStack newStack = stack.copyAndClear();
+                    newStack.set(SteelComponents.MEAT_MASK.get(),meatMaskComponent);
+                    player.setItemInHand(usedHand,newStack);
+                }
             }
             return InteractionResult.sidedSuccess(side);
         }
         return super.interactLivingEntity(stack, player, interactionTarget, usedHand);
     }
-
-    @Override
-    public void inventoryTick(ItemStack stack, Level level, Entity entity, int slotId, boolean isSelected) {
-        if(!level.isClientSide){
-            RipplesAddon.getLogger().debug("Data {}", stack.get(SteelComponents.MEAT_MASK.get()));
-        }
-        super.inventoryTick(stack, level, entity, slotId, isSelected);
-    }
+    
 
     @Override
     public @Nullable EquipmentSlot getEquipmentSlot(ItemStack stack) {

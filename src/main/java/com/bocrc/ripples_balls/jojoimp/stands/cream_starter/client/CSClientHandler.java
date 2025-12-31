@@ -3,6 +3,7 @@ package com.bocrc.ripples_balls.jojoimp.stands.cream_starter.client;
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonItems;
 import com.bocrc.ripples_balls.init.SteelComponents;
+import com.bocrc.ripples_balls.jojoimp.stands.cream_starter.client.renderer.DisguiseLayer;
 import com.bocrc.ripples_balls.jojoimp.stands.cream_starter.item.component.MeatMaskComponent;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.EntityModel;
@@ -32,21 +33,11 @@ public class CSClientHandler {
         if(renderLivingEvent.getRenderer().getModel() instanceof HumanoidModel<?> model){
             ItemStack head =  entity.getItemBySlot(EquipmentSlot.HEAD);
             MeatMaskComponent data = head.get(SteelComponents.MEAT_MASK);
-            if(data != null || (head.get(DataComponents.PROFILE) != null  && head == AddonItems.MEAT_MASK.toStack())){
+            if(data != null || (head.get(DataComponents.PROFILE) != null  && head.getItem() == AddonItems.MEAT_MASK.asItem())){
                 model.setAllVisible(false);
             }
         }
     }
 
-    @SubscribeEvent(priority = EventPriority.HIGH)
-    public static void onRenderPost(RenderLivingEvent.Post renderLivingEvent){
-        LivingEntity entity = renderLivingEvent.getEntity();
-        if(renderLivingEvent.getRenderer().getModel() instanceof HumanoidModel<?> model){
-            ItemStack head =  entity.getItemBySlot(EquipmentSlot.HEAD);
-            MeatMaskComponent data = head.get(SteelComponents.MEAT_MASK);
-            if(data != null || (head.get(DataComponents.PROFILE) != null  && head == AddonItems.MEAT_MASK.toStack())){
-                model.setAllVisible(false);
-            }
-        }
-    }
+
 }

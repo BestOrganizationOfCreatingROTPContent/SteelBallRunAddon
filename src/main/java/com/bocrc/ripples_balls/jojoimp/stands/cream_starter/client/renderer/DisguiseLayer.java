@@ -14,6 +14,9 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.PlayerModel;
+import net.minecraft.client.model.geom.EntityModelSet;
+import net.minecraft.client.model.geom.ModelLayers;
+import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.*;
@@ -27,7 +30,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ResolvableProfile;
 
 import java.util.Base64;
+import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 public class DisguiseLayer <T extends LivingEntity, M extends HumanoidModel<T>> extends RenderLayer<T, M> implements FirstPersonModelLayer {
     public DisguiseLayer(RenderLayerParent<T, M> renderer) {
@@ -47,17 +52,25 @@ public class DisguiseLayer <T extends LivingEntity, M extends HumanoidModel<T>> 
         ResolvableProfile profile = stack.get(DataComponents.PROFILE);
         Minecraft mc = Minecraft.getInstance();
         EntityRenderDispatcher entityRendererManager = mc.getEntityRenderDispatcher();
-
-        RipplesAddon.getLogger().debug("Sex {} {}", data,profile);
-
-
         M parentModel = getParentModel();
+
         if(profile != null){
-            HumanoidModel<LivingEntity> model =  new PlayerModel<>(getParentModel().hat,isSlimSkin(profile.gameProfile()));
-            parentModel.copyPropertiesTo((HumanoidModel<T>) model);
+            boolean slim = isSlimSkin(profile.gameProfile());
+            EntityModelSet modelSet = mc.getEntityModels();
+            PlayerModel<LivingEntity> model =  new PlayerModel<>(modelSet.bakeLayer(slim? ModelLayers.PLAYER_SLIM:ModelLayers.PLAYER),slim);
+
             model.prepareMobModel(t,limbSwing,limbSwingAmount,packedLight);
             model.setupAnim(t,limbSwing,limbSwingAmount,ageInTicks,netHeadYaw,headPitch);
             EntityRenderState.resetPose(model);
+
+            parentModel.copyPropertiesTo((HumanoidModel<T>) model);
+            model.rightPants.copyFrom(parentModel.rightLeg);
+            model.leftPants.copyFrom(parentModel.leftLeg);
+            model.rightSleeve.copyFrom(parentModel.rightArm);
+            model.leftSleeve.copyFrom(parentModel.leftArm);
+            model.jacket.copyFrom(parentModel.body);
+            model.hat.copyFrom(parentModel.head);
+
             VertexConsumer ivertexbuilder = buffer.getBuffer(RenderType.entityCutoutNoCull(mc.getSkinManager().getInsecureSkin(profile.gameProfile()).texture()));
             model.renderToBuffer(poseStack,ivertexbuilder,packedLight, OverlayTexture.NO_OVERLAY);
         }
@@ -66,8 +79,16 @@ public class DisguiseLayer <T extends LivingEntity, M extends HumanoidModel<T>> 
                     .replace(".",":"));
             if(entityOp.isPresent()){
                 Entity newEntity = entityOp.get().create(mc.level);
+
                 EntityRenderer<Entity> renderer = (EntityRenderer<Entity>) entityRendererManager.getRenderer(newEntity);
                 if(renderer instanceof HumanoidMobRenderer<?,?> humanoidMobRenderer){
+                    LivingEntity livingEntity = (LivingEntity) newEntity;
+                    livingEntity.setItemSlot(EquipmentSlot.CHEST, t.getItemBySlot(EquipmentSlot.CHEST));
+                    livingEntity.setItemSlot(EquipmentSlot.LEGS,t.getItemBySlot(EquipmentSlot.LEGS));
+                    livingEntity.setItemSlot(EquipmentSlot.FEET ,t.getItemBySlot(EquipmentSlot.FEET));
+                    livingEntity.setItemSlot(EquipmentSlot.MAINHAND ,t.getItemBySlot(EquipmentSlot.MAINHAND));
+                    livingEntity.setItemSlot(EquipmentSlot.OFFHAND ,t.getItemBySlot(EquipmentSlot.OFFHAND));
+
                     M humanModel = (M) humanoidMobRenderer.getModel();
                     humanModel.young = false;
                     humanModel.setupAnim((T) newEntity,limbSwing,limbSwingAmount,ageInTicks,netHeadYaw,headPitch);
@@ -84,15 +105,19 @@ public class DisguiseLayer <T extends LivingEntity, M extends HumanoidModel<T>> 
     }
 
 
+
+
     private static final JsonParser PARSER = new JsonParser();
     public boolean isSlimSkin(GameProfile profile) {
         Property textures = profile.getProperties().get("textures").stream().findFirst().orElse(null);
         if (textures == null) {
-            return DefaultPlayerSkin.get(profile.getId()).equals("slim");
+            return DefaultPlayerSkin.get(profile.getId()).texture().toString().contains("slim");
         }
         try {
             String json = new String(Base64.getDecoder().decode(textures.value()));
             JsonObject jsonObject = PARSER.parse(json).getAsJsonObject();
+            RipplesAddon.getLogger().debug("Not Default fail {}", jsonObject);
+
             if (jsonObject.has("textures")) {
                 JsonObject texturesObj = jsonObject.getAsJsonObject("textures");
                 if (texturesObj.has("SKIN")) {
