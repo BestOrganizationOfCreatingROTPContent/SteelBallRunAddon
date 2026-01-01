@@ -44,6 +44,7 @@ public class DeformTargetAbility extends CreamStarterAbility{
 
 
     public static class DeformTarget extends EntityActionInstance {
+        private Vec3 prevPos;
         public DeformTarget(EntityActionType ability) {
             super(ability);
         }
@@ -57,8 +58,9 @@ public class DeformTargetAbility extends CreamStarterAbility{
                     data.setMeat(Math.max(0,data.getMeat()-DeformTargetAbility.meatNeeded));
                 }
                     if(!level().isClientSide){
+                        double speed = performer.position().multiply(1,0,1).distanceTo(prevPos)*1.2;
                         MeatDeformEntity meatHarm = new MeatDeformEntity(performer,level());
-                        meatHarm.shootFromRotation(performer,.4F,.5F);
+                        meatHarm.shootFromRotation(performer,Math.round(speed)+.4F,.5F);
                         level().addFreshEntity(meatHarm);
                         if(data.getUser().isPresent()){
                             Entity owner = ((ServerLevel) level()).getEntity(data.getUser().get());
@@ -73,6 +75,7 @@ public class DeformTargetAbility extends CreamStarterAbility{
                         level().playLocalSound(performer, ClientsideSoundsHelper.withStandSkin(AddonSoundEvents.SPRAY.get(), StandPower.get(performer)),performer.getSoundSource(),1,1);
                     }
             }
+            prevPos = performer.position().multiply(1,0,1);
         }
 
         @Override

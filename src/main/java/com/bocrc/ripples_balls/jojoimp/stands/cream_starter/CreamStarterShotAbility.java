@@ -1,5 +1,6 @@
 package com.bocrc.ripples_balls.jojoimp.stands.cream_starter;
 
+import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.AddonItems;
 import com.bocrc.ripples_balls.init.AddonSoundEvents;
@@ -23,6 +24,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.Vec3;
 
 public class CreamStarterShotAbility extends CreamStarterAbility{
     public static int meatNeeded = 1;
@@ -49,6 +51,7 @@ public class CreamStarterShotAbility extends CreamStarterAbility{
     }
 
     public static class ShotCreamInstance extends EntityActionInstance {
+        private Vec3 prevPos;
         public ShotCreamInstance(EntityActionType ability) {
             super(ability);
         }
@@ -62,8 +65,9 @@ public class CreamStarterShotAbility extends CreamStarterAbility{
                     if(data != null){
                         if(!data.isHealing()){
                             if(!level().isClientSide){
+                                double speed = performer.position().multiply(1,0,1).distanceTo(prevPos)*1.2;
                                 MeatHarmEntity meatHarm = new MeatHarmEntity(performer,level());
-                                meatHarm.shootFromRotation(performer,.4F,.5F);
+                                meatHarm.shootFromRotation(performer,Math.round(speed)+.4F,.5F);
                                 level().addFreshEntity(meatHarm);
                                 if(!data.getEffect().isEmpty()){
                                     meatHarm.setItem(data.getEffect());
@@ -71,8 +75,9 @@ public class CreamStarterShotAbility extends CreamStarterAbility{
                             }
                     }else {
                             if(!level().isClientSide) {
+                                double speed = performer.position().multiply(1,0,1).distanceTo(prevPos)*1.2;
                                 MeatHealEntity healEntity = new MeatHealEntity(performer, level());
-                                healEntity.shootFromRotation(performer,.4F,.5F);
+                                healEntity.shootFromRotation(performer,Math.round(speed)+.4F,.5F);
                                 level().addFreshEntity(healEntity);
                             }
                         }
@@ -102,6 +107,7 @@ public class CreamStarterShotAbility extends CreamStarterAbility{
 
                 }
             }
+            prevPos = performer.position().multiply(1,0,1);
         }
 
         @Override

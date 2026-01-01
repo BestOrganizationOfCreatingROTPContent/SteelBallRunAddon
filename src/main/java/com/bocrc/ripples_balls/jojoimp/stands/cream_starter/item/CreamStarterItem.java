@@ -21,11 +21,13 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 
 import java.util.concurrent.atomic.AtomicInteger;
 
 public class CreamStarterItem extends Item {
     public static final int MAX_AMMO = 600;
+    private Vec3 prevPos;
     public CreamStarterItem(Properties properties) {
         super(properties);
     }
@@ -42,10 +44,12 @@ public class CreamStarterItem extends Item {
                 }
             }
         }else {
+
             if(!data.isHealing()){
                 if(!level.isClientSide){
                     MeatHarmEntity meatHarm = new MeatHarmEntity(livingEntity,level);
-                    meatHarm.shootFromRotation(livingEntity,.4F,.5F);
+                    double speed = livingEntity.position().multiply(1,0,1).distanceTo(prevPos)*1.2;
+                    meatHarm.shootFromRotation(livingEntity,Math.round(speed)+.4F,.5F);
                     level.addFreshEntity(meatHarm);
                     if(!data.getEffect().isEmpty()){
                         meatHarm.setItem(data.getEffect());
@@ -53,8 +57,9 @@ public class CreamStarterItem extends Item {
                 }
             }else {
                 if(!level.isClientSide) {
+                    double speed = livingEntity.position().multiply(1,0,1).distanceTo(prevPos)*1.2;
                     MeatHealEntity healEntity = new MeatHealEntity(livingEntity, level);
-                    healEntity.shootFromRotation(livingEntity,.4F,.5F);
+                    healEntity.shootFromRotation(livingEntity,Math.round(speed)+.4F,.5F);
                     level.addFreshEntity(healEntity);
                 }
             }
@@ -72,11 +77,13 @@ public class CreamStarterItem extends Item {
             }else {
                 level.playLocalSound(livingEntity, ClientsideSoundsHelper.withStandSkin(AddonSoundEvents.SPRAY.get(), StandPower.get(livingEntity)),livingEntity.getSoundSource(),1,1);
             }
+            prevPos = livingEntity.position().multiply(1,0,1);
         }
     }
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand usedHand) {
+        prevPos = player.position().multiply(1,0,1);
         player.startUsingItem(usedHand);
         ItemStack itemstack = player.getItemInHand(usedHand);
         return InteractionResultHolder.consume(itemstack);
