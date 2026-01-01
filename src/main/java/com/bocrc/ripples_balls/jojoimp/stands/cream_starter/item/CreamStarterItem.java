@@ -60,7 +60,15 @@ public class CreamStarterItem extends Item {
             }
             data.setMeat(Math.max(0,data.getMeat()-1));
             if(!level.isClientSide){
-                livingEntity.setData(AddonDataAttachmentTypes.MEAT,data.getMeat());
+                if(data.getUser().isPresent()){
+                    Entity owner = ((ServerLevel) level).getEntity(data.getUser().get());
+                    if(owner instanceof LivingEntity user){
+                        user.setData(AddonDataAttachmentTypes.MEAT,data.getMeat());
+                        if(StandPower.get(user) != null && StandPower.get(user).hasPower()){
+                            StandPower.get(user).consumeStamina(5,false);
+                        }
+                    }
+                }
             }else {
                 level.playLocalSound(livingEntity, ClientsideSoundsHelper.withStandSkin(AddonSoundEvents.SPRAY.get(), StandPower.get(livingEntity)),livingEntity.getSoundSource(),1,1);
             }

@@ -12,8 +12,13 @@ import java.util.function.Supplier;
 public class SteelComponents {
     public static final DeferredRegister.DataComponents DATA_COMPONENT_TYPES = DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, RipplesAddon.MOD_ID);
 
-    public static final Supplier<DataComponentType<CreamStarterData>> CREAM_STARTER = DATA_COMPONENT_TYPES.registerComponentType("cream_starter",
-            builder->builder.persistent(CreamStarterData.CODEC).networkSynchronized(CreamStarterData.STREAM_CODEC).cacheEncoding());
+    public static final Supplier<DataComponentType<CreamStarterData>> CREAM_STARTER = DATA_COMPONENT_TYPES.register("cream_starter",
+            ()-> DataComponentType.<CreamStarterData>builder()
+                    .persistent(CreamStarterData.CODEC)
+                    .networkSynchronized(CreamStarterData.STREAM_CODEC)
+                    .cacheEncoding()
+                    .build()
+    );
 
     public static final Supplier<DataComponentType<MeatMaskComponent>> MEAT_MASK = DATA_COMPONENT_TYPES.register("meat_mask",
             () -> DataComponentType.<MeatMaskComponent>builder()

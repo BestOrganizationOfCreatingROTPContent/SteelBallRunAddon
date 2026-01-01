@@ -13,6 +13,7 @@ import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.client.renderer.entity.HumanoidMobRenderer;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
@@ -20,7 +21,9 @@ import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RenderLivingEvent;
+import net.neoforged.neoforge.client.event.RenderNameTagEvent;
 import net.neoforged.neoforge.client.event.RenderPlayerEvent;
+import net.neoforged.neoforge.common.util.TriState;
 
 import java.util.Optional;
 
@@ -35,6 +38,22 @@ public class CSClientHandler {
             MeatMaskComponent data = head.get(SteelComponents.MEAT_MASK);
             if(data != null || (head.get(DataComponents.PROFILE) != null  && head.getItem() == AddonItems.MEAT_MASK.asItem())){
                 model.setAllVisible(false);
+            }
+        }
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void onNameTag(RenderNameTagEvent event){
+        Entity entity = event.getEntity();
+        if(entity instanceof LivingEntity living){
+            ItemStack head = living.getItemBySlot(EquipmentSlot.HEAD);
+            MeatMaskComponent data = head.get(SteelComponents.MEAT_MASK);
+            if(data != null){
+                event.setCanRender(TriState.FALSE);
+            } else if (head.getItem() == AddonItems.MEAT_MASK.asItem() && head.get(DataComponents.PROFILE) != null){
+                if(head.get(DataComponents.PROFILE).name().isPresent()){
+                    event.setContent(Component.literal(head.get(DataComponents.PROFILE).name().get()));
+                }
             }
         }
     }

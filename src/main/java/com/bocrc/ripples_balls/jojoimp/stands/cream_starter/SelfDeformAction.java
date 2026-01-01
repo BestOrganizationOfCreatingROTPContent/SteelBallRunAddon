@@ -108,6 +108,9 @@ public class SelfDeformAction extends CreamStarterAbility{
                     delta +=.5F;
                 }
                 performer.teleportTo(vector3d.x, vector3d.y+delta,vector3d.z);
+                if(StandPower.get(performer) != null && StandPower.get(performer).hasPower()){
+                    StandPower.get(performer).consumeStamina(50,false);
+                }
                 if(level().getBlockState(target.above()).isSolid()){
                     performer.setPose(Pose.CROUCHING);
                 }else {

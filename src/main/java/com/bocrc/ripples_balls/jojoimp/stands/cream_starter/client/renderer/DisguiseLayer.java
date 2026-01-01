@@ -47,6 +47,9 @@ public class DisguiseLayer <T extends LivingEntity, M extends HumanoidModel<T>> 
     @Override
     public void render(PoseStack poseStack, MultiBufferSource buffer, int packedLight, T t, float limbSwing,
                        float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
+        if(t.isInvisible()){
+            return;
+        }
         ItemStack stack =t.getItemBySlot(EquipmentSlot.HEAD);
         MeatMaskComponent data = stack.get(SteelComponents.MEAT_MASK);
         ResolvableProfile profile = stack.get(DataComponents.PROFILE);
@@ -93,18 +96,14 @@ public class DisguiseLayer <T extends LivingEntity, M extends HumanoidModel<T>> 
                     humanModel.young = false;
                     humanModel.setupAnim((T) newEntity,limbSwing,limbSwingAmount,ageInTicks,netHeadYaw,headPitch);
 
-
                     ResourceLocation texture =renderer.getTextureLocation(newEntity);
                     VertexConsumer vertex = buffer.getBuffer(RenderType.entityTranslucent(texture));
                     humanModel.renderToBuffer(poseStack,vertex,packedLight,OverlayTexture.NO_OVERLAY);
-
                 }
             }
 
         }
     }
-
-
 
 
     private static final JsonParser PARSER = new JsonParser();

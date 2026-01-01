@@ -3,6 +3,7 @@ package com.bocrc.ripples_balls.client.entityrenderer;
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.jojoimp.stands.cream_starter.client.renderer.DisguiseLayer;
+import com.bocrc.ripples_balls.jojoimp.stands.cream_starter.client.renderer.MeatDeformRender;
 import com.bocrc.ripples_balls.jojoimp.stands.cream_starter.client.renderer.MeatHarmRenderer;
 import com.bocrc.ripples_balls.jojoimp.stands.cream_starter.client.renderer.MeatHealRender;
 import net.minecraft.client.Minecraft;
@@ -23,6 +24,7 @@ public class SteelBallRenderers {
     public static void registerEntityRenderers(EntityRenderersEvent.RegisterRenderers event){
         event.registerEntityRenderer(AddonEntityTypes.MEAT_HARM.get(), MeatHarmRenderer::new);
         event.registerEntityRenderer(AddonEntityTypes.MEAT_HEAL.get(), MeatHealRender::new);
+        event.registerEntityRenderer(AddonEntityTypes.MEAT_DEFORM.get(), MeatDeformRender::new);
     }
 
     @SubscribeEvent

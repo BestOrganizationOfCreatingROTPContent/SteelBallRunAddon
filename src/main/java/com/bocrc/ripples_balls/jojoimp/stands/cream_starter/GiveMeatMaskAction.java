@@ -1,11 +1,15 @@
 package com.bocrc.ripples_balls.jojoimp.stands.cream_starter;
 
+import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.AddonItems;
 import com.bocrc.ripples_balls.init.AddonSoundEvents;
+import com.bocrc.ripples_balls.init.SteelComponents;
+import com.bocrc.ripples_balls.jojoimp.stands.cream_starter.item.component.CreamStarterData;
 import com.github.standobyte.jojo.client.sound.ClientsideSoundsHelper;
 import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
+import com.github.standobyte.jojo.powersystem.ability.AbilityUsageGroup;
 import com.github.standobyte.jojo.powersystem.ability.condition.ConditionCheck;
 import com.github.standobyte.jojo.powersystem.ability.controls.InputMethod;
 import com.github.standobyte.jojo.powersystem.entityaction.HeldInput;
@@ -18,10 +22,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 public class GiveMeatMaskAction extends CreamStarterAbility{
-
+    private static int meatNeed = 5;
     public GiveMeatMaskAction(AbilityType<?> abilityType, AbilityId abilityId) {
         super(abilityType, abilityId);
-
+        usageGroup = AbilityUsageGroup.UTILITY;
     }
 
     @Override
@@ -42,20 +46,30 @@ public class GiveMeatMaskAction extends CreamStarterAbility{
         if(CreamStarterUtil.whichHand(user) != null){
             InteractionHand hand = CreamStarterUtil.whichHand(user) == InteractionHand.MAIN_HAND?InteractionHand.OFF_HAND:InteractionHand.MAIN_HAND;
             ItemStack stack = AddonItems.MEAT_MASK.toStack();
+
+            if(StandPower.get(user) != null && StandPower.get(user).hasPower()){
+                StandPower.get(user).consumeStamina(100,false);
+            }
+            CreamStarterData data = CreamStarterUtil.hasCreamStarterOnHand(user).get(SteelComponents.CREAM_STARTER);
+            if(data != null){
+                data.setMeat(data.getMeat()-GiveMeatMaskAction.meatNeed);
+                if(!level.isClientSide){
+                    user.setData(AddonDataAttachmentTypes.MEAT,data.getMeat());
+                }
+            }
+
             if(!level.isClientSide){
                 user.setItemInHand(hand,stack);
-                CreamStarterUtil.updateMeat(user,this.meatNeeded());
             }else {
                 user.level().playLocalSound(user,
                         ClientsideSoundsHelper.withStandSkin(AddonSoundEvents.SPRAY.get(), StandPower.get(user)),user.getSoundSource(),1,1);
             }
-
         }
         return super.onKeyPress(level, user, extraClientInput, inputMethod, clickHoldResolveTime);
     }
 
     @Override
     public int meatNeeded() {
-        return 5;
+        return meatNeed;
     }
 }

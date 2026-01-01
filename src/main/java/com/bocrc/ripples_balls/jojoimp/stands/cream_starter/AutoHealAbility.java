@@ -25,7 +25,10 @@ public class AutoHealAbility extends CreamStarterAbility{
         this.setDefaultPhaseLength(ActionPhase.RECOVERY, 10);
     }
 
-
+    @Override
+    public ConditionCheck checkConditions(Power<?> context) {
+        return super.checkConditions(context);
+    }
 
     @Override
     public int meatNeeded(){
@@ -53,7 +56,10 @@ public class AutoHealAbility extends CreamStarterAbility{
                     if(data != null){
                         int meat = AutoHealAbility.meatNeeded;
                         if(data.getMeat() >= meat && user.getHealth() < user.getMaxHealth()){
-                            CreamStarterUtil.updateMeat(user,meat);
+                            data.setMeat(data.getMeat()-meat);
+                            if(StandPower.get(user) != null && StandPower.get(user).hasPower()){
+                                StandPower.get(user).consumeStamina(8,false);
+                            }
                             if(!user.level().isClientSide){
                                 user.heal(.25F);
                             }else {
@@ -67,6 +73,7 @@ public class AutoHealAbility extends CreamStarterAbility{
                 }
             }
         }
+
 
         public void onSetPhase(ActionPhase newPhase) {
             this.userWalkSpeed = newPhase == ActionPhase.PERFORM ? 0.6F : 1.0F;

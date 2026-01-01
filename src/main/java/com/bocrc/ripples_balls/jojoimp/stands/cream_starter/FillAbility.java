@@ -48,7 +48,7 @@ public class FillAbility extends CreamStarterAbility {
 
     }
 
-    private static ItemStack hasMeatInHand(LivingEntity user){
+    public static ItemStack hasMeatInHand(LivingEntity user){
         ItemStack itemStack = ItemStack.EMPTY;
         if(user.getItemInHand(InteractionHand.MAIN_HAND).is(ItemTags.WOLF_FOOD)){
             itemStack =user.getItemInHand(InteractionHand.MAIN_HAND);

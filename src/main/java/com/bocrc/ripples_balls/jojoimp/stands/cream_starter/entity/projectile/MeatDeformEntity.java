@@ -1,0 +1,81 @@
+package com.bocrc.ripples_balls.jojoimp.stands.cream_starter.entity.projectile;
+
+import com.bocrc.ripples_balls.init.AddonEntityTypes;
+import com.github.standobyte.jojo.mc.entity.projectile.ModdedProjectileEntity;
+import com.github.standobyte.jojo.util.target.ActionTarget;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.phys.Vec3;
+
+public class MeatDeformEntity extends ModdedProjectileEntity {
+
+
+    public MeatDeformEntity(EntityType<? extends MeatDeformEntity> type, Level level) {
+        super(type, level);
+    }
+
+    public MeatDeformEntity(LivingEntity owner, Level level){
+        super(AddonEntityTypes.MEAT_DEFORM.get(), owner,level);
+    }
+
+
+    @Override
+    protected void onHitEntity(EntityHitResult entityRayTraceResult) {
+        Entity entity = entityRayTraceResult.getEntity();
+        if(entity instanceof LivingEntity living){
+            if(!level().isClientSide){
+                if(Math.abs(this.position().y - (entity.position().y + .25F)) < .5){
+                    if(living.hasEffect(MobEffects.MOVEMENT_SLOWDOWN)){
+                        living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,living.getEffect(MobEffects.MOVEMENT_SLOWDOWN).getDuration()+20,living.getEffect(MobEffects.MOVEMENT_SLOWDOWN).getAmplifier(),false,false,false));
+                    }else {
+                        living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,20,0,false,false,false));
+                    }
+                }else if(Math.abs(this.position().y  - (entity.position().y + living.getEyeHeight())) < .35F || areTheyLooking(this,living)){
+                    if(living.hasEffect(MobEffects.BLINDNESS)){
+                        living.addEffect(new MobEffectInstance(MobEffects.BLINDNESS,living.getEffect(MobEffects.BLINDNESS).getDuration()+20,living.getEffect(MobEffects.BLINDNESS).getAmplifier(),false,false,false));
+                    }else {
+                        living.addEffect(new MobEffectInstance(MobEffects.BLINDNESS,20,0,false,false,false));
+                    }
+
+                }
+
+            }
+
+        }
+        breakProjectile(ActionTarget.TargetType.ENTITY, entityRayTraceResult);
+    }
+
+    @Override
+    public int ticksLifespan() {
+        return 40;
+    }
+
+    @Override
+    protected float getBaseDamage() {
+        return 0;
+    }
+
+    @Override
+    protected float getMaxHardnessBreakable() {
+        return 0;
+    }
+
+    @Override
+    public boolean standDamage() {
+        return false;
+    }
+
+
+    private boolean areTheyLooking(Entity projectile, LivingEntity target) {
+        Vec3 sourcePos = projectile.getDeltaMovement().normalize();
+        Vec3 targetView = target.getViewVector(1);
+        Vec3 vectorTo = sourcePos.vectorTo(target.position()).normalize();
+        vectorTo = new Vec3(vectorTo.x,0,vectorTo.z);
+        return vectorTo.dot(targetView) < -0.5;
+    }
+}

@@ -7,11 +7,24 @@
 
   "item.ripples_balls.cream_starter": "Cream Starter",
   "item.ripples_balls.meat_mask": "Meat Mask",
+  "item.ripples_balls.meat_mask_used": "Meat Mask of %s",
 
+  "jojo_ripples.ability.cs_shot": "Shot Meat Cream",
+  "jojo_ripples.skill.cs_shot": "Shot Meat Cream",
+  "jojo_ripples.skill.cs_shot.desc": "Shot an spray of meat cream from your cream starter, according to the Cream Starter the spray harms or damage its target",
+  "jojo_ripples.skill.cs_shot.controls": "Hold \uEAFE",
+  "jojo_ripples.ability.cs_fill_entities": "Refill Entities",
+  "jojo_ripples.skill.cs_fill_entities": "Refill Entities",
+  "jojo_ripples.skill.cs_fill_entities.desc": "Use the entity is at your range to recharge you Cream Starter meat with a low probability of hurting it, the more health the target has the more meat you recharge",
+  "jojo_ripples.skill.cs_fill_entities.controls": "\uEAFE",
   "jojo_ripples.ability.cs_self_deform": "Self Deform",
   "jojo_ripples.skill.cs_self_deform": "Self Deform",
   "jojo_ripples.skill.cs_self_deform.desc": "Melt yourself through non solid blocks with your Stand",
   "jojo_ripples.skill.cs_self_deform.controls": "Hold \uEAFD",
+  "jojo_ripples.ability.cs_deform": "Deform target",
+  "jojo_ripples.skill.cs_deform": "Deform target",
+  "jojo_ripples.skill.cs_deform.desc": "Shot meat spray that gets solid in target contact causing debufs to it depending if you hit its head or its legs",
+  "jojo_ripples.skill.cs_deform.controls": "Hold \uEAFD",
   "jojo_ripples.ability.cs_mode": "Mode: %s",
   "jojo_ripples.skill.cs_mode": "Change mode",
   "jojo_ripples.skill.cs_mode.desc": "This move allow you to change your Cream Starter to Healing or Damaging the target",
@@ -26,7 +39,7 @@
   "jojo_ripples.skill.cs_auto_heal.controls": "Hold to heal yourself",
   "jojo_ripples.ability.meat_mask": "Give Meat Mask",
   "jojo_ripples.skill.meat_mask": "Give Meat Mask",
-  "jojo_ripples.skill.meat_mask.desc": "It gives to your free hand a meat mask that allows you disguise as any humanoid entity type including players, to select the disguise you have to \uEAFE the entity",
+  "jojo_ripples.skill.meat_mask.desc": "It gives to your free hand a meat mask that allows you disguise as any humanoid entity type including players, to select the disguise you have to \uEAFE the target entity",
   "jojo_ripples.skill.meat_mask.controls": "Special Ability, \uEAFE with the meat mask to the target",
 
   "ripples_balls.subtitle.spay": "Cream Starter Spray",
@@ -36,7 +49,10 @@
   "ripples_balls.mode.healing": "Healing",
   "ripples_balls.mode.damage": "Damage",
 
-
+  "death.attack.ripplez_rotten": "%s's meat has rotted",
+  "death.attack.ripplez_rotten.player": "%s's meat has been rotted by %s",
+  "death.attack.ripplez_rotten.entity": "%s's meat has been rotted by %s",
+  "death.attack.ripplez_rotten.entity.item": "%s's meat has been rotted by %s using %s",
 
   "item.jojo_ripples.stand_disc.stand_author": "Stand created by %s"
 }

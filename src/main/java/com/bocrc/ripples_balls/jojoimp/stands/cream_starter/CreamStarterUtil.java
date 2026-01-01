@@ -1,8 +1,10 @@
 package com.bocrc.ripples_balls.jojoimp.stands.cream_starter;
 
+import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.AddonItems;
 import com.bocrc.ripples_balls.init.SteelComponents;
+import com.bocrc.ripples_balls.jojoimp.stands.cream_starter.item.CreamStarterItem;
 import com.bocrc.ripples_balls.jojoimp.stands.cream_starter.item.component.CreamStarterData;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import net.minecraft.world.InteractionHand;
@@ -18,9 +20,7 @@ public class CreamStarterUtil {
 
     public static void giveCreamStarter(LivingEntity user, StandPower standPower){
         ItemStack creamStarter = new ItemStack(AddonItems.CREAM_STARTER.asItem());
-        CreamStarterData data = new CreamStarterData();
-        data.setUser(Optional.of(user.getUUID()));
-        data.setMeat(user.getData(AddonDataAttachmentTypes.MEAT));
+        CreamStarterData data = new CreamStarterData(Optional.of(user.getUUID()),user.getData(AddonDataAttachmentTypes.MEAT),false,ItemStack.EMPTY,0,0);
         creamStarter.set(SteelComponents.CREAM_STARTER,data);
         if(!user.getItemInHand(InteractionHand.MAIN_HAND).isEmpty()){
             if(user.getItemInHand(InteractionHand.OFF_HAND).isEmpty()){
@@ -66,19 +66,6 @@ public class CreamStarterUtil {
             return user.getItemInHand(InteractionHand.MAIN_HAND).get(SteelComponents.CREAM_STARTER) != null;
         }
         return user.getItemInHand(InteractionHand.MAIN_HAND).get(SteelComponents.CREAM_STARTER) == null;
-    }
-
-    public static void updateMeat(LivingEntity user, int meatNeeded){
-        if(!user.level().isClientSide){
-            int curMeat = user.getData(AddonDataAttachmentTypes.MEAT)- meatNeeded;
-            user.setData(AddonDataAttachmentTypes.MEAT,curMeat);
-            ItemStack creamStarter = CreamStarterUtil.hasCreamStarterOnHand(user);
-            CreamStarterData data = creamStarter.get(SteelComponents.CREAM_STARTER);
-            if(data != null){
-                data.setMeat(curMeat);
-            }
-        }
-
     }
 
 }

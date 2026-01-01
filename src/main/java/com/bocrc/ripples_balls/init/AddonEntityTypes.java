@@ -1,5 +1,10 @@
 package com.bocrc.ripples_balls.init;
 
+<<<<<<< HEAD
+=======
+import com.bocrc.ripples_balls.RipplesAddon;
+import com.bocrc.ripples_balls.jojoimp.stands.cream_starter.entity.projectile.MeatDeformEntity;
+>>>>>>> d27674d (Added Meat Deform)
 import com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.TwentyCenturyBoyEntity;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntity;
 import com.bocrc.ripples_balls.RipplesAddon;
@@ -36,6 +41,18 @@ public final class AddonEntityTypes {
 					.updateInterval(10)
 					.build(createIDFor(key)));
 
+<<<<<<< HEAD
+=======
+	public static final DeferredHolder<EntityType<?>, EntityType<MeatDeformEntity>> MEAT_DEFORM = ENTITY_TYPES.register("meat_deform", key ->
+			EntityType.Builder.<MeatDeformEntity>of(MeatDeformEntity::new, MobCategory.MISC)
+//			.noLootTable()
+					.sized(0.125F, 0.125F)
+					.clientTrackingRange(4)
+					.updateInterval(10)
+					.build(createIDFor(key)));
+
+
+>>>>>>> d27674d (Added Meat Deform)
     @SubscribeEvent
     public static void registerAttributes(EntityAttributeCreationEvent event) {
         event.put(TWENTY_CENTURY_BOY.get(), TwentyCenturyBoyEntity.createAttributes().build());

@@ -4,6 +4,34 @@
 		"animation": {
 			"loop": true
 		},
+		"cs_shot": {
+			"loop": "hold_on_last_frame",
+			"bones": {
+				"body": {
+					"rotation": [0, -67.5, 0]
+				},
+				"head_rot": {
+					"rotation": [0, 67.5, 0]
+				},
+				"right_arm": {
+					"rotation": ["-90+query.head_x_rotation", 57.4145, 0]
+				}
+			}
+		},
+		"cs_shot_l": {
+			"loop": "hold_on_last_frame",
+			"bones": {
+				"body": {
+					"rotation": [0, 67.5, 0]
+				},
+				"head_rot": {
+					"rotation": [0, -67.5, 0]
+				},
+				"left_arm": {
+					"rotation": ["-90+query.head_x_rotation", -57.4145, 0]
+				}
+			}
+		},
 		"cs_self_deform": {
 			"animation_length": 0.7917,
 			"bones": {
@@ -192,6 +220,45 @@
 						"0.0": [0, 0, 52.5],
 						"0.4167": [-6.42848, 26.79524, 38.46729],
 						"0.8333": [0, 0, 52.5]
+					}
+				}
+			}
+		},
+		"cs_fill_entities": {
+			"animation_length": 0.2083,
+			"bones": {
+				"right_arm": {
+					"rotation": {
+						"0.0": [25, 0, 45],
+						"0.0417": [4.33287, -2.49762, 89.9055],
+						"0.125": [-35, 0, "90-query.head_x_rotation"],
+						"0.2083": [-85, 0, "90-query.head_x_rotation"]
+					}
+				},
+				"right_arm_bend": {
+					"rotation": {
+						"0.0": [-30, 0, 0],
+						"0.125": [-55, 0, 0],
+						"0.2083": [-55, 0, 0]
+					}
+				}
+			}
+		},
+		"cs_fill_entities_l": {
+			"animation_length": 0.2083,
+			"bones": {
+				"left_arm": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.0417": [40.08832, -8.9633, -71.7212],
+						"0.125": [-40, 0, "-90-query.head_x_rotation"],
+						"0.2083": [-92.5, 0, "-90-query.head_x_rotation"]
+					}
+				},
+				"left_arm_bend": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.125": [-50, 0, 0]
 					}
 				}
 			}
