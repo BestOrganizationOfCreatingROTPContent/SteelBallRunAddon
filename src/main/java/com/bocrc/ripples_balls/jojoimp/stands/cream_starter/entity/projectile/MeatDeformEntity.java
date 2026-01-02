@@ -1,5 +1,6 @@
 package com.bocrc.ripples_balls.jojoimp.stands.cream_starter.entity.projectile;
 
+import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.github.standobyte.jojo.mc.entity.projectile.ModdedProjectileEntity;
 import com.github.standobyte.jojo.util.target.ActionTarget;
@@ -35,7 +36,7 @@ public class MeatDeformEntity extends ModdedProjectileEntity {
                     }else {
                         living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,20,0,false,false,false));
                     }
-                }else if(Math.abs(this.position().y  - (entity.position().y + living.getEyeHeight())) < .35F || areTheyLooking(this,living)){
+                }else if(Math.abs(this.position().y  - (entity.position().y + living.getEyeHeight())) < .35F && areTheyLooking(this,living)){
                     if(living.hasEffect(MobEffects.BLINDNESS)){
                         living.addEffect(new MobEffectInstance(MobEffects.BLINDNESS,living.getEffect(MobEffects.BLINDNESS).getDuration()+20,living.getEffect(MobEffects.BLINDNESS).getAmplifier(),false,false,false));
                     }else {
@@ -72,10 +73,11 @@ public class MeatDeformEntity extends ModdedProjectileEntity {
 
 
     private boolean areTheyLooking(Entity projectile, LivingEntity target) {
-        Vec3 sourcePos = projectile.getDeltaMovement().normalize();
+        Vec3 projectilePos = projectile.position();
+        Vec3 targetPos = target.position();
+        Vec3 toProjectile = projectilePos.subtract(targetPos).normalize();
         Vec3 targetView = target.getViewVector(1);
-        Vec3 vectorTo = sourcePos.vectorTo(target.position()).normalize();
-        vectorTo = new Vec3(vectorTo.x,0,vectorTo.z);
-        return vectorTo.dot(targetView) < -0.5;
+        RipplesAddon.getLogger().debug("Watching? {}", toProjectile.dot(targetView));
+        return toProjectile.dot(targetView) > 0.3;
     }
 }
