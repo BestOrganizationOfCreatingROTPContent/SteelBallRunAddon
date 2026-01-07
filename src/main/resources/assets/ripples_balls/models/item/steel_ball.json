@@ -5,34 +5,6 @@
 		"0": "ripples_balls:item/steel_ball",
 		"particle": "ripples_balls:item/steel_ball"
 	},
-	"elements": [
-		{
-			"from": [6.5, 5, 6.5],
-			"to": [9.5, 8, 9.5],
-			"rotation": {"angle": -45, "axis": "z", "origin": [8, 6.5, 8]},
-			"faces": {
-				"north": {"uv": [6, 3, 9, 6], "rotation": 90, "texture": "#0"},
-				"east": {"uv": [6, 9, 3, 12], "texture": "#0"},
-				"south": {"uv": [0, 9, 3, 12], "rotation": 270, "texture": "#0"},
-				"west": {"uv": [12, 3, 9, 0], "rotation": 180, "texture": "#0"},
-				"up": {"uv": [6, 6, 9, 9], "rotation": 270, "texture": "#0"},
-				"down": {"uv": [3, 6, 6, 9], "rotation": 270, "texture": "#0"}
-			}
-		},
-		{
-			"from": [6.25, 4.75, 6.25],
-			"to": [9.75, 8.25, 9.75],
-			"rotation": {"angle": -45, "axis": "z", "origin": [8, 6.5, 8]},
-			"faces": {
-				"north": {"uv": [0, 3, 3, 6], "rotation": 90, "texture": "#0"},
-				"east": {"uv": [9, 0, 6, 3], "texture": "#0"},
-				"south": {"uv": [3, 3, 6, 6], "rotation": 270, "texture": "#0"},
-				"west": {"uv": [3, 9, 0, 6], "rotation": 180, "texture": "#0"},
-				"up": {"uv": [3, 0, 6, 3], "rotation": 270, "texture": "#0"},
-				"down": {"uv": [0, 0, 3, 3], "rotation": 270, "texture": "#0"}
-			}
-		}
-	],
 	"display": {
 		"thirdperson_righthand": {
 			"translation": [0, -0.25, -1.25]
@@ -58,13 +30,5 @@
 		"on_shelf": {
 			"scale": [2, 2, 2]
 		}
-	},
-	"groups": [
-		{
-			"name": "ball",
-			"origin": [7.5, 6, 6.5],
-			"color": 0,
-			"children": [0, 1]
-		}
-	]
+	}
 }

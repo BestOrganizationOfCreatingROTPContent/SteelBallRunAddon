@@ -29,6 +29,7 @@ public class RipplesAddon {
         AddonStands.STANDS.register(modEventBus);
         AddonBlocks.BLOCKS.register(modEventBus);
         AddonEntityTypes.ENTITY_TYPES.register(modEventBus);
+        AddonItemDataComponents.DATA_COMPONENT_TYPES.register(modEventBus);
         AddonDataAttachmentTypes.ATTACHMENT_TYPES.register(modEventBus);
         AddonItems.ITEMS.register(modEventBus);
         SteelComponents.DATA_COMPONENT_TYPES.register(modEventBus);

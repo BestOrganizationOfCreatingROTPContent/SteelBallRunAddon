@@ -1,11 +1,17 @@
 package com.bocrc.ripples_balls.jojoimpl.spin.abilities;
 
+import com.bocrc.ripples_balls.init.AddonItemDataComponents;
+import com.bocrc.ripples_balls.init.power.AddonPlayerPowers;
+import com.bocrc.ripples_balls.jojoimpl.spin.ItemSpinCharge;
+import com.bocrc.ripples_balls.jojoimpl.spin.SpinData;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 import com.github.standobyte.jojo.powersystem.ability.EntityActionAbility;
-import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
+import com.github.standobyte.jojo.powersystem.playerpower.PlayerPower;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.ItemStack;
 
 public class ChargeSpinAbility extends EntityActionAbility {
     public ChargeSpinAbility(AbilityType<?> abilityType, AbilityId abilityId) {
@@ -18,7 +24,17 @@ public class ChargeSpinAbility extends EntityActionAbility {
         }
 
         @Override
-        public void actionPerformStart() {
+        public void actionTick() {
+            super.actionTick();
+            if (performer != null && PlayerPower.get(performer) != null && PlayerPower.get(performer).getPowerType() == AddonPlayerPowers.SPIN.get()) {
+                SpinData spin = PlayerPower.get(performer).getData(AddonPlayerPowers.SPIN.get()).get();
+                ItemStack mainHandBall = performer.getItemInHand(InteractionHand.MAIN_HAND);
+                ItemStack offHandBall = performer.getItemInHand(InteractionHand.OFF_HAND);
+                ItemSpinCharge mainHandBallSpinCharge = mainHandBall.get(AddonItemDataComponents.SPIN_CHARGE.get());
+                ItemSpinCharge offHandBallSpinCharge = offHandBall.get(AddonItemDataComponents.SPIN_CHARGE.get());
+                if (mainHandBallSpinCharge != null && mainHandBallSpinCharge.canCharge()) mainHandBallSpinCharge.consumeSpinCharge(-0.5F);
+                if (offHandBallSpinCharge != null && offHandBallSpinCharge.canCharge()) offHandBallSpinCharge.consumeSpinCharge(-0.5F);
+            }
         }
     }
 }

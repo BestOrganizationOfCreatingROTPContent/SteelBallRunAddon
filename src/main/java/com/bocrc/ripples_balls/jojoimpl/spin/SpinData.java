@@ -8,26 +8,40 @@ import net.minecraft.server.level.ServerPlayer;
 
 public class SpinData extends PowerData {
 
-    private int spinCharge = 0;
+    private float spinCharge = 0;
 
-    public void setSpinCharge(int spinCharge){
+    public void setSpinCharge(float spinCharge){
         this.spinCharge = spinCharge;
     }
 
-    public int getSpinCharge(){
+    public float getSpinCharge(ItemSpinCharge ball1, ItemSpinCharge ball2){
+        float spinCharge = this.spinCharge;
+        if (ball1 != null) spinCharge += ball1.getSpinCharge();
+        if (ball2 != null) spinCharge += ball2.getSpinCharge();
         return spinCharge;
+    }
+
+    public void consumeBodySpin(float spinCharge){
+        this.spinCharge -= spinCharge;
+    }
+
+    public float getMaxSpinCharge(ItemSpinCharge ball1, ItemSpinCharge ball2){
+        float maxSpinCharge = 50;
+        if (ball1 != null) maxSpinCharge += ball1.getMaxSpinCharge();
+        if (ball2 != null) maxSpinCharge += ball2.getMaxSpinCharge();
+        return maxSpinCharge;
     }
 
     @Override
     public CompoundTag serializeNBT(HolderLookup.Provider provider) {
         CompoundTag nbt = new CompoundTag();
-        nbt.putInt("SpinCharge", spinCharge);
+        nbt.putFloat("SpinCharge", spinCharge);
         return nbt;
     }
 
     @Override
     public void deserializeNBT(HolderLookup.Provider provider, CompoundTag nbt) {
-        spinCharge = nbt.getInt("SpinCharge");
+        spinCharge = nbt.getFloat("SpinCharge");
     }
 
     @Override
