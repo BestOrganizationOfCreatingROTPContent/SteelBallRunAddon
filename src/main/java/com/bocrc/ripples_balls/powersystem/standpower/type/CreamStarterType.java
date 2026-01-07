@@ -1,8 +1,7 @@
 package com.bocrc.ripples_balls.powersystem.standpower.type;
 
-import com.bocrc.ripples_balls.init.AddonItems;
 import com.bocrc.ripples_balls.init.power.AddonStands;
-import com.bocrc.ripples_balls.jojoimp.stands.cream_starter.CreamStarterUtil;
+import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.CreamStarterUtil;
 import com.github.standobyte.jojo.client.standskin.StandSkin;
 import com.github.standobyte.jojo.client.standskin.StandSkinsScreen;
 import com.github.standobyte.jojo.powersystem.MovesetBuilder;

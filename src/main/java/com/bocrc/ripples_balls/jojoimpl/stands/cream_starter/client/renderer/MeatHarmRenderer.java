@@ -1,7 +1,7 @@
-package com.bocrc.ripples_balls.jojoimp.stands.cream_starter.client.renderer;
+package com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.client.renderer;
 
 import com.bocrc.ripples_balls.init.AddonItems;
-import com.bocrc.ripples_balls.jojoimp.stands.cream_starter.entity.projectile.MeatHarmEntity;
+import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile.MeatHarmEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRenderer;

@@ -1,9 +1,7 @@
-package com.bocrc.ripples_balls.jojoimp.stands.cream_starter;
+package com.bocrc.ripples_balls.jojoimpl.stands.cream_starter;
 
-import com.bocrc.ripples_balls.RipplesAddon;
-import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.SteelComponents;
-import com.bocrc.ripples_balls.jojoimp.stands.cream_starter.item.component.CreamStarterData;
+import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.component.CreamStarterData;
 import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
@@ -12,7 +10,6 @@ import com.github.standobyte.jojo.powersystem.ability.condition.ConditionCheck;
 import com.github.standobyte.jojo.powersystem.entityaction.ActionAnimIdentifier;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 

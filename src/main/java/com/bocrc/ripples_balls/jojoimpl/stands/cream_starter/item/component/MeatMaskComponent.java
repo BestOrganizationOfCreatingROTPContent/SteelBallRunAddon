@@ -1,4 +1,4 @@
-package com.bocrc.ripples_balls.jojoimp.stands.cream_starter.item.component;
+package com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.component;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;

@@ -2,7 +2,7 @@ package com.bocrc.ripples_balls.init.power;
 
 import static com.github.standobyte.jojo.core.JojoRegistries.ABILITY_TYPES;
 
-import com.bocrc.ripples_balls.jojoimp.stands.cream_starter.*;
+import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.*;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 
 import net.neoforged.neoforge.registries.DeferredHolder;

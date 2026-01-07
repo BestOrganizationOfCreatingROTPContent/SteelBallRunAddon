@@ -1,8 +1,7 @@
 package com.bocrc.ripples_balls.mixin;
 
 import com.bocrc.ripples_balls.init.SteelComponents;
-import com.bocrc.ripples_balls.jojoimp.stands.cream_starter.item.MeatMaskItem;
-import com.bocrc.ripples_balls.jojoimp.stands.cream_starter.item.component.MeatMaskComponent;
+import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.component.MeatMaskComponent;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;

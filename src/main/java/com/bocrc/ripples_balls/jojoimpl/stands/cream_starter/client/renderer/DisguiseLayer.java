@@ -1,8 +1,8 @@
-package com.bocrc.ripples_balls.jojoimp.stands.cream_starter.client.renderer;
+package com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.client.renderer;
 
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.SteelComponents;
-import com.bocrc.ripples_balls.jojoimp.stands.cream_starter.item.component.MeatMaskComponent;
+import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.component.MeatMaskComponent;
 import com.github.standobyte.jojo.client.firstperson.FirstPersonModelLayer;
 import com.github.standobyte.v1_21_4_stuff.renderstate.EntityRenderState;
 import com.google.gson.JsonObject;
@@ -16,7 +16,6 @@ import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.EntityModelSet;
 import net.minecraft.client.model.geom.ModelLayers;
-import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.*;
@@ -30,9 +29,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ResolvableProfile;
 
 import java.util.Base64;
-import java.util.Map;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 public class DisguiseLayer <T extends LivingEntity, M extends HumanoidModel<T>> extends RenderLayer<T, M> implements FirstPersonModelLayer {
     public DisguiseLayer(RenderLayerParent<T, M> renderer) {

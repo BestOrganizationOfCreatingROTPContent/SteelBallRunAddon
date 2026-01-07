@@ -1,7 +1,7 @@
-package com.bocrc.ripples_balls.jojoimp.stands.cream_starter.client.renderer;
+package com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.client.renderer;
 
 import com.bocrc.ripples_balls.init.AddonItems;
-import com.bocrc.ripples_balls.jojoimp.stands.cream_starter.entity.projectile.MeatHealEntity;
+import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile.MeatDeformEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRenderer;
@@ -13,16 +13,16 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
-public class MeatHealRender extends EntityRenderer<MeatHealEntity> {
+public class MeatDeformRender extends EntityRenderer<MeatDeformEntity> {
     private final ItemRenderer itemRenderer;
 
-    public MeatHealRender(EntityRendererProvider.Context context) {
+    public MeatDeformRender(EntityRendererProvider.Context context) {
         super(context);
         this.itemRenderer = context.getItemRenderer();
     }
 
 
-    public void render(MeatHealEntity entity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
+    public void render(MeatDeformEntity entity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
         if (entity.tickCount >= 2 || !(this.entityRenderDispatcher.camera.getEntity().distanceToSqr(entity) < 12.25)) {
             poseStack.pushPose();
             poseStack.mulPose(this.entityRenderDispatcher.cameraOrientation());
@@ -34,7 +34,7 @@ public class MeatHealRender extends EntityRenderer<MeatHealEntity> {
 
 
     @Override
-    public ResourceLocation getTextureLocation(MeatHealEntity meatHarmEntity) {
+    public ResourceLocation getTextureLocation(MeatDeformEntity meatHarmEntity) {
         return TextureAtlas.LOCATION_BLOCKS;
     }
 }

@@ -1,4 +1,4 @@
-package com.bocrc.ripples_balls.jojoimp.stands.cream_starter.entity.projectile;
+package com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile;
 
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;

@@ -1,8 +1,6 @@
 package com.bocrc.ripples_balls.mixin;
 
-import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.SteelComponents;
-import com.bocrc.ripples_balls.jojoimp.stands.cream_starter.item.MeatMaskItem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.model.ArmedModel;
 import net.minecraft.client.model.EntityModel;

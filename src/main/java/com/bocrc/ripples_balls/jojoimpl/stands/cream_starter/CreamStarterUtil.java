@@ -1,11 +1,9 @@
-package com.bocrc.ripples_balls.jojoimp.stands.cream_starter;
+package com.bocrc.ripples_balls.jojoimpl.stands.cream_starter;
 
-import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.AddonItems;
 import com.bocrc.ripples_balls.init.SteelComponents;
-import com.bocrc.ripples_balls.jojoimp.stands.cream_starter.item.CreamStarterItem;
-import com.bocrc.ripples_balls.jojoimp.stands.cream_starter.item.component.CreamStarterData;
+import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.component.CreamStarterData;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
