@@ -16,8 +16,8 @@ public class SteelBallItem extends Item /*implements ProjectileItem*/ {
         super(properties);
     }
 
-    public float getMaxSpinCharge(){
-        return 40;
+    public static float getMaxSpinCharge(){
+        return 50;
     }
 //    @Override
 //    public Projectile asProjectile(Level level, Position pos, ItemStack stack, Direction direction) {

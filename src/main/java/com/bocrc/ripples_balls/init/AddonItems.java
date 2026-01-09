@@ -26,7 +26,7 @@ public final class AddonItems {
     @SubscribeEvent
     public static void addToTab(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == MAIN_TAB.getKey()) {
-            event.accept(SteelBallItem.withSpinCharge(1));
+            event.accept(SteelBallItem.withSpinCharge(0));
         }
     }
 }

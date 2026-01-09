@@ -2,6 +2,7 @@ package com.bocrc.ripples_balls.init;
 
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile.*;
+import com.bocrc.ripples_balls.entity.SteelBallProjectile;
 import com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.TwentyCenturyBoyEntity;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntity;
 import net.minecraft.core.registries.Registries;
@@ -57,6 +58,14 @@ public final class AddonEntityTypes {
                     .vehicleAttachment(Player.DEFAULT_VEHICLE_ATTACHMENT)
                     .clientTrackingRange(32)
                     .updateInterval(2)
+                    .build(createIDFor(key)));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<SteelBallProjectile>> STEEL_BALL = ENTITY_TYPES.register("steel_ball", key ->
+            EntityType.Builder.<SteelBallProjectile>of(SteelBallProjectile::new, MobCategory.MISC)
+//			.noLootTable()
+                    .sized(0.25F, 0.25F)
+                    .clientTrackingRange(4)
+                    .updateInterval(10)
                     .build(createIDFor(key)));
 
 	public static String createIDFor(ResourceLocation key) {

@@ -4,9 +4,6 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
 import java.util.Objects;
 
@@ -43,7 +40,7 @@ public class ItemSpinCharge {
     }
 
     public void consumeSpinCharge(float charge){
-        this.spinCharge -= charge;
+        setSpinCharge(Math.max(0, spinCharge - charge));
     }
 
     public boolean canCharge(){

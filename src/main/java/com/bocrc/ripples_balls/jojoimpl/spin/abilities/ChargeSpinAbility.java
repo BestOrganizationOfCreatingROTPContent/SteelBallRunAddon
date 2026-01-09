@@ -34,6 +34,7 @@ public class ChargeSpinAbility extends EntityActionAbility {
                 ItemSpinCharge offHandBallSpinCharge = offHandBall.get(AddonItemDataComponents.SPIN_CHARGE.get());
                 if (mainHandBallSpinCharge != null && mainHandBallSpinCharge.canCharge()) mainHandBallSpinCharge.consumeSpinCharge(-0.5F);
                 if (offHandBallSpinCharge != null && offHandBallSpinCharge.canCharge()) offHandBallSpinCharge.consumeSpinCharge(-0.5F);
+                if (!(mainHandBallSpinCharge != null && mainHandBallSpinCharge.canCharge()) || !(offHandBallSpinCharge != null && offHandBallSpinCharge.canCharge())) spin.consumeBodySpin(-0.5F);
             }
         }
     }
