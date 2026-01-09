@@ -9,6 +9,7 @@ import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 import com.github.standobyte.jojo.powersystem.ability.AbilityUsageGroup;
 import com.github.standobyte.jojo.powersystem.ability.controls.InputMethod;
+import com.github.standobyte.jojo.powersystem.ability.input.ActionInputBuffer;
 import com.github.standobyte.jojo.powersystem.entityaction.HeldInput;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import net.minecraft.network.FriendlyByteBuf;
@@ -31,9 +32,8 @@ public class ChangeModeAbility extends CreamStarterAbility{
     }
 
 
-
     @Override
-    public HeldInput onKeyPress(Level level, LivingEntity user, FriendlyByteBuf extraClientInput, InputMethod inputMethod, float clickHoldResolveTime) {
+    public HeldInput onKeyPress(Level level, LivingEntity user, FriendlyByteBuf extraClientInput, InputMethod inputMethod, float clickHoldResolveTime, ActionInputBuffer.BufferingState bufferingState) {
         ItemStack stack = CreamStarterUtil.hasCreamStarterOnHand(user);
         if(!stack.isEmpty()){
             CreamStarterData data = stack.get(SteelComponents.CREAM_STARTER);
@@ -46,8 +46,9 @@ public class ChangeModeAbility extends CreamStarterAbility{
 
             }
         }
-        return super.onKeyPress(level, user, extraClientInput, inputMethod, clickHoldResolveTime);
+        return super.onKeyPress(level, user, extraClientInput, inputMethod, clickHoldResolveTime, bufferingState);
     }
+    
 
     protected Component nameless;
     protected Component heal;
