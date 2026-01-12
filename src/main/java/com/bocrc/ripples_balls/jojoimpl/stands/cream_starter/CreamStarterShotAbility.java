@@ -17,11 +17,17 @@ import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
+import net.minecraft.Util;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.PotionItem;
+import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.phys.Vec3;
 
 public class CreamStarterShotAbility extends CreamStarterAbility{
@@ -65,13 +71,17 @@ public class CreamStarterShotAbility extends CreamStarterAbility{
                             if(!level().isClientSide){
                                 double speed = performer.position().multiply(1,0,1).distanceTo(prevPos)*1.2;
                                 MeatHarmEntity meatHarm = new MeatHarmEntity(performer,level());
-                                meatHarm.shootFromRotation(performer,Math.round(speed)+.4F,.5F);
-                                level().addFreshEntity(meatHarm);
-                                if(!data.getEffect().isEmpty()){
+                                if(data.getEffect() != ItemStack.EMPTY){
                                     meatHarm.setItem(data.getEffect());
                                 }
+                                meatHarm.shootFromRotation(performer,Math.round(speed)+.4F,.5F);
+                                if(data.getEffect().getItem() instanceof PotionItem){
+                                    meatHarm.setItem(data.getEffect());
+                                }
+                                level().addFreshEntity(meatHarm);
+
                             }
-                    }else {
+                        }else {
                             if(!level().isClientSide) {
                                 double speed = performer.position().multiply(1,0,1).distanceTo(prevPos)*1.2;
                                 MeatHealEntity healEntity = new MeatHealEntity(performer, level());
@@ -80,6 +90,7 @@ public class CreamStarterShotAbility extends CreamStarterAbility{
                             }
                         }
                         data.setMeat(Math.max(0,data.getMeat()-CreamStarterShotAbility.meatNeeded));
+                        data.setMeatEffect(Math.max(0,data.getMeatEffect()-CreamStarterShotAbility.meatNeeded));
                         if(!level().isClientSide){
                             if(data.getUser().isPresent()){
                                 Entity owner = ((ServerLevel) level()).getEntity(data.getUser().get());

@@ -20,6 +20,8 @@ public final class AddonStandAbilities {
 
 	public static final DeferredHolder<AbilityType<?>, AbilityType<FillAbility>> FILL = ABILITY_TYPES.register(
 			"cs_fill", key -> new AbilityType<>(key, FillAbility::new));
+	public static final DeferredHolder<AbilityType<?>, AbilityType<PutPotionInside>> PUT_POTION = ABILITY_TYPES.register(
+			"put_potion", key -> new AbilityType<>(key, PutPotionInside::new));
 
 	public static final DeferredHolder<AbilityType<?>, AbilityType<FillEntitiesAction>> FILL_ENTITY = ABILITY_TYPES.register(
 			"cs_fill_entity", key -> new AbilityType<>(key, FillEntitiesAction::new));
@@ -29,6 +31,9 @@ public final class AddonStandAbilities {
 
 	public static final DeferredHolder<AbilityType<?>, AbilityType<DeformTargetAbility>> CS_DEFORM = ABILITY_TYPES.register(
 			"cs_deform", key -> new AbilityType<>(key, DeformTargetAbility::new));
+
+	public static final DeferredHolder<AbilityType<?>, AbilityType<PutItemAction>> CS_PUT_ITEM = ABILITY_TYPES.register(
+			"cs_put_item", key -> new AbilityType<>(key, PutItemAction::new));
 
 	public static final DeferredHolder<AbilityType<?>, AbilityType<GiveMeatMaskAction>> MEAT_MASK = ABILITY_TYPES.register(
 			"cs_meat_mask", key -> new AbilityType<>(key, GiveMeatMaskAction::new));

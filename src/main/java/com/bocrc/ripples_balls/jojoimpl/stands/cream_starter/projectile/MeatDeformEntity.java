@@ -2,20 +2,29 @@ package com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile;
 
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
+import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.CreamStarterUtil;
 import com.github.standobyte.jojo.mc.entity.projectile.ModdedProjectileEntity;
 import com.github.standobyte.jojo.util.target.ActionTarget;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.projectile.ItemSupplier;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.PotionItem;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 
 public class MeatDeformEntity extends ModdedProjectileEntity {
-
-
+    private ItemStack effect = ItemStack.EMPTY;
     public MeatDeformEntity(EntityType<? extends MeatDeformEntity> type, Level level) {
         super(type, level);
     }
@@ -43,6 +52,11 @@ public class MeatDeformEntity extends ModdedProjectileEntity {
                         living.addEffect(new MobEffectInstance(MobEffects.BLINDNESS,20,0,false,false,false));
                     }
 
+                }
+                if(entityRayTraceResult.getEntity() instanceof  LivingEntity livingEntity){
+                    if(this.getItem().getItem() instanceof PotionItem){
+                        CreamStarterUtil.applyEffects(this.getOwner(),livingEntity,getItem());
+                    }
                 }
 
             }
@@ -80,4 +94,14 @@ public class MeatDeformEntity extends ModdedProjectileEntity {
         RipplesAddon.getLogger().debug("Watching? {}", toProjectile.dot(targetView));
         return toProjectile.dot(targetView) > 0.3;
     }
+
+    public void setItem(ItemStack stack){
+        this.effect = stack;
+    }
+
+    public ItemStack getItem(){
+        return this.effect;
+    }
+
+
 }

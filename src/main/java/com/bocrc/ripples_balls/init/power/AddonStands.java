@@ -17,7 +17,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 public class AddonStands {
 	public static final DeferredRegister<StandType> STANDS = DeferredRegister.create(JojoRegistries.DEFAULT_STANDS_REG, RipplesAddon.MOD_ID);
-	
+
 	public static final DeferredHolder<StandType, CreamStarterType> CREAM_STARTER = STANDS.register(
 			"cream_starter", id ->
 			new CreamStarterType(
@@ -31,16 +31,17 @@ public class AddonStands {
                     new MovesetBuilder()
                         .addAbility("cs_shot",AddonStandAbilities.CS_SHOT)
                         .withBind(InputMethod.HOLD, InputKey.RMB)
+                        .addAbility("cs_item",AddonStandAbilities.CS_PUT_ITEM)
+                        .withBind(InputMethod.HOLD, InputKey.RMB.withModifier(InputKey.Modifier.SHIFT))
                         .addAbility("cs_fill_entities",AddonStandAbilities.FILL_ENTITY)
                         .withBind(InputMethod.CLICK,InputKey.RMB)
 
                         .addAbility("cs_mode", AddonStandAbilities.CHANGE_MODE)
                         .withBind(InputMethod.CLICK, InputKey.LMB)
+                        .addAbility("cs_put_effect", AddonStandAbilities.PUT_POTION)
+                        .withBind(InputMethod.CLICK,InputKey.LMB.withModifier(InputKey.Modifier.CONTROL))
                         .addAbility("cs_self_deform",AddonStandAbilities.CS_SELF_DEFORM)
                         .withBind(InputMethod.HOLD, InputKey.LMB)
-
-
-
                         .addAbility("cs_deform", AddonStandAbilities.CS_DEFORM)
                         .withBind(InputMethod.HOLD, InputKey.LMB.withModifier(InputKey.Modifier.CONTROL))
 
@@ -61,7 +62,9 @@ public class AddonStands {
                         .addSkill(StandUnlockableSkill.unlockableAbility("cs_mode",1))
                         .addSkill(StandUnlockableSkill.unlockableAbility("cs_self_deform",1))
                         .addSkill(StandUnlockableSkill.unlockableAbility("cs_deform",1).prerequisiteSkill("cs_self_deform"))
+                        .addSkill(StandUnlockableSkill.unlockableAbility("cs_item",2).prerequisiteSkill("cs_deform"))
                         .addSkill(StandUnlockableSkill.startingAbility("cs_fill_entities"))
+                        .addSkill(StandUnlockableSkill.unlockableAbility("cs_put_effect",3))
                         .addSkill(StandUnlockableSkill.unlockableAbility("cs_fill_item",1).prerequisiteSkill("cs_fill_entities"))
                         .addSkill(StandUnlockableSkill.unlockableAbility("cs_auto_heal",1).prerequisiteSkill("cs_mode"))
                         .addSkill(StandUnlockableSkill.unlockableAbility("meat_mask",1))

@@ -1,5 +1,6 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item;
 
+import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.AddonSoundEvents;
 import com.bocrc.ripples_balls.init.AddonTags;
@@ -19,6 +20,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
@@ -107,6 +109,9 @@ public class CreamStarterItem extends Item {
         if(!level.isClientSide){
             CreamStarterData data = stack.get(SteelComponents.CREAM_STARTER);
             if(data!= null){
+                if(data.getMeatEffect() <=0 ){
+                    data.setEffect(new ItemStack(Items.STRUCTURE_VOID));
+                }
                 if(data.getUser().isPresent()){
                     Entity owner = ((ServerLevel) level).getEntity(data.getUser().get());
                     if(owner instanceof LivingEntity user && StandPower.get(user) != null && StandPower.get(user).hasPower()){

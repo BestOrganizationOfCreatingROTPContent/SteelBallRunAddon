@@ -5,6 +5,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 
 import java.util.Objects;
 import java.util.Optional;
@@ -19,7 +20,7 @@ public class CreamStarterData {
     protected int healingTicks;
 
     public CreamStarterData(){
-        this(Optional.empty(),0,false,ItemStack.EMPTY,0,0);
+        this(Optional.empty(),0,false,new ItemStack( Items.STRUCTURE_VOID),0,0);
     }
 
     public CreamStarterData(Optional<UUID> user, int meat, boolean healing, ItemStack effect, int meatEffect, int healingTicks){
@@ -91,7 +92,7 @@ public class CreamStarterData {
                     ).forGetter(CreamStarterData::getUser),
                     Codec.INT.optionalFieldOf("meat", 0).forGetter(CreamStarterData::getMeat),
                     Codec.BOOL.optionalFieldOf("healing",false).forGetter(CreamStarterData::isHealing),
-                    ItemStack.CODEC.optionalFieldOf("effect",ItemStack.EMPTY).forGetter(CreamStarterData::getEffect),
+                    ItemStack.CODEC.optionalFieldOf("effect",new ItemStack( Items.STRUCTURE_VOID)).forGetter(CreamStarterData::getEffect),
                     Codec.INT.optionalFieldOf("meatEffect",0).forGetter(CreamStarterData::getMeatEffect),
                     Codec.INT.optionalFieldOf("healingTicks",0).forGetter(CreamStarterData::getMeatEffect)
             ).apply(instance,CreamStarterData::new)

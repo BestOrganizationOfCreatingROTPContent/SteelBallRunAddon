@@ -1,8 +1,10 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile;
 
+import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonDamageType;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.init.AddonTags;
+import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.CreamStarterUtil;
 import com.github.standobyte.jojo.mc.entity.projectile.ModdedProjectileEntity;
 import com.github.standobyte.jojo.util.damage.DamageUtil;
 import com.github.standobyte.jojo.util.damage.RipplesModifiedDamageSource;
@@ -20,12 +22,13 @@ import net.minecraft.world.entity.projectile.ItemSupplier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.PotionItem;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 
-public class MeatHarmEntity extends ModdedProjectileEntity implements ItemSupplier {
-    private static final EntityDataAccessor<ItemStack> DATA_ITEM_STACK= SynchedEntityData.defineId(MeatHarmEntity.class, EntityDataSerializers.ITEM_STACK);;
-
+public class MeatHarmEntity extends ModdedProjectileEntity {
+    private ItemStack effect = ItemStack.EMPTY;
     public MeatHarmEntity(EntityType<? extends MeatHarmEntity> type, Level level) {
         super(type, level);
     }
@@ -40,6 +43,18 @@ public class MeatHarmEntity extends ModdedProjectileEntity implements ItemSuppli
             return super.canHitEntity(entity);
         }
         return false;
+    }
+
+    @Override
+    protected void onHitEntity(EntityHitResult entityRayTraceResult) {
+        super.onHitEntity(entityRayTraceResult);
+        if(entityRayTraceResult.getEntity() instanceof  LivingEntity livingEntity){
+
+            if(this.getItem().getItem() instanceof PotionItem){
+                RipplesAddon.getLogger().debug("Stack {}", this.getItem());
+                CreamStarterUtil.applyEffects(this.getOwner(),livingEntity,getItem());
+            }
+        }
     }
 
     @Override
@@ -72,41 +87,14 @@ public class MeatHarmEntity extends ModdedProjectileEntity implements ItemSuppli
         return false;
     }
 
-    public void setItem(ItemStack stack) {
-        this.getEntityData().set(DATA_ITEM_STACK, stack.copyWithCount(1));
+
+    public void setItem(ItemStack stack){
+        this.effect = stack;
+    }
+
+    public ItemStack getItem(){
+        return this.effect;
     }
 
 
-    @Override
-    public ItemStack getItem() {
-        return this.getEntityData().get(DATA_ITEM_STACK);
-    }
-
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        builder.define(DATA_ITEM_STACK, new ItemStack(this.getDefaultItem()));
-        super.defineSynchedData(builder);
-    }
-
-    public void addAdditionalSaveData(CompoundTag compound) {
-        super.addAdditionalSaveData(compound);
-        if(this.getItem().getItem() != Items.AIR){
-            compound.put("Item", this.getItem().save(this.registryAccess()));
-        }
-    }
-
-    public void readAdditionalSaveData(CompoundTag compound) {
-        super.readAdditionalSaveData(compound);
-        if (compound.contains("Item", 10)) {
-            this.setItem(ItemStack.parse(this.registryAccess(), compound.getCompound("Item")).orElseGet(() -> {
-                return new ItemStack(this.getDefaultItem());
-            }));
-        } else {
-            this.setItem(new ItemStack(this.getDefaultItem()));
-        }
-
-    }
-
-    protected Item getDefaultItem() {
-        return Items.AIR;
-    }
 }
