@@ -66,5 +66,8 @@
 
   "stand.ripples_balls.twenty_century_boy": "20th Century BOY",
   "stand.ripples_balls.twenty_century_boy.desc": "bla bla im lazy",
-  "ripples_sbr.msg.cant_control_stand": "You cant control this Stand"
+  "ripples_sbr.msg.cant_control_stand": "You cant control this Stand",
+
+  "stand.ripples_balls.debug_stand": "404",
+  "stand.ripples_balls.debug_stand.desc": "secret stand in SBR... be careful..."
 }

@@ -22,6 +22,7 @@ public class StandInitCreamStarter {
                         .durability(16)
                         .precision(2)
                         .build(),
+
                 new MovesetBuilder()
                         .addAbility("cs_shot",AddonStandAbilities.CS_SHOT)
                         .withBind(InputMethod.HOLD, InputKey.RMB)
