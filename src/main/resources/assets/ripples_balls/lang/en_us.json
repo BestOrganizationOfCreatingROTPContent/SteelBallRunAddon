@@ -62,7 +62,7 @@
   "death.attack.ripplez_rotten.entity": "%s's meat has been rotted by %s",
   "death.attack.ripplez_rotten.entity.item": "%s's meat has been rotted by %s using %s",
 
-  "item.jojo_ripples.stand_disc.stand_author": "Stand created by %s",
+  "item.jojo_ripples.stand_disc.stand_author": "Stand created by: %s",
 
   "stand.ripples_balls.twenty_century_boy": "20th Century BOY",
   "stand.ripples_balls.twenty_century_boy.desc": "bla bla im lazy",
