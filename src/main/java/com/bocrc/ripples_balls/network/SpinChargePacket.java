@@ -1,9 +1,9 @@
 package com.bocrc.ripples_balls.network;
 
+import com.bocrc.ripples_balls.PacketsAddonRegister;
 import com.bocrc.ripples_balls.init.power.AddonPlayerPowers;
 import com.bocrc.ripples_balls.jojoimpl.spin.SpinData;
 import com.github.standobyte.jojo.client.ClientProxy;
-import com.github.standobyte.jojo.core.PacketsRegister;
 import com.github.standobyte.jojo.powersystem.playerpower.PlayerPower;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -17,7 +17,7 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 public record SpinChargePacket(int entityId, float spinCharge) implements CustomPacketPayload {
     private static CustomPacketPayload.Type<SpinChargePacket> type;
 
-    public static class Handler implements PacketsRegister.PacketCodecHandler<SpinChargePacket> {
+    public static class Handler implements PacketsAddonRegister.PacketCodecHandler<SpinChargePacket> {
 
         public Handler(ResourceLocation packetId) {
             type = new CustomPacketPayload.Type<>(packetId);

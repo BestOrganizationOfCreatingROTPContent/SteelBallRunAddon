@@ -1,8 +1,6 @@
 package com.bocrc.ripples_balls;
 
 import com.bocrc.ripples_balls.network.SpinChargePacket;
-import com.github.standobyte.jojo.core.PacketsRegister.PacketCodecHandler;
-import com.github.standobyte.jojo.core.PacketsRegister.PacketOGHandler;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -18,7 +16,7 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 public class PacketsAddonRegister {
     public static void register(RegisterPayloadHandlersEvent event) {
         PayloadRegistrar registrar = event.registrar("1");
-        registerPacket(registrar, PayloadRegistrar::playToClient, new SpinChargePacket.Handler(RipplesAddon.resLoc("stamina")));
+        PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToClient, new SpinChargePacket.Handler(RipplesAddon.resLoc("stamina")));
     }
 
     public static interface PacketHandler<T extends CustomPacketPayload> {

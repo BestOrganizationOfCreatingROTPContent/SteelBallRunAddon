@@ -2,7 +2,6 @@
   "required": true,
   "compatibilityLevel": "JAVA_21",
   "package": "com.bocrc.ripples_balls.mixin",
-<<<<<<< HEAD
   "refmap": "mixins.ripples_balls.refmap.json",
   "minVersion": "0.8.5",
   "mixins": [
@@ -10,13 +9,7 @@
   ],
   "client": [
     "HumanoindArmorLayerMixin",
-    "ItemInHandLayerMixin"
-=======
-  "refmap": "mixins.ripples_addon.refmap.json",
-  "minVersion": "0.8.5",
-  "mixins": [],
-  "client": [
+    "ItemInHandLayerMixin",
     "client.firstperson.ItemInHandRendererMixin"
->>>>>>> e7627eb (Spin abilities)
   ]
 }
