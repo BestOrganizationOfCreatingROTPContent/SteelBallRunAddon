@@ -6,6 +6,9 @@ import com.bocrc.ripples_balls.jojoimpl.stands.mandom.data.BlockData;
 import com.bocrc.ripples_balls.jojoimpl.stands.mandom.data.RewindData;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
+import com.github.standobyte.jojo.powersystem.ability.AbilityUsageGroup;
+import com.github.standobyte.jojo.powersystem.ability.EntityActionAbility;
+import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntityAbility;
@@ -17,9 +20,12 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-public class TimeRewindAbility extends StandEntityAbility {
+public class TimeRewindAbility extends EntityActionAbility {
     public TimeRewindAbility(AbilityType<?> abilityType, AbilityId abilityId) {
         super(abilityType, abilityId);
+        this.usageGroup = AbilityUsageGroup.UTILITY;
+        this.setDefaultPhaseLength(ActionPhase.PERFORM,Float.MAX_VALUE);
+        this.setDefaultPhaseLength(ActionPhase.RECOVERY, 10);
     }
 
     @Override

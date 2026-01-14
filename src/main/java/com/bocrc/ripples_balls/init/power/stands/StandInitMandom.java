@@ -22,7 +22,6 @@ public class StandInitMandom {
                         .build(),
 
                 new MovesetBuilder()
-
                         .makeHotbar(0, InputKey.X, InputKey.C)
 
                         .addAbility("time_rewind", AddonStandAbilities.REWIND)
