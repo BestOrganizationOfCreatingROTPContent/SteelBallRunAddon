@@ -69,5 +69,12 @@
   "ripples_sbr.msg.cant_control_stand": "You cant control this Stand",
 
   "stand.ripples_balls.debug_stand": "404",
-  "stand.ripples_balls.debug_stand.desc": "secret stand in SBR... be careful..."
+  "stand.ripples_balls.debug_stand.desc": "secret stand in SBR... be careful...",
+
+  "jojo_ripples.skill.time_rewind": "Time Rewind",
+  "jojo_ripples.skill.time_rewind.desc": "#################################",
+  "jojo_ripples.skill.time_rewind.controls": "#################################",
+  "jojo_ripples.ability.time_rewind": "Time Rewind",
+
+  "stand.ripples_balls.mandom": "Mandom"
 }

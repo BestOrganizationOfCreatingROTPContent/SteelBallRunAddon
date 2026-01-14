@@ -2,6 +2,7 @@ package com.bocrc.ripples_balls.init;
 
 import com.bocrc.ripples_balls.RipplesAddon;
 
+import com.bocrc.ripples_balls.jojoimpl.stands.mandom.data.RewindData;
 import com.mojang.serialization.Codec;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -16,5 +17,6 @@ public final class AddonDataAttachmentTypes {
 			"meat", () -> AttachmentType.builder(() -> 100).serialize(Codec.INT).build()
 	);
 
-
+    public static final Supplier<AttachmentType<RewindData>> REWIND = ATTACHMENT_TYPES.register("rewind",
+            () -> AttachmentType.builder(RewindData::_tryAttach).build());
 }
