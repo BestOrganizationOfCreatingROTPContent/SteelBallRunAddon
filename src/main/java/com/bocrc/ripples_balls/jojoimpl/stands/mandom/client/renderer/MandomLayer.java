@@ -82,9 +82,10 @@ public class MandomLayer<T extends LivingEntity, M extends HumanoidModel<T>> ext
 
     private void renderMandom(PoseStack poseStack, MultiBufferSource buffer, int packedLight, StandPower power, LivingEntity entity, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch, boolean firstPerson) {
         StandSkin skin = StandSkinsLoader.getInstance().getSkin(power);
-        ResourceLocation texture = skin != null ? skin.getTexture(MANDOM) : MANDOM;
+        if (skin == null) throw new NullPointerException("Mandom's skin is null");
+        ResourceLocation texture = skin.getTexture(MANDOM);
 
-        LayerDefinition layerDef = RotpGeckoModelLoader.getInstance().getModelDefinition(MODEL_ID);
+        LayerDefinition layerDef = skin.getModelDef(MODEL_ID);
         if (layerDef == null) return;
 
         SimpleEntityModel<LivingEntity> model = new SimpleEntityModel<>(layerDef.bakeRoot());
