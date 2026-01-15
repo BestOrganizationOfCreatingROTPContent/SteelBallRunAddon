@@ -18,7 +18,7 @@ public class MandomClientInit {
     @SubscribeEvent
     public static void addLayers(EntityRenderersEvent.AddLayers event) {
         var renderers = Minecraft.getInstance().getEntityRenderDispatcher();
-        for (var renderer : renderers.getSkinMap().values()) {
+        for (var renderer : renderers.renderers.values()) {
             castToHumanoid(renderer).ifPresent(MandomClientInit::addHumanoidLayers);
         }
         for (var playerRenderer : renderers.getSkinMap().values()) {

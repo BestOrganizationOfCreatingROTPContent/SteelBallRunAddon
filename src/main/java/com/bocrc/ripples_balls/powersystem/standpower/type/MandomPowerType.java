@@ -9,7 +9,6 @@ import com.github.standobyte.jojo.powersystem.MovesetBuilder;
 import com.github.standobyte.jojo.powersystem.PowerClass;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.powersystem.standpower.StandStats;
-import com.github.standobyte.jojo.powersystem.standpower.entity.EntityStandType;
 import com.github.standobyte.jojo.powersystem.standpower.type.StandCreationSource;
 import com.github.standobyte.jojo.powersystem.standpower.type.StandType;
 import com.github.standobyte.jojo.powersystem.standpower.type.SummonedStand;
@@ -37,7 +36,7 @@ public class MandomPowerType extends StandType {
             public void renderStand(GuiGraphics gui, int mouseX, int mouseY, float ticks, boolean isHovered,
                                     float posX, float posY, float scale, float scaleZoom,
                                     float yRot, float xRot, float xOffsetRatio, float yOffsetRatio) {
-                Quaternionf rotation = (new Quaternionf()).rotateX(-xRot).rotateY(-yRot+.75F);
+                Quaternionf rotation = (new Quaternionf()).rotateX(-xRot).rotateY(-yRot/*+.75F*/);
                 gui.pose().pushPose();
                 gui.pose().translate(posX, posY, 350.0);
                 gui.pose().translate(xOffsetRatio, yOffsetRatio, 0.0F);
