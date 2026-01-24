@@ -3,9 +3,10 @@ package com.bocrc.ripples_balls.entity;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.init.AddonItemDataComponents;
 import com.bocrc.ripples_balls.item.SteelBallItem;
-import com.bocrc.ripples_balls.jojoimpl.spin.ItemSpinCharge;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.ItemSpinCharge;
 import com.github.standobyte.jojo.mc.entity.projectile.ModdedProjectileEntity;
 import com.github.standobyte.jojo.util.target.ActionTarget;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
@@ -15,6 +16,8 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.projectile.ItemSupplier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
@@ -78,7 +81,7 @@ public class SteelBallProjectile extends ModdedProjectileEntity implements ItemS
 
     @Override
     protected void breakProjectile(ActionTarget.TargetType targetType, HitResult hitTarget) {
-        consumeSpin(1);
+        consumeSpin(Math.min(calculateConsumedSpin(hitTarget), getSpinCharge()));
         if (!isReturning() && getOwner() != null){
             setReturning(true);
         }
@@ -86,6 +89,18 @@ public class SteelBallProjectile extends ModdedProjectileEntity implements ItemS
             this.discard();
             dropTheBall();
         }
+    }
+
+    private float calculateConsumedSpin(HitResult result){
+        switch (result.getType()){
+            case BLOCK:
+                BlockPos blockPos = ((BlockHitResult)result).getBlockPos();
+                BlockState block = level().getBlockState(blockPos);
+                return block.getDestroySpeed(level(), blockPos);
+            case ENTITY:
+                return getDamageAmount();
+        }
+        return 1;
     }
 
     protected void dropTheBall(){

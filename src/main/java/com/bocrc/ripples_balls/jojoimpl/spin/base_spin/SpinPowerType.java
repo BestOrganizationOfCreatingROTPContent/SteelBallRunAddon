@@ -1,15 +1,15 @@
-package com.bocrc.ripples_balls.jojoimpl.spin;
+package com.bocrc.ripples_balls.jojoimpl.spin.base_spin;
 
-import com.bocrc.ripples_balls.jojoimpl.spin.abilities.BallThrowAbility;
-import com.bocrc.ripples_balls.jojoimpl.spin.abilities.MountDashAbility;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.abilities.BallThrowAbility;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.abilities.ChargeSpinAbility;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.abilities.MountDashAbility;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.abilities.SpinPushAbility;
 import com.github.standobyte.jojo.powersystem.MovesetBuilder;
 import com.github.standobyte.jojo.powersystem.ability.Ability;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 import com.github.standobyte.jojo.powersystem.ability.controls.InputKey;
 import com.github.standobyte.jojo.powersystem.ability.controls.InputMethod;
-import com.github.standobyte.jojo.powersystem.ability.controls.InputUseVanillaMapping;
 import com.github.standobyte.jojo.powersystem.playerpower.PlayerPowerType;
-import com.bocrc.ripples_balls.jojoimpl.spin.abilities.ChargeSpinAbility;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
@@ -20,6 +20,9 @@ public class SpinPowerType extends PlayerPowerType<SpinData> {
     public static final DeferredHolder<AbilityType<?>, AbilityType<Ability>> CHARGE_SPIN = ABILITY_TYPES.register(
             "charge_spin", key -> new AbilityType<>(key, ChargeSpinAbility::new));
 
+    public static final DeferredHolder<AbilityType<?>, AbilityType<Ability>> SPIN_PUSH = ABILITY_TYPES.register(
+            "spin_push", key -> new AbilityType<>(key, SpinPushAbility::new));
+
     public static final DeferredHolder<AbilityType<?>, AbilityType<Ability>> MOUNT_DASH = ABILITY_TYPES.register(
             "mount_dash", key -> new AbilityType<>(key, MountDashAbility::new));
 
@@ -29,16 +32,17 @@ public class SpinPowerType extends PlayerPowerType<SpinData> {
 
     public static final DeferredHolder<PlayerPowerType<?>, SpinPowerType> SPIN = PLAYER_POWERS.register(
             "spin", key -> new SpinPowerType(key, new MovesetBuilder()
-                    .makeMovesetGroup("moveset_group.spin.combat", new InputUseVanillaMapping("jojo_ripples.key.non_stand_mode"))
-
                     .addAbility("charge_spin", CHARGE_SPIN)
-                    .withBind("moveset_group.spin.combat", InputMethod.HOLD, InputKey.RMB)
-
+                    .addAbility("spin_push", SPIN_PUSH)
                     .addAbility("throw_ball", THROW_BALL)
-                    .withBind("moveset_group.spin.combat", InputMethod.CLICK, InputKey.LMB)
-
                     .addAbility("mount_dash", MOUNT_DASH)
-                    .withBind("moveset_group.spin.combat", InputMethod.CLICK, InputKey.X)
+                    .makeControlScheme("keybinds")
+                    .makeHotbar(1, InputKey.LMB, InputKey.V)
+                    .addToHotbar("throw_ball", 1, InputMethod.CLICK)
+                    .addToHotbar("spin_push", 1, InputMethod.CLICK)
+                    .bind("charge_spin", InputMethod.HOLD, InputKey.MMB)
+                    .bind("mount_dash", InputMethod.CLICK, InputKey.X)
+                    .finalizeControlScheme()
             ));
 
     protected SpinPowerType(ResourceLocation registryKey, MovesetBuilder abilitySet) {

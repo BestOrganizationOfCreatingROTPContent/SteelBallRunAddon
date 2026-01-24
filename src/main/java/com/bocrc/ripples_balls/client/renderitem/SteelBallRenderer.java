@@ -3,7 +3,7 @@ package com.bocrc.ripples_balls.client.renderitem;
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.client.AddonFirstPersonRender;
 import com.bocrc.ripples_balls.init.AddonItemDataComponents;
-import com.bocrc.ripples_balls.jojoimpl.spin.ItemSpinCharge;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.ItemSpinCharge;
 import com.github.standobyte.jojo.client.item.custommodel.CustomItemRenderer;
 import com.google.common.base.MoreObjects;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -25,7 +25,8 @@ public class SteelBallRenderer extends CustomItemRenderer {
         this.rotation = 0;
     }
 
-    private void updateTexture(float charge) {
+    private void updateTexture(ItemSpinCharge spinCharge) {
+        float charge = spinCharge.getSpinCharge();
         if (charge >= 25){
             this.texture = RipplesAddon.resLoc("textures/item/steel_ball_charged.png");
         }
@@ -40,7 +41,7 @@ public class SteelBallRenderer extends CustomItemRenderer {
         if (!Minecraft.getInstance().isPaused() && !Minecraft.getInstance().level.tickRateManager().isFrozen()){
             spinCharge.updateRotation();
         }
-        updateTexture(spinCharge.getSpinCharge());
+        updateTexture(spinCharge);
         if (spinCharge.getSpinCharge() > 25){
             light = 255;
         }

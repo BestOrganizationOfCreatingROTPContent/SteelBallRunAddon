@@ -1,4 +1,4 @@
-package com.bocrc.ripples_balls.jojoimpl.spin;
+package com.bocrc.ripples_balls.jojoimpl.spin.base_spin;
 
 import com.github.standobyte.jojo.powersystem.playerpower.PlayerPowerType;
 import com.github.standobyte.jojo.powersystem.playerpower.PowerData;

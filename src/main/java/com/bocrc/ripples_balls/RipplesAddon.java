@@ -33,6 +33,7 @@ public class RipplesAddon {
         AddonDataAttachmentTypes.ATTACHMENT_TYPES.register(modEventBus);
         AddonItems.ITEMS.register(modEventBus);
         SteelComponents.DATA_COMPONENT_TYPES.register(modEventBus);
+        AddonMobEffects.EFFECTS.register(modEventBus);
         AddonSoundEvents.SOUNDS.register(modEventBus);
     }
 

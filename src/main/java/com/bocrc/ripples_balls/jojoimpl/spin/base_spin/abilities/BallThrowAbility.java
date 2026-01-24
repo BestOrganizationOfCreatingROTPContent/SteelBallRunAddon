@@ -1,30 +1,22 @@
-package com.bocrc.ripples_balls.jojoimpl.spin.abilities;
+package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.abilities;
 
 import com.bocrc.ripples_balls.entity.SteelBallProjectile;
 import com.bocrc.ripples_balls.item.SteelBallItem;
-import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
-import com.github.standobyte.jojo.powersystem.ability.EntityActionAbility;
-import com.github.standobyte.jojo.powersystem.ability.condition.ConditionCheck;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
-public class BallThrowAbility extends EntityActionAbility {
+public class BallThrowAbility extends SpinActionAbility {
     public BallThrowAbility(AbilityType<?> abilityType, AbilityId abilityId) {
         super(abilityType, abilityId, BallThrow::new);
     }
 
     @Override
-    public ConditionCheck checkConditions(Power<?> context) {
-        ItemStack mainHandtem = context.getUser().getMainHandItem();
-        ItemStack offHandItem = context.getUser().getOffhandItem();
-        if (mainHandtem.getItem() instanceof SteelBallItem || offHandItem.getItem() instanceof SteelBallItem){
-            return ConditionCheck.POSITIVE;
-        }
-        return ConditionCheck.NEGATIVE;
+    protected boolean requireSteelBall(){
+        return true;
     }
 
     public static class BallThrow extends EntityActionInstance {
@@ -49,7 +41,7 @@ public class BallThrowAbility extends EntityActionAbility {
             }
             if (projectile != null){
                 projectile.moveTo(performer.getEyePosition());
-                projectile.shootFromRotation(performer, 1.0F, 0.0F);
+                projectile.shootFromRotation(performer, 2.0F, 0.0F);
                 level().addFreshEntity(projectile);
             }
         }

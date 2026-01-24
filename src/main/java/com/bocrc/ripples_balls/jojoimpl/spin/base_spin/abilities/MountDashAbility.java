@@ -1,9 +1,8 @@
-package com.bocrc.ripples_balls.jojoimpl.spin.abilities;
+package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.abilities;
 
 import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
-import com.github.standobyte.jojo.powersystem.ability.EntityActionAbility;
 import com.github.standobyte.jojo.powersystem.ability.condition.ConditionCheck;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
@@ -13,15 +12,20 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Saddleable;
 import net.minecraft.world.phys.Vec3;
 
-public class MountDashAbility extends EntityActionAbility {
+public class MountDashAbility extends SpinActionAbility {
     public MountDashAbility(AbilityType<?> abilityType, AbilityId abilityId) {
         super(abilityType, abilityId, MountDashAbility.HorseDash::new);
     }
 
     @Override
+    protected boolean requireSteelBall() {
+        return true;
+    }
+
+    @Override
     public ConditionCheck checkConditions(Power<?> context) {
         if(context.getUser().getVehicle() instanceof Saddleable){
-            return ConditionCheck.POSITIVE;
+            return super.checkConditions(context);
         }
         return ConditionCheck.NEGATIVE;
     }

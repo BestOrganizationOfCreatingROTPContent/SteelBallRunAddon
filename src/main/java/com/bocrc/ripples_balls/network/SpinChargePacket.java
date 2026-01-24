@@ -2,7 +2,7 @@ package com.bocrc.ripples_balls.network;
 
 import com.bocrc.ripples_balls.PacketsAddonRegister;
 import com.bocrc.ripples_balls.init.power.AddonPlayerPowers;
-import com.bocrc.ripples_balls.jojoimpl.spin.SpinData;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.SpinData;
 import com.github.standobyte.jojo.client.ClientProxy;
 import com.github.standobyte.jojo.powersystem.playerpower.PlayerPower;
 import net.minecraft.network.RegistryFriendlyByteBuf;

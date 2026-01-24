@@ -1,4 +1,4 @@
-package com.bocrc.ripples_balls.jojoimpl.spin;
+package com.bocrc.ripples_balls.jojoimpl.spin.base_spin;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -12,17 +12,23 @@ public class ItemSpinCharge {
     private final float maxSpinCharge;
     private float spinCharge;
     private float rotationDegrees;
+    private boolean goldenRectangle;
+    private boolean isThrowerOnHorse;
 
-    public ItemSpinCharge(float maxSpinCharge, float spinCharge, float rotationDegrees){
+    public ItemSpinCharge(float maxSpinCharge, float spinCharge, float rotationDegrees, boolean goldenRectangle, boolean isThrowerOnHorse){
         this.maxSpinCharge = maxSpinCharge;
         this.spinCharge = spinCharge;
         this.rotationDegrees = rotationDegrees;
+        this.goldenRectangle = goldenRectangle;
+        this.isThrowerOnHorse = isThrowerOnHorse;
     }
 
     public ItemSpinCharge(){
         this.maxSpinCharge = 50;
         this.spinCharge = 0;
         this.rotationDegrees = 0;
+        this.goldenRectangle = false;
+        this.isThrowerOnHorse = false;
     }
 
     public float getSpinCharge() {
@@ -58,13 +64,17 @@ public class ItemSpinCharge {
         buf.writeFloat(data.maxSpinCharge);
         buf.writeFloat(data.spinCharge);
         buf.writeFloat(data.rotationDegrees);
+        buf.writeBoolean(data.goldenRectangle);
+        buf.writeBoolean(data.isThrowerOnHorse);
     }
 
     private static ItemSpinCharge decode(FriendlyByteBuf buf) {
         float maxSpinCharge = buf.readFloat();
         float spinCharge = buf.readFloat();
         float rotationDegrees = buf.readFloat();
-        return new ItemSpinCharge(maxSpinCharge, spinCharge, rotationDegrees);
+        boolean goldenRectangle = buf.readBoolean();
+        boolean isThrowerOnHorse = buf.readBoolean();
+        return new ItemSpinCharge(maxSpinCharge, spinCharge, rotationDegrees, goldenRectangle, isThrowerOnHorse);
     }
 
     @Override
@@ -84,7 +94,9 @@ public class ItemSpinCharge {
             instance.group(
                     Codec.FLOAT.optionalFieldOf("maxSpinCharge", 50.0F).forGetter(ItemSpinCharge::getMaxSpinCharge),
                     Codec.FLOAT.optionalFieldOf("spinCharge", 0.0F).forGetter(ItemSpinCharge::getSpinCharge),
-                    Codec.FLOAT.optionalFieldOf("rotationDegrees", 0.0F).forGetter(ItemSpinCharge::getRotationDegrees)
+                    Codec.FLOAT.optionalFieldOf("rotationDegrees", 0.0F).forGetter(ItemSpinCharge::getRotationDegrees),
+                    Codec.BOOL.optionalFieldOf("goldenRectangle", false).forGetter(ItemSpinCharge::isGoldenRectangle),
+                    Codec.BOOL.optionalFieldOf("isThrowerOnHorse", false).forGetter(ItemSpinCharge::isThrowerOnHorse)
             ).apply(instance, ItemSpinCharge::new)
     );
 
@@ -93,4 +105,16 @@ public class ItemSpinCharge {
             ItemSpinCharge::decode
     );
 
+    public boolean isGoldenRectangle() {
+        return goldenRectangle;
+    }
+    public void setGoldenRectangle(boolean goldenRectangle) {
+        this.goldenRectangle = goldenRectangle;
+    }
+    public boolean isThrowerOnHorse() {
+        return isThrowerOnHorse;
+    }
+    public void setThrowerOnHorse(boolean throwerOnHorse) {
+        isThrowerOnHorse = throwerOnHorse;
+    }
 }
