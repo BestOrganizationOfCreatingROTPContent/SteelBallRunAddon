@@ -23,12 +23,26 @@ public class SteelBallItem extends Item implements ProjectileItem {
     }
     @Override
     public Projectile asProjectile(Level level, Position pos, ItemStack stack, Direction direction) {
-        return new SteelBallProjectile(null, level, stack);
+        return new SteelBallProjectile(null, level, stack, false);
 
     }
-public static ItemStack withSpinCharge(float spinCharge) {
-    ItemStack ball = new ItemStack(AddonItems.STEEL_BALL.get());
-    ball.set(AddonItemDataComponents.SPIN_CHARGE, new ItemSpinCharge(50, spinCharge, 0, false, false));
-    return ball;
-}
+    public static ItemStack withSpinCharge(float spinCharge) {
+        ItemStack ball = new ItemStack(AddonItems.STEEL_BALL.get());
+        ball.set(AddonItemDataComponents.SPIN_CHARGE, new ItemSpinCharge(50, spinCharge, 0, false, false));
+        return ball;
+    }
+    @Override
+    public int getBarColor(ItemStack stack) {
+        return 0x28d658;
+    }
+    @Override
+    public boolean isBarVisible(ItemStack stack) {
+        return true;
+    }
+
+    @Override
+    public int getBarWidth(ItemStack stack) {
+        ItemSpinCharge spinCharge = stack.get(AddonItemDataComponents.SPIN_CHARGE.get());
+        return Math.round((float)spinCharge.getSpinCharge() * 13 / (float)spinCharge.getMaxSpinCharge());
+    }
 }
