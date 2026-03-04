@@ -35,12 +35,12 @@ public class TightenSkinAbility extends SpinActionAbility {
     }
     @SubscribeEvent
     public static void ricochetProjectile(ProjectileImpactEvent event) {
-        event.setCanceled(true);
         HitResult result = event.getRayTraceResult();
         if (result.getType() == HitResult.Type.ENTITY){
             EntityHitResult entityHitResult = (EntityHitResult) result;
             if (entityHitResult.getEntity() instanceof LivingEntity performer){
                 if (LivingComponentAction.getCurEntityAction(performer) instanceof TightenSkin) {
+                    event.setCanceled(true);
                     event.getProjectile().deflect(ProjectileDeflection.REVERSE, performer, event.getProjectile().getOwner(), true);;
                 }
             }
