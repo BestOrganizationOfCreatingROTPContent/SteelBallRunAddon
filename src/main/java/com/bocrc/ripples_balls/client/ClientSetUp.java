@@ -1,6 +1,7 @@
 package com.bocrc.ripples_balls.client;
 
 import com.bocrc.ripples_balls.RipplesAddon;
+import com.bocrc.ripples_balls.client.ui.RipplesBallsTabs;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.TwentyCenturyBoyEntity;
 import com.github.standobyte.jojo.client.entityrender.stand.StandEntityRenderer;
@@ -17,6 +18,7 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 public class ClientSetUp {
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onClientSetup0(FMLClientSetupEvent event) {
+        RipplesBallsTabs.initDefaults();
 //        StandStatsRenderer.overrideCosmeticStats(AddonStands.TWENTY_CENTURY_BOY.getId(), new StandStatsRenderer.CosmeticStandStats() {
 //            @Override
 //            public String statRankLetter(StandStatsRenderer.HexagonStandStat stat, StandPower standData, double statConvertedValue) {
