@@ -18,28 +18,33 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
 public class SteelBallProjectile extends ModdedProjectileEntity implements ItemSupplier {
 
     private boolean isReturning;
+    private boolean disarming;
 
-    public SteelBallProjectile(LivingEntity shooter, Level level) {
+    public SteelBallProjectile(LivingEntity shooter, Level level, boolean disarming) {
         super(AddonEntityTypes.STEEL_BALL.get(), shooter, level);
         this.steelBall = SteelBallItem.withSpinCharge(25);
+        this.disarming = disarming;
     }
 
     public SteelBallProjectile(EntityType<? extends SteelBallProjectile> type, Level level) {
         super(type, level);
         this.steelBall = SteelBallItem.withSpinCharge(1);
+        this.disarming = false;
     }
 
      protected ItemStack steelBall;
 
-    public SteelBallProjectile(LivingEntity shooter, Level level, ItemStack steelBall) {
+    public SteelBallProjectile(LivingEntity shooter, Level level, ItemStack steelBall, boolean disarming) {
         super(AddonEntityTypes.STEEL_BALL.get(), shooter, level);
         this.steelBall = steelBall;
+        this.disarming = disarming;
     }
 
     @Override
@@ -64,7 +69,15 @@ public class SteelBallProjectile extends ModdedProjectileEntity implements ItemS
 
     @Override
     protected float getBaseDamage() {
-        return (getSpinCharge()/10F) + 1;
+        return 2;
+    }
+    @Override
+    protected float getDamageAmount() {
+        return isDisarming() ? 0 : (getSpinCharge()/10F) + getBaseDamage();
+    }
+
+    public boolean isDisarming(){
+        return disarming;
     }
 
     protected void consumeSpin(float spinUsage){
@@ -92,15 +105,32 @@ public class SteelBallProjectile extends ModdedProjectileEntity implements ItemS
     }
 
     private float calculateConsumedSpin(HitResult result){
-        switch (result.getType()){
-            case BLOCK:
-                BlockPos blockPos = ((BlockHitResult)result).getBlockPos();
-                BlockState block = level().getBlockState(blockPos);
-                return block.getDestroySpeed(level(), blockPos);
-            case ENTITY:
-                return getDamageAmount();
+        if (result != null){
+            switch (result.getType()){
+                case BLOCK:
+                    BlockPos blockPos = ((BlockHitResult)result).getBlockPos();
+                    BlockState block = level().getBlockState(blockPos);
+                    return block.getDestroySpeed(level(), blockPos) + 1;
+                case ENTITY:
+                    return isDisarming() ? 5 : getDamageAmount();
+                default:
+                    return 1;
+            }
         }
         return 1;
+    }
+
+    @Override
+    protected void onHitEntity(EntityHitResult entityRayTraceResult) {
+        super.onHitEntity(entityRayTraceResult);
+        Entity hitEntity = entityRayTraceResult.getEntity();
+        if (hitEntity instanceof LivingEntity hitLivingEntity){
+            hitLivingEntity.stopUsingItem();
+            hitLivingEntity.getHandSlots().forEach(itemStack -> {
+                ItemStack stack = itemStack.copyAndClear();
+                hitLivingEntity.spawnAtLocation(stack, 0.1F);
+            });
+        }
     }
 
     protected void dropTheBall(){
@@ -152,12 +182,14 @@ public class SteelBallProjectile extends ModdedProjectileEntity implements ItemS
     public void writeSpawnData(RegistryFriendlyByteBuf buffer) {
         super.writeSpawnData(buffer);
         ItemStack.STREAM_CODEC.encode(buffer, steelBall);
+        buffer.writeBoolean(disarming);
     }
 
     @Override
     public void readSpawnData(RegistryFriendlyByteBuf additionalData) {
         super.readSpawnData(additionalData);
         steelBall = ItemStack.STREAM_CODEC.decode(additionalData);
+        disarming = additionalData.readBoolean();
     }
     public boolean isReturning() {
         return isReturning;

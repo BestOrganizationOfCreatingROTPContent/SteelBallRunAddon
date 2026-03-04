@@ -31,12 +31,12 @@ public class BallThrowAbility extends SpinActionAbility {
             SteelBallProjectile projectile = null;
             if (mainHandtem.getItem() instanceof SteelBallItem){
                 ItemStack copyOfBall = mainHandtem.copy();
-                projectile = new SteelBallProjectile(performer, level(), copyOfBall);
+                projectile = getProjectile(copyOfBall);
                 mainHandtem.shrink(1);
             }
             else if (offHandItem.getItem() instanceof SteelBallItem) {
                 ItemStack copyOfBall = offHandItem.copy();
-                projectile = new SteelBallProjectile(performer, level(), copyOfBall);
+                projectile = getProjectile(copyOfBall);
                 offHandItem.shrink(1);
             }
             if (projectile != null){
@@ -44,6 +44,10 @@ public class BallThrowAbility extends SpinActionAbility {
                 projectile.shootFromRotation(performer, 2.0F, 0.0F);
                 level().addFreshEntity(projectile);
             }
+        }
+
+        public SteelBallProjectile getProjectile(ItemStack ballStack){
+            return new SteelBallProjectile(performer, level(), ballStack, false);
         }
     }
 }

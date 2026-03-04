@@ -26,6 +26,9 @@ public class SpinPowerType extends PlayerPowerType<SpinData> {
     public static final DeferredHolder<AbilityType<?>, AbilityType<Ability>> THROW_BALL = ABILITY_TYPES.register(
             "throw_ball", key -> new AbilityType<>(key, BallThrowAbility::new));
 
+    public static final DeferredHolder<AbilityType<?>, AbilityType<Ability>> THROW_DISARMING_BALL = ABILITY_TYPES.register(
+            "throw_disarming_ball", key -> new AbilityType<>(key, DisarmingThrowAbility::new));
+
     public static final DeferredHolder<AbilityType<?>, AbilityType<Ability>> TIGHTEN_SKIN = ABILITY_TYPES.register(
             "tighten_skin", key -> new AbilityType<>(key, TightenSkinAbility::new));
 
@@ -36,11 +39,13 @@ public class SpinPowerType extends PlayerPowerType<SpinData> {
                     .addAbility("spin_push", SPIN_PUSH)
                     .addAbility("tighten_skin", TIGHTEN_SKIN)
                     .addAbility("throw_ball", THROW_BALL)
+                    .addAbility("throw_disarming_ball", THROW_DISARMING_BALL)
                     .addAbility("mount_dash", MOUNT_DASH)
                     .makeControlScheme("keybinds")
                     .makeHotbar(1, InputKey.LMB, InputKey.V)
                     .addToHotbar("throw_ball", 1, InputMethod.CLICK)
                     .addToHotbar("spin_push", 1, InputMethod.CLICK)
+                    .addToHotbar("throw_disarming_ball", 1, InputMethod.CLICK)
                     .bind("charge_spin", InputMethod.HOLD, InputKey.MMB)
                     .bind("tighten_skin", InputMethod.HOLD, InputKey.RMB)
                     .bind("mount_dash", InputMethod.CLICK, InputKey.X)
