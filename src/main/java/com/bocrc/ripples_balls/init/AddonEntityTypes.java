@@ -2,7 +2,7 @@ package com.bocrc.ripples_balls.init;
 
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile.*;
-import com.bocrc.ripples_balls.entity.SteelBallProjectile;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.SteelBallProjectile;
 import com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.TwentyCenturyBoyEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;

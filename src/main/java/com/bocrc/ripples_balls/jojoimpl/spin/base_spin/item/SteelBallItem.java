@@ -1,9 +1,9 @@
-package com.bocrc.ripples_balls.item;
+package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item;
 
-import com.bocrc.ripples_balls.entity.SteelBallProjectile;
 import com.bocrc.ripples_balls.init.AddonItemDataComponents;
 import com.bocrc.ripples_balls.init.AddonItems;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.ItemSpinCharge;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.SteelBallProjectile;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Position;
 import net.minecraft.world.entity.projectile.Projectile;

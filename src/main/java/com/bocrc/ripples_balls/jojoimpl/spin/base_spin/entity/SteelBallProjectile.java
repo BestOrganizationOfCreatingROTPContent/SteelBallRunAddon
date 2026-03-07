@@ -1,14 +1,20 @@
-package com.bocrc.ripples_balls.entity;
+package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity;
 
+import com.bocrc.ripples_balls.init.AddonDamageType;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.init.AddonItemDataComponents;
-import com.bocrc.ripples_balls.item.SteelBallItem;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.ItemSpinCharge;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
 import com.github.standobyte.jojo.mc.entity.projectile.ModdedProjectileEntity;
+import com.github.standobyte.jojo.util.damage.DamageUtil;
+import com.github.standobyte.jojo.util.damage.RipplesModifiedDamageSource;
 import com.github.standobyte.jojo.util.target.ActionTarget;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -92,9 +98,34 @@ public class SteelBallProjectile extends ModdedProjectileEntity implements ItemS
         return spinCharge.getSpinCharge();
     }
 
+    protected void setGoldenRectangle(boolean goldenRectangle){
+        ItemStack steelBall = getItem();
+        ItemSpinCharge spinCharge = steelBall.get(AddonItemDataComponents.SPIN_CHARGE.get());
+        spinCharge.setGoldenRectangle(goldenRectangle);
+    }
+
+    protected boolean goldenRectangle(){
+        ItemStack steelBall = getItem();
+        ItemSpinCharge spinCharge = steelBall.get(AddonItemDataComponents.SPIN_CHARGE.get());
+        return spinCharge.isGoldenRectangle() && spinCharge.getSpinCharge() >= 25;
+    }
+
+    @Override
+    protected DamageSource getDamageSource(LivingEntity owner) {
+        ResourceKey<DamageType> damageTypeKey = goldenRectangle() ? AddonDamageType.GOLDEN_SPIN : AddonDamageType.SPIN;
+        Vec3 damagePosition = null;
+        DamageSource damageSource = new DamageSource(DamageUtil.type(level(), damageTypeKey), this, owner, damagePosition);
+        RipplesModifiedDamageSource knockback = (RipplesModifiedDamageSource) damageSource;
+        knockback.jojo_ripples$modifyKnockback(0, .35F);
+        return damageSource;
+    }
+
     @Override
     protected void breakProjectile(ActionTarget.TargetType targetType, HitResult hitTarget) {
         consumeSpin(Math.min(calculateConsumedSpin(hitTarget), getSpinCharge()));
+        if (goldenRectangle()){
+            setGoldenRectangle(false);
+        }
         if (!isReturning() && getOwner() != null){
             setReturning(true);
         }
@@ -110,7 +141,7 @@ public class SteelBallProjectile extends ModdedProjectileEntity implements ItemS
                 case BLOCK:
                     BlockPos blockPos = ((BlockHitResult)result).getBlockPos();
                     BlockState block = level().getBlockState(blockPos);
-                    return block.getDestroySpeed(level(), blockPos) + 1;
+                    return goldenRectangle() ? 1 : block.getDestroySpeed(level(), blockPos) + 1;
                 case ENTITY:
                     return isDisarming() ? 5 : getDamageAmount();
                 default:
@@ -160,7 +191,7 @@ public class SteelBallProjectile extends ModdedProjectileEntity implements ItemS
     }
     @Override
     protected float getMaxHardnessBreakable() {
-        return (getSpinCharge()/20F) + 1;
+        return goldenRectangle() ? 100 : (getSpinCharge()/20F) + 1;
     }
 
     @Override

@@ -1,6 +1,6 @@
 package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.abilities;
 
-import com.bocrc.ripples_balls.item.SteelBallItem;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
 import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;

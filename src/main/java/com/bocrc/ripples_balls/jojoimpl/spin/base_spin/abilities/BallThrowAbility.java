@@ -1,7 +1,7 @@
 package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.abilities;
 
-import com.bocrc.ripples_balls.entity.SteelBallProjectile;
-import com.bocrc.ripples_balls.item.SteelBallItem;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.SteelBallProjectile;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
@@ -26,13 +26,13 @@ public class BallThrowAbility extends SpinActionAbility {
 
         @Override
         public void onActionSet(@Nullable EntityActionInstance prevAction) {
-            ItemStack mainHandtem = performer.getMainHandItem();
+            ItemStack mainHandItem = performer.getMainHandItem();
             ItemStack offHandItem = performer.getOffhandItem();
             SteelBallProjectile projectile = null;
-            if (mainHandtem.getItem() instanceof SteelBallItem){
-                ItemStack copyOfBall = mainHandtem.copy();
+            if (mainHandItem.getItem() instanceof SteelBallItem){
+                ItemStack copyOfBall = mainHandItem.copy();
                 projectile = getProjectile(copyOfBall);
-                mainHandtem.shrink(1);
+                mainHandItem.shrink(1);
             }
             else if (offHandItem.getItem() instanceof SteelBallItem) {
                 ItemStack copyOfBall = offHandItem.copy();
