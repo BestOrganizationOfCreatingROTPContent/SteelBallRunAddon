@@ -17,6 +17,9 @@ public class SpinPowerType extends PlayerPowerType<SpinData> {
     public static final DeferredHolder<AbilityType<?>, AbilityType<Ability>> CHARGE_SPIN = ABILITY_TYPES.register(
             "charge_spin", key -> new AbilityType<>(key, ChargeSpinAbility::new));
 
+    public static final DeferredHolder<AbilityType<?>, AbilityType<Ability>> GOLDEN_RECTANGLE = ABILITY_TYPES.register(
+            "golden_rectangle", key -> new AbilityType<>(key, GoldenRectangleAbility::new));
+
     public static final DeferredHolder<AbilityType<?>, AbilityType<Ability>> SPIN_PUSH = ABILITY_TYPES.register(
             "spin_push", key -> new AbilityType<>(key, SpinPushAbility::new));
 
@@ -36,6 +39,7 @@ public class SpinPowerType extends PlayerPowerType<SpinData> {
     public static final DeferredHolder<PlayerPowerType<?>, SpinPowerType> SPIN = PLAYER_POWERS.register(
             "spin", key -> new SpinPowerType(key, new MovesetBuilder()
                     .addAbility("charge_spin", CHARGE_SPIN)
+                    .addAbility("golden_rectangle", GOLDEN_RECTANGLE)
                     .addAbility("spin_push", SPIN_PUSH)
                     .addAbility("tighten_skin", TIGHTEN_SKIN)
                     .addAbility("throw_ball", THROW_BALL)
@@ -47,6 +51,7 @@ public class SpinPowerType extends PlayerPowerType<SpinData> {
                     .addToHotbar("spin_push", 1, InputMethod.CLICK)
                     .addToHotbar("throw_disarming_ball", 1, InputMethod.CLICK)
                     .bind("charge_spin", InputMethod.HOLD, InputKey.MMB)
+                    .bind("golden_rectangle", InputMethod.CLICK, InputKey.MMB.withModifier(InputKey.Modifier.CONTROL))
                     .bind("tighten_skin", InputMethod.HOLD, InputKey.RMB)
                     .bind("mount_dash", InputMethod.CLICK, InputKey.X)
                     .finalizeControlScheme()

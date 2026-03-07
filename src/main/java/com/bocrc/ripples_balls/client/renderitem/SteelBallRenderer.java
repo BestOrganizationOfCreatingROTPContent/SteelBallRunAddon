@@ -7,9 +7,11 @@ import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.ItemSpinCharge;
 import com.github.standobyte.jojo.client.item.custommodel.CustomItemRenderer;
 import com.google.common.base.MoreObjects;
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.HumanoidArm;
@@ -26,8 +28,7 @@ public class SteelBallRenderer extends CustomItemRenderer {
     }
 
     private void updateTexture(ItemSpinCharge spinCharge) {
-        float charge = spinCharge.getSpinCharge();
-        if (charge >= 25){
+        if (spinCharge.isGoldenRectangle() && spinCharge.getSpinCharge() > 25){
             this.texture = RipplesAddon.resLoc("textures/item/steel_ball_charged.png");
         }
         else {
@@ -42,7 +43,7 @@ public class SteelBallRenderer extends CustomItemRenderer {
             spinCharge.updateRotation();
         }
         updateTexture(spinCharge);
-        if (spinCharge.getSpinCharge() > 25){
+        if (spinCharge.isGoldenRectangle() && spinCharge.getSpinCharge() > 25){
             light = 255;
         }
         this.rotation = spinCharge.getRotationDegrees();
@@ -96,6 +97,14 @@ public class SteelBallRenderer extends CustomItemRenderer {
                 }
             }
         }
+    }
+
+
+    protected void doRender(ItemStack itemStack, ItemDisplayContext displayContext, PoseStack poseStack,
+                            MultiBufferSource renderTypeBuffer, int light, int overlay, int color) {
+        VertexConsumer vertexBuilder = ItemRenderer.getFoilBufferDirect(
+                renderTypeBuffer, renderType(texture), false, itemStack.hasFoil());
+        model.modelRoot.render(poseStack, vertexBuilder, light, overlay, color);
     }
 }
 
