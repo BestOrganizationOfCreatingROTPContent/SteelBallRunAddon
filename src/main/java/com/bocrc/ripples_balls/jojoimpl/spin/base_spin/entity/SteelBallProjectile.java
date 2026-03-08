@@ -13,6 +13,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.Entity;
@@ -228,5 +229,10 @@ public class SteelBallProjectile extends ModdedProjectileEntity implements ItemS
 
     public void setReturning(boolean returning) {
         isReturning = returning;
+    }
+
+    //This somehow crashes
+    @Override
+    public void playSound(SoundEvent sound, float volume, float pitch) {
     }
 }
