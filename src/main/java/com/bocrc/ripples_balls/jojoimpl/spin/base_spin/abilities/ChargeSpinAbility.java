@@ -2,7 +2,7 @@ package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.abilities;
 
 import com.bocrc.ripples_balls.init.AddonItemDataComponents;
 import com.bocrc.ripples_balls.init.power.AddonPlayerPowers;
-import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.ItemSpinCharge;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.SpinData;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;

@@ -1,7 +1,7 @@
 package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.abilities;
 
 import com.bocrc.ripples_balls.init.AddonItemDataComponents;
-import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.ItemSpinCharge;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
@@ -17,7 +17,7 @@ public class GoldenRectangleAbility extends SpinActionAbility {
     @Override
     protected boolean requireSteelBall() {
         return true;
-    }   
+    }
 
     public static class GoldenRectangle extends EntityActionInstance {
         public GoldenRectangle(EntityActionType ability) {

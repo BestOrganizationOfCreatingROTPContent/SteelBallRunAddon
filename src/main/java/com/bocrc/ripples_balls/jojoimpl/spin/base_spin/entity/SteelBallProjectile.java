@@ -3,7 +3,7 @@ package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity;
 import com.bocrc.ripples_balls.init.AddonDamageType;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.init.AddonItemDataComponents;
-import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.ItemSpinCharge;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
 import com.github.standobyte.jojo.mc.entity.projectile.ModdedProjectileEntity;
 import com.github.standobyte.jojo.util.damage.DamageUtil;
