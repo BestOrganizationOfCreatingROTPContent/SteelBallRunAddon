@@ -3,7 +3,9 @@ package com.bocrc.ripples_balls.client.renderitem;
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.client.AddonFirstPersonRender;
 import com.bocrc.ripples_balls.init.AddonItemDataComponents;
-import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.ItemSpinCharge;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
+import com.github.standobyte.jojo.client.entityrender.parsemodel.loader.ResourceModelEntry;
+import com.github.standobyte.jojo.client.entityrender.parsemodel.loader.RotpGeckoModelLoader;
 import com.github.standobyte.jojo.client.item.custommodel.CustomItemRenderer;
 import com.google.common.base.MoreObjects;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -12,39 +14,32 @@ import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.ItemRenderer;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.DyedItemColor;
 
 public class SteelBallRenderer extends CustomItemRenderer {
     private float rotation;
 
-    public SteelBallRenderer(Minecraft mc) {
-        super(mc, RipplesAddon.resLoc("steel_ball"), RipplesAddon.resLoc("textures/item/steel_ball.png"));
-        this.rotation = 0;
-    }
+    private ResourceModelEntry visualsModel;
 
-    private void updateTexture(ItemSpinCharge spinCharge) {
-        if (spinCharge.isGoldenRectangle() && spinCharge.getSpinCharge() > 25){
-            this.texture = RipplesAddon.resLoc("textures/item/steel_ball_charged.png");
-        }
-        else {
-            this.texture = RipplesAddon.resLoc("textures/item/steel_ball.png");
-        }
+    public SteelBallRenderer(Minecraft mc) {
+        super(mc, RipplesAddon.resLoc("steel_ball_no_visuals"), RipplesAddon.resLoc("textures/item/steel_ball_uncolored.png"));
+        this.visualsModel = RotpGeckoModelLoader.getInstance().getModelContainer(RipplesAddon.resLoc("steel_ball_visuals"));
+        this.rotation = 0;
     }
 
     @Override
     public void renderByItem(ItemStack itemStack, ItemDisplayContext displayContext, PoseStack poseStack, MultiBufferSource renderTypeBuffer, int light, int overlay) {
         ItemSpinCharge spinCharge = itemStack.get(AddonItemDataComponents.SPIN_CHARGE.get());
+        DyedItemColor color = itemStack.get(DataComponents.DYED_COLOR);
         if (!Minecraft.getInstance().isPaused() && !Minecraft.getInstance().level.tickRateManager().isFrozen()){
             spinCharge.updateRotation();
-        }
-        updateTexture(spinCharge);
-        if (spinCharge.isGoldenRectangle() && spinCharge.getSpinCharge() > 25){
-            light = 255;
         }
         this.rotation = spinCharge.getRotationDegrees();
         poseStack.popPose();
@@ -73,12 +68,13 @@ public class SteelBallRenderer extends CustomItemRenderer {
         }
         poseStack.rotateAround(Axis.ZP.rotationDegrees(rotation), 0, 1.35F, 0);
         poseStack.pushPose();
-        doRender(itemStack, displayContext, poseStack, renderTypeBuffer, light, overlay);
+        renderVisuals(spinCharge, poseStack, renderTypeBuffer, light, overlay);
+        doRender(itemStack, displayContext, poseStack, renderTypeBuffer, light, overlay, color.rgb());
     }
 
-    @Override
-    protected void doRender(ItemStack itemStack, ItemDisplayContext displayContext, PoseStack poseStack, MultiBufferSource renderTypeBuffer, int light, int overlay) {
-        super.doRender(itemStack, displayContext, poseStack, renderTypeBuffer, light, overlay);
+
+    protected void doRender(ItemStack itemStack, ItemDisplayContext displayContext, PoseStack poseStack, MultiBufferSource renderTypeBuffer, int light, int overlay, int color) {
+        doRenderWithColor(itemStack, displayContext, poseStack, renderTypeBuffer, light, overlay, color);
         if (displayContext == ItemDisplayContext.FIRST_PERSON_LEFT_HAND || displayContext == ItemDisplayContext.FIRST_PERSON_RIGHT_HAND) {
             Minecraft instance = Minecraft.getInstance();
             float partialTick = instance.getTimer().getGameTimeDeltaTicks();
@@ -100,11 +96,20 @@ public class SteelBallRenderer extends CustomItemRenderer {
     }
 
 
-    protected void doRender(ItemStack itemStack, ItemDisplayContext displayContext, PoseStack poseStack,
+    protected void doRenderWithColor(ItemStack itemStack, ItemDisplayContext displayContext, PoseStack poseStack,
                             MultiBufferSource renderTypeBuffer, int light, int overlay, int color) {
         VertexConsumer vertexBuilder = ItemRenderer.getFoilBufferDirect(
                 renderTypeBuffer, renderType(texture), false, itemStack.hasFoil());
         model.modelRoot.render(poseStack, vertexBuilder, light, overlay, color);
+    }
+
+    private void renderVisuals(ItemSpinCharge spinCharge, PoseStack poseStack, MultiBufferSource renderTypeBuffer, int light, int overlay){
+        VertexConsumer vertexBuilder = ItemRenderer.getFoilBufferDirect(
+                renderTypeBuffer, renderType(RipplesAddon.resLoc("textures/item/steel_ball_visuals.png")), false, true);
+        if (spinCharge.isGoldenRectangle() && spinCharge.getSpinCharge() >= 25){
+            light = 255;
+            visualsModel.modelRoot.render(poseStack, vertexBuilder, light, overlay, 0xFFFFFFF);
+        }
     }
 }
 
