@@ -1,4 +1,4 @@
-package com.bocrc.ripples_balls.jojoimpl.spin.base_spin;
+package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;

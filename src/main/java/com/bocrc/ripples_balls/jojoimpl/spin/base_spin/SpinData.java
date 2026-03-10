@@ -1,5 +1,6 @@
 package com.bocrc.ripples_balls.jojoimpl.spin.base_spin;
 
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
 import com.github.standobyte.jojo.powersystem.playerpower.PlayerPowerType;
 import com.github.standobyte.jojo.powersystem.playerpower.PowerData;
 import net.minecraft.core.HolderLookup;
