@@ -19,6 +19,11 @@ public class ChargeSpinAbility extends SpinActionAbility {
         setButtonHoldPhase(ActionPhase.PERFORM);
     }
 
+    @Override
+    protected boolean requireSteelBall() {
+        return true;
+    }
+
     public static class ChargeSpin extends EntityActionInstance {
         public ChargeSpin(EntityActionType ability) {
             super(ability);

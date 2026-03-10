@@ -6,8 +6,11 @@ import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 import com.github.standobyte.jojo.powersystem.ability.EntityActionAbility;
 import com.github.standobyte.jojo.powersystem.ability.condition.ConditionCheck;
+import com.github.standobyte.jojo.powersystem.entityaction.ActionAnimIdentifier;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
+import net.minecraft.world.entity.HumanoidArm;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.function.Function;
@@ -27,5 +30,46 @@ public class SpinActionAbility extends EntityActionAbility {
             return ConditionCheck.POSITIVE;
         }
         return ConditionCheck.NEGATIVE;
+    }
+
+
+    // Just to overwrite on each movement if it's needed
+    public boolean canBothHands(){
+        return true;
+    }
+
+    @Override
+    public ActionAnimIdentifier getEntityAnim(EntityActionInstance action) {
+        if(action.getPowerUser() instanceof LivingEntity livingEntity && this.requireSteelBall()){
+            switch (getHandBall(livingEntity,this.canBothHands())){
+                case 1 ->{
+                    return ActionAnimIdentifier.getOrCreate(abilityId.nameInMoveset().concat("_r"),false);
+                }
+                case 2 ->{
+                    return ActionAnimIdentifier.getOrCreate(abilityId.nameInMoveset().concat("_l"),false);
+                }
+                case 3 ->{
+                    return ActionAnimIdentifier.getOrCreate(abilityId.nameInMoveset().concat("_b"),false);
+                }
+            }
+        }
+        return super.getEntityAnim(action);
+    }
+
+    /*
+        0 None
+        1 Right
+        2 Left
+        3 Both
+        * */
+    public static int getHandBall(LivingEntity user, boolean canBoth){
+        boolean isInMain = user.getMainHandItem().getItem() instanceof SteelBallItem;
+        boolean isInOff = user.getOffhandItem().getItem() instanceof SteelBallItem;
+        if(canBoth){
+            if(isInMain && isInOff) return 3;
+        }
+        if(isInMain) return user.getMainArm() == HumanoidArm.RIGHT?1:2;
+        if(isInOff) return user.getMainArm() == HumanoidArm.RIGHT?2:1;
+        return 0;
     }
 }

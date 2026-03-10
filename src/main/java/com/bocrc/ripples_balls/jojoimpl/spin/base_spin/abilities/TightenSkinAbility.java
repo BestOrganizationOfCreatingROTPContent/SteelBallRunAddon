@@ -25,6 +25,11 @@ public class TightenSkinAbility extends SpinActionAbility {
         setDefaultPhaseLength(ActionPhase.RECOVERY,1);
     }
 
+    @Override
+    protected boolean requireSteelBall() {
+        return true;
+    }
+
     @SubscribeEvent
     public static void reduceDamage(LivingDamageEvent.Pre event) {
         LivingEntity performer = event.getEntity();
