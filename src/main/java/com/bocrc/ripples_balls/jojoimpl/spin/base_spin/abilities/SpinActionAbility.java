@@ -23,11 +23,11 @@ public class SpinActionAbility extends EntityActionAbility {
         return false;
     }
     @Override
-    public ConditionCheck checkConditions(Power<?> context) {
-        ItemStack mainHandtem = context.getUser().getMainHandItem();
-        ItemStack offHandItem = context.getUser().getOffhandItem();
+    public ConditionCheck checkConditions(Power<?> power) {
+        ItemStack mainHandtem = power.getUser().getMainHandItem();
+        ItemStack offHandItem = power.getUser().getOffhandItem();
         if (mainHandtem.getItem() instanceof SteelBallItem || offHandItem.getItem() instanceof SteelBallItem || !requireSteelBall()){
-            return ConditionCheck.POSITIVE;
+            return super.checkConditions(power);
         }
         return ConditionCheck.NEGATIVE;
     }

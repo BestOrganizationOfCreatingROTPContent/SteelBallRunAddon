@@ -3,7 +3,7 @@
 	"minecraft:geometry": [
 		{
 			"description": {
-				"identifier": "geometry.GyroZeppeli",
+				"identifier": "geometry.unknown",
 				"texture_width": 128,
 				"texture_height": 128,
 				"visible_bounds_width": 3,
@@ -41,16 +41,16 @@
 				},
 				{
 					"name": "left_arm_slim",
+					"pivot": [5.3, 22, 0]
+				},
+				{
+					"name": "slot1_lArm2",
+					"parent": "left_arm_slim",
 					"pivot": [5.3, 22, 0],
 					"cubes": [
 						{"origin": [4.3, 12, -2], "size": [3, 12, 4], "inflate": 0.1, "uv": [33, 96]},
 						{"origin": [4.3, 12, -2], "size": [3, 12, 4], "inflate": 0.25, "uv": [49, 48]}
 					]
-				},
-				{
-					"name": "slot1_lArm2",
-					"parent": "left_arm_slim",
-					"pivot": [5.3, 22, 0]
 				},
 				{
 					"name": "body",

@@ -34,12 +34,6 @@ public class SteelBallProjectile extends ModdedProjectileEntity implements ItemS
     private boolean isReturning;
     private boolean disarming;
 
-    public SteelBallProjectile(LivingEntity shooter, Level level, boolean disarming) {
-        super(AddonEntityTypes.STEEL_BALL.get(), shooter, level);
-        this.steelBall = SteelBallItem.withSpinCharge(25);
-        this.disarming = disarming;
-    }
-
     public SteelBallProjectile(EntityType<? extends SteelBallProjectile> type, Level level) {
         super(type, level);
         this.steelBall = SteelBallItem.withSpinCharge(1);
@@ -197,7 +191,7 @@ public class SteelBallProjectile extends ModdedProjectileEntity implements ItemS
 
     @Override
     public boolean standDamage() {
-        return false;
+        return goldenRectangle();
     }
 
     @Override

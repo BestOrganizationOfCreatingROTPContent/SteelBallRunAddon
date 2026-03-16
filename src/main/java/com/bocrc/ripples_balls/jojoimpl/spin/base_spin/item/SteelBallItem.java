@@ -31,7 +31,7 @@ public class SteelBallItem extends Item implements ProjectileItem, IClientItemEx
     public static ItemStack withSpinCharge(float spinCharge) {
         ItemStack ball = new ItemStack(AddonItems.STEEL_BALL.get());
         ball.set(AddonItemDataComponents.SPIN_CHARGE, new ItemSpinCharge(50, spinCharge, 0, false, false));
-        ball.set(DataComponents.DYED_COLOR, new DyedItemColor(0x38FF6E, true));
+        ball.set(DataComponents.DYED_COLOR, new DyedItemColor(0x26C050, true));
         return ball;
     }
     @Override

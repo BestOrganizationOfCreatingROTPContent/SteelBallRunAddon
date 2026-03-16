@@ -10,6 +10,12 @@ public class DisarmingThrowAbility extends SpinActionAbility {
     public DisarmingThrowAbility(AbilityType<?> abilityType, AbilityId abilityId) {
         super(abilityType, abilityId, DisarmingThrowAbility.DisarmingThrow::new);
     }
+
+    @Override
+    protected boolean requireSteelBall(){
+        return true;
+    }
+
     public static class DisarmingThrow extends BallThrowAbility.BallThrow {
         public DisarmingThrow(EntityActionType ability) {
             super(ability);
