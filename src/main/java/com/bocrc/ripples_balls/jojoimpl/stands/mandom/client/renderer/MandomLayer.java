@@ -5,7 +5,6 @@ import com.bocrc.ripples_balls.init.power.AddonStands;
 import com.github.standobyte.jojo.client.ClientGlobals;
 import com.github.standobyte.jojo.client.entityanim.RotpAnimDefinition;
 import com.github.standobyte.jojo.client.entityrender.entities.SimpleEntityModel;
-import com.github.standobyte.jojo.client.entityrender.parsemodel.loader.RotpGeckoModelLoader;
 import com.github.standobyte.jojo.client.entityrender.stand.StandEntityRenderState;
 import com.github.standobyte.jojo.client.entityrender.stand.StandEntityRenderer;
 import com.github.standobyte.jojo.client.firstperson.FirstPersonModelLayer;
@@ -100,9 +99,14 @@ public class MandomLayer<T extends LivingEntity, M extends HumanoidModel<T>> ext
                     ? IDLE_CROUCH_ANIM
                     : StandEntityRenderer.IDLE_ANIM;
 
-            RotpAnimDefinition anim = skin.getAnimation(MODEL_ID, anims ->
-                    anims == null ? null : anims.getNamedAnim(animToPlay)
-            );
+            RotpAnimDefinition anim = skin.getAnimation(MODEL_ID, anims -> {
+                if (anims == null) {
+                    return null;
+                }
+
+                RotpAnimDefinition selectedAnim = anims.getNamedAnim(animToPlay);
+                return selectedAnim != null ? selectedAnim : anims.getNamedAnim(StandEntityRenderer.IDLE_ANIM);
+            });
 
             if (anim != null) {
                 StandEntityRenderState renderState = new StandEntityRenderState();
