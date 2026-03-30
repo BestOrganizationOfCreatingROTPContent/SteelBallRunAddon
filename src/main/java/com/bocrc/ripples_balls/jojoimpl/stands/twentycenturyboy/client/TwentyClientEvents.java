@@ -3,7 +3,7 @@ package com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.client;
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.power.AddonStands;
 import com.github.standobyte.jojo.client.input.InputHandler;
-import com.github.standobyte.jojo.core.event.client.PreKeyInputEvent;
+import com.github.standobyte.jojo.event.client.PreKeyInputEvent;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;

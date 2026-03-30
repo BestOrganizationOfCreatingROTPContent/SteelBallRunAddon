@@ -79,7 +79,7 @@ public class PutItemAction extends CreamStarterAbility{
                         entity -> entity != performer && entity instanceof LivingEntity, distance * distance);
                 if (result != null && result.getEntity() instanceof LivingEntity target){
                     ItemStack used = performer.getItemInHand(item);
-                    if(!used.isEmpty() && target != null){
+                    if(!used.isEmpty()){
                         boolean happened = CreamStarterUtil.ITEM_ACTION.entrySet().stream().anyMatch(entry->{
                             boolean triggered = false;
                             Predicate<ItemStack> itemCheck = entry.getKey();
@@ -91,7 +91,12 @@ public class PutItemAction extends CreamStarterAbility{
                             }
                             return triggered;
                         });
-
+                        if(happened){
+                            StandPower standPower = StandPower.get(performer);
+                            if(standPower != null && !level().isClientSide){
+                                standPower.addExp(.2F);
+                            }
+                        }
                     }
 
                 }

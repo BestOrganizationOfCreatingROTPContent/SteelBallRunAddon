@@ -4,7 +4,7 @@ import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.client.AddonFirstPersonRender;
 import com.bocrc.ripples_balls.init.AddonItemDataComponents;
 import com.bocrc.ripples_balls.jojoimpl.spin.ItemSpinCharge;
-import com.github.standobyte.jojo.client.item.custommodel.CustomItemRenderer;
+import com.github.standobyte.jojo.client.itemrender.custommodel.CustomItemRenderer;
 import com.google.common.base.MoreObjects;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;

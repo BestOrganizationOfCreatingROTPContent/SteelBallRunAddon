@@ -46,9 +46,12 @@ public class GiveMeatMaskAction extends CreamStarterAbility{
         if(CreamStarterUtil.whichHand(user) != null){
             InteractionHand hand = CreamStarterUtil.whichHand(user) == InteractionHand.MAIN_HAND?InteractionHand.OFF_HAND:InteractionHand.MAIN_HAND;
             ItemStack stack = AddonItems.MEAT_MASK.toStack();
-
-            if(StandPower.get(user) != null && StandPower.get(user).hasPower()){
-                StandPower.get(user).consumeStamina(100,false);
+            StandPower standPower = StandPower.get(user);
+            if(standPower != null && StandPower.get(user).hasPower()){
+                standPower.consumeStamina(100,false);
+                if(!level.isClientSide){
+                    standPower.addExp(.02F);
+                }
             }
             CreamStarterData data = CreamStarterUtil.hasCreamStarterOnHand(user).get(SteelComponents.CREAM_STARTER);
             if(data != null){

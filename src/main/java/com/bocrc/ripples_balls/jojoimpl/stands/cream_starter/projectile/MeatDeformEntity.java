@@ -3,21 +3,14 @@ package com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile;
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.CreamStarterUtil;
-import com.github.standobyte.jojo.mc.entity.projectile.ModdedProjectileEntity;
-import com.github.standobyte.jojo.util.target.ActionTarget;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.SynchedEntityData;
+import com.github.standobyte.jojo.customobjects.entity_projectile.ModdedProjectileEntity;
+import com.github.standobyte.jojo.subsystems.target.ActionTarget;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.projectile.ItemSupplier;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.PotionItem;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
@@ -53,12 +46,13 @@ public class MeatDeformEntity extends ModdedProjectileEntity {
                     }
 
                 }
-                if(entityRayTraceResult.getEntity() instanceof  LivingEntity livingEntity){
+                if(entityRayTraceResult.getEntity() instanceof LivingEntity livingEntity){
                     if(this.getItem().getItem() instanceof PotionItem){
                         CreamStarterUtil.applyEffects(this.getOwner(),livingEntity,getItem());
+                        CreamStarterUtil.addProjectileExp(this,.01F);
                     }
                 }
-
+                CreamStarterUtil.addProjectileExp(this,.035F);
             }
 
         }
