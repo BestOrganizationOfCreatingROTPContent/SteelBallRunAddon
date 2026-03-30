@@ -5,8 +5,9 @@ import com.bocrc.ripples_balls.init.AddonTags;
 import com.bocrc.ripples_balls.init.SteelComponents;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.CreamStarterUtil;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.component.CreamStarterData;
-import com.github.standobyte.jojo.mc.entity.projectile.ModdedProjectileEntity;
-import com.github.standobyte.jojo.util.target.ActionTarget;
+import com.github.standobyte.jojo.customobjects.entity_projectile.ModdedProjectileEntity;
+import com.github.standobyte.jojo.powersystem.standpower.StandPower;
+import com.github.standobyte.jojo.subsystems.target.ActionTarget;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -47,6 +48,7 @@ public class MeatHealEntity extends ModdedProjectileEntity {
                     zombie.setBaby(false);
                     skeleton.remove(RemovalReason.DISCARDED);
                     level().addFreshEntity(zombie);
+                    CreamStarterUtil.addProjectileExp(this,.2F);
                 }
             }
         }
@@ -61,11 +63,15 @@ public class MeatHealEntity extends ModdedProjectileEntity {
                     if(skeletonHorse.isSaddled()) zombieHorse.equipSaddle(new ItemStack(Items.SADDLE),skeletonHorse.getSoundSource());
                     skeletonHorse.remove(RemovalReason.DISCARDED);
                     level().addFreshEntity(zombieHorse);
+                    CreamStarterUtil.addProjectileExp(this,1F);
                 }
             }
         }
         if(!entityRayTraceResult.getEntity().getType().is(AddonTags.EntityTypes.NO_MEAT) && entityRayTraceResult.getEntity() instanceof LivingEntity livingEntity){
-            livingEntity.heal(.5F);
+            if(!level().isClientSide){
+                livingEntity.heal(.5F);
+                CreamStarterUtil.addProjectileExp(this,.04F);
+            }
         }
         this.breakProjectile(ActionTarget.TargetType.ENTITY, entityRayTraceResult);
     }
@@ -105,4 +111,5 @@ public class MeatHealEntity extends ModdedProjectileEntity {
         }
         return false;
     }
+
 }

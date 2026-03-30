@@ -2,8 +2,8 @@ package com.bocrc.ripples_balls.client.renderitem;
 
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonItems;
-import com.github.standobyte.jojo.client.item.custommodel.BakedCustomModel;
-import com.github.standobyte.jojo.client.item.custommodel.ItemRendererProvider;
+import com.github.standobyte.jojo.client.itemrender.custommodel.BakedCustomModel;
+import com.github.standobyte.jojo.client.itemrender.custommodel.ItemRendererProvider;
 import com.mojang.logging.LogUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.model.BakedModel;

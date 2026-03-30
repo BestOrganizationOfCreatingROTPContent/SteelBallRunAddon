@@ -2,7 +2,7 @@ package com.bocrc.ripples_balls.client.renderentity;
 
 import com.bocrc.ripples_balls.entity.SteelBallProjectile;
 import com.bocrc.ripples_balls.init.AddonItemDataComponents;
-import com.github.standobyte.jojo.client.item.custommodel.CustomItemRenderer;
+import com.github.standobyte.jojo.client.itemrender.custommodel.CustomItemRenderer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.renderer.MultiBufferSource;

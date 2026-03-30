@@ -1,14 +1,22 @@
 package com.bocrc.ripples_balls.jojoimpl.spin;
 
-import com.github.standobyte.jojo.powersystem.playerpower.PlayerPowerType;
-import com.github.standobyte.jojo.powersystem.playerpower.PowerData;
+import com.github.standobyte.jojo.powersystem.PowerClass;
+import com.github.standobyte.jojo.powersystem.PowerData;
+import com.github.standobyte.jojo.powersystem.PowerType;
+import com.github.standobyte.jojo.powersystem.playerpower.PlayerPowerData;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 
-public class SpinData extends PowerData {
+public class SpinData extends PlayerPowerData {
 
     private float spinCharge = 0;
+
+    public SpinData() {
+        super(SpinPowerType.SPIN.get());
+    }
+
+
 
     public void setSpinCharge(float spinCharge){
         this.spinCharge = spinCharge;
@@ -32,6 +40,7 @@ public class SpinData extends PowerData {
         return maxSpinCharge;
     }
 
+
     @Override
     public CompoundTag serializeNBT(HolderLookup.Provider provider) {
         CompoundTag nbt = new CompoundTag();
@@ -49,13 +58,5 @@ public class SpinData extends PowerData {
 
     }
 
-    @Override
-    public void syncToTracking(ServerPlayer player) {
 
-    }
-
-    @Override
-    public PlayerPowerType<?> getType() {
-        return SpinPowerType.SPIN.get();
-    }
 }

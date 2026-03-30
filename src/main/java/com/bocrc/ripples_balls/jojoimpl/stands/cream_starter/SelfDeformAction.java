@@ -13,7 +13,7 @@ import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
-import com.github.standobyte.jojo.util.target.HitResultUtil;
+import com.github.standobyte.jojo.subsystems.target.HitResultUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.LivingEntity;
@@ -108,8 +108,10 @@ public class SelfDeformAction extends CreamStarterAbility{
                     delta +=.5F;
                 }
                 performer.teleportTo(vector3d.x, vector3d.y+delta,vector3d.z);
-                if(StandPower.get(performer) != null && StandPower.get(performer).hasPower()){
-                    StandPower.get(performer).consumeStamina(50,false);
+                StandPower stand = StandPower.get(performer);
+                if(stand != null && StandPower.get(performer).hasPower()){
+                    stand.consumeStamina(50,false);
+                    stand.addExp(.15F);
                 }
                 if(level().getBlockState(target.above()).isSolid()){
                     performer.setPose(Pose.CROUCHING);

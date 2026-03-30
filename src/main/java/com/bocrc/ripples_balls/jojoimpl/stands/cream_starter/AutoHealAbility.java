@@ -57,8 +57,13 @@ public class AutoHealAbility extends CreamStarterAbility{
                         int meat = AutoHealAbility.meatNeeded;
                         if(data.getMeat() >= meat && user.getHealth() < user.getMaxHealth()){
                             data.setMeat(data.getMeat()-meat);
-                            if(StandPower.get(user) != null && StandPower.get(user).hasPower()){
-                                StandPower.get(user).consumeStamina(8,false);
+                            StandPower power = StandPower.get(user);
+                            if(power != null && StandPower.get(user).hasPower()){
+                                power.consumeStamina(8,false);
+                                if(!user.level().isClientSide){
+                                    power.addExp(.1F);
+                                }
+
                             }
                             if(!user.level().isClientSide){
                                 user.heal(.25F);
