@@ -4,8 +4,8 @@ import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.power.AddonStands;
 import com.github.standobyte.jojo.client.ClientGlobals;
 import com.github.standobyte.jojo.client.entityanim.RotpAnimDefinition;
+import com.github.standobyte.jojo.client.entityanim.molang.AnimMolangQuery.AnimMolangVariables;
 import com.github.standobyte.jojo.client.entityrender.entities.SimpleEntityModel;
-import com.github.standobyte.jojo.client.entityrender.stand.StandEntityRenderState;
 import com.github.standobyte.jojo.client.entityrender.stand.StandEntityRenderer;
 import com.github.standobyte.jojo.client.firstperson.FirstPersonModelLayer;
 import com.github.standobyte.jojo.client.standskin.StandSkin;
@@ -109,13 +109,9 @@ public class MandomLayer<T extends LivingEntity, M extends HumanoidModel<T>> ext
             });
 
             if (anim != null) {
-                StandEntityRenderState renderState = new StandEntityRenderState();
-                renderState.yRot = netHeadYaw;
-                renderState.xRot = headPitch;
-                renderState.ageInTicks = ageInTicks;
-
                 float animTime = anim.getAnimTime(ageInTicks);
-                anim.animate(model, renderState, animTime, 1.0F);
+                AnimMolangVariables animVariables = AnimMolangVariables.extract(entity, partialTicks);
+                anim.animate(model, animVariables, null, animTime, 1.0F);
             }
         }
 

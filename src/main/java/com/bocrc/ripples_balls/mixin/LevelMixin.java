@@ -1,9 +1,9 @@
 package com.bocrc.ripples_balls.mixin;
 
-import com.bocrc.ripples_balls.jojoimpl.stands.mandom.MandomEvents;
-import com.bocrc.ripples_balls.jojoimpl.stands.mandom.data.BlockData;
+import com.bocrc.ripples_balls.jojoimpl.stands.mandom.data.RewindContext;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
@@ -29,10 +29,12 @@ public abstract class LevelMixin {
     @Unique
     private static final String C_METHOD = "postProcessGeneration";
 
-    @Inject(method = "setBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;I)Z", at = @At(value = "HEAD"))
+    @Inject(method = "setBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;I)Z", at = @At("HEAD"))
     private void registerBlockChange(BlockPos pos, BlockState newState, int flags, CallbackInfoReturnable<Boolean> cir) {
         Level world = (Level) (Object) this;
-        if (world.isClientSide()) return;
+        if (!(world instanceof ServerLevel serverLevel)) {
+            return;
+        }
 
         BlockState oldState = world.getBlockState(pos);
         if (Objects.equals(oldState, newState)) {
@@ -42,15 +44,15 @@ public abstract class LevelMixin {
         for (StackTraceElement element : Thread.currentThread().getStackTrace()) {
             String className = element.getClassName();
             String methodName = element.getMethodName();
-
-            if (S_CLASS.equals(className) && S_METHOD.equals(methodName) ||
-                    C_CLASS.equals(className) && C_METHOD.equals(methodName)) {
+            if (S_CLASS.equals(className) && S_METHOD.equals(methodName)
+                    || C_CLASS.equals(className) && C_METHOD.equals(methodName)) {
                 return;
             }
         }
 
-        if (world.getServer() != null) {
-            MandomEvents.TEMP_BLOCK_DATA.put(new BlockData(pos.immutable(), oldState), world.getServer().getTickCount());
+        RewindContext context = RewindContext.get(serverLevel);
+        if (!context.isRewinding()) {
+            context.captureBlockChange(serverLevel, pos, oldState);
         }
     }
 }

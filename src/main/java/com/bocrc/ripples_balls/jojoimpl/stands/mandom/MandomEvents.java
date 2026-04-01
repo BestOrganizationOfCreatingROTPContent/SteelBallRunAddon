@@ -1,61 +1,93 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.mandom;
 
 import com.bocrc.ripples_balls.RipplesAddon;
-import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
-import com.bocrc.ripples_balls.jojoimpl.stands.mandom.data.BlockData;
-import net.minecraft.world.entity.Entity;
+import com.bocrc.ripples_balls.init.power.AddonStands;
+import com.bocrc.ripples_balls.jojoimpl.stands.mandom.data.RewindContext;
+import com.github.standobyte.jojo.powersystem.standpower.StandPower;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
+import net.neoforged.neoforge.event.entity.item.ItemTossEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
+import java.util.List;
 
 @EventBusSubscriber(modid = RipplesAddon.MOD_ID)
 public class MandomEvents {
-    public static final Map<Entity, Integer> TEMP_ENTITY_DATA = new ConcurrentHashMap<>(); // entity + tick count
-    public static final Map<BlockData, Integer> TEMP_BLOCK_DATA = new ConcurrentHashMap<>(); // block + tick count
-
     @SubscribeEvent
     public static void onEntityJoin(EntityJoinLevelEvent event) {
-        TEMP_ENTITY_DATA.remove(event.getEntity());
-        event.getEntity().getData(AddonDataAttachmentTypes.REWIND.get()); // ahh
+        if (event.getLevel() instanceof ServerLevel serverLevel) {
+            RewindContext.get(serverLevel).captureEntitySnapshot(serverLevel, event.getEntity(), false);
+        }
     }
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onEntityRemove(EntityLeaveLevelEvent event) {
-        Entity entity = event.getEntity();
-        onRemoversEvents(entity);
+        if (event.getLevel() instanceof ServerLevel serverLevel) {
+            RewindContext.get(serverLevel).captureEntitySnapshot(serverLevel, event.getEntity(), true);
+        }
     }
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onEntityDie(LivingDeathEvent event) {
-        Entity entity = event.getEntity();
-        onRemoversEvents(entity);
+        if (event.getEntity().level() instanceof ServerLevel serverLevel) {
+            RewindContext.get(serverLevel).captureEntitySnapshot(serverLevel, event.getEntity(), true);
+        }
     }
 
-    private static void onRemoversEvents(Entity entity) {
-        if (!entity.level().isClientSide() && !TEMP_ENTITY_DATA.containsKey(entity) && entity.level().getServer() != null) {
-            TEMP_ENTITY_DATA.putIfAbsent(entity, entity.level().getServer().getTickCount());
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void onItemToss(ItemTossEvent event) {
+        if (!(event.getPlayer().level() instanceof ServerLevel serverLevel)) {
+            return;
         }
+
+        RewindContext context = RewindContext.get(serverLevel);
+        context.updateTracking(List.of(event.getPlayer()), RewindContext.DEFAULT_RADIUS);
+        context.captureEntitySnapshot(serverLevel, event.getPlayer(), false);
+        context.captureEntitySnapshot(serverLevel, event.getEntity(), false);
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void onItemPickup(ItemEntityPickupEvent.Post event) {
+        if (!(event.getPlayer().level() instanceof ServerLevel serverLevel)) {
+            return;
+        }
+
+        RewindContext context = RewindContext.get(serverLevel);
+        context.updateTracking(List.of(event.getPlayer()), RewindContext.DEFAULT_RADIUS);
+        context.captureEntitySnapshot(serverLevel, event.getPlayer(), false);
+        context.captureEntitySnapshot(serverLevel, event.getItemEntity(), event.getCurrentStack().isEmpty());
     }
 
     @SubscribeEvent
     public static void onTick(ServerTickEvent.Post event) {
         int currentTick = event.getServer().getTickCount();
+        for (ServerLevel level : event.getServer().getAllLevels()) {
+            RewindContext context = RewindContext.get(level);
+            List<ServerPlayer> mandomUsers = level.players().stream()
+                    .filter(MandomEvents::hasSummonedMandom)
+                    .toList();
 
-        TEMP_ENTITY_DATA.entrySet().removeIf(entry -> {
-            int startTick = entry.getValue();
-            return currentTick - startTick >= 120; // todo: configurable
-        });
+            context.updateTracking(mandomUsers, RewindContext.DEFAULT_RADIUS);
+            if (currentTick % RewindContext.ENTITY_SNAPSHOT_INTERVAL == 0) {
+                context.captureTrackedEntities(level, mandomUsers);
+            }
+            context.prune(currentTick);
+        }
+    }
 
-        TEMP_BLOCK_DATA.entrySet().removeIf(entry -> {
-            int startTick = entry.getValue();
-            return currentTick - startTick >= 120; // todo: configurable
-        });
+    private static boolean hasSummonedMandom(Player player) {
+        StandPower standPower = StandPower.get(player);
+        return standPower != null
+                && standPower.hasPower()
+                && standPower.getPowerType() == AddonStands.MANDOM.get()
+                && standPower.isSummoned();
     }
 }

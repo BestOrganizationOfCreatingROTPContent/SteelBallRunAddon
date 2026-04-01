@@ -2,7 +2,7 @@ package com.bocrc.ripples_balls.jojoimpl.stands.mandom.client;
 
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.power.AddonStandAbilities;
-import com.github.standobyte.jojo.core.event.RipplesAbilityKeyPressEvent;
+import com.github.standobyte.jojo.event.RipplesAbilityKeyPressEvent;
 import com.github.standobyte.jojo.powersystem.ability.Ability;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.LivingComponentAction;
