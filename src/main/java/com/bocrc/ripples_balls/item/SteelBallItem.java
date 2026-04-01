@@ -5,7 +5,6 @@ import com.bocrc.ripples_balls.init.AddonItems;
 import com.bocrc.ripples_balls.jojoimpl.spin.ItemSpinCharge;
 import com.github.standobyte.jojo.init.ModItemDataComponents;
 import com.github.standobyte.jojo.init.ModItems;
-import com.github.standobyte.jojo.mc.item.component.StandWrittenOnDisc;
 import com.github.standobyte.jojo.powersystem.standpower.StandInstance;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;

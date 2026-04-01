@@ -1,6 +1,7 @@
 package com.bocrc.ripples_balls.init;
 
 import com.bocrc.ripples_balls.RipplesAddon;
+import com.bocrc.ripples_balls.item.RingoClockItem;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.CreamStarterItem;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.MeatMaskItem;
 import com.bocrc.ripples_balls.item.SteelBallItem;
@@ -23,10 +24,14 @@ public final class AddonItems {
 	public static final DeferredItem<Item> STEEL_BALL = ITEMS.registerItem("steel_ball", SteelBallItem::new, new SteelBallItem.Properties()
             .stacksTo(1));
 
+    public static final DeferredItem<Item> RINGO_CLOCK = ITEMS.registerItem("ringo_clock", RingoClockItem::new, new RingoClockItem.Properties()
+            .stacksTo(1));
+
     @SubscribeEvent
     public static void addToTab(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == MAIN_TAB.getKey()) {
             event.accept(SteelBallItem.withSpinCharge(0));
+            event.accept(RINGO_CLOCK);
         }
     }
 }

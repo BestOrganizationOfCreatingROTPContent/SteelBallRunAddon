@@ -76,5 +76,8 @@
   "jojo_ripples.skill.time_rewind.controls": "#################################",
   "jojo_ripples.ability.time_rewind": "Time Rewind",
 
-  "stand.ripples_balls.mandom": "Mandom"
+  "stand.ripples_balls.mandom": "Mandom",
+
+  "item.ripples_balls.ringo_clock": "Ringo Clock",
+  "tooltip.ripples_balls.ringo_clock": "Only %s seconds. Not a second more, not a second less. For precisely %s seconds."
 }

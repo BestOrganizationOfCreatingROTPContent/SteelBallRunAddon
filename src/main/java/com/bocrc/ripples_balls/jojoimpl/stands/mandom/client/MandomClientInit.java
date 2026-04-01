@@ -2,6 +2,7 @@ package com.bocrc.ripples_balls.jojoimpl.stands.mandom.client;
 
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.jojoimpl.stands.mandom.client.renderer.MandomLayer;
+import com.bocrc.ripples_balls.jojoimpl.stands.mandom.client.renderer.RingoLayer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
@@ -28,5 +29,6 @@ public class MandomClientInit {
 
     private static <T extends LivingEntity, M extends HumanoidModel<T>> void addHumanoidLayers(LivingEntityRenderer<T, M> renderer) {
         renderer.addLayer(new MandomLayer<>(renderer));
+        renderer.addLayer(new RingoLayer<>(renderer));
     }
 }

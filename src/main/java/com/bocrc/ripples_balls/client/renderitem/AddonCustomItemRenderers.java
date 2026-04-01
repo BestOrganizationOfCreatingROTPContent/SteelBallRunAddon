@@ -5,10 +5,14 @@ import com.bocrc.ripples_balls.init.AddonItems;
 import com.github.standobyte.jojo.client.itemrender.custommodel.BakedCustomModel;
 import com.github.standobyte.jojo.client.itemrender.custommodel.ItemRendererProvider;
 import com.mojang.logging.LogUtils;
+import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.HumanoidArm;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -27,12 +31,14 @@ public class AddonCustomItemRenderers {
     public static void registerItemRenderers(RegisterClientExtensionsEvent event) {
         Minecraft mc = Minecraft.getInstance();
         event.registerItem(new ItemRendererProvider(() -> new SteelBallRenderer(mc)), AddonItems.STEEL_BALL);
+        event.registerItem(new ItemRendererProvider(() -> new RingoClockRenderer(mc)), AddonItems.RINGO_CLOCK);
     }
 
     @SubscribeEvent
     public static void setItemModelsAsCustom(ModelEvent.ModifyBakingResult event) {
         Map<ModelResourceLocation, BakedModel> registry = event.getModels();
         AddonCustomItemRenderers.registerCustomBakedModel(AddonItems.STEEL_BALL.getId(), registry, BakedCustomModel::new);
+        AddonCustomItemRenderers.registerCustomBakedModel(AddonItems.RINGO_CLOCK.getId(), registry, BakedCustomModel::new);
     }
 
     public static void registerCustomBakedModel(ResourceLocation itemResLoc,
