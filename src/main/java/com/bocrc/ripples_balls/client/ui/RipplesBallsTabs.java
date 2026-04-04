@@ -2,9 +2,9 @@ package com.bocrc.ripples_balls.client.ui;
 
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.power.AddonPlayerPowers;
-import com.github.standobyte.jojo.client.ui.jojomenu.Tab;
-import com.github.standobyte.jojo.client.ui.jojomenu.TabCategory;
-import com.github.standobyte.jojo.client.ui.powerhud.PowerHud;
+import com.github.standobyte.jojo.client.ui.hud_power.PowerHud;
+import com.github.standobyte.jojo.client.ui.screen_jojomenu.Tab;
+import com.github.standobyte.jojo.client.ui.screen_jojomenu.TabCategory;
 import com.github.standobyte.jojo.powersystem.PowerClass;
 import net.minecraft.network.chat.Component;
 

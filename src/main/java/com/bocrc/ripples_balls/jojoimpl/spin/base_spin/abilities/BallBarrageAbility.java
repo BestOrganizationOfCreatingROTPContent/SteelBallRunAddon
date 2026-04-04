@@ -14,8 +14,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import static com.github.standobyte.jojoimpl.stands.crazydiamond.CrazyDBlockBulletAbility.hardMaterial;
 
-import static com.github.standobyte.jojo.jojoimpl.stands.crazydiamond.CrazyDBlockBulletAbility.hardMaterial;
 
 public class BallBarrageAbility extends SpinActionAbility{
     public BallBarrageAbility(AbilityType<?> abilityType, AbilityId abilityId) {

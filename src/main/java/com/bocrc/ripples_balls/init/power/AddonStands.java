@@ -29,6 +29,8 @@ public class AddonStands {
 
     public static final DeferredHolder<StandType, TwentyCenturyBoyPowerType> TWENTY_CENTURY_BOY = STANDS.register("twenty_century_boy", StandInitTwentyCenturyBoy::create);
 
+    public static final DeferredHolder<StandType, TwentyCenturyBoyPowerType> TUSK = STANDS.register("tusk", StandInitTwentyCenturyBoy::create);
+
     public static final DeferredHolder<StandType, DebugPowerType> DEBUG_STAND = !FMLEnvironment.production
             ? STANDS.register("debug_stand", StandInitDebugStand::create)
             : null;

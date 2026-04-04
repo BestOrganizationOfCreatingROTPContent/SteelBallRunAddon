@@ -43,7 +43,7 @@ public record SpinChargePacket(int entityId, float spinCharge) implements Custom
         public void handle(SpinChargePacket payload, IPayloadContext context) {
             Entity entity = ClientProxy.getEntityById(payload.entityId);
             if (entity instanceof LivingEntity living && PlayerPower.get(living) != null && PlayerPower.get(living).getPowerType() == AddonPlayerPowers.SPIN.get()) {
-                SpinData spin = PlayerPower.get(living).getData(AddonPlayerPowers.SPIN.get()).get();
+                SpinData spin = PlayerPower.getPowerData(living, AddonPlayerPowers.SPIN).orElse(null);
                 if (spin != null) spin.setSpinCharge(payload.spinCharge);
             }
         }

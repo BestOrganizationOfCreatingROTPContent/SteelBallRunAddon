@@ -11,7 +11,7 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
 /**
  * Register custom packets here.
- * You can see examples in {@link com.github.standobyte.jojo.core.PacketsRegister} from the base mod.
+ * You can see examples in {@link com.github.standobyte.jojo.PacketsRegister} from the base mod.
  */
 public class PacketsAddonRegister {
     public static void register(RegisterPayloadHandlersEvent event) {

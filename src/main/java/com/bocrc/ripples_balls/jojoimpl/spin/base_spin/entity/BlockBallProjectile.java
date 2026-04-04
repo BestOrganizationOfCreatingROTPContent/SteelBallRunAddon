@@ -1,9 +1,9 @@
 package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity;
 
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
-import com.github.standobyte.jojo.mc.entity.projectile.ModdedProjectileEntity;
-import com.github.standobyte.jojo.util.damage.DamageUtil;
-import com.github.standobyte.jojo.util.network.NetworkUtil;
+import com.github.standobyte.jojo.customobjects.entity_projectile.ModdedProjectileEntity;
+import com.github.standobyte.jojo.util.functions.DamageUtil;
+import com.github.standobyte.jojo.util.functions_network.NetworkUtil;
 import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.registries.BuiltInRegistries;

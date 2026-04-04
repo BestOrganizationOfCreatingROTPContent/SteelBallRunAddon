@@ -5,10 +5,10 @@ import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.init.AddonItemDataComponents;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
-import com.github.standobyte.jojo.mc.entity.projectile.ModdedProjectileEntity;
-import com.github.standobyte.jojo.util.damage.DamageUtil;
-import com.github.standobyte.jojo.util.damage.RipplesModifiedDamageSource;
-import com.github.standobyte.jojo.util.target.ActionTarget;
+import com.github.standobyte.jojo.customobjects.DamageSourceModified;
+import com.github.standobyte.jojo.customobjects.entity_projectile.ModdedProjectileEntity;
+import com.github.standobyte.jojo.subsystems.target.ActionTarget;
+import com.github.standobyte.jojo.util.functions.DamageUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.resources.ResourceKey;
@@ -110,7 +110,7 @@ public class SteelBallProjectile extends ModdedProjectileEntity implements ItemS
         ResourceKey<DamageType> damageTypeKey = goldenRectangle() ? AddonDamageType.GOLDEN_SPIN : AddonDamageType.SPIN;
         Vec3 damagePosition = null;
         DamageSource damageSource = new DamageSource(DamageUtil.type(level(), damageTypeKey), this, owner, damagePosition);
-        RipplesModifiedDamageSource knockback = (RipplesModifiedDamageSource) damageSource;
+        DamageSourceModified knockback = (DamageSourceModified) damageSource;
         knockback.jojo_ripples$modifyKnockback(0, .35F);
         return damageSource;
     }

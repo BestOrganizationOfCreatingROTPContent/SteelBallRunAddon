@@ -3,8 +3,11 @@ package com.bocrc.ripples_balls.client;
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.client.ui.RipplesBallsTabs;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
+import com.bocrc.ripples_balls.init.power.AddonStands;
 import com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.TwentyCenturyBoyEntity;
 import com.github.standobyte.jojo.client.entityrender.stand.StandEntityRenderer;
+import com.github.standobyte.jojo.client.ui.StandStatsRenderer;
+import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.neoforged.api.distmarker.Dist;
@@ -19,15 +22,25 @@ public class ClientSetUp {
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onClientSetup0(FMLClientSetupEvent event) {
         RipplesBallsTabs.initDefaults();
-//        StandStatsRenderer.overrideCosmeticStats(AddonStands.TWENTY_CENTURY_BOY.getId(), new StandStatsRenderer.CosmeticStandStats() {
-//            @Override
-//            public String statRankLetter(StandStatsRenderer.HexagonStandStat stat, StandPower standData, double statConvertedValue) {
-//                if (stat.name().equals(StandStatsRenderer.HexagonStandStat.RANGE.name())) {
-//                    return "∅";
-//                }
-//                return super.statRankLetter(stat, standData, statConvertedValue);
-//            }
-//        });
+        StandStatsRenderer.overrideCosmeticStats(AddonStands.TWENTY_CENTURY_BOY.getId(), new StandStatsRenderer.CosmeticStandStats() {
+            @Override
+            public String statRankLetter(StandStatsRenderer.HexagonStandStat stat, StandPower standData, double statConvertedValue) {
+                if (stat.name().equals(StandStatsRenderer.HexagonStandStat.RANGE.name())) {
+                    return "∅";
+                }
+                return super.statRankLetter(stat, standData, statConvertedValue);
+            }
+        });
+
+        StandStatsRenderer.overrideCosmeticStats(AddonStands.TWENTY_CENTURY_BOY.getId(), new StandStatsRenderer.CosmeticStandStats() {
+            @Override
+            public String statRankLetter(StandStatsRenderer.HexagonStandStat stat, StandPower standData, double statConvertedValue) {
+                if (stat.name().equals(StandStatsRenderer.HexagonStandStat.RANGE.name())) {
+                    return "∅";
+                }
+                return super.statRankLetter(stat, standData, statConvertedValue);
+            }
+        });
     }
 
     @SubscribeEvent

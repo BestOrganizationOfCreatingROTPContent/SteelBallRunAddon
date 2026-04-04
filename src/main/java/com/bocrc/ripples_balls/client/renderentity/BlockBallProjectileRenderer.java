@@ -1,8 +1,10 @@
 package com.bocrc.ripples_balls.client.renderentity;
 
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.BlockBallProjectile;
+import com.github.standobyte.jojo.client.entityrender.entities.SimpleEntityModel;
 import com.github.standobyte.jojo.client.entityrender.entities.SimpleEntityRenderer;
-import com.github.standobyte.jojo.util.UselessCrap;
+
+import com.github.standobyte.jojo.util.OOPMoment;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
@@ -19,7 +21,7 @@ import net.neoforged.neoforge.client.model.data.ModelData;
 import javax.annotation.Nullable;
 import java.util.List;
 
-public class BlockBallProjectileRenderer extends SimpleEntityRenderer<BlockBallProjectile> {
+public class BlockBallProjectileRenderer extends SimpleEntityRenderer<BlockBallProjectile, SimpleEntityModel<BlockBallProjectile>> {
 
     public BlockBallProjectileRenderer(EntityRendererProvider.Context renderManager) {
         super(renderManager);
@@ -48,7 +50,7 @@ public class BlockBallProjectileRenderer extends SimpleEntityRenderer<BlockBallP
     @Nullable
     public static ResourceLocation getBlockTexture(BlockState blockState) {
         BakedModel blockModel = Minecraft.getInstance().getBlockRenderer().getBlockModel(blockState);
-        List<BakedQuad> quads = blockModel.getQuads(blockState, Direction.NORTH, UselessCrap.RANDOM, ModelData.EMPTY, null);
+        List<BakedQuad> quads = blockModel.getQuads(blockState, Direction.NORTH, OOPMoment.RANDOM, ModelData.EMPTY, null);
         if (!quads.isEmpty()) {
             TextureAtlasSprite sprite = quads.get(0).getSprite();
             return getSpriteTexture(sprite);

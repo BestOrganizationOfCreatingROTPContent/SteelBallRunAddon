@@ -21,7 +21,7 @@ public class ChargeSpinAbility extends SpinActionAbility {
 
     @Override
     protected boolean requireSteelBall() {
-        return true;
+        return false;
     }
 
     public static class ChargeSpin extends EntityActionInstance {
@@ -32,16 +32,29 @@ public class ChargeSpinAbility extends SpinActionAbility {
         @Override
         public void actionTick() {
             if (performer != null && PlayerPower.get(performer) != null && PlayerPower.get(performer).getPowerType() == AddonPlayerPowers.SPIN.get()) {
-                SpinData spin = PlayerPower.get(performer).getData(AddonPlayerPowers.SPIN.get()).get();
+                SpinData spin = PlayerPower.getPowerData(getPowerUser(), AddonPlayerPowers.SPIN).orElse(null);
                 ItemStack mainHandBall = performer.getItemInHand(InteractionHand.MAIN_HAND);
                 ItemStack offHandBall = performer.getItemInHand(InteractionHand.OFF_HAND);
-                ItemSpinCharge mainHandBallSpinCharge = mainHandBall.get(AddonItemDataComponents.SPIN_CHARGE.get());
-                ItemSpinCharge offHandBallSpinCharge = offHandBall.get(AddonItemDataComponents.SPIN_CHARGE.get());
-                if (mainHandBallSpinCharge != null && mainHandBallSpinCharge.canCharge()) mainHandBallSpinCharge.consumeSpinCharge(-0.5F);
-                if (offHandBallSpinCharge != null && offHandBallSpinCharge.canCharge()) offHandBallSpinCharge.consumeSpinCharge(-0.5F);
+                ItemSpinCharge mainHandBallSpinCharge = getOrCreateStackSpinCharge(mainHandBall);
+                ItemSpinCharge offHandBallSpinCharge = getOrCreateStackSpinCharge(offHandBall);
+                if (mainHandBallSpinCharge != null && mainHandBallSpinCharge.canCharge()){
+                    mainHandBallSpinCharge.consumeSpinCharge(-0.5F);
+                }
+                if (offHandBallSpinCharge != null && offHandBallSpinCharge.canCharge()){
+                    offHandBallSpinCharge.consumeSpinCharge(-0.5F);
+                }
                 if (!(mainHandBallSpinCharge != null && mainHandBallSpinCharge.canCharge()) || !(offHandBallSpinCharge != null && offHandBallSpinCharge.canCharge())) spin.consumeBodySpin(-0.5F);
             }
         }
+
+        private ItemSpinCharge getOrCreateStackSpinCharge(ItemStack stack){
+            ItemSpinCharge stackSpinCharge = stack.get(AddonItemDataComponents.SPIN_CHARGE.get());
+            if (stackSpinCharge == null && stack.getCount() == 1) {
+                stack.set(AddonItemDataComponents.SPIN_CHARGE.get(), new ItemSpinCharge());
+            }
+            return stack.get(AddonItemDataComponents.SPIN_CHARGE.get());
+        }
+
         @Override
         public void onButtonStopHold() {
             if (getPhase() != ActionPhase.RECOVERY) {
