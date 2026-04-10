@@ -10,6 +10,7 @@
   "client": [
     "HumanoindArmorLayerMixin",
     "ItemInHandLayerMixin",
-    "client.firstperson.ItemInHandRendererMixin"
+    "client.firstperson.ItemInHandRendererMixin",
+    "client.item_rotation.ItemRendererMixin"
   ]
 }

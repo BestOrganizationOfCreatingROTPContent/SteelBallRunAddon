@@ -4,7 +4,9 @@ import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.client.ui.RipplesBallsTabs;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.init.power.AddonStands;
+import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.client.ActedCosmeticStandStats;
 import com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.TwentyCenturyBoyEntity;
+import com.bocrc.ripples_balls.powersystem.standpower.act.ActedStandEntity;
 import com.github.standobyte.jojo.client.entityrender.stand.StandEntityRenderer;
 import com.github.standobyte.jojo.client.ui.StandStatsRenderer;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
@@ -32,15 +34,7 @@ public class ClientSetUp {
             }
         });
 
-        StandStatsRenderer.overrideCosmeticStats(AddonStands.TWENTY_CENTURY_BOY.getId(), new StandStatsRenderer.CosmeticStandStats() {
-            @Override
-            public String statRankLetter(StandStatsRenderer.HexagonStandStat stat, StandPower standData, double statConvertedValue) {
-                if (stat.name().equals(StandStatsRenderer.HexagonStandStat.RANGE.name())) {
-                    return "∅";
-                }
-                return super.statRankLetter(stat, standData, statConvertedValue);
-            }
-        });
+        StandStatsRenderer.overrideCosmeticStats(AddonStands.TUSK.getId(), new ActedCosmeticStandStats());
     }
 
     @SubscribeEvent
@@ -52,6 +46,17 @@ public class ClientSetUp {
 
             @Override
             protected float getShadowRadius(TwentyCenturyBoyEntity entity) {
+                return 0.0f;
+            }
+        });
+
+        event.registerEntityRenderer(AddonEntityTypes.TUSK.get(), c -> new StandEntityRenderer<>(c) {
+            @Override
+            public void render(ActedStandEntity entity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource bufferSource, int light) {
+            }
+
+            @Override
+            protected float getShadowRadius(ActedStandEntity entity) {
                 return 0.0f;
             }
         });

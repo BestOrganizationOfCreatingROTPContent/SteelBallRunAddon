@@ -1,4 +1,4 @@
-package com.bocrc.ripples_balls.client.renderentity;
+package com.bocrc.ripples_balls.client.entityrenderer;
 
 import com.bocrc.ripples_balls.init.AddonItemDataComponents;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.SteelBallProjectile;

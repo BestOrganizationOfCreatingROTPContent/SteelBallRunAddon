@@ -67,5 +67,6 @@
   "ripples_sbr.msg.cant_control_stand": "You cant control this Stand",
 
   "stand.ripples_balls.debug_stand": "404",
-  "stand.ripples_balls.debug_stand.desc": "secret stand in SBR... be careful..."
+  "stand.ripples_balls.debug_stand.desc": "secret stand in SBR... be careful...",
+  "ripples_balls.screen.act_selection_wheel": "Select Act"
 }
