@@ -1,4 +1,4 @@
-package com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.client;
+package com.bocrc.ripples_balls.powersystem.standpower.act.client;
 
 import com.bocrc.ripples_balls.init.power.AddonStandEffects;
 import com.bocrc.ripples_balls.powersystem.standpower.act.ActedStandType;

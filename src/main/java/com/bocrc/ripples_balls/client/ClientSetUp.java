@@ -4,7 +4,7 @@ import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.client.ui.RipplesBallsTabs;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.init.power.AddonStands;
-import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.client.ActedCosmeticStandStats;
+import com.bocrc.ripples_balls.powersystem.standpower.act.client.ActedCosmeticStandStats;
 import com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.TwentyCenturyBoyEntity;
 import com.bocrc.ripples_balls.powersystem.standpower.act.ActedStandEntity;
 import com.github.standobyte.jojo.client.entityrender.stand.StandEntityRenderer;

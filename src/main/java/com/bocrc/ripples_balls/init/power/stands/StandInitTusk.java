@@ -48,7 +48,7 @@ public class StandInitTusk {
                 .addAbility("select_act_3", AddonStandAbilities.SELECT_ACT_3)
                 .addAbility("select_act_4", AddonStandAbilities.SELECT_ACT_4)
                 .makeControlScheme("act_selection")
-                        .makeHotbar(1, InputKey.MMB, null)
+                        .makeHotbar(1, InputKey.MMB, InputKey.Z)
                         .addToHotbar("select_act_1", 1, InputMethod.CLICK)
                         .addToHotbar("select_act_2", 1, InputMethod.CLICK)
                         .addToHotbar("select_act_3", 1, InputMethod.CLICK)
