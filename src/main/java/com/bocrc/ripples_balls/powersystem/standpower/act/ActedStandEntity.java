@@ -2,6 +2,7 @@ package com.bocrc.ripples_balls.powersystem.standpower.act;
 
 import com.bocrc.ripples_balls.init.power.AddonStandEffects;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntity;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;
 
@@ -21,6 +22,16 @@ public class ActedStandEntity extends StandEntity {
                 initStandStatsValues(actedStandType.getActStats(act));
             }
         }
+    }
+
+    @Override
+    public ResourceLocation getStandType() {
+        return getSkinByAct();
+    }
+
+    private ResourceLocation getSkinByAct() {
+        int act = getAct();
+        return ResourceLocation.fromNamespaceAndPath(standId.getNamespace(), standId.getPath() + "_act" + (act+1));
     }
 
 }

@@ -4,9 +4,9 @@ import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.client.ui.RipplesBallsTabs;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.init.power.AddonStands;
-import com.bocrc.ripples_balls.powersystem.standpower.act.client.ActedCosmeticStandStats;
 import com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.TwentyCenturyBoyEntity;
-import com.bocrc.ripples_balls.powersystem.standpower.act.ActedStandEntity;
+import com.bocrc.ripples_balls.powersystem.standpower.act.client.ActedCosmeticStandStats;
+import com.bocrc.ripples_balls.powersystem.standpower.act.client.ActedStandRenderer;
 import com.github.standobyte.jojo.client.entityrender.stand.StandEntityRenderer;
 import com.github.standobyte.jojo.client.ui.StandStatsRenderer;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
@@ -39,6 +39,7 @@ public class ClientSetUp {
 
     @SubscribeEvent
     public static void registerEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(AddonEntityTypes.ACTED_STAND.get(), ActedStandRenderer::new);
         event.registerEntityRenderer(AddonEntityTypes.TWENTY_CENTURY_BOY.get(), c -> new StandEntityRenderer<>(c) {
             @Override
             public void render(TwentyCenturyBoyEntity entity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource bufferSource, int light) {
@@ -46,17 +47,6 @@ public class ClientSetUp {
 
             @Override
             protected float getShadowRadius(TwentyCenturyBoyEntity entity) {
-                return 0.0f;
-            }
-        });
-
-        event.registerEntityRenderer(AddonEntityTypes.TUSK.get(), c -> new StandEntityRenderer<>(c) {
-            @Override
-            public void render(ActedStandEntity entity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource bufferSource, int light) {
-            }
-
-            @Override
-            protected float getShadowRadius(ActedStandEntity entity) {
                 return 0.0f;
             }
         });

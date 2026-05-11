@@ -65,7 +65,7 @@ public final class AddonEntityTypes {
                     .updateInterval(2)
                     .build(createIDFor(key)));
 
-    public static final DeferredHolder<EntityType<?>, EntityType<ActedStandEntity>> TUSK = ENTITY_TYPES.register("tusk", key ->
+    public static final DeferredHolder<EntityType<?>, EntityType<ActedStandEntity>> ACTED_STAND = ENTITY_TYPES.register("acted_stand", key ->
             EntityType.Builder.of(ActedStandEntity::new, MobCategory.MISC)
                     .noSave()
                     .noSummon()

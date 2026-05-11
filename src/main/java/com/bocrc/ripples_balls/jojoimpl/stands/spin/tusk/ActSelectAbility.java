@@ -16,6 +16,13 @@ public class ActSelectAbility extends TuskAbility {
     }
 
     @Override
+    public int requiredAct() {
+        return -1;
+    }
+    public int getAct() {
+        return act;
+    }
+    @Override
     public EntityActionInstance createActionObj() {
         return new ActSelectAbility.SelectAct(this, act);
     }
