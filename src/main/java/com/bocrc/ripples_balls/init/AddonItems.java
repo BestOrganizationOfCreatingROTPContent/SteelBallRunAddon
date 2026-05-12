@@ -23,10 +23,13 @@ public final class AddonItems {
 	public static final DeferredItem<Item> STEEL_BALL = ITEMS.registerItem("steel_ball", SteelBallItem::new, new SteelBallItem.Properties()
             .stacksTo(1));
 
+    public static final DeferredItem<Item> SAINTS_BONE = ITEMS.registerItem("saints_bone", Item::new, new Item.Properties());
+
     @SubscribeEvent
     public static void addToTab(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == MAIN_TAB.getKey()) {
             event.accept(SteelBallItem.withSpinCharge(0));
+            event.accept(SAINTS_BONE);
         }
     }
 }
