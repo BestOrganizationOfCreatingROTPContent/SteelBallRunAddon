@@ -1,6 +1,7 @@
 package com.bocrc.ripples_balls.init;
 
 import com.bocrc.ripples_balls.RipplesAddon;
+import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.BNRWKBombEntity;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile.*;
 import com.bocrc.ripples_balls.entity.SteelBallProjectile;
 import com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.TwentyCenturyBoyEntity;
@@ -65,6 +66,12 @@ public final class AddonEntityTypes {
                     .sized(0.25F, 0.25F)
                     .clientTrackingRange(4)
                     .updateInterval(10)
+                    .build(createIDFor(key)));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<BNRWKBombEntity>> BNRWK_BOMB = ENTITY_TYPES.register("bnrwk_bomb", key ->
+            EntityType.Builder.<BNRWKBombEntity>of(BNRWKBombEntity::new, MobCategory.MISC)
+//			.noLootTable()
+                    .sized(0.4F, 0.4F)
                     .build(createIDFor(key)));
 
 	public static String createIDFor(ResourceLocation key) {

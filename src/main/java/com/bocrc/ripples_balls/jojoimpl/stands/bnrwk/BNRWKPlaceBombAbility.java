@@ -6,9 +6,9 @@ import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntityAbility;
 
-public class BokuNoRhythmWoKiitekurePlaceBombAbility extends StandEntityAbility {
+public class BNRWKPlaceBombAbility extends StandEntityAbility {
 
-    public BokuNoRhythmWoKiitekurePlaceBombAbility(AbilityType<?> abilityType, AbilityId abilityId) {
+    public BNRWKPlaceBombAbility(AbilityType<?> abilityType, AbilityId abilityId) {
         super(abilityType, abilityId, BokuNoRhythmWoKiitekurePlaceBomb::new);
     }
 
@@ -20,7 +20,9 @@ public class BokuNoRhythmWoKiitekurePlaceBombAbility extends StandEntityAbility 
 
         @Override
         public void actionPerformStart() {
-            super.actionPerformStart();
+            BNRWKBombEntity bombEntity = new BNRWKBombEntity(level(), 20, getPowerUser());
+            bombEntity.moveTo(getPowerUser().position());
+            level().addFreshEntity(bombEntity);
         }
     }
 }

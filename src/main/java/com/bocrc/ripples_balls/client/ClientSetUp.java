@@ -6,6 +6,7 @@ import com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.TwentyCenturyBoy
 import com.github.standobyte.jojo.client.entityrender.stand.StandEntityRenderer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -40,5 +41,6 @@ public class ClientSetUp {
                 return 0.0f;
             }
         });
+        event.registerEntityRenderer(AddonEntityTypes.BNRWK_BOMB.get(), NoopRenderer::new);
     }
 }

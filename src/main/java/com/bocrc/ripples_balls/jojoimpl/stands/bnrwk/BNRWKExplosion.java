@@ -4,7 +4,9 @@ import com.bocrc.ripples_balls.RipplesAddon;
 import com.github.standobyte.jojo.customobjects.explosion.CustomExplosion;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntity;
 import com.github.standobyte.jojo.util.functions.JojoModUtil;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -29,7 +31,7 @@ public class BNRWKExplosion extends CustomExplosion {
                 pDamageSource,
                 pToBlow.x(), pToBlow.y(), pToBlow.z(),
                 pRadius, pFire, pBlockInteraction,
-                null, null, null);
+                ParticleTypes.EXPLOSION, ParticleTypes.EXPLOSION_EMITTER, SoundEvents.GENERIC_EXPLODE);
         this.attacker = attacker;
         this.attackerAsStand = attacker instanceof StandEntity ? (StandEntity) attacker : null;
     }
@@ -39,7 +41,7 @@ public class BNRWKExplosion extends CustomExplosion {
         Iterator<Entity> iter = entities.iterator();
         while (iter.hasNext()) {
             Entity entity = iter.next();
-            if (!(entity instanceof LivingEntity && JojoModUtil.canHarm(attacker, entity))) {
+            if (!(entity instanceof LivingEntity && (attacker != null && JojoModUtil.canHarm(attacker, entity)))) {
                 iter.remove();
             }
         }

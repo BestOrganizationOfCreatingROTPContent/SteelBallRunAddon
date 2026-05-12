@@ -1,15 +1,17 @@
 package com.bocrc.ripples_balls.init.power;
 
-import static com.github.standobyte.jojo.core.JojoRegistries.ABILITY_TYPES;
-
+import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.BNRWKPlaceBombAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.*;
 import com.github.standobyte.jojo.powersystem.ability.Ability;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
-
 import net.neoforged.neoforge.registries.DeferredHolder;
+
+import static com.github.standobyte.jojo.core.JojoRegistries.ABILITY_TYPES;
 
 public final class AddonStandAbilities {
 	public static void load() {}
+
+    // CREAM STARTER
 
 	public static final DeferredHolder<AbilityType<?>, AbilityType<CreamStarterShotAbility>> CS_SHOT = ABILITY_TYPES.register(
 			"cs_shot", key -> new AbilityType<>(key, CreamStarterShotAbility::new));
@@ -38,6 +40,11 @@ public final class AddonStandAbilities {
 
 	public static final DeferredHolder<AbilityType<?>, AbilityType<GiveMeatMaskAction>> MEAT_MASK = ABILITY_TYPES.register(
 			"cs_meat_mask", key -> new AbilityType<>(key, GiveMeatMaskAction::new));
+
+    // BOKU NO RHYTHM WO KIITEKURE
+
+    public static final DeferredHolder<AbilityType<?>, AbilityType<BNRWKPlaceBombAbility>> BNRWK_BOMB = ABILITY_TYPES.register(
+            "bnrwk_bomb", key -> new AbilityType<>(key, BNRWKPlaceBombAbility::new));
 
 
 	public static final DeferredHolder<AbilityType<?>, AbilityType<Ability>> _PLACEHOLDER = ABILITY_TYPES.register(

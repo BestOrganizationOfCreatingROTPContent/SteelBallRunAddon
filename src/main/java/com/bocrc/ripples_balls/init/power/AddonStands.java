@@ -1,5 +1,6 @@
 package com.bocrc.ripples_balls.init.power;
 
+import com.bocrc.ripples_balls.init.power.stands.StandInitBNRWK;
 import com.bocrc.ripples_balls.init.power.stands.StandInitCreamStarter;
 import com.bocrc.ripples_balls.init.power.stands.StandInitDebugStand;
 import com.bocrc.ripples_balls.init.power.stands.StandInitTwentyCenturyBoy;
@@ -8,6 +9,7 @@ import com.bocrc.ripples_balls.powersystem.standpower.type.TwentyCenturyBoyPower
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.powersystem.standpower.type.CreamStarterType;
 import com.github.standobyte.jojo.core.JojoRegistries;
+import com.github.standobyte.jojo.powersystem.standpower.entity.EntityStandType;
 import com.github.standobyte.jojo.powersystem.standpower.type.StandType;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -26,6 +28,8 @@ public class AddonStands {
      */
 
 	public static final DeferredHolder<StandType, CreamStarterType> CREAM_STARTER = STANDS.register("cream_starter", StandInitCreamStarter::create);
+
+    public static final DeferredHolder<StandType, EntityStandType> BNRWK = STANDS.register("bnrwk", StandInitBNRWK::create);
 
     public static final DeferredHolder<StandType, TwentyCenturyBoyPowerType> TWENTY_CENTURY_BOY = STANDS.register("twenty_century_boy", StandInitTwentyCenturyBoy::create);
 
