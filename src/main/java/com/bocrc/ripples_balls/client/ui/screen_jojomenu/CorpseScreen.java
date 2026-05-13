@@ -19,6 +19,7 @@ import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import org.joml.Quaternionf;
+import org.joml.Vector2f;
 
 public class CorpseScreen extends Screen implements IJojoMenuScreen {
     public static final ResourceLocation WINDOW = RipplesAddon.resLoc("textures/gui/paper_style/sbr_corpse.png");
@@ -68,13 +69,18 @@ public class CorpseScreen extends Screen implements IJojoMenuScreen {
     }
 
     protected void renderContents(GuiGraphics guiGraphics, int mouseX, int mouseY) {
-        renderCorpse(guiGraphics, width / 2.0f, height / 2.0f + 100, 90.0f);
+        float scale = 90.0f;
+        renderCorpse(guiGraphics, width / 2.0f, height / 2.0f + AddonEntityTypes.CORPSE.get().getHeight() * scale / 2.0f, scale, mouseX, mouseY);
     }
 
     @SuppressWarnings("unchecked")
-    protected void renderCorpse(GuiGraphics guiGraphics, float posX, float posY, float scale) {
+    protected void renderCorpse(GuiGraphics guiGraphics, float posX, float posY, float scale, int mouseX, int mouseY) {
         PoseStack poseStack = guiGraphics.pose();
-        Quaternionf rotation = new Quaternionf().rotationX(0).rotationY(0);
+
+        Vector2f pivot = getPivot(posX, posY);
+        Quaternionf rotation = new Quaternionf()
+                .rotateY(-(mouseX - pivot.x) / (this.width / 2.0f) / (4.0f * (float)Math.PI))
+                .rotateX(-(mouseY - pivot.y) / (this.height / 2.0f) / (4.0f * (float)Math.PI));
 
         poseStack.pushPose();
         poseStack.translate(posX, posY, 350);
@@ -91,6 +97,10 @@ public class CorpseScreen extends Screen implements IJojoMenuScreen {
 
         renderManager.setRenderShadow(true);
         poseStack.popPose();
+    }
+
+    protected Vector2f getPivot(float posX, float posY) {
+        return new Vector2f(this.width / 2.0f, this.height / 2.0f);
     }
 
     @Override
