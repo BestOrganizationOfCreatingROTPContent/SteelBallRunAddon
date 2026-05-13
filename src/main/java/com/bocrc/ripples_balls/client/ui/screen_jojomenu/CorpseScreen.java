@@ -87,6 +87,7 @@ public class CorpseScreen extends Screen implements IJojoMenuScreen {
         RenderSystem.runAsFancy(() -> renderer.render(this.corpse, 0, 1, poseStack,
                 Minecraft.getInstance().renderBuffers().bufferSource(), 15728880)); // magic number
         guiGraphics.flush();
+        Lighting.setupFor3DItems();
 
         renderManager.setRenderShadow(true);
         poseStack.popPose();
