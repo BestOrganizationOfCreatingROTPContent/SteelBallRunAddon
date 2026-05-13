@@ -1,11 +1,11 @@
 package com.bocrc.ripples_balls;
 
 import com.bocrc.ripples_balls.init.*;
-import com.mojang.logging.LogUtils;
 import com.bocrc.ripples_balls.init.power.AddonPlayerPowers;
 import com.bocrc.ripples_balls.init.power.AddonStandAbilities;
 import com.bocrc.ripples_balls.init.power.AddonStandEffects;
 import com.bocrc.ripples_balls.init.power.AddonStands;
+import com.mojang.logging.LogUtils;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;

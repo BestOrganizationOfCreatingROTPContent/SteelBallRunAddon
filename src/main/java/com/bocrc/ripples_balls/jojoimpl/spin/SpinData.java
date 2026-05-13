@@ -1,8 +1,5 @@
 package com.bocrc.ripples_balls.jojoimpl.spin;
 
-import com.github.standobyte.jojo.powersystem.PowerClass;
-import com.github.standobyte.jojo.powersystem.PowerData;
-import com.github.standobyte.jojo.powersystem.PowerType;
 import com.github.standobyte.jojo.powersystem.playerpower.PlayerPowerData;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;

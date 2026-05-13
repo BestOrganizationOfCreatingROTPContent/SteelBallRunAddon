@@ -1,0 +1,33 @@
+package com.bocrc.ripples_balls.client.entityrenderer;
+
+import com.bocrc.ripples_balls.RipplesAddon;
+import com.bocrc.ripples_balls.client.entitymodel.CorpseModel;
+import com.bocrc.ripples_balls.entity.CorpseEntity;
+import com.github.standobyte.jojo.client.entityrender.entities.SimpleEntityRenderer;
+import com.github.standobyte.jojo.client.entityrender.parsemodel.loader.RotpGeckoModelLoader;
+import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.resources.ResourceLocation;
+
+public class CorpseRenderer extends SimpleEntityRenderer<CorpseEntity, CorpseModel> {
+    private static final ResourceLocation TEXTURE = RipplesAddon.resLoc("textures/entity/corpse/corpse.png");
+    private static final ResourceLocation MODEL = RipplesAddon.resLoc("corpse");
+
+    public CorpseRenderer(EntityRendererProvider.Context renderManager) {
+        super(renderManager);
+        this.resourceModel = RotpGeckoModelLoader.getInstance().getModelContainer(MODEL);
+        this.modelFromStandSkin = false;
+        this.resourceModel.rendererInit(CorpseModel::new);
+    }
+
+    @Override
+    protected void offsetFromDimensions(CorpseEntity entity, CorpseModel model, float partialTick, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
+        float height = entity.getBbHeight();
+        poseStack.translate(0, -height + 0.5, 0);
+    }
+
+    @Override
+    public ResourceLocation getTextureLocation(CorpseEntity entity) { return TEXTURE; }
+
+}

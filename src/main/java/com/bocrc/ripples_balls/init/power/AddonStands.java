@@ -1,12 +1,12 @@
 package com.bocrc.ripples_balls.init.power;
 
+import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.power.stands.StandInitCreamStarter;
 import com.bocrc.ripples_balls.init.power.stands.StandInitDebugStand;
 import com.bocrc.ripples_balls.init.power.stands.StandInitTwentyCenturyBoy;
+import com.bocrc.ripples_balls.powersystem.standpower.type.CreamStarterType;
 import com.bocrc.ripples_balls.powersystem.standpower.type.DebugPowerType;
 import com.bocrc.ripples_balls.powersystem.standpower.type.TwentyCenturyBoyPowerType;
-import com.bocrc.ripples_balls.RipplesAddon;
-import com.bocrc.ripples_balls.powersystem.standpower.type.CreamStarterType;
 import com.github.standobyte.jojo.core.JojoRegistries;
 import com.github.standobyte.jojo.powersystem.standpower.type.StandType;
 import net.neoforged.fml.loading.FMLEnvironment;

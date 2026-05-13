@@ -29,7 +29,9 @@ import net.neoforged.neoforge.event.entity.EntityTeleportEvent;
 import org.apache.logging.log4j.util.TriConsumer;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.*;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Optional;
 import java.util.function.Predicate;
 
 public class CreamStarterUtil {
