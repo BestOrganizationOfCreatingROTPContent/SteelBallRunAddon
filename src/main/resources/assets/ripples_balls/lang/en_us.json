@@ -71,5 +71,16 @@
   "ripples_sbr.msg.cant_control_stand": "You cant control this Stand",
 
   "stand.ripples_balls.debug_stand": "404",
-  "stand.ripples_balls.debug_stand.desc": "secret stand in SBR... be careful..."
+  "stand.ripples_balls.debug_stand.desc": "secret stand in SBR... be careful...",
+
+  "ripples_balls.menu.player.corpse": "Saint's Corpse",
+
+  "ripples_balls.menu.player.skull": "Skull",
+  "ripples_balls.menu.player.eyes": "Eyes",
+  "ripples_balls.menu.player.body": "Body",
+  "ripples_balls.menu.player.heart": "Heart",
+  "ripples_balls.menu.player.right_arm": "Right Arm",
+  "ripples_balls.menu.player.left_arm": "Left Arm",
+  "ripples_balls.menu.player.right_leg": "Right Leg",
+  "ripples_balls.menu.player.left_leg": "Left Leg"
 }
