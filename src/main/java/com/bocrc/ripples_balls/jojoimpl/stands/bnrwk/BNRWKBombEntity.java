@@ -2,6 +2,7 @@ package com.bocrc.ripples_balls.jojoimpl.stands.bnrwk;
 
 import com.bocrc.ripples_balls.init.AddonDamageType;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
+import com.bocrc.ripples_balls.network.BombSyncPacket;
 import com.github.standobyte.jojo.util.functions.DamageUtil;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -19,6 +20,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
+import net.neoforged.neoforge.network.PacketDistributor;
 
 import javax.annotation.Nullable;
 import java.util.UUID;
@@ -38,6 +40,7 @@ public class BNRWKBombEntity extends Entity {
     }
 
     public void setTicksBeforeExplosion(int ticks){
+        if (this.level() instanceof ServerLevel serverLevel) PacketDistributor.sendToPlayersTrackingChunk(serverLevel, this.chunkPosition(), new BombSyncPacket(this.getId(), ticks));
         entityData.set(TICKS_BEFORE_EXPLOSION, ticks);
     }
 
@@ -78,16 +81,14 @@ public class BNRWKBombEntity extends Entity {
         return InteractionResult.SUCCESS;
     }
 
-    protected void explode(Level level) {
+    protected void explode() {
         ResourceKey<DamageType> damageTypeKey = AddonDamageType.STAND_EXPLOSION;
         DamageSource damageSource = new DamageSource(DamageUtil.type(level(), damageTypeKey), this, getOwner(), this.position());
         BNRWKExplosion explosion = new BNRWKExplosion(this.level(), getOwner(), damageSource, this.position(), 5, false, Explosion.BlockInteraction.KEEP);
-        if (level.isClientSide()){
-            explosion.finalizeExplosion(true);
-            this.remove(RemovalReason.DISCARDED);
-        } else {
-            explosion.explode();
-        }
+        explosion.explode();
+        explosion.finalizeExplosion(true);
+        this.remove(RemovalReason.DISCARDED);
+
     }
 
     @Override
@@ -100,7 +101,7 @@ public class BNRWKBombEntity extends Entity {
         super.tick();
         setTicksBeforeExplosion(Math.max(0, getTicksBeforeExplosion() - 1));
         if (getTicksBeforeExplosion() == 0){
-            explode(level());
+            explode();
         }
     }
 

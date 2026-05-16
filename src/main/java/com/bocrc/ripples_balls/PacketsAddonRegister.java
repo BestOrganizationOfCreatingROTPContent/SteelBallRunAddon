@@ -1,5 +1,6 @@
 package com.bocrc.ripples_balls;
 
+import com.bocrc.ripples_balls.network.BombSyncPacket;
 import com.bocrc.ripples_balls.network.SpinChargePacket;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
@@ -16,6 +17,7 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 public class PacketsAddonRegister {
     public static void register(RegisterPayloadHandlersEvent event) {
         PayloadRegistrar registrar = event.registrar("1");
+        PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToClient, new BombSyncPacket.Handler(RipplesAddon.resLoc("bomb_ticks")));
         PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToClient, new SpinChargePacket.Handler(RipplesAddon.resLoc("stamina")));
     }
 
