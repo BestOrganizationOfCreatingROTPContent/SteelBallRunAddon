@@ -22,7 +22,7 @@ public class TimeRewindAbility extends EntityActionAbility {
     }
 
     public static class TimeRewindAction extends EntityActionInstance {
-        private boolean rewound;
+        private boolean rewound; // past simple
 
         public TimeRewindAction(EntityActionType ability) {
             super(ability);
