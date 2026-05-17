@@ -5,7 +5,6 @@ import com.bocrc.ripples_balls.item.CorpsePartItem;
 import com.bocrc.ripples_balls.network.toClient.CorpseSyncPacket;
 import com.github.standobyte.jojo.entityattachment.ComponentUtil;
 import com.github.standobyte.jojo.entityattachment.SynchronizablePlayerData;
-import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
