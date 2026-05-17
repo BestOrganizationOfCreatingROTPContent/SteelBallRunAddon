@@ -9,7 +9,16 @@
   "item.ripples_balls.meat_mask": "Meat Mask",
   "item.ripples_balls.meat_mask_used": "Meat Mask of %s",
 
-  "item.ripples_balls.saints_bone": "Saint's Bone",
+  "item.ripples_balls.saints_eye": "Saint's Eye",
+  "item.ripples_balls.saints_eyes": "Saint's Eyes",
+  "item.ripples_balls.saints_skull": "Saint's Skull",
+  "item.ripples_balls.saints_body": "Saint's Body",
+  "item.ripples_balls.saints_spine": "Saint's Spine",
+  "item.ripples_balls.saints_heart": "Saint's Heart",
+  "item.ripples_balls.saints_right_arm": "Saint's Right Arm",
+  "item.ripples_balls.saints_left_arm": "Saint's Left Arm",
+  "item.ripples_balls.saints_right_leg": "Saint's Right Leg",
+  "item.ripples_balls.saints_left_leg": "Saint's Left Leg",
 
   "jojo_ripples.ability.cs_shot": "Shot Meat Cream",
   "jojo_ripples.skill.cs_shot": "Shot Meat Cream",
