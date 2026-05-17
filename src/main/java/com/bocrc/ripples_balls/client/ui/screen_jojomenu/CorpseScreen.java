@@ -2,8 +2,10 @@ package com.bocrc.ripples_balls.client.ui.screen_jojomenu;
 
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.client.entityrenderer.CorpseRenderer;
+import com.bocrc.ripples_balls.client.ui.screen_widget.CorpseSlot;
 import com.bocrc.ripples_balls.entity.CorpseEntity;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
+import com.bocrc.ripples_balls.jojoimpl.corpse.CorpseHolder;
 import com.github.standobyte.jojo.client.ui.screen_jojomenu.IJojoMenuScreen;
 import com.github.standobyte.jojo.client.ui.screen_jojomenu.Tab;
 import com.github.standobyte.jojo.client.ui.screen_jojomenu.TabCategory;
@@ -14,6 +16,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
@@ -50,11 +53,23 @@ public class CorpseScreen extends Screen implements IJojoMenuScreen {
     @Override
     protected void init() {
         this.corpse = new CorpseEntity(this.minecraft.level, 0, 0, 0);
+
+        addCorpseSlot(getWindowWidth() - 60, 30, CorpseHolder.CorpseParts.SKULL);
+        addCorpseSlot(60, 30, CorpseHolder.CorpseParts.EYES);
+
+        addCorpseSlot(90, 100, CorpseHolder.CorpseParts.BODY);
+        addCorpseSlot(getWindowWidth() - 90, 80, CorpseHolder.CorpseParts.HEART);
+
+        addCorpseSlot(40, 80, CorpseHolder.CorpseParts.RIGHT_ARM);
+        addCorpseSlot(getWindowWidth() - 40, 80, CorpseHolder.CorpseParts.LEFT_ARM);
+
+        addCorpseSlot(50, 160, CorpseHolder.CorpseParts.RIGHT_LEG);
+        addCorpseSlot(getWindowWidth() - 50, 160, CorpseHolder.CorpseParts.LEFT_LEG);
     }
 
     @Override
     public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.render(guiGraphics, mouseX, mouseY, partialTick);
+        this.renderBackground(guiGraphics, mouseX, mouseY, partialTick);
 
         int x = getWindowX(this);
         int y = getWindowY(this);
@@ -68,6 +83,10 @@ public class CorpseScreen extends Screen implements IJojoMenuScreen {
 
         renderTabs(guiGraphics, this);
         renderTabTooltip(guiGraphics, this, mouseX, mouseY);
+
+        for(Renderable renderable : this.renderables) {
+            renderable.render(guiGraphics, mouseX, mouseY, partialTick);
+        }
     }
 
     protected void renderContents(GuiGraphics guiGraphics, int mouseX, int mouseY) {
@@ -163,9 +182,27 @@ public class CorpseScreen extends Screen implements IJojoMenuScreen {
         RenderSystem.enableDepthTest();
     }
 
+    protected void addCorpseSlot(int windowPosX, int windowPosY, CorpseHolder.CorpseParts partType) {
+        int width = 20;
+        int height = 20;
+        windowPosX -= width / 2;
+        windowPosY += (int)(height * 0.75f) - minecraft.font.lineHeight;
+        windowPosX = Math.clamp(windowPosX, 0, getWindowWidth());
+        windowPosY = Math.clamp(windowPosY, 0, getWindowHeight());
+        int posX = windowPosX + getWindowX(this);
+        int posY = windowPosY + getWindowY(this);
+        CorpseSlot button = new CorpseSlot(posX, posY, width, height, partType, this.minecraft.player);
+        this.addRenderableWidget(button);
+    }
+
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
         if (clickTab(mouseX, mouseY, button, this)) return true;
         return super.mouseClicked(mouseX, mouseY, button);
+    }
+
+    @Override
+    public boolean isPauseScreen() {
+        return false;
     }
 }
