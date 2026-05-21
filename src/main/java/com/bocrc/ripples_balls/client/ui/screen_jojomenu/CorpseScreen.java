@@ -57,8 +57,8 @@ public class CorpseScreen extends Screen implements IJojoMenuScreen {
         addCorpseSlot(getWindowWidth() - 60, 30, CorpseHolder.CorpseParts.SKULL);
         addCorpseSlot(60, 30, CorpseHolder.CorpseParts.EYES);
 
-        addCorpseSlot(95, 75, CorpseHolder.CorpseParts.SPINE);
-        addCorpseSlot(105, 115, CorpseHolder.CorpseParts.BODY);
+        addCorpseSlot(95, 75, CorpseHolder.CorpseParts.BODY);
+        addCorpseSlot(105, 115, CorpseHolder.CorpseParts.SPINE);
         addCorpseSlot(getWindowWidth() - 90, 80, CorpseHolder.CorpseParts.HEART);
 
         addCorpseSlot(40, 80, CorpseHolder.CorpseParts.RIGHT_ARM);
@@ -100,8 +100,8 @@ public class CorpseScreen extends Screen implements IJojoMenuScreen {
         renderText(guiGraphics, getWindowWidth() - 60, 30, Component.translatable("ripples_balls.menu.player.skull"));
         renderText(guiGraphics, 60, 30, Component.translatable("ripples_balls.menu.player.eyes"));
 
-        renderText(guiGraphics, 95, 75, Component.translatable("ripples_balls.menu.player.spine"));
-        renderText(guiGraphics, 105, 115, Component.translatable("ripples_balls.menu.player.body"));
+        renderText(guiGraphics, 95, 75, Component.translatable("ripples_balls.menu.player.body"));
+        renderText(guiGraphics, 105, 115, Component.translatable("ripples_balls.menu.player.spine"));
         renderText(guiGraphics, getWindowWidth() - 90, 80, Component.translatable("ripples_balls.menu.player.heart"));
 
         renderText(guiGraphics, 40, 80, Component.translatable("ripples_balls.menu.player.right_arm"));
