@@ -49,6 +49,12 @@ public class CorpseHolder implements INBTSerializable<CompoundTag>, Synchronizab
         return this.corpseInventory.get(partType);
     }
 
+    public ItemStack getPartOrEmpty(CorpseParts partType) {
+        if (this.corpseInventory.get(partType) != null) {
+            return this.corpseInventory.get(partType);
+        } else return ItemStack.EMPTY;
+    }
+
     @Override
     public void syncToPlayer(ServerPlayer entityAsPlayer) {
         PacketDistributor.sendToPlayer(entityAsPlayer, new CorpseSyncPacket(entityAsPlayer.getId(), serializeItems()));

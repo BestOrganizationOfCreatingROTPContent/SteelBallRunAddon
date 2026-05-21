@@ -14,13 +14,8 @@ import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.PacketDistributor;
-
-import java.util.List;
-
-import static com.bocrc.ripples_balls.init.AddonItems.*;
 
 public class CorpseSlot extends ItemButton {
     // todo change textures
@@ -29,18 +24,17 @@ public class CorpseSlot extends ItemButton {
             PaperButton.DISABLED,
             PaperButton.FOCUS_HIGHLIGHT);
 
-    private final Player player;
     protected final CorpseHolder.CorpseParts partType;
 
     public CorpseSlot(int pX, int pY, int pWidth, int pHeight, CorpseHolder.CorpseParts partType, Player player) {
-        super(pX, pY, pWidth, pHeight, new ItemStack(corpseItems.get(partType.ordinal())),
+        super(pX, pY, pWidth, pHeight, CorpseHolder.get(player).getPartOrEmpty(partType),
                 button -> {
-                    if (CorpseHolder.get(player).getPart(partType) != null && !CorpseHolder.get(player).getPart(partType).equals(ItemStack.EMPTY))
+                    if (!CorpseHolder.get(player).getPartOrEmpty(partType).equals(ItemStack.EMPTY))
                         player.swing(InteractionHand.MAIN_HAND);
                     PacketDistributor.sendToServer(new CorpseSlotPacket(partType));
+                    ((ItemButton)button).item = ItemStack.EMPTY;
                 });
         this.partType = partType;
-        this.player = player;
     }
 
     @Override
@@ -56,11 +50,8 @@ public class CorpseSlot extends ItemButton {
 
         int itemX = getX() + (width - 16) / 2;
         int itemY = getY() + (height - 16) / 2;
-        ItemStack renderableItem = corpseItems.stream().anyMatch(e ->
-                CorpseHolder.get(player).getPart(partType) != null && e.equals(CorpseHolder.get(player).getPart(partType).getItem()))?
-                this.item: ItemStack.EMPTY;
-        guiGraphics.renderItem(renderableItem, itemX, itemY);
-        guiGraphics.renderItemDecorations(Minecraft.getInstance().font, renderableItem, itemX, itemY);
+        guiGraphics.renderItem(this.item, itemX, itemY);
+        guiGraphics.renderItemDecorations(Minecraft.getInstance().font, this.item, itemX, itemY);
     }
 
     @Override
@@ -68,15 +59,4 @@ public class CorpseSlot extends ItemButton {
         // todo change sound
         handler.play(SimpleSoundInstance.forUI(AddonSoundEvents.ABSORB, 1.0F));
     }
-
-    public static List<Item> corpseItems = List.of(
-            SAINTS_EYE.get(),
-            SAINTS_SKULL.get(),
-            SAINTS_BODY.get(),
-            SAINTS_SPINE.get(),
-            SAINTS_HEART.get(),
-            SAINTS_RIGHT_ARM.get(),
-            SAINTS_LEFT_ARM.get(),
-            SAINTS_RIGHT_LEG.get(),
-            SAINTS_LEFT_LEG.get());
 }
