@@ -30,4 +30,10 @@ public class CorpseRenderer extends SimpleEntityRenderer<CorpseEntity, CorpseMod
     @Override
     public ResourceLocation getTextureLocation(CorpseEntity entity) { return TEXTURE; }
 
+    @Override
+    protected void rotateModel(CorpseModel model, CorpseEntity entity, float partialTick, float yRotation, float xRotation, PoseStack poseStack) {
+        model.setupAnim(entity, 0, 0, entity.tickCount + partialTick, yRotation, xRotation);
+    }
+
+
 }
