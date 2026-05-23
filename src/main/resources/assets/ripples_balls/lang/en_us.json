@@ -69,5 +69,7 @@
   "ripples_sbr.msg.cant_control_stand": "You cant control this Stand",
 
   "stand.ripples_balls.debug_stand": "404",
-  "stand.ripples_balls.debug_stand.desc": "secret stand in SBR... be careful..."
-}
+  "stand.ripples_balls.debug_stand.desc": "secret stand in SBR... be careful...",
+
+  "stand.ripples_balls.chocolate_disco": "Chocolate Disco",
+  "stand.ripples_balls.chocolate_disco.desc": "An armlet Stand that projects a coordinate grid on the ground. By pressing buttons on the armlet, the user can instantly teleport any flying projectile or object to the cell, redirecting attacks with absolute precision"}
