@@ -34,7 +34,13 @@ public class CorpseHolder implements INBTSerializable<CompoundTag>, Synchronizab
 
     public boolean putPart(ItemStack part) {
         if (part.getItem() instanceof CorpsePartItem) {
-            this.corpseInventory.put(((CorpsePartItem) part.getItem()).getType(), part);
+            if (((CorpsePartItem) part.getItem()).getType() == CorpseParts.ANY) {
+                for (int i = 1; i < CorpseParts.values().length; i++) {
+                    CorpseParts slot = CorpseParts.values()[i];
+                    if (this.corpseInventory.putIfAbsent(slot, part) == null) break;
+                }
+            } else
+                this.corpseInventory.put(((CorpsePartItem) part.getItem()).getType(), part);
             return true;
         }
         return false;
@@ -124,6 +130,7 @@ public class CorpseHolder implements INBTSerializable<CompoundTag>, Synchronizab
     }
 
     public enum CorpseParts {
+        ANY,
         SKULL,
         EYES,
         BODY,

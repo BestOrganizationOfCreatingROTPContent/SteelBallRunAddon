@@ -5,6 +5,8 @@
   "stand.ripples_balls.twenty_century_boy.desc": "A power-type stand which deflect any kind of damage received in to the ground while the user immobile on his knees",
 
 
+  "itemGroup.ripples_balls_main": "JoJo: Steel Ball Run",
+
   "item.ripples_balls.cream_starter": "Cream Starter",
   "item.ripples_balls.meat_mask": "Meat Mask",
   "item.ripples_balls.meat_mask_used": "Meat Mask of %s",
@@ -19,6 +21,9 @@
   "item.ripples_balls.saints_left_arm": "Saint's Left Arm",
   "item.ripples_balls.saints_right_leg": "Saint's Right Leg",
   "item.ripples_balls.saints_left_leg": "Saint's Left Leg",
+
+  "item.ripples_balls.saints_bone": "Saint's Bone",
+
 
   "jojo_ripples.ability.cs_shot": "Shot Meat Cream",
   "jojo_ripples.skill.cs_shot": "Shot Meat Cream",

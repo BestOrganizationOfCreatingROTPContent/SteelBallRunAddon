@@ -22,18 +22,21 @@ public class RipplesAddon {
 
     public RipplesAddon(IEventBus modEventBus, ModContainer modContainer) {
         modEventBus.register(this);
-
-        AddonPlayerPowers.PLAYER_POWERS.register(modEventBus);
-        AddonStandAbilities.load();
-        AddonStandEffects.STAND_EFFECT_TYPES.register(modEventBus);
-        AddonStands.STANDS.register(modEventBus);
+        // Vanilla registries
         AddonBlocks.BLOCKS.register(modEventBus);
-        AddonEntityTypes.ENTITY_TYPES.register(modEventBus);
-        AddonItemDataComponents.DATA_COMPONENT_TYPES.register(modEventBus);
-        AddonDataAttachmentTypes.ATTACHMENT_TYPES.register(modEventBus);
         AddonItems.ITEMS.register(modEventBus);
-        SteelComponents.DATA_COMPONENT_TYPES.register(modEventBus);
+        AddonItems.CREATIVE_MODE_TABS.register(modEventBus);
+        AddonEntityTypes.ENTITY_TYPES.register(modEventBus);
         AddonSoundEvents.SOUNDS.register(modEventBus);
+        // Data
+        AddonDataAttachmentTypes.ATTACHMENT_TYPES.register(modEventBus);
+        AddonItemDataComponents.DATA_COMPONENT_TYPES.register(modEventBus); // todo REMOVE THIS SHIT @Tilto @MakutaZeml
+        SteelComponents.DATA_COMPONENT_TYPES.register(modEventBus);
+        // Powers
+        AddonStandAbilities.load();
+        AddonPlayerPowers.PLAYER_POWERS.register(modEventBus);
+        AddonStands.STANDS.register(modEventBus);
+        AddonStandEffects.STAND_EFFECT_TYPES.register(modEventBus);
     }
 
     @SubscribeEvent

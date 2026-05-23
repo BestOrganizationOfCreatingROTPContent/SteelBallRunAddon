@@ -25,11 +25,18 @@ public class CorpsePartItem extends Item {
         ItemStack stack = player.getItemInHand(usedHand);
 
         CorpseHolder corpseInventory = CorpseHolder.get(player);
-        ItemStack newStack = ItemStack.EMPTY.equals(corpseInventory.getPart(getType())) ?
-                corpseInventory.getPart(getType()) : ItemStack.EMPTY;
-        corpseInventory.putPart(stack);
-        if (!(player.getAbilities().instabuild && ItemStack.EMPTY.equals(newStack))) {
-            player.setItemInHand(usedHand, newStack);
+        ItemStack newStack = corpseInventory.getPartOrEmpty(partType);
+
+        // for 's bone if slots are full
+        if (this.partType == CorpseHolder.CorpseParts.ANY &&
+                corpseInventory.getInventory().size() >= CorpseHolder.CorpseParts.values().length - 1) {
+            return InteractionResultHolder.fail(stack);
+
+        } else {
+            corpseInventory.putPart(stack);
+            if (!(player.getAbilities().instabuild && ItemStack.EMPTY.equals(newStack))) {
+                player.setItemInHand(usedHand, newStack);
+            }
         }
 
         return InteractionResultHolder.success(stack);
