@@ -1,7 +1,7 @@
 package com.bocrc.ripples_balls.init;
 
 import com.bocrc.ripples_balls.RipplesAddon;
-import com.bocrc.ripples_balls.jojoimpl.corpse.CorpseHolder;
+import com.bocrc.ripples_balls.jojoimpl.corpse.CorpseData;
 import com.mojang.serialization.Codec;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.attachment.AttachmentType;
@@ -16,6 +16,6 @@ public final class AddonDataAttachmentTypes {
 	public static final Supplier<AttachmentType<Integer>> MEAT = ATTACHMENT_TYPES.register("meat",
 			() -> AttachmentType.builder(() -> 100).serialize(Codec.INT).build());
 
-	public static final Supplier<AttachmentType<CorpseHolder>> CORPSE_HOLDER = ATTACHMENT_TYPES.register("corpse_holder",
-			() -> AttachmentType.serializable(obj -> obj instanceof Player entity? new CorpseHolder(entity): null).build());
+	public static final Supplier<AttachmentType<CorpseData>> CORPSE_HOLDER = ATTACHMENT_TYPES.register("corpse_holder",
+			() -> AttachmentType.serializable(obj -> obj instanceof Player entity? new CorpseData(entity): null).build());
 }

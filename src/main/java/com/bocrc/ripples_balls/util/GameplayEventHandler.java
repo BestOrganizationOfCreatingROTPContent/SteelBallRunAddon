@@ -1,7 +1,7 @@
 package com.bocrc.ripples_balls.util;
 
 import com.bocrc.ripples_balls.RipplesAddon;
-import com.bocrc.ripples_balls.jojoimpl.corpse.CorpseHolder;
+import com.bocrc.ripples_balls.jojoimpl.corpse.CorpseData;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.level.GameRules;
@@ -20,15 +20,15 @@ public class GameplayEventHandler {
     private static void dropCorpseParts(LivingDropsEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
             if (!event.getEntity().level().getGameRules().getBoolean(GameRules.RULE_KEEPINVENTORY)) {
-                if (!CorpseHolder.get(player).getInventory().isEmpty()) {
-                    CorpseHolder.get(player).getInventory().forEach((slot, item) -> {
+                if (!CorpseData.get(player).getInventory().isEmpty()) {
+                    CorpseData.get(player).getInventory().forEach((slot, item) -> {
                         event.getDrops().add(new ItemEntity(
                                 event.getEntity().level(),
                                 player.position().x(),
                                 player.position().y(),
                                 player.position().z(),
                                 item));
-                        CorpseHolder.get(player).clearPart(slot);
+                        CorpseData.get(player).getInventory().clearPart(slot);
                     });
                 }
             }

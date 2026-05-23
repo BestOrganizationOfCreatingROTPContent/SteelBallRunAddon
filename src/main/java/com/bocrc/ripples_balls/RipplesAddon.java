@@ -23,6 +23,7 @@ public class RipplesAddon {
     public RipplesAddon(IEventBus modEventBus, ModContainer modContainer) {
         modEventBus.register(this);
         // Vanilla registries
+        AddonContainers.CONTAINERS.register(modEventBus);
         AddonBlocks.BLOCKS.register(modEventBus);
         AddonItems.ITEMS.register(modEventBus);
         AddonItems.CREATIVE_MODE_TABS.register(modEventBus);

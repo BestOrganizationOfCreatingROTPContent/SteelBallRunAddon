@@ -3,7 +3,7 @@ package com.bocrc.ripples_balls.init;
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.item.CorpsePartItem;
 import com.bocrc.ripples_balls.item.SteelBallItem;
-import com.bocrc.ripples_balls.jojoimpl.corpse.CorpseHolder;
+import com.bocrc.ripples_balls.jojoimpl.corpse.CorpseInventory;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.CreamStarterItem;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.MeatMaskItem;
 import net.minecraft.core.registries.Registries;
@@ -36,56 +36,56 @@ public final class AddonItems {
 
 
     public static final DeferredItem<CorpsePartItem> SAINTS_EYE = ITEMS.registerItem("saints_eye",
-            p -> new CorpsePartItem(p, CorpseHolder.CorpseParts.EYES), new Item.Properties()
+            p -> new CorpsePartItem(p, CorpseInventory.CorpseParts.EYES), new Item.Properties()
                     .stacksTo(2)
                     .rarity(Rarity.UNCOMMON)
     );
 
     public static final DeferredItem<CorpsePartItem> SAINTS_SKULL = ITEMS.registerItem("saints_skull",
-            p -> new CorpsePartItem(p, CorpseHolder.CorpseParts.SKULL), new Item.Properties()
+            p -> new CorpsePartItem(p, CorpseInventory.CorpseParts.SKULL), new Item.Properties()
             .stacksTo(1)
             .rarity(Rarity.UNCOMMON));
 
     public static final DeferredItem<CorpsePartItem> SAINTS_BODY = ITEMS.registerItem("saints_body",
-            p -> new CorpsePartItem(p, CorpseHolder.CorpseParts.BODY), new Item.Properties()
+            p -> new CorpsePartItem(p, CorpseInventory.CorpseParts.BODY), new Item.Properties()
                     .stacksTo(1)
                     .rarity(Rarity.UNCOMMON));
 
     public static final DeferredItem<CorpsePartItem> SAINTS_SPINE = ITEMS.registerItem("saints_spine",
-            p -> new CorpsePartItem(p, CorpseHolder.CorpseParts.SPINE), new Item.Properties()
+            p -> new CorpsePartItem(p, CorpseInventory.CorpseParts.SPINE), new Item.Properties()
                     .stacksTo(1)
                     .rarity(Rarity.UNCOMMON));
 
     public static final DeferredItem<CorpsePartItem> SAINTS_HEART = ITEMS.registerItem("saints_heart",
-            p -> new CorpsePartItem(p, CorpseHolder.CorpseParts.HEART), new Item.Properties()
+            p -> new CorpsePartItem(p, CorpseInventory.CorpseParts.HEART), new Item.Properties()
                     .stacksTo(1)
                     .rarity(Rarity.UNCOMMON));
 
     public static final DeferredItem<CorpsePartItem> SAINTS_RIGHT_ARM = ITEMS.registerItem("saints_right_arm",
-            p -> new CorpsePartItem(p, CorpseHolder.CorpseParts.RIGHT_ARM), new Item.Properties()
+            p -> new CorpsePartItem(p, CorpseInventory.CorpseParts.RIGHT_ARM), new Item.Properties()
                     .stacksTo(1)
                     .rarity(Rarity.UNCOMMON)
                     .attributes(ItemAttributeModifiers.builder()
-                            .add(Attributes.ATTACK_SPEED, new AttributeModifier(Item.BASE_ATTACK_SPEED_ID, 1.5, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND).build()));
+                            .add(Attributes.ATTACK_SPEED, new AttributeModifier(Item.BASE_ATTACK_SPEED_ID, 15.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), EquipmentSlotGroup.ANY).build()));
 
     public static final DeferredItem<CorpsePartItem> SAINTS_LEFT_ARM = ITEMS.registerItem("saints_left_arm",
-            p -> new CorpsePartItem(p, CorpseHolder.CorpseParts.LEFT_ARM), new Item.Properties()
+            p -> new CorpsePartItem(p, CorpseInventory.CorpseParts.LEFT_ARM), new Item.Properties()
                     .stacksTo(1)
                     .rarity(Rarity.UNCOMMON));
 
     public static final DeferredItem<CorpsePartItem> SAINTS_RIGHT_LEG = ITEMS.registerItem("saints_right_leg",
-            p -> new CorpsePartItem(p, CorpseHolder.CorpseParts.RIGHT_LEG), new Item.Properties()
+            p -> new CorpsePartItem(p, CorpseInventory.CorpseParts.RIGHT_LEG), new Item.Properties()
                     .stacksTo(1)
                     .rarity(Rarity.UNCOMMON));
 
     public static final DeferredItem<CorpsePartItem> SAINTS_LEFT_LEG = ITEMS.registerItem("saints_left_leg",
-            p -> new CorpsePartItem(p, CorpseHolder.CorpseParts.LEFT_LEG), new Item.Properties()
+            p -> new CorpsePartItem(p, CorpseInventory.CorpseParts.LEFT_LEG), new Item.Properties()
                     .stacksTo(1)
                     .rarity(Rarity.UNCOMMON));
 
 
     public static final DeferredItem<Item> SAINTS_BONE = ITEMS.registerItem("saints_bone",
-            p -> new CorpsePartItem(p, CorpseHolder.CorpseParts.ANY), new Item.Properties()
+            p -> new CorpsePartItem(p, CorpseInventory.CorpseParts.ANY), new Item.Properties()
             .stacksTo(1)
             .rarity(Rarity.EPIC));
 
