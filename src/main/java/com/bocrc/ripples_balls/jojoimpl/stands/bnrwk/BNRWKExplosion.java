@@ -10,6 +10,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
@@ -36,6 +37,10 @@ public class BNRWKExplosion extends CustomExplosion {
         this.attackerAsStand = attacker instanceof StandEntity ? (StandEntity) attacker : null;
     }
 
+    public float getKnockbackMultiplier(Entity entity) {
+        return entity instanceof Player player && player.getAbilities().flying ? 0 : 0.25F;
+    }
+
     @Override
     protected void filterEntities(List<Entity> entities) {
         Iterator<Entity> iter = entities.iterator();
@@ -45,6 +50,11 @@ public class BNRWKExplosion extends CustomExplosion {
                 iter.remove();
             }
         }
+    }
+
+    public float getEntityDamageAmount(Entity entity, double impact) {
+        double diameter = radius() * 2;
+        return (float)((impact * impact + impact) * diameter + 1.0);
     }
 
     @Override

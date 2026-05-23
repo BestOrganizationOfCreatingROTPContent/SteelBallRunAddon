@@ -1,0 +1,33 @@
+package com.bocrc.ripples_balls.jojoimpl.stands.bnrwk;
+
+import com.bocrc.ripples_balls.init.power.AddonStandEffects;
+import com.github.standobyte.jojo.powersystem.standpower.StandPower;
+import com.github.standobyte.jojo.powersystem.standpower.effect.StandEffectInstance;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
+
+public class BombUtil {
+    public static void plantBombOn(LivingEntity bombOwner, LivingEntity livingTarget){
+        if (bombOwner != null && !bombOwner.level().isClientSide()) {
+            StandPower power = StandPower.get(bombOwner);
+            StandEffectInstance bombInstance = (new BNRWKBombEffect(AddonStandEffects.EFFECT_BNRWK_BOMB.get(), 100)).withTarget(livingTarget).withStand(power);
+            power.userStandEffects.addEffect(bombInstance);
+        }
+    }
+    public static void spawnBomb(Level level, Vec3 position, LivingEntity owner, int ticksBeforeExplosion) {
+        if (level.isClientSide()) return;
+        BNRWKBombEntity bombEntity = new BNRWKBombEntity(level, ticksBeforeExplosion, owner);
+        if (position != null) bombEntity.moveTo(position);
+        bombEntity.addDeltaMovement(new Vec3(level.random.nextDouble() * 0.2 - 0.1, 0.2, level.random.nextDouble() * 0.2 - 0.1));
+        level.addFreshEntity(bombEntity);
+
+    }
+    public static void spawnStaticBomb(Level level, Vec3 position, LivingEntity owner, int ticksBeforeExplosion) {
+        if (level.isClientSide()) return;
+        BNRWKBombEntity bombEntity = new BNRWKBombEntity(level, ticksBeforeExplosion, owner);
+        bombEntity.setNoGravity(true);
+        if (position != null) bombEntity.moveTo(position);
+        level.addFreshEntity(bombEntity);
+    }
+}

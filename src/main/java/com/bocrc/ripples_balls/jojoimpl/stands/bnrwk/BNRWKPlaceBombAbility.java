@@ -3,8 +3,15 @@ package com.bocrc.ripples_balls.jojoimpl.stands.bnrwk;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
+import com.github.standobyte.jojo.powersystem.entityaction.LivingComponentAction;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntityAbility;
+import com.github.standobyte.jojo.subsystems.target.ActionTarget;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.phys.Vec3;
 
 public class BNRWKPlaceBombAbility extends StandEntityAbility {
 
@@ -20,9 +27,25 @@ public class BNRWKPlaceBombAbility extends StandEntityAbility {
 
         @Override
         public void actionPerformStart() {
-            BNRWKBombEntity bombEntity = new BNRWKBombEntity(level(), 20, getPowerUser());
-            bombEntity.moveTo(getPowerUser().position());
-            level().addFreshEntity(bombEntity);
+//            if (level().isClientSide()) return;
+            ActionTarget aimTarget = LivingComponentAction.getAim(performer).getTarget();
+            LivingEntity user = getPowerUser();
+            switch (aimTarget.getType()){
+                case ENTITY:
+                    Entity targetEntity = aimTarget.getEntity();
+                    if (targetEntity instanceof LivingEntity livingTarget && targetEntity != performer && targetEntity != user){
+                        BombUtil.plantBombOn(user, livingTarget);
+                    }
+                    return;
+                case BLOCK:
+                    BlockPos blockPos = aimTarget.getBlockPos();
+                    Direction targetedFace = aimTarget.getFace();
+                    Vec3 directionOffset = new Vec3(targetedFace.step());
+                    Vec3 pos = Vec3.atCenterOf(blockPos.relative(targetedFace, 1)).add(directionOffset.scale(0.4F).reverse());
+                    BombUtil.spawnStaticBomb(level(), pos, user, 20);
+                    return;
+                default:
+            }
         }
     }
 }

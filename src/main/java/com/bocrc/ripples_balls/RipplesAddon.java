@@ -22,7 +22,7 @@ public class RipplesAddon {
 
     public RipplesAddon(IEventBus modEventBus, ModContainer modContainer) {
         modEventBus.register(this);
-
+        AddonParticles.PARTICLES.register(modEventBus);
         AddonPlayerPowers.PLAYER_POWERS.register(modEventBus);
         AddonStandAbilities.load();
         AddonStandEffects.STAND_EFFECT_TYPES.register(modEventBus);
