@@ -28,6 +28,10 @@ public class CorpseHolder implements INBTSerializable<CompoundTag>, Synchronizab
         addSynchronization(this.player);
     }
 
+    public Map<CorpseParts, ItemStack> getInventory() {
+        return corpseInventory;
+    }
+
     public boolean putPart(ItemStack part) {
         if (part.getItem() instanceof CorpsePartItem) {
             this.corpseInventory.put(((CorpsePartItem) part.getItem()).getType(), part);
@@ -37,8 +41,8 @@ public class CorpseHolder implements INBTSerializable<CompoundTag>, Synchronizab
     }
 
     public boolean clearPart(CorpseParts slotType) {
-        if (!ItemStack.EMPTY.equals(this.corpseInventory.get(slotType))) {
-            this.corpseInventory.put(slotType, ItemStack.EMPTY);
+        if (!ItemStack.EMPTY.equals(getPartOrEmpty(slotType))) {
+            this.corpseInventory.remove(slotType);
             return true;
         }
         return false;
