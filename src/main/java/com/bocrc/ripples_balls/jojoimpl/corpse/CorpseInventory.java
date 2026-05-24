@@ -1,10 +1,12 @@
 package com.bocrc.ripples_balls.jojoimpl.corpse;
 
+import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.item.CorpsePartItem;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.util.AttributeUtil;
 import net.neoforged.neoforge.items.IItemHandlerModifiable;
@@ -85,7 +87,7 @@ public class CorpseInventory extends ItemStackHandler implements IItemHandlerMod
             AttributeUtil.getSortedModifiers(newStack, group).forEach((attr, modifier) -> {
                 AttributeInstance instance = data.player.getAttribute(attr);
                 if (instance != null) {
-                    instance.addOrUpdateTransientModifier(modifier);
+                    instance.addOrUpdateTransientModifier(slotBasedModifier(modifier, slot));
                 }
             });
         }
@@ -99,7 +101,7 @@ public class CorpseInventory extends ItemStackHandler implements IItemHandlerMod
             AttributeUtil.getSortedModifiers(oldStack, group).forEach((attr, modifier) -> {
                 AttributeInstance instance = data.player.getAttribute(attr);
                 if (instance != null) {
-                    instance.removeModifier(modifier);
+                    instance.removeModifier(slotBasedModifier(modifier, slot));
                 }
             });
         }
@@ -109,6 +111,11 @@ public class CorpseInventory extends ItemStackHandler implements IItemHandlerMod
         for (int i = 0; i < getSlots(); i++) {
             addAttributesAt(i, this.getStackInSlot(i));
         }
+    }
+
+    private static AttributeModifier slotBasedModifier(AttributeModifier modifier, int slot) {
+        return new AttributeModifier(RipplesAddon.resLoc(modifier.id().getPath() + "_" + slot),
+                modifier.amount(), modifier.operation());
     }
 
     @Override
