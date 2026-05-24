@@ -28,7 +28,7 @@ public class BNRWKBombEffect extends StandEffectInstance {
         if (getTarget() != null) position = getTarget().position().add(0, getTarget().getBbHeight()*0.5, 0);
         ticksUntilBombSpawn--;
         if (ticksUntilBombSpawn == 0 || getTarget() == null || !getTarget().isAlive()) {
-            BombUtil.spawnBomb(level, position, getStandUser(), 20);
+            BombUtil.spawnBomb(level, position, getStandUser(), BombUtil.maxTicksBeforeExplosion);
             if (!level.isClientSide()) remove();
         }
     }

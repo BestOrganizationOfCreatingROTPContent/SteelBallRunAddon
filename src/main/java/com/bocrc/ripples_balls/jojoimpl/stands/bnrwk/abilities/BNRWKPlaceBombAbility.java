@@ -1,5 +1,6 @@
-package com.bocrc.ripples_balls.jojoimpl.stands.bnrwk;
+package com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.abilities;
 
+import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.BombUtil;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
@@ -41,8 +42,8 @@ public class BNRWKPlaceBombAbility extends StandEntityAbility {
                     BlockPos blockPos = aimTarget.getBlockPos();
                     Direction targetedFace = aimTarget.getFace();
                     Vec3 directionOffset = new Vec3(targetedFace.step());
-                    Vec3 pos = Vec3.atCenterOf(blockPos.relative(targetedFace, 1)).add(directionOffset.scale(0.4F).reverse());
-                    BombUtil.spawnStaticBomb(level(), pos, user, 20);
+                    Vec3 pos = Vec3.atCenterOf(blockPos.relative(targetedFace, 1)).add(directionOffset.scale(0.5F).reverse());
+                    BombUtil.spawnStaticBomb(level(), pos, user, BombUtil.maxTicksBeforeExplosion);
                     return;
                 default:
             }
