@@ -25,6 +25,14 @@
   "item.ripples_balls.saints_bone": "Saint's Bone",
 
 
+  "attributes.ripples_balls.generic.base_ability_cooldown": "Ability Cooldown",
+  "attributes.ripples_balls.generic.base_item_cooldown": "Item Cooldown",
+  "attributes.ripples_balls.generic.base_negative_effect_duration": "Negative Effect Duration",
+  "attributes.ripples_balls.generic.base_power_energy_cost": "Power Energy Cost",
+  "attributes.ripples_balls.generic.base_stand_stamina_cost": "Stand Stamina Cost",
+  "attributes.ripples_balls.generic.superstition": "(WIP) Superstition",
+
+
   "jojo_ripples.ability.cs_shot": "Shot Meat Cream",
   "jojo_ripples.skill.cs_shot": "Shot Meat Cream",
   "jojo_ripples.skill.cs_shot.desc": "Shot an spray of meat cream from your cream starter, according to the Cream Starter the spray harms or damage its target",
