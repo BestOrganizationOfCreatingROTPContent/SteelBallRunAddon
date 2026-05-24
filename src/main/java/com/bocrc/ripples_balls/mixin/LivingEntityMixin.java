@@ -44,7 +44,7 @@ public abstract class LivingEntityMixin {
 
     @ModifyVariable(method = "addEffect(Lnet/minecraft/world/effect/MobEffectInstance;Lnet/minecraft/world/entity/Entity;)Z",
             at = @At(value = "HEAD"), argsOnly = true, index = 1)
-    protected MobEffectInstance shortenEffectByAttribute(MobEffectInstance effectInstance) {
+    protected MobEffectInstance modifyEffectByAttribute(MobEffectInstance effectInstance) {
         if (!effectInstance.getEffect().value().isBeneficial()) {
             AttributeInstance instance = this.getAttribute(AddonItems.BASE_NEGATIVE_EFFECTS_DURATION);
             if (instance != null) {
