@@ -2,6 +2,7 @@ package com.bocrc.ripples_balls.client.ui.screen_jojomenu;
 
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.network.toServer.CorpseScreenOpenPacket;
+import com.github.standobyte.jojo.client.ui.screen_jojomenu.JojoMenuTabs;
 import com.github.standobyte.jojo.client.ui.screen_jojomenu.Tab;
 import com.github.standobyte.jojo.client.ui.utils.GuiIcon;
 import net.minecraft.client.Minecraft;
@@ -18,6 +19,7 @@ public class SBRMenuTabs {
             @Override
             public boolean onTabClick(Minecraft mc, Screen curScreen) {
                 PacketDistributor.sendToServer(new CorpseScreenOpenPacket());
+                JojoMenuTabs.onTabOpened(this);
                 return true;
             }
     }
