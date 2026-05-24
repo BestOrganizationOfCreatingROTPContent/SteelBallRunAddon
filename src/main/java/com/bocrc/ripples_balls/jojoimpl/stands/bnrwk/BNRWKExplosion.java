@@ -10,6 +10,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.item.PrimedTnt;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
@@ -46,7 +47,7 @@ public class BNRWKExplosion extends CustomExplosion {
         Iterator<Entity> iter = entities.iterator();
         while (iter.hasNext()) {
             Entity entity = iter.next();
-            if (!(entity instanceof LivingEntity && (attacker != null && JojoModUtil.canHarm(attacker, entity)))) {
+            if (!(entity instanceof LivingEntity && (attacker != null && JojoModUtil.canHarm(attacker, entity)) || entity instanceof PrimedTnt)) {
                 iter.remove();
             }
         }
