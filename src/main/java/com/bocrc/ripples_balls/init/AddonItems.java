@@ -8,6 +8,7 @@ import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.CreamStarterIt
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.MeatMaskItem;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -22,6 +23,9 @@ import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @EventBusSubscriber(modid = RipplesAddon.MOD_ID)
 public final class AddonItems {
@@ -40,6 +44,11 @@ public final class AddonItems {
                     .stacksTo(2)
                     .rarity(Rarity.UNCOMMON)
     );
+
+    public static final List<ResourceLocation> ATTRIBUTES = new ArrayList<>();
+
+    public static final ResourceLocation BASE_ATTACK_SPEED_ID = registerAttribute("base_attack_speed");
+    public static final ResourceLocation BASE_COOLDOWN_REDUCER_ID = registerAttribute("base_cooldown_reducer");
 
     public static final DeferredItem<CorpsePartItem> SAINTS_SKULL = ITEMS.registerItem("saints_skull",
             p -> new CorpsePartItem(p, CorpseInventory.CorpseParts.SKULL), new Item.Properties()
@@ -66,7 +75,7 @@ public final class AddonItems {
                     .stacksTo(1)
                     .rarity(Rarity.UNCOMMON)
                     .attributes(ItemAttributeModifiers.builder()
-                            .add(Attributes.ATTACK_SPEED, new AttributeModifier(Item.BASE_ATTACK_SPEED_ID, 15.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), EquipmentSlotGroup.ANY).build()));
+                            .add(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_ID, Math.PI / 2, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND).build()));
 
     public static final DeferredItem<CorpsePartItem> SAINTS_LEFT_ARM = ITEMS.registerItem("saints_left_arm",
             p -> new CorpsePartItem(p, CorpseInventory.CorpseParts.LEFT_ARM), new Item.Properties()
@@ -107,4 +116,10 @@ public final class AddonItems {
             }).build());
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void addToModCreativeTabLast(BuildCreativeModeTabContentsEvent event) {}
+
+    private static ResourceLocation registerAttribute(String resourceLocation) {
+        ResourceLocation location = RipplesAddon.resLoc(resourceLocation);
+        ATTRIBUTES.add(location);
+        return location;
+    }
 }

@@ -1,15 +1,23 @@
 package com.bocrc.ripples_balls.jojoimpl.corpse;
 
 import com.bocrc.ripples_balls.item.CorpsePartItem;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.common.util.AttributeUtil;
 import net.neoforged.neoforge.items.IItemHandlerModifiable;
 import net.neoforged.neoforge.items.ItemStackHandler;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Objects;
 import java.util.function.BiConsumer;
 
 public class CorpseInventory extends ItemStackHandler implements IItemHandlerModifiable {
     private final CorpseData data;
+    private final ItemStack[] cache = new ItemStack[getSlots()];
+
     public CorpseInventory(CorpseData data, int size) {
         super(size);
         this.data = data;
@@ -54,10 +62,66 @@ public class CorpseInventory extends ItemStackHandler implements IItemHandlerMod
     }
 
     @Override
+    protected void onContentsChanged(int slot) {
+        ItemStack oldStack = cache[slot];
+        ItemStack newStack = this.stacks.get(slot);
+
+        updateAttributesAt(slot, oldStack, newStack);
+
+        cache[slot] = newStack.copy();
+        super.onContentsChanged(slot);
+    }
+
+    private void updateAttributesAt(int slot, @Nullable ItemStack oldStack, ItemStack newStack) {
+        removeAttributesAt(slot, oldStack);
+        addAttributesAt(slot, newStack);
+    }
+
+    private void addAttributesAt(int slot, ItemStack newStack) {
+        CorpseParts part = CorpseParts.values()[slot+1];
+        EquipmentSlotGroup group = part.getGroup();
+
+        if (!newStack.isEmpty()) {
+            AttributeUtil.getSortedModifiers(newStack, group).forEach((attr, modifier) -> {
+                AttributeInstance instance = data.player.getAttribute(attr);
+                if (instance != null) {
+                    instance.addOrUpdateTransientModifier(modifier);
+                }
+            });
+        }
+    }
+
+    private void removeAttributesAt(int slot, @Nullable ItemStack oldStack) {
+        CorpseParts part = CorpseParts.values()[slot+1];
+        EquipmentSlotGroup group = part.getGroup();
+
+        if (oldStack != null && !oldStack.isEmpty()) {
+            AttributeUtil.getSortedModifiers(oldStack, group).forEach((attr, modifier) -> {
+                AttributeInstance instance = data.player.getAttribute(attr);
+                if (instance != null) {
+                    instance.removeModifier(modifier);
+                }
+            });
+        }
+    }
+
+    private void refreshAttributes() {
+        for (int i = 0; i < getSlots(); i++) {
+            addAttributesAt(i, this.getStackInSlot(i));
+        }
+    }
+
+    @Override
     public boolean isItemValid(int slot, ItemStack stack) {
         return stack.getItem() instanceof CorpsePartItem &&
                 (((CorpsePartItem) stack.getItem()).getType().equals(CorpseParts.values()[slot + 1]) ||
                 ((CorpsePartItem) stack.getItem()).getType().equals(CorpseParts.ANY));
+    }
+
+    @Override
+    public void deserializeNBT(HolderLookup.Provider provider, CompoundTag nbt) {
+        super.deserializeNBT(provider, nbt);
+        refreshAttributes();
     }
 
     public void forEach(BiConsumer<CorpseParts, ItemStack> action) {
@@ -74,15 +138,21 @@ public class CorpseInventory extends ItemStackHandler implements IItemHandlerMod
     }
 
     public enum CorpseParts {
-        ANY,
-        SKULL,
-        EYES,
-        BODY,
-        SPINE,
-        HEART,
-        RIGHT_ARM,
-        LEFT_ARM,
-        RIGHT_LEG,
-        LEFT_LEG
+        ANY(EquipmentSlotGroup.ANY),
+        SKULL(EquipmentSlotGroup.HEAD),
+        EYES(EquipmentSlotGroup.HEAD),
+        BODY(EquipmentSlotGroup.BODY),
+        SPINE(EquipmentSlotGroup.BODY),
+        HEART(EquipmentSlotGroup.BODY),
+        RIGHT_ARM(EquipmentSlotGroup.MAINHAND),
+        LEFT_ARM(EquipmentSlotGroup.OFFHAND),
+        RIGHT_LEG(EquipmentSlotGroup.LEGS),
+        LEFT_LEG(EquipmentSlotGroup.LEGS);
+
+        private final EquipmentSlotGroup group;
+
+        CorpseParts(EquipmentSlotGroup group) { this.group = group; }
+
+        public EquipmentSlotGroup getGroup() { return group; }
     }
 }
