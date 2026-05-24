@@ -5,6 +5,7 @@ import com.bocrc.ripples_balls.init.AddonDamageType;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.network.BombSyncPacket;
 import com.github.standobyte.jojo.util.functions.DamageUtil;
+import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.protocol.Packet;
@@ -16,6 +17,7 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerEntity;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
@@ -27,7 +29,9 @@ import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.entity.IEntityWithComplexSpawn;
+import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 import javax.annotation.Nullable;
@@ -110,14 +114,45 @@ public class BNRWKBombEntity extends Entity implements IEntityWithComplexSpawn {
         return true;
     }
 
+    private void setUnderwaterMovement() {
+        Vec3 vec3 = this.getDeltaMovement();
+        this.setDeltaMovement(vec3.x * 0.99F, vec3.y + (double)(vec3.y < 0.06F ? 5.0E-4F : 0.0F), vec3.z * 0.99F);
+    }
+
+    private void setUnderLavaMovement() {
+        Vec3 vec3 = this.getDeltaMovement();
+        this.setDeltaMovement(vec3.x * 0.95F, vec3.y + (double)(vec3.y < 0.06F ? 5.0E-4F : 0.0F), vec3.z * 0.95F);
+    }
+
     @Override
     public void tick() {
         super.tick();
-        this.applyGravity();
+
+        FluidType fluidType = this.getMaxHeightFluidType();
+        if (!fluidType.isAir() && !fluidType.isVanilla() && this.getFluidTypeHeight(fluidType) > 0.1F) this.setUnderwaterMovement();
+        else if (this.isInWater() && this.getFluidHeight(FluidTags.WATER) > 0.1F) this.setUnderwaterMovement();
+        else if (this.isInLava() && this.getFluidHeight(FluidTags.LAVA) > 0.1F) this.setUnderLavaMovement();
+        else this.applyGravity();
+
+        float f = 0.98F;
+        if (this.onGround()) {
+            BlockPos groundPos = getBlockPosBelowThatAffectsMyMovement();
+            f = this.level().getBlockState(groundPos).getFriction(level(), groundPos, this) * 0.98F;
+        }
+
+        this.setDeltaMovement(this.getDeltaMovement().multiply((double)f, 0.98, (double)f));
+
         this.move(MoverType.SELF, this.getDeltaMovement());
         setTicksBeforeExplosion(Math.max(0, getTicksBeforeExplosion() - 1));
         if (getTicksBeforeExplosion() == 0){
-            explode();
+            if (isInWall() || isInPowderSnow || this.getFluidTypeHeight(fluidType) > 0.1F) {
+                setTicksBeforeExplosion(BombUtil.maxTicksBeforeExplosion);
+                this.setNoGravity(false);
+                BombUtil.bombJump(level(), this);
+            }
+            else {
+                explode();
+            }
         }
     }
 
