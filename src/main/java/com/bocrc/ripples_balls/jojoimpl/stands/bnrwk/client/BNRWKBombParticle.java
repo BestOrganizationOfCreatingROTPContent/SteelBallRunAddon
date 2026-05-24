@@ -38,7 +38,7 @@ public class BNRWKBombParticle extends TextureSheetParticle {
     }
     @Override
     public void tick() {
-        if (bombEntity == null){
+        if (bombEntity == null || bombEntity.isRemoved()){
             remove();
             return;
         }
