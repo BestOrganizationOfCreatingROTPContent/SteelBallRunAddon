@@ -22,6 +22,8 @@ public class StandInitBNRWK {
                 new MovesetBuilder()
                         .addAbility("placeholder", AddonStandAbilities.BNRWK_BOMB)
                         .withBind(InputMethod.CLICK, InputKey.RMB)
+                        .addAbility("placeholder2", AddonStandAbilities.BNRWK_ITEM_BOMB)
+                        .withBind(InputMethod.CLICK, InputKey.LMB)
                 , id)
                 .discTooltipExperimental();
     }
