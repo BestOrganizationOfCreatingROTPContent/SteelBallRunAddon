@@ -67,6 +67,12 @@ public class CorpseInventory extends ItemStackHandler implements IItemHandlerMod
         }
     }
 
+    public void copyFrom(CorpseInventory inventory) {
+        for (int i = 0; i < this.stacks.size(); i++) {
+            this.stacks.set(i, inventory.getStackInSlot(i));
+        }
+    }
+
     public enum CorpseParts {
         ANY,
         SKULL,

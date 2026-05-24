@@ -34,10 +34,10 @@ public class CorpsePartItem extends Item {
             return InteractionResultHolder.fail(stack);
 
         } else {
-            corpseData.getInventory().putPart(stack);
-            if (!(player.getAbilities().instabuild && ItemStack.EMPTY.equals(newStack))) {
+            if (!player.getAbilities().instabuild) {
                 player.setItemInHand(usedHand, newStack);
-            }
+                corpseData.getInventory().putPart(stack); // idk if this would kill any form of exploiting
+            } else corpseData.getInventory().putPart(stack.copy());
         }
 
         return InteractionResultHolder.success(stack);

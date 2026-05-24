@@ -35,6 +35,8 @@ public class CorpseData implements INBTSerializable<CompoundTag>, Synchronizable
     @Override
     public void onPlayerClone(Player newPlayer, boolean wasDeath) {
         CorpseData newData = get(newPlayer);
+
+        if (wasDeath) newData.getInventory().copyFrom(this.corpseInventory);
     }
 
     @Override
