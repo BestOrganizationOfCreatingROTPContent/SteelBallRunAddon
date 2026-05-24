@@ -11,7 +11,9 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -25,6 +27,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.BooleanAttribute;
 import net.neoforged.neoforge.common.PercentageAttribute;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.neoforge.event.entity.EntityAttributeModificationEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -44,15 +47,15 @@ public final class AddonItems {
     public static final DeferredRegister<Attribute> ATTRIBUTES = DeferredRegister.create(BuiltInRegistries.ATTRIBUTE, RipplesAddon.MOD_ID);
 
     public static final Holder<Attribute> BASE_ABILITY_COOLDOWN = ATTRIBUTES.register("generic.base_ability_cooldown",
-            () -> new PercentageAttribute("attributes." + RipplesAddon.MOD_ID + ".generic.base_ability_cooldown", 100, 0, 1024).setSyncable(true).setSentiment(Attribute.Sentiment.NEGATIVE));
+            () -> new PercentageAttribute("attributes." + RipplesAddon.MOD_ID + ".generic.base_ability_cooldown", 1, 0, 1024).setSyncable(true).setSentiment(Attribute.Sentiment.NEGATIVE));
     public static final Holder<Attribute> BASE_ITEM_COOLDOWN = ATTRIBUTES.register("generic.base_item_cooldown",
-            () -> new PercentageAttribute("attributes." + RipplesAddon.MOD_ID + ".generic.base_item_cooldown", 100, 0, 1024).setSyncable(true).setSentiment(Attribute.Sentiment.NEGATIVE));
+            () -> new PercentageAttribute("attributes." + RipplesAddon.MOD_ID + ".generic.base_item_cooldown", 1, 0, 1024).setSyncable(true).setSentiment(Attribute.Sentiment.NEGATIVE));
     public static final Holder<Attribute> BASE_NEGATIVE_EFFECTS_DURATION = ATTRIBUTES.register("generic.base_negative_effect_duration",
-            () -> new PercentageAttribute("attributes." + RipplesAddon.MOD_ID + ".generic.base_negative_effect_duration", 100, 0, 1024).setSentiment(Attribute.Sentiment.NEGATIVE));
+            () -> new PercentageAttribute("attributes." + RipplesAddon.MOD_ID + ".generic.base_negative_effect_duration", 1, 0, 1024).setSentiment(Attribute.Sentiment.NEGATIVE));
     public static final Holder<Attribute> BASE_POWER_ENERGY_COST = ATTRIBUTES.register("generic.base_power_energy_cost",
-            () -> new PercentageAttribute("attributes." + RipplesAddon.MOD_ID + ".generic.base_power_energy_cost", 100, 0, 1024).setSentiment(Attribute.Sentiment.NEGATIVE));
+            () -> new PercentageAttribute("attributes." + RipplesAddon.MOD_ID + ".generic.base_power_energy_cost", 1, 0, 1024).setSentiment(Attribute.Sentiment.NEGATIVE));
     public static final Holder<Attribute> BASE_STAND_STAMINA_COST = ATTRIBUTES.register("generic.base_stand_stamina_cost",
-            () -> new PercentageAttribute("attributes." + RipplesAddon.MOD_ID + ".generic.base_stand_stamina_cost", 100, 0, 1024).setSentiment(Attribute.Sentiment.NEGATIVE));
+            () -> new PercentageAttribute("attributes." + RipplesAddon.MOD_ID + ".generic.base_stand_stamina_cost", 1, 0, 1024).setSentiment(Attribute.Sentiment.NEGATIVE));
     public static final Holder<Attribute> SUPERSTITION = ATTRIBUTES.register("generic.superstition",
             () -> new BooleanAttribute("attributes." + RipplesAddon.MOD_ID + ".generic.superstition", false));
 
@@ -74,6 +77,21 @@ public final class AddonItems {
     public static final ResourceLocation BASE_POWER_ENERGY_COST_ID = RipplesAddon.resLoc("base_power_energy_cost");
     public static final ResourceLocation BASE_STAND_STAMINA_COST_ID = RipplesAddon.resLoc("base_stand_stamina_cost");
     public static final ResourceLocation SUPERSTITION_ID = RipplesAddon.resLoc("superstition"); // todo corpse finder events
+
+    @SubscribeEvent
+    public static void addAttributes(EntityAttributeModificationEvent event) {
+        for (EntityType<? extends LivingEntity> entity : event.getTypes()) {
+            event.add(entity, BASE_ABILITY_COOLDOWN);
+            event.add(entity, BASE_NEGATIVE_EFFECTS_DURATION);
+            event.add(entity, BASE_POWER_ENERGY_COST);
+            event.add(entity, BASE_STAND_STAMINA_COST);
+
+            if (entity.equals(EntityType.PLAYER)) {
+                event.add(entity, BASE_ITEM_COOLDOWN);
+                event.add(entity, SUPERSTITION);
+            }
+        }
+    }
 
 
     public static final DeferredItem<CorpsePartItem> SAINTS_EYE = ITEMS.registerItem("saints_eye",
