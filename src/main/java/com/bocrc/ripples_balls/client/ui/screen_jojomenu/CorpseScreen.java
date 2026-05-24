@@ -91,6 +91,18 @@ public class CorpseScreen extends AbstractContainerScreen<CorpseMenu> implements
     }
 
     @Override
+    public void renderBackground(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
+        renderBlurredBackground(partialTick);
+        super.renderBackground(guiGraphics, mouseX, mouseY, partialTick);
+    }
+
+    @Override
+    public void renderTransparentBackground(GuiGraphics guiGraphics) {
+        // nearly represents menu, IDK how this is different when both Tabs and This screens use Screen.renderTransparentBackGround()
+        guiGraphics.fillGradient(0, 0, this.width, this.height, 0x46000000, 0x40000000);
+    }
+
+    @Override
     protected void renderLabels(GuiGraphics guiGraphics, int mouseX, int mouseY) {}
 
     protected void renderContents(GuiGraphics guiGraphics, int mouseX, int mouseY) {
