@@ -1,6 +1,7 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.client;
 
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.BNRWKBombEntity;
+import com.github.standobyte.jojo.client.ClientGlobals;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -28,6 +29,7 @@ public class BNRWKBombParticle extends TextureSheetParticle {
 
     @Override
     public void render(VertexConsumer buffer, Camera renderInfo, float partialTicks) {
+        if (!ClientGlobals.canSeeStands) return;
         if (bombEntity != null){
             Vec3 pos = bombEntity.getPosition(partialTicks);
             x = pos.x();

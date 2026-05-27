@@ -4,8 +4,10 @@ import com.bocrc.ripples_balls.client.particle.AddonParticleUtil;
 import com.bocrc.ripples_balls.init.AddonDamageType;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.network.BombSyncPacket;
+import com.github.standobyte.jojo.subsystems.entity_playerwrapper.EntityAsPlayerWrapper;
 import com.github.standobyte.jojo.util.functions.DamageUtil;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.protocol.Packet;
@@ -55,6 +57,16 @@ public class BNRWKBombEntity extends Entity implements IEntityWithComplexSpawn {
     private LivingEntity cachedOwner;
     protected static final EntityDataAccessor<Integer> TICKS_BEFORE_EXPLOSION = SynchedEntityData.defineId(BNRWKBombEntity.class, EntityDataSerializers.INT);
 
+    private Direction jumpDirection = Direction.UP;
+
+    public void setJumpDirection(Direction direction){
+        this.jumpDirection = direction;
+    }
+
+    public Direction getJumpDirection(){
+        return jumpDirection;
+    }
+
     public void setOwner(@Nullable LivingEntity owner) {
         if (owner != null) {
             this.ownerUUID = owner.getUUID();
@@ -91,14 +103,15 @@ public class BNRWKBombEntity extends Entity implements IEntityWithComplexSpawn {
     @Override
     public InteractionResult interact(Player player, InteractionHand hand) {
         this.remove(RemovalReason.DISCARDED);
-        BombUtil.plantBombOn(getOwner(), player);
+        if (player instanceof EntityAsPlayerWrapper fakePlayer && fakePlayer.getEntity() instanceof LivingEntity livingEntity) BombUtil.plantBombOn(getOwner(), livingEntity);
+        else BombUtil.plantBombOn(getOwner(), player);
         return InteractionResult.SUCCESS;
     }
 
     protected void explode() {
         ResourceKey<DamageType> damageTypeKey = AddonDamageType.STAND_EXPLOSION;
         DamageSource damageSource = new DamageSource(DamageUtil.type(level(), damageTypeKey), this, getOwner(), this.position());
-        BNRWKExplosion explosion = new BNRWKExplosion(this.level(), getOwner(), damageSource, this.position(), 4, false, Explosion.BlockInteraction.KEEP);
+        BNRWKExplosion explosion = new BNRWKExplosion(this.level(), getOwner(), damageSource, this.position(), 4, false, Explosion.BlockInteraction.DESTROY_WITH_DECAY);
         explosion.explode();
         explosion.finalizeExplosion(true);
         this.remove(RemovalReason.DISCARDED);
@@ -128,6 +141,9 @@ public class BNRWKBombEntity extends Entity implements IEntityWithComplexSpawn {
     public void tick() {
         super.tick();
 
+        this.setNoGravity(isInWall());
+//        this.noPhysics = isInWall();
+
         FluidType fluidType = this.getMaxHeightFluidType();
         if (!fluidType.isAir() && !fluidType.isVanilla() && this.getFluidTypeHeight(fluidType) > 0.1F) this.setUnderwaterMovement();
         else if (this.isInWater() && this.getFluidHeight(FluidTags.WATER) > 0.1F) this.setUnderwaterMovement();
@@ -146,13 +162,19 @@ public class BNRWKBombEntity extends Entity implements IEntityWithComplexSpawn {
         setTicksBeforeExplosion(Math.max(0, getTicksBeforeExplosion() - 1));
         if (getTicksBeforeExplosion() == 0){
             if (isInWall() || isInPowderSnow || this.getFluidTypeHeight(fluidType) > 0.1F) {
-                setTicksBeforeExplosion(BombUtil.maxTicksBeforeExplosion);
-                this.setNoGravity(false);
-                BombUtil.bombJump(level(), this);
+                bombJump();
             }
             else {
                 explode();
             }
+        }
+    }
+
+    private void bombJump(){
+        setTicksBeforeExplosion(BombUtil.maxTicksBeforeExplosion);
+        if (!level().isClientSide()){
+            this.setNoGravity(false);
+            BombUtil.bombJump(level(), this);
         }
     }
 

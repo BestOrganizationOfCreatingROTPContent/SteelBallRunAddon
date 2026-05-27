@@ -43,7 +43,7 @@ public class BNRWKPlaceBombAbility extends StandEntityAbility {
                     Direction targetedFace = aimTarget.getFace();
                     Vec3 directionOffset = new Vec3(targetedFace.step());
                     Vec3 pos = Vec3.atCenterOf(blockPos.relative(targetedFace, 1)).add(directionOffset.scale(0.5F).reverse());
-                    BombUtil.spawnStaticBomb(level(), pos, user, BombUtil.maxTicksBeforeExplosion);
+                    BombUtil.spawnStaticBomb(level(), pos, user, BombUtil.maxTicksBeforeExplosion, targetedFace);
                     return;
                 default:
             }
