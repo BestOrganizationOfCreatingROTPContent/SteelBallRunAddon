@@ -4,10 +4,14 @@ import com.bocrc.ripples_balls.init.power.AddonStands;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.CreamStarterUtil;
 import com.github.standobyte.jojo.client.standskin.StandSkin;
 import com.github.standobyte.jojo.client.standskin.StandSkinsScreen;
+import com.github.standobyte.jojo.init.ModSoundEvents;
+import com.github.standobyte.jojo.network.s2c.StandSkinSoundPacket;
+import com.github.standobyte.jojo.network.s2c.TrNonEntityStandSummonPacket;
 import com.github.standobyte.jojo.powersystem.MovesetBuilder;
 import com.github.standobyte.jojo.powersystem.PowerClass;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.powersystem.standpower.StandStats;
+import com.github.standobyte.jojo.powersystem.standpower.entity.EntityStandType;
 import com.github.standobyte.jojo.powersystem.standpower.type.StandCreationSource;
 import com.github.standobyte.jojo.powersystem.standpower.type.StandType;
 import com.github.standobyte.jojo.powersystem.standpower.type.SummonedStand;
@@ -21,11 +25,12 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Zombie;
+import net.neoforged.neoforge.network.PacketDistributor;
 import org.joml.Quaternionf;
 
 import java.util.Optional;
 
-public class CreamStarterType extends StandType {
+public class CreamStarterType extends EntityStandType {
     public CreamStarterType(StandStats stats, MovesetBuilder moveset, ResourceLocation id) {
         super(stats, moveset, id);
     }
@@ -33,8 +38,42 @@ public class CreamStarterType extends StandType {
     @Override
     public boolean summon(LivingEntity user, StandPower standPower) {
         CreamStarterUtil.giveCreamStarter(user,standPower);
-        return super.summon(user, standPower);
+        if (!standPower.isSummoned() && standPower.canUsePower()) {
+            SummonedStand summonedStand = makeSummonedStand();
+            if (summonedStand == null) return false;
+
+            standPower.setSummonedStand(summonedStand);
+            if (user != null && !user.level().isClientSide()) {
+                PacketDistributor.sendToPlayersTrackingEntityAndSelf(user, new TrNonEntityStandSummonPacket(user.getId(), true));
+                if (playSummonSound) {
+                    PacketDistributor.sendToPlayersTrackingEntityAndSelf(user, StandSkinSoundPacket.play(
+                            user.position(), ModSoundEvents.STAND_SUMMON,
+                            standPower, user.getSoundSource(), 1, 1));
+                }
+            }
+            return true;
+        }
+        return false;
     }
+
+    public void unsummon(LivingEntity user, StandPower standPower) {
+        forceUnsummon(user, standPower);
+    }
+
+    public void forceUnsummon(LivingEntity user, StandPower standPower) {
+        if (standPower.isSummoned()) {
+            standPower.setSummonedStand(null);
+            if (user != null && !user.level().isClientSide()) {
+                PacketDistributor.sendToPlayersTrackingEntityAndSelf(user, new TrNonEntityStandSummonPacket(user.getId(), false));
+                if (playUnsummonSound) {
+                    PacketDistributor.sendToPlayersTrackingEntityAndSelf(user, StandSkinSoundPacket.play(
+                            user.position(), ModSoundEvents.STAND_UNSUMMON,
+                            standPower, user.getSoundSource(), 1, 1));
+                }
+            }
+        }
+    }
+
 
     @Override
     public StandSkinsScreen.SkinView makeSkinUIElement(StandSkin skin, StandSkinsScreen screen, int x, int y, int standY, int row, int column, boolean isBottomRow) {

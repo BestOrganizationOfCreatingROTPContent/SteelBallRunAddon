@@ -8,6 +8,10 @@
   "item.ripples_balls.cream_starter": "Cream Starter",
   "item.ripples_balls.meat_mask": "Meat Mask",
   "item.ripples_balls.meat_mask_used": "Meat Mask of %s",
+  "item.ripples_balls.hot_pants_head": "Hot Pants Fur Hat",
+  "item.ripples_balls.hot_pants_chest": "Hot Pants Long Blouse",
+  "item.ripples_balls.hot_pants_legs": "Hot Pants Stripped pants",
+  "item.ripples_balls.hot_pants_feet": "Hot Pants Boots",
 
   "jojo_ripples.ability.cs_shot": "Shot Meat Cream",
   "jojo_ripples.skill.cs_shot": "Shot Meat Cream",
@@ -64,10 +68,12 @@
 
   "item.jojo_ripples.stand_disc.stand_author": "Stand created by: %s",
 
-  "stand.ripples_balls.twenty_century_boy": "20th Century BOY",
-  "stand.ripples_balls.twenty_century_boy.desc": "bla bla im lazy",
   "ripples_sbr.msg.cant_control_stand": "You cant control this Stand",
 
   "stand.ripples_balls.debug_stand": "404",
-  "stand.ripples_balls.debug_stand.desc": "secret stand in SBR... be careful..."
+  "stand.ripples_balls.debug_stand.desc": "secret stand in SBR... be careful...",
+
+  "character.ripples_balls.hot_pants": "Hot Pants",
+  "character.ripples_balls.hot_pants.short": "Hot Pants",
+  "clothes.ripples_balls.hot_pants_race": "Steel Bal Run Race Suit"
 }
