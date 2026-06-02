@@ -1,6 +1,7 @@
 package com.bocrc.ripples_balls.jojoimpl.corpse;
 
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
+import com.bocrc.ripples_balls.network.toClient.SyncHadCorpsePacket;
 import com.github.standobyte.jojo.entityattachment.ComponentUtil;
 import com.github.standobyte.jojo.entityattachment.SynchronizablePlayerData;
 import net.minecraft.core.HolderLookup;
@@ -10,6 +11,7 @@ import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.common.util.AttributeUtil;
 import net.neoforged.neoforge.common.util.INBTSerializable;
+import net.neoforged.neoforge.network.PacketDistributor;
 
 import javax.annotation.Nullable;
 
@@ -17,6 +19,7 @@ public class CorpseData implements INBTSerializable<CompoundTag>, Synchronizable
     protected final Player player;
 
     private final CorpseInventory corpseInventory = new CorpseInventory(this, CorpseInventory.CorpseParts.values().length - 1);
+    private boolean hadCorpse;
 
     public CorpseData(Player player) {
         this.player = player;
@@ -26,10 +29,13 @@ public class CorpseData implements INBTSerializable<CompoundTag>, Synchronizable
         return corpseInventory;
     }
 
+    public boolean hadCorpse() { return hadCorpse; }
+
+    public void setHadCorpse(boolean hadCorpse) { this.hadCorpse = hadCorpse; }
 
     @Override
     public void syncToPlayer(ServerPlayer entityAsPlayer) {
-
+        PacketDistributor.sendToPlayer(entityAsPlayer, new SyncHadCorpsePacket(entityAsPlayer.getId(), this.hadCorpse));
     }
 
     @Override
@@ -37,12 +43,11 @@ public class CorpseData implements INBTSerializable<CompoundTag>, Synchronizable
         CorpseData newData = get(newPlayer);
 
         if (wasDeath) newData.getInventory().copyFrom(this.corpseInventory);
+        newData.setHadCorpse(this.hadCorpse);
     }
 
     @Override
-    public void syncToTracking(ServerPlayer trackingPlayer) {
-        CorpseData newData = get(trackingPlayer);
-    }
+    public void syncToTracking(ServerPlayer trackingPlayer) {}
 
     private void updateAttributes() {
         this.corpseInventory.forEach((part, item) -> {
@@ -56,12 +61,19 @@ public class CorpseData implements INBTSerializable<CompoundTag>, Synchronizable
 
     @Override
     public CompoundTag serializeNBT(HolderLookup.Provider provider) {
-        return this.corpseInventory.serializeNBT(provider);
+        CompoundTag nbt = new CompoundTag();
+
+        nbt.put("Inventory", this.corpseInventory.serializeNBT(provider));
+        nbt.putBoolean("HadCorpse", this.hadCorpse);
+
+        return nbt;
     }
 
     @Override
     public void deserializeNBT(HolderLookup.Provider provider, CompoundTag compoundTag) {
-        this.corpseInventory.deserializeNBT(provider, compoundTag);
+        this.hadCorpse = compoundTag.getBoolean("HadCorpse");
+        this.corpseInventory.deserializeNBT(provider, compoundTag.getCompound("Inventory"));
+
         updateAttributes();
     }
 

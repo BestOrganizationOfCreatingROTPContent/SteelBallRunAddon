@@ -1,6 +1,7 @@
 package com.bocrc.ripples_balls;
 
 import com.bocrc.ripples_balls.network.toClient.SpinChargePacket;
+import com.bocrc.ripples_balls.network.toClient.SyncHadCorpsePacket;
 import com.bocrc.ripples_balls.network.toServer.CorpseScreenOpenPacket;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
@@ -19,6 +20,7 @@ public class PacketsAddonRegister {
         PayloadRegistrar registrar = event.registrar("1");
 
         PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToClient, new SpinChargePacket.Handler(RipplesAddon.resLoc("stamina")));
+        PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToClient, new SyncHadCorpsePacket.Handler(RipplesAddon.resLoc("had_corpse")));
 
         PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToServer, new CorpseScreenOpenPacket.Handler(RipplesAddon.resLoc("corpse_menu")));
     }

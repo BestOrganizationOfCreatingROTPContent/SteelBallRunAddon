@@ -1,6 +1,7 @@
 package com.bocrc.ripples_balls.client.ui.screen_jojomenu;
 
 import com.bocrc.ripples_balls.RipplesAddon;
+import com.bocrc.ripples_balls.jojoimpl.corpse.CorpseData;
 import com.bocrc.ripples_balls.network.toServer.CorpseScreenOpenPacket;
 import com.github.standobyte.jojo.client.ui.screen_jojomenu.JojoMenuTabs;
 import com.github.standobyte.jojo.client.ui.screen_jojomenu.Tab;
@@ -16,12 +17,16 @@ public class SBRMenuTabs {
     public static void initDefaults() {}
 
     public static final Tab CORPSE_TAB = new Tab(CATEGORY_STORY) {
-            @Override
-            public boolean onTabClick(Minecraft mc, Screen curScreen) {
-                PacketDistributor.sendToServer(new CorpseScreenOpenPacket());
-                JojoMenuTabs.onTabOpened(this);
-                return true;
-            }
+        @Override
+        public boolean onTabClick(Minecraft mc, Screen curScreen) {
+            PacketDistributor.sendToServer(new CorpseScreenOpenPacket());
+            JojoMenuTabs.onTabOpened(this);
+            return true;
+        }
+        @Override
+        public boolean isActive() {
+            return super.isActive() && CorpseData.get(Minecraft.getInstance().player).hadCorpse();
+        }
     }
             .withName(Component.translatable(RipplesAddon.MOD_ID + ".menu.player.corpse"))
             .withIcon(new GuiIcon(RipplesAddon.resLoc("textures/gui/corpse.png"), 16, 16));

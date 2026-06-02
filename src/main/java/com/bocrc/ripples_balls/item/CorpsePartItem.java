@@ -26,6 +26,9 @@ public class CorpsePartItem extends Item {
         ItemStack stack = player.getItemInHand(usedHand);
 
         CorpseData corpseData = CorpseData.get(player);
+
+        corpseData.setHadCorpse(true);
+
         ItemStack newStack = this.partType.equals(CorpseInventory.CorpseParts.ANY) && !corpseData.getInventory().isFull()?
         corpseData.getInventory().getStackInSlot(corpseData.getInventory().getFreeSlot()): corpseData.getInventory().getPart(partType);
         // for 's bone if slots are full
