@@ -6,6 +6,9 @@ import com.bocrc.ripples_balls.item.SteelBallItem;
 import com.bocrc.ripples_balls.jojoimpl.corpse.CorpseInventory;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.CreamStarterItem;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.MeatMaskItem;
+import com.github.standobyte.jojo.mechanics.standdisc.StandDiscItem;
+import com.github.standobyte.jojo.powersystem.standpower.StandInstance;
+import com.github.standobyte.jojo.powersystem.standpower.type.StandType;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -19,6 +22,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.neoforged.bus.api.EventPriority;
@@ -31,6 +35,10 @@ import net.neoforged.neoforge.event.entity.EntityAttributeModificationEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
+
+import java.util.stream.Stream;
+
+import static com.github.standobyte.jojo.init.ModItems.discsOrder;
 
 @EventBusSubscriber(modid = RipplesAddon.MOD_ID)
 public final class AddonItems {
@@ -198,6 +206,20 @@ public final class AddonItems {
 
                 output.accept(SteelBallItem.withSpinCharge(0));
             }).build());
-    @SubscribeEvent(priority = EventPriority.LOW)
-    public static void addToModCreativeTabLast(BuildCreativeModeTabContentsEvent event) {}
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void addToModCreativeTabLast(BuildCreativeModeTabContentsEvent event) {
+        Stream<ItemStack> sbrDiscs = StandType.getAllEnabledStands()
+                .map(StandInstance::new)
+                .filter(stand -> stand.getStandType().getId().getNamespace().equals(RipplesAddon.MOD_ID))
+                .sorted(discsOrder(event.getParameters().holders()))
+                .map(StandDiscItem::withStand);
+        /* ts doesn't work
+        if (event.getTabKey() == MAIN_TAB.getKey()) {
+            sbrDiscs.forEach(item -> event.remove(item, CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS));
+        } */
+        if (event.getTabKey() == ADDON_TAB.getKey()) {
+            sbrDiscs.forEach(item -> event.accept(item, CreativeModeTab.TabVisibility.PARENT_TAB_ONLY));
+        }
+    }
 }
