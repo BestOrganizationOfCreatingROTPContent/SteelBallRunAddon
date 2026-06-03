@@ -38,6 +38,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.stream.Stream;
 
+import static com.github.standobyte.jojo.init.ModItems.MAIN_TAB;
 import static com.github.standobyte.jojo.init.ModItems.discsOrder;
 
 @EventBusSubscriber(modid = RipplesAddon.MOD_ID)
@@ -209,16 +210,17 @@ public final class AddonItems {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void addToModCreativeTabLast(BuildCreativeModeTabContentsEvent event) {
-        Stream<ItemStack> sbrDiscs = StandType.getAllEnabledStands()
-                .map(StandInstance::new)
-                .filter(stand -> stand.getStandType().getId().getNamespace().equals(RipplesAddon.MOD_ID))
-                .sorted(discsOrder(event.getParameters().holders()))
-                .map(StandDiscItem::withStand);
-        /* ts doesn't work
         if (event.getTabKey() == MAIN_TAB.getKey()) {
-            sbrDiscs.forEach(item -> event.remove(item, CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS));
-        } */
+            event.getParentEntries().stream().filter(item -> item.getItem() instanceof StandDiscItem disc
+                    && RipplesAddon.MOD_ID.equals(disc.getCreatorModId(item)))
+                    .forEach(item -> event.remove(item, CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS));
+        } else
         if (event.getTabKey() == ADDON_TAB.getKey()) {
+            Stream<ItemStack> sbrDiscs = StandType.getAllEnabledStands()
+                    .map(StandInstance::new)
+                    .filter(stand -> stand.getStandType().getId().getNamespace().equals(RipplesAddon.MOD_ID))
+                    .sorted(discsOrder(event.getParameters().holders()))
+                    .map(StandDiscItem::withStand);
             sbrDiscs.forEach(item -> event.accept(item, CreativeModeTab.TabVisibility.PARENT_TAB_ONLY));
         }
     }
