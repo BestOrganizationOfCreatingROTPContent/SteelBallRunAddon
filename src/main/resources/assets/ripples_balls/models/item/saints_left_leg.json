@@ -1,0 +1,18 @@
+{
+  "parent": "item/handheld",
+  "textures": {
+    "layer0": "ripples_balls:item/saints_left_leg"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [ -30, -90, 55 ],
+      "translation": [ 0, 4.0, 5 ],
+      "scale": [ 0.85, 0.85, 0.85 ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [ -30, 90, -55 ],
+      "translation": [ 0, 4.0, 5 ],
+      "scale": [ 0.85, 0.85, 0.85 ]
+    }
+  }
+}

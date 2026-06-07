@@ -1,6 +1,7 @@
 package com.bocrc.ripples_balls.client;
 
 import com.bocrc.ripples_balls.RipplesAddon;
+import com.bocrc.ripples_balls.client.ui.screen_jojomenu.SBRMenuTabs;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.TwentyCenturyBoyEntity;
 import com.github.standobyte.jojo.client.entityrender.stand.StandEntityRenderer;
@@ -26,6 +27,7 @@ public class ClientSetUp {
 //                return super.statRankLetter(stat, standData, statConvertedValue);
 //            }
 //        });
+        SBRMenuTabs.initDefaults();
     }
 
     @SubscribeEvent
