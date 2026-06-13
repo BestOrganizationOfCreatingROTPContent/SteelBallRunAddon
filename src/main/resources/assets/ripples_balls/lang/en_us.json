@@ -5,9 +5,33 @@
   "stand.ripples_balls.twenty_century_boy.desc": "A power-type stand which deflect any kind of damage received in to the ground while the user immobile on his knees",
 
 
+  "itemGroup.ripples_balls_main": "JoJo: Steel Ball Run",
+
   "item.ripples_balls.cream_starter": "Cream Starter",
   "item.ripples_balls.meat_mask": "Meat Mask",
   "item.ripples_balls.meat_mask_used": "Meat Mask of %s",
+
+  "item.ripples_balls.saints_eye": "Saint's Eye",
+  "item.ripples_balls.saints_eyes": "Saint's Eyes",
+  "item.ripples_balls.saints_skull": "Saint's Skull",
+  "item.ripples_balls.saints_body": "Saint's Body",
+  "item.ripples_balls.saints_spine": "Saint's Spine",
+  "item.ripples_balls.saints_heart": "Saint's Heart",
+  "item.ripples_balls.saints_right_arm": "Saint's Right Arm",
+  "item.ripples_balls.saints_left_arm": "Saint's Left Arm",
+  "item.ripples_balls.saints_right_leg": "Saint's Right Leg",
+  "item.ripples_balls.saints_left_leg": "Saint's Left Leg",
+
+  "item.ripples_balls.saints_bone": "Saint's Bone",
+
+
+  "attributes.ripples_balls.generic.base_ability_cooldown": "Ability Cooldown",
+  "attributes.ripples_balls.generic.base_item_cooldown": "Item Cooldown",
+  "attributes.ripples_balls.generic.base_negative_effect_duration": "Negative Effect Duration",
+  "attributes.ripples_balls.generic.base_power_energy_cost": "Power Energy Cost",
+  "attributes.ripples_balls.generic.base_stand_stamina_cost": "Stand Stamina Cost",
+  "attributes.ripples_balls.generic.superstition": "(WIP) Superstition",
+
 
   "jojo_ripples.ability.cs_shot": "Shot Meat Cream",
   "jojo_ripples.skill.cs_shot": "Shot Meat Cream",
@@ -69,5 +93,17 @@
   "ripples_sbr.msg.cant_control_stand": "You cant control this Stand",
 
   "stand.ripples_balls.debug_stand": "404",
-  "stand.ripples_balls.debug_stand.desc": "secret stand in SBR... be careful..."
+  "stand.ripples_balls.debug_stand.desc": "secret stand in SBR... be careful...",
+
+  "ripples_balls.menu.player.corpse": "Saint's Corpse",
+
+  "ripples_balls.menu.player.skull": "Skull",
+  "ripples_balls.menu.player.eyes": "Eyes",
+  "ripples_balls.menu.player.body": "Body",
+  "ripples_balls.menu.player.spine": "Spine",
+  "ripples_balls.menu.player.heart": "Heart",
+  "ripples_balls.menu.player.right_arm": "Right Arm",
+  "ripples_balls.menu.player.left_arm": "Left Arm",
+  "ripples_balls.menu.player.right_leg": "Right Leg",
+  "ripples_balls.menu.player.left_leg": "Left Leg"
 }

@@ -1,6 +1,7 @@
 package com.bocrc.ripples_balls.jojoimpl.spin;
 
 import com.bocrc.ripples_balls.jojoimpl.spin.abilities.BallThrowAbility;
+import com.bocrc.ripples_balls.jojoimpl.spin.abilities.ChargeSpinAbility;
 import com.bocrc.ripples_balls.jojoimpl.spin.abilities.MountDashAbility;
 import com.github.standobyte.jojo.powersystem.MovesetBuilder;
 import com.github.standobyte.jojo.powersystem.ability.Ability;
@@ -9,7 +10,6 @@ import com.github.standobyte.jojo.powersystem.ability.controls.InputKey;
 import com.github.standobyte.jojo.powersystem.ability.controls.InputMethod;
 import com.github.standobyte.jojo.powersystem.ability.controls.InputUseVanillaMapping;
 import com.github.standobyte.jojo.powersystem.playerpower.PlayerPowerType;
-import com.bocrc.ripples_balls.jojoimpl.spin.abilities.ChargeSpinAbility;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.registries.DeferredHolder;
 

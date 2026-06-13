@@ -1,6 +1,5 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile;
 
-import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonDamageType;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.init.AddonTags;

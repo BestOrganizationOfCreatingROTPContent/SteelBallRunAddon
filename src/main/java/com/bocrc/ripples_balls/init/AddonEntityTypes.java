@@ -1,8 +1,11 @@
 package com.bocrc.ripples_balls.init;
 
 import com.bocrc.ripples_balls.RipplesAddon;
-import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile.*;
+import com.bocrc.ripples_balls.entity.CorpseEntity;
 import com.bocrc.ripples_balls.entity.SteelBallProjectile;
+import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile.MeatDeformEntity;
+import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile.MeatHarmEntity;
+import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile.MeatHealEntity;
 import com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.TwentyCenturyBoyEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -66,6 +69,12 @@ public final class AddonEntityTypes {
                     .clientTrackingRange(4)
                     .updateInterval(10)
                     .build(createIDFor(key)));
+
+	public static final DeferredHolder<EntityType<?>, EntityType<CorpseEntity>> CORPSE = ENTITY_TYPES.register("corpse", key ->
+			EntityType.Builder.<CorpseEntity>of(CorpseEntity::new, MobCategory.MISC)
+					.noSummon()
+					.sized(0.6f, 2f)
+					.build(createIDFor(key)));
 
 	public static String createIDFor(ResourceLocation key) {
 		return key.toString();
