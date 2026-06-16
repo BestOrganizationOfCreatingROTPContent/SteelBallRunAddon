@@ -17,7 +17,9 @@ public class StandInitTombOfTheBoom {
                         .durability(11)
                         .precision(8)
                         .build(),
+
                 new MovesetBuilder()
+                        .addHumanoidStandStuff()
 
         ,id).discTooltipWIP();
     }
