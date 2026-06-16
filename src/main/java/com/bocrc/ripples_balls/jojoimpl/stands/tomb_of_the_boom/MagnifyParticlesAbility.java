@@ -1,5 +1,6 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom;
 
+import com.bocrc.ripples_balls.init.power.AddonStandEffects;
 import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
@@ -7,10 +8,10 @@ import com.github.standobyte.jojo.powersystem.ability.EntityActionAbility;
 import com.github.standobyte.jojo.powersystem.ability.condition.ConditionCheck;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
+import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.subsystems.target.ActionTarget;
 import com.github.standobyte.jojo.subsystems.target.HitResultUtil;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.phys.Vec3;
 
 public class MagnifyParticlesAbility extends EntityActionAbility {
     public MagnifyParticlesAbility(AbilityType<?> abilityType, AbilityId abilityId) {
@@ -32,10 +33,16 @@ public class MagnifyParticlesAbility extends EntityActionAbility {
 
         @Override
         public void actionPerformStart() {
-            ActionTarget target = HitResultUtil.clipEntityLook(this.getPerformer(), e -> e instanceof LivingEntity, 0);
-            LivingEntity targetEntity = (LivingEntity) target.getEntity();
-            if (targetEntity != null) {
-                targetEntity.push(new Vec3(0.0, 1.0, 0.0));
+            if (!this.getPerformer().level().isClientSide()) {
+                ActionTarget target = HitResultUtil.clipEntityLook(this.getPerformer(), e -> e instanceof LivingEntity, 0);
+                LivingEntity targetEntity = (LivingEntity) target.getEntity();
+                if (targetEntity != null) {
+                    StandPower power = StandPower.get(getPerformer());
+                    MagnifyParticlesEffect effect = power.userStandEffects.getOrCreateEffect(AddonStandEffects.EFFECT_MAGNIFY_PARTICLES.get());
+                    effect.withEntity(this.getPerformer());
+                    effect.addTarget(targetEntity);
+                    System.out.println(effect.getTargets());
+                }
             }
         }
     }

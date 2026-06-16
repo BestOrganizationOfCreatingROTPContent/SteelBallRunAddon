@@ -17,7 +17,7 @@ public class StandInitTombOfTheBoom {
                 new StandStats.Builder()
                         .power(5)
                         .speed(8)
-                        .range(10, 10)
+                        .range(6.5, 10)
                         .durability(11)
                         .precision(8)
                         .build(),
