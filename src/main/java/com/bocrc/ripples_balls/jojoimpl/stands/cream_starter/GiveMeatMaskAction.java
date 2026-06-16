@@ -29,14 +29,12 @@ public class GiveMeatMaskAction extends CreamStarterAbility{
     }
 
     @Override
-    public ConditionCheck checkConditions(Power<?> context) {
-        if(super.checkConditions(context) == ConditionCheck.POSITIVE){
-            if(CreamStarterUtil.whichHand(context.getUser()) == InteractionHand.MAIN_HAND){
-                return context.getUser().getItemBySlot(EquipmentSlot.OFFHAND).isEmpty()?ConditionCheck.POSITIVE:ConditionCheck.NEGATIVE;
+    public ConditionCheck checkSpecificConditions(Power<?> context) {
+        if(CreamStarterUtil.whichHand(context.getUser()) == InteractionHand.MAIN_HAND){
+            return context.getUser().getItemBySlot(EquipmentSlot.OFFHAND).isEmpty()?ConditionCheck.POSITIVE:ConditionCheck.NEGATIVE;
 
-            } else if (CreamStarterUtil.whichHand(context.getUser()) == InteractionHand.OFF_HAND) {
-                return context.getUser().getItemBySlot(EquipmentSlot.MAINHAND).isEmpty()?ConditionCheck.POSITIVE:ConditionCheck.NEGATIVE;
-            }
+        } else if (CreamStarterUtil.whichHand(context.getUser()) == InteractionHand.OFF_HAND) {
+            return context.getUser().getItemBySlot(EquipmentSlot.MAINHAND).isEmpty()?ConditionCheck.POSITIVE:ConditionCheck.NEGATIVE;
         }
         return ConditionCheck.NEGATIVE;
     }

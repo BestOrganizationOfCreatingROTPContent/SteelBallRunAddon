@@ -32,10 +32,10 @@ public class FillAbility extends CreamStarterAbility {
     }
 
     @Override
-    public ConditionCheck checkConditions(Power<?> context) {
+    public ConditionCheck checkSpecificConditions(Power<?> context) {
         LivingEntity user = context.getUser();
         if(user != null && !hasMeatInHand(user).isEmpty()){
-            return super.checkConditions(context);
+            return super.checkSpecificConditions(context);
         }
         return ConditionCheck.NEGATIVE;
     }

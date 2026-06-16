@@ -11,12 +11,12 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.neoforged.neoforge.network.PacketDistributor;
 
-import static com.github.standobyte.jojo.client.ui.screen_jojomenu.JojoMenuTabs.CATEGORY_STORY;
+import static com.github.standobyte.jojo.client.ui.screen_jojomenu.JojoMenuTabs.CATEGORY_ADVENTURE;
 
 public class SBRMenuTabs {
     public static void initDefaults() {}
 
-    public static final Tab CORPSE_TAB = new Tab(CATEGORY_STORY) {
+    public static final Tab CORPSE_TAB = new Tab(CATEGORY_ADVENTURE) {
         @Override
         public boolean onTabClick(Minecraft mc, Screen curScreen) {
             PacketDistributor.sendToServer(new CorpseScreenOpenPacket());

@@ -37,14 +37,12 @@ public class CreamStarterShotAbility extends CreamStarterAbility{
     }
 
     @Override
-    public ConditionCheck checkConditions(Power<?> context) {
-        if(super.checkConditions(context)==ConditionCheck.POSITIVE){
-            if(context.getUser() instanceof Player player && !player.getCooldowns().isOnCooldown(AddonItems.CREAM_STARTER.get())){
-                return ConditionCheck.POSITIVE;
-            }
-            if(!(context.getUser() instanceof Player)){
-                return ConditionCheck.POSITIVE;
-            }
+    public ConditionCheck checkSpecificConditions(Power<?> context) {
+        if(context.getUser() instanceof Player player && !player.getCooldowns().isOnCooldown(AddonItems.CREAM_STARTER.get())){
+            return ConditionCheck.POSITIVE;
+        }
+        if(!(context.getUser() instanceof Player)){
+            return ConditionCheck.POSITIVE;
         }
         return ConditionCheck.NEGATIVE;
     }

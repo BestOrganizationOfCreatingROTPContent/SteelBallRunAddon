@@ -30,7 +30,7 @@ public class CreamStarterAbility extends EntityActionAbility {
     }
 
     @Override
-    public ConditionCheck checkConditions(Power<?> context) {
+    public ConditionCheck checkSpecificConditions(Power<?> context) {
         LivingEntity user = context.getUser();
         if (user != null) {
             ItemStack cream = CreamStarterUtil.hasCreamStarterOnHand(user);
