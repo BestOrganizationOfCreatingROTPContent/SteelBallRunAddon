@@ -1,6 +1,7 @@
 package com.bocrc.ripples_balls.init.power;
 
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.*;
+import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.MagnifyParticlesAbility;
 import com.github.standobyte.jojo.powersystem.ability.Ability;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -9,6 +10,8 @@ import static com.github.standobyte.jojo.core.JojoRegistries.ABILITY_TYPES;
 
 public final class AddonStandAbilities {
 	public static void load() {}
+
+	// <================================== Cream Starter ==================================>
 
 	public static final DeferredHolder<AbilityType<?>, AbilityType<CreamStarterShotAbility>> CS_SHOT = ABILITY_TYPES.register(
 			"cs_shot", key -> new AbilityType<>(key, CreamStarterShotAbility::new));
@@ -37,6 +40,11 @@ public final class AddonStandAbilities {
 
 	public static final DeferredHolder<AbilityType<?>, AbilityType<GiveMeatMaskAction>> MEAT_MASK = ABILITY_TYPES.register(
 			"cs_meat_mask", key -> new AbilityType<>(key, GiveMeatMaskAction::new));
+
+	// <================================== Tomb of the Boom ==================================>
+
+	public static final DeferredHolder<AbilityType<?>, AbilityType<MagnifyParticlesAbility>> MAGNIFY_PARTICLES = ABILITY_TYPES.register(
+			"tomb_of_the_boom_magnify_particles", key -> new AbilityType<>(key, MagnifyParticlesAbility::new));
 
 
 	public static final DeferredHolder<AbilityType<?>, AbilityType<Ability>> _PLACEHOLDER = ABILITY_TYPES.register(
