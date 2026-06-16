@@ -9,7 +9,7 @@
     "ServerItemCooldownsMixin"
   ],
   "client": [
-    "HumanoindArmorLayerMixin",
+    "HumanoidArmorLayerMixin",
     "ItemInHandLayerMixin",
     "client.firstperson.ItemInHandRendererMixin"
   ]
