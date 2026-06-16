@@ -29,13 +29,11 @@ public class PutPotionInside extends CreamStarterAbility{
     }
 
     @Override
-    public ConditionCheck checkConditions(Power<?> context) {
-        if(super.checkConditions(context) == ConditionCheck.POSITIVE){
-            LivingEntity user = context.getUser();
-            InteractionHand hand = CreamStarterUtil.whichHand(user) == InteractionHand.MAIN_HAND? InteractionHand.OFF_HAND:InteractionHand.MAIN_HAND;
-            if( user.getItemInHand(hand).getItem() instanceof PotionItem){
-                return ConditionCheck.POSITIVE;
-            }
+    public ConditionCheck checkSpecificConditions(Power<?> context) {
+        LivingEntity user = context.getUser();
+        InteractionHand hand = CreamStarterUtil.whichHand(user) == InteractionHand.MAIN_HAND? InteractionHand.OFF_HAND:InteractionHand.MAIN_HAND;
+        if( user.getItemInHand(hand).getItem() instanceof PotionItem){
+            return ConditionCheck.POSITIVE;
         }
         return ConditionCheck.NEGATIVE;
     }

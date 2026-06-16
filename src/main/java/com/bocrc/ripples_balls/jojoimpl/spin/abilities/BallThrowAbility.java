@@ -18,7 +18,7 @@ public class BallThrowAbility extends EntityActionAbility {
     }
 
     @Override
-    public ConditionCheck checkConditions(Power<?> context) {
+    public ConditionCheck checkSpecificConditions(Power<?> context) {
         ItemStack mainHandtem = context.getUser().getMainHandItem();
         ItemStack offHandItem = context.getUser().getOffhandItem();
         if (mainHandtem.getItem() instanceof SteelBallItem || offHandItem.getItem() instanceof SteelBallItem){

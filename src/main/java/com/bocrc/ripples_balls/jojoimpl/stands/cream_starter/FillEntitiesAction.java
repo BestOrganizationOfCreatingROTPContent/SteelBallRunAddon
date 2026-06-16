@@ -37,25 +37,23 @@ public class FillEntitiesAction extends CreamStarterAbility{
     }
 
     @Override
-    public ConditionCheck checkConditions(Power<?> context) {
-        if (super.checkConditions(context) == ConditionCheck.POSITIVE) {
-            LivingEntity user = context.getUser();
+    public ConditionCheck checkSpecificConditions(Power<?> context) {
+        LivingEntity user = context.getUser();
 
-            Vec3 lookVec = user.getLookAngle();
-            Vec3 startPos = user.getEyePosition();
-            double distance = 3.0;
-            Vec3 endPos = startPos.add(lookVec.scale(distance));
-            AABB searchBox = user.getBoundingBox().inflate(distance).move(lookVec.scale(distance * 0.5));
+        Vec3 lookVec = user.getLookAngle();
+        Vec3 startPos = user.getEyePosition();
+        double distance = 3.0;
+        Vec3 endPos = startPos.add(lookVec.scale(distance));
+        AABB searchBox = user.getBoundingBox().inflate(distance).move(lookVec.scale(distance * 0.5));
 
-            EntityHitResult result = ProjectileUtil.getEntityHitResult(user, startPos, endPos, searchBox,
-                    entity -> entity != user && entity instanceof LivingEntity, distance * distance);
+        EntityHitResult result = ProjectileUtil.getEntityHitResult(user, startPos, endPos, searchBox,
+                entity -> entity != user && entity instanceof LivingEntity, distance * distance);
 
-            if (result != null && result.getEntity() instanceof LivingEntity living) {
-                target = living;
-                return ConditionCheck.POSITIVE;
-            } else {
-                target = null;
-            }
+        if (result != null && result.getEntity() instanceof LivingEntity living) {
+            target = living;
+            return ConditionCheck.POSITIVE;
+        } else {
+            target = null;
         }
         return ConditionCheck.NEGATIVE;
     }
