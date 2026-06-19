@@ -1,0 +1,71 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"twthboy.armor": {
+			"loop": true,
+			"bones": {
+				"body": {
+					"position": {
+						"vector": [0, -4.75, 0]
+					}
+				},
+				"torso": {
+					"rotation": {
+						"vector": [10, 0, 0]
+					}
+				},
+				"head": {
+					"rotation": {
+						"vector": [15, 0, 0]
+					}
+				},
+				"left_arm": {
+					"rotation": {
+						"vector": [-39.025, 9.5767, 11.5994]
+					}
+				},
+				"left_arm_bend": {
+					"rotation": {
+						"vector": [0, 0, 92.5]
+					}
+				},
+				"right_arm": {
+					"rotation": {
+						"vector": [-46.1453, -12.809, -12.025]
+					}
+				},
+				"right_arm_bend": {
+					"rotation": {
+						"vector": [0, 0, -95]
+					}
+				},
+				"left_leg": {
+					"rotation": {
+						"vector": [-85, -17.5, 0]
+					},
+					"position": {
+						"vector": [0, 0, 0]
+					}
+				},
+				"left_leg_bend": {
+					"rotation": {
+						"vector": [92.5, 0, 0]
+					}
+				},
+				"right_leg": {
+					"rotation": {
+						"vector": [-9.2254, 19.5065, 4.5044]
+					},
+					"position": {
+						"vector": [0, 0, 0]
+					}
+				},
+				"right_leg_bend": {
+					"rotation": {
+						"vector": [100, 0, 0]
+					}
+				}
+			}
+		}
+	}
+}

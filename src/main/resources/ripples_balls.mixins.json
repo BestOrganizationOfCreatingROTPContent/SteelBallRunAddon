@@ -11,6 +11,7 @@
   "client": [
     "HumanoidArmorLayerMixin",
     "ItemInHandLayerMixin",
+    "client.PreFrameEntityAnimCalcMixin",
     "client.firstperson.ItemInHandRendererMixin"
   ]
 }
