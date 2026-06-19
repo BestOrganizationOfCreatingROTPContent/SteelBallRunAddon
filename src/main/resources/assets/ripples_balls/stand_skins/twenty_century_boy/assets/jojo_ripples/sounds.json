@@ -1,0 +1,14 @@
+{
+  "stand_summon": {
+    "replace": true,
+    "sounds": [
+      "ripples_balls:twenty_century_boy/summon"
+    ]
+  },
+  "stand_unsummon": {
+    "replace": true,
+    "sounds": [
+      "ripples_balls:twenty_century_boy/unsummon"
+    ]
+  }
+}
