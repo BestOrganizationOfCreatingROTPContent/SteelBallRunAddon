@@ -41,7 +41,6 @@ public class MagnifyParticlesAbility extends EntityActionAbility {
                     MagnifyParticlesEffect effect = power.userStandEffects.getOrCreateEffect(AddonStandEffects.EFFECT_MAGNIFY_PARTICLES.get());
                     effect.withEntity(this.getPerformer());
                     effect.addTarget(targetEntity);
-                    System.out.println(effect.getTargets());
                 }
             }
         }

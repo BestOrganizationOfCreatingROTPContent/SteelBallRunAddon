@@ -1,10 +1,14 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom;
 
+import com.bocrc.ripples_balls.RipplesAddon;
 import com.github.standobyte.jojo.entityattachment.custom_effect.EntityCustomEffectType;
 import com.github.standobyte.jojo.powersystem.standpower.effect.StandEffectInstance;
 import com.github.standobyte.jojo.util.functions.MathUtil;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -12,6 +16,8 @@ import java.util.List;
 
 public class MagnifyParticlesEffect extends StandEffectInstance {
     private final List<LivingEntity> targets = new ArrayList<>();
+
+    public static final ResourceLocation MAGNIFY_PARTICLES_SLOWDOWN_ID = RipplesAddon.resLoc("magnify_particles_slowdown");
 
     public MagnifyParticlesEffect(@NotNull EntityCustomEffectType<?> effectType) {
         super(effectType);
@@ -44,10 +50,24 @@ public class MagnifyParticlesEffect extends StandEffectInstance {
                     return;
                 }
                 double distance = MathUtil.getAABBDistance(target.getBoundingBox(), this.getEntity().getBoundingBox());
-                if (distance <= userPower.getPowerType().getStandStats().rangeMax()) {
-                    double effectStrength = userPower.getPowerType().getStandStats().rangeMax() != userPower.getPowerType().getStandStats().rangeEffective()?
-                            Math.clamp(distance / userPower.getPowerType().getStandStats().rangeMax() - userPower.getPowerType().getStandStats().rangeEffective(), 0, 1): 1;
-                    target.push(new Vec3(0, 0.082, 0.0));
+                AttributeInstance attribute = target.getAttribute(Attributes.MOVEMENT_SPEED);
+
+                double rangeMultiplier = 2.0; // for balance’s sake
+                double rangeEffective = userPower.getPowerType().getStandStats().rangeEffective() * rangeMultiplier;
+                double rangeMax = userPower.getPowerType().getStandStats().rangeMax() * rangeMultiplier;
+
+                if (distance <= rangeMax) {
+                    // calculates multiplier based on point between range effective and range max
+                    double effectStrength = rangeMax != rangeEffective?
+                            1 - (Math.max(distance - rangeEffective, 0) / (rangeMax - rangeEffective))
+                            : 1;
+                    if (attribute != null) {
+                        double slownessStrength = 0.4; // todo need to determine this by amount of sand blocks nearby
+                        attribute.addOrUpdateTransientModifier(new AttributeModifier(MAGNIFY_PARTICLES_SLOWDOWN_ID, -slownessStrength * effectStrength, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+                    }
+                } else {
+                    if (attribute != null)
+                        attribute.removeModifier(MAGNIFY_PARTICLES_SLOWDOWN_ID);
                 }
             }
         }
@@ -55,6 +75,12 @@ public class MagnifyParticlesEffect extends StandEffectInstance {
 
     @Override
     protected void stop() {
-
+        if (!this.entity.level().isClientSide()) {
+            for (LivingEntity target : targets) {
+                AttributeInstance attribute = target.getAttribute(Attributes.MOVEMENT_SPEED);
+                if (attribute != null)
+                    attribute.removeModifier(MAGNIFY_PARTICLES_SLOWDOWN_ID);
+            }
+        }
     }
 }
