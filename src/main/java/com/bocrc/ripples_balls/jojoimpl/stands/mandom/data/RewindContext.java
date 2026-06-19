@@ -2,6 +2,8 @@ package com.bocrc.ripples_balls.jojoimpl.stands.mandom.data;
 
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.network.MandomResetDeathTimePacket;
+import com.bocrc.ripples_balls.network.MandomRewindEffectPacket;
+import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -12,6 +14,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -31,19 +34,25 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
+
+//@TODO: add config for rewind ticks and radius
 public class RewindContext {
-    public static final int HISTORY_TICKS = 120;
+    public static final int REWIND_TICKS = 120;
+    public static final int HISTORY_TICKS = 160;
     public static final int DEFAULT_RADIUS = 128;
     public static final int ENTITY_SNAPSHOT_INTERVAL = 2;
 
     private static final Map<String, RewindContext> CONTEXTS = new ConcurrentHashMap<>();
 
     private final Map<BlockPos, Deque<BlockChangeRecord>> blockHistory = new HashMap<>();
+    private final Map<BlockPos, Deque<ContainerSnapshot>> containerHistory = new HashMap<>();
     private final Map<UUID, EntityTimeline> entityHistory = new HashMap<>();
+    private final Map<UUID, BlockPos> openContainers = new HashMap<>();
     private List<Vec3> trackedCenters = List.of();
 
     private boolean rewinding;
@@ -94,6 +103,14 @@ public class RewindContext {
             }
         }
 
+        Iterator<Map.Entry<BlockPos, Deque<ContainerSnapshot>>> containerIterator = containerHistory.entrySet().iterator();
+        while (containerIterator.hasNext()) {
+            ContainerSnapshot newest = containerIterator.next().getValue().peekLast();
+            if (newest == null || newest.tick() < minTick) {
+                containerIterator.remove();
+            }
+        }
+
         Iterator<Map.Entry<UUID, EntityTimeline>> entityIterator = entityHistory.entrySet().iterator();
         while (entityIterator.hasNext()) {
             EntityTimeline timeline = entityIterator.next().getValue();
@@ -111,6 +128,40 @@ public class RewindContext {
 
         blockHistory.computeIfAbsent(pos.immutable(), key -> new ArrayDeque<>())
                 .addLast(new BlockChangeRecord(pos, level.getServer().getTickCount(), oldState, saveBlockEntity(level, pos)));
+    }
+
+    public void onContainerInteract(ServerLevel level, Player player, BlockPos pos) {
+        if (rewinding || !isTracked(pos) || !(level.getBlockEntity(pos) instanceof Container)) {
+            return;
+        }
+
+        BlockPos key = pos.immutable();
+        captureContainer(level, key);
+        openContainers.put(player.getUUID(), key);
+    }
+
+    public void onContainerClose(ServerLevel level, Player player) {
+        BlockPos pos = openContainers.remove(player.getUUID());
+        if (rewinding || pos == null) {
+            return;
+        }
+
+        captureContainer(level, pos);
+    }
+
+    private void captureContainer(ServerLevel level, BlockPos pos) {
+        if (!(level.getBlockEntity(pos) instanceof BlockEntity blockEntity) || !(blockEntity instanceof Container)) {
+            return;
+        }
+
+        CompoundTag nbt = blockEntity.saveWithFullMetadata(level.registryAccess());
+        Deque<ContainerSnapshot> snapshots = containerHistory.computeIfAbsent(pos, key -> new ArrayDeque<>());
+        ContainerSnapshot last = snapshots.peekLast();
+        if (last != null && Objects.equals(last.nbt(), nbt)) {
+            return;
+        }
+
+        snapshots.addLast(new ContainerSnapshot(level.getServer().getTickCount(), nbt));
     }
 
     public void captureTrackedEntities(ServerLevel level, Collection<? extends Entity> centers) {
@@ -150,19 +201,31 @@ public class RewindContext {
             return;
         }
 
-        targetTick = Math.max(0, level.getServer().getTickCount() - HISTORY_TICKS);
+        int target = Math.max(0, level.getServer().getTickCount() - REWIND_TICKS);
+        EntityTimeline userTimeline = entityHistory.get(centerEntity.getUUID());
+        if (userTimeline == null || userTimeline.isEmpty()) {
+            return;
+        }
+        if (userTimeline.snapshotAtOrBefore(target) == null) {
+            target = userTimeline.oldestTick();
+        }
+
+        targetTick = target;
         Vec3 center = centerEntity.position();
         double radiusSqr = (double) trackingRadius * trackingRadius;
 
         rewinding = true;
         try {
             restoreBlocks(level, center, radiusSqr);
+            restoreContainers(level, center, radiusSqr);
             restoreEntities(level, center, radiusSqr);
             discardFutureHistory(center, radiusSqr);
         }
         finally {
             rewinding = false;
         }
+
+        sendRewindEffect(level, center, trackingRadius);
     }
 
     private void restoreBlocks(ServerLevel level, Vec3 center, double radiusSqr) {
@@ -186,11 +249,42 @@ public class RewindContext {
         }
 
         for (BlockChangeRecord record : restores) {
-            level.setBlock(record.pos(), record.oldState(), 3);
+            try {
+                level.setBlock(record.pos(), record.oldState(), 3);
+            }
+            catch (Exception e) {
+                RipplesAddon.getLogger().warn("failed to restore block at {}", record.pos(), e);
+            }
         }
 
         for (BlockChangeRecord record : restores) {
-            restoreBlockEntity(level, record);
+            try {
+                restoreBlockEntity(level, record);
+            }
+            catch (Exception e) {
+                RipplesAddon.getLogger().warn("failed to restore block entity at {}", record.pos(), e);
+            }
+        }
+    }
+
+    private void restoreContainers(ServerLevel level, Vec3 center, double radiusSqr) {
+        for (Map.Entry<BlockPos, Deque<ContainerSnapshot>> entry : containerHistory.entrySet()) {
+            BlockPos pos = entry.getKey();
+            if (pos.distToCenterSqr(center) > radiusSqr) {
+                continue;
+            }
+
+            ContainerSnapshot snapshot = containerSnapshotAtOrBefore(entry.getValue(), targetTick);
+            if (snapshot == null || snapshot.nbt() == null) {
+                continue;
+            }
+
+            try {
+                applyContainerSnapshot(level, pos, snapshot);
+            }
+            catch (Exception e) {
+                RipplesAddon.getLogger().warn("failed to restore container at {}", pos, e);
+            }
         }
     }
 
@@ -211,22 +305,32 @@ public class RewindContext {
             }
 
             if (!targetSnapshots.containsKey(entity.getUUID())) {
-                entity.remove(Entity.RemovalReason.DISCARDED);
+                try {
+                    entity.remove(Entity.RemovalReason.DISCARDED);
+                }
+                catch (Exception e) {
+                    RipplesAddon.getLogger().warn("failed to remove rewound entity {}", entity.getUUID(), e);
+                }
             }
         }
 
         for (EntitySnapshot snapshot : targetSnapshots.values()) {
-            Entity entity = level.getEntity(snapshot.uuid());
-            if (entity == null) {
-                entity = createEntity(level, snapshot);
+            try {
+                Entity entity = level.getEntity(snapshot.uuid());
                 if (entity == null) {
-                    RipplesAddon.getLogger().warn("Failed to recreate rewound entity {}", snapshot.entityTypeId());
+                    entity = createEntity(level, snapshot);
+                    if (entity == null) {
+                        RipplesAddon.getLogger().warn("Failed to recreate rewound entity {}", snapshot.entityTypeId());
+                        continue;
+                    }
+                    level.tryAddFreshEntityWithPassengers(entity);
                     continue;
                 }
-                level.tryAddFreshEntityWithPassengers(entity);
-                continue;
+                loadEntitySnapshot(entity, snapshot);
             }
-            loadEntitySnapshot(entity, snapshot);
+            catch (Exception e) {
+                RipplesAddon.getLogger().warn("failed to restore entity {}", snapshot.entityTypeId(), e);
+            }
         }
     }
 
@@ -247,6 +351,22 @@ public class RewindContext {
             }
         }
 
+        Iterator<Map.Entry<BlockPos, Deque<ContainerSnapshot>>> containerIterator = containerHistory.entrySet().iterator();
+        while (containerIterator.hasNext()) {
+            Map.Entry<BlockPos, Deque<ContainerSnapshot>> entry = containerIterator.next();
+            if (entry.getKey().distToCenterSqr(center) > radiusSqr) {
+                continue;
+            }
+
+            Deque<ContainerSnapshot> snapshots = entry.getValue();
+            while (!snapshots.isEmpty() && snapshots.peekLast().tick() > targetTick) {
+                snapshots.removeLast();
+            }
+            if (snapshots.isEmpty()) {
+                containerIterator.remove();
+            }
+        }
+
         Iterator<Map.Entry<UUID, EntityTimeline>> entityIterator = entityHistory.entrySet().iterator();
         while (entityIterator.hasNext()) {
             EntityTimeline timeline = entityIterator.next().getValue();
@@ -262,10 +382,13 @@ public class RewindContext {
     }
 
     private boolean shouldTrackEntity(Entity entity) {
+        if (entity instanceof StandEntity) {
+            return false;
+        }
         return entity instanceof LivingEntity || entity instanceof ItemEntity || entity instanceof Projectile;
     }
 
-    private boolean isTracked(BlockPos pos) {
+    public boolean isTracked(BlockPos pos) {
         double radiusSqr = (double) trackingRadius * trackingRadius;
         for (Vec3 center : trackedCenters) {
             if (pos.distToCenterSqr(center) <= radiusSqr) {
@@ -283,6 +406,18 @@ public class RewindContext {
             }
         }
         return false;
+    }
+
+    @Nullable
+    private static ContainerSnapshot containerSnapshotAtOrBefore(Deque<ContainerSnapshot> snapshots, int tick) {
+        Iterator<ContainerSnapshot> descending = snapshots.descendingIterator();
+        while (descending.hasNext()) {
+            ContainerSnapshot snapshot = descending.next();
+            if (snapshot.tick() <= tick) {
+                return snapshot;
+            }
+        }
+        return snapshots.peekFirst();
     }
 
     @Nullable
@@ -306,6 +441,18 @@ public class RewindContext {
         blockEntity.loadWithComponents(record.oldBlockEntityNbt().copy(), level.registryAccess());
         blockEntity.setChanged();
         level.sendBlockUpdated(record.pos(), level.getBlockState(record.pos()), level.getBlockState(record.pos()), 3);
+    }
+
+    private void applyContainerSnapshot(ServerLevel level, BlockPos pos, ContainerSnapshot snapshot) {
+        if (!(level.getBlockEntity(pos) instanceof BlockEntity blockEntity) || !(blockEntity instanceof Container)) {
+            return;
+        }
+
+        clearContainer(blockEntity);
+        blockEntity.loadWithComponents(snapshot.nbt().copy(), level.registryAccess());
+        blockEntity.setChanged();
+        BlockState state = level.getBlockState(pos);
+        level.sendBlockUpdated(pos, state, state, 3);
     }
 
     private void clearContainer(BlockEntity blockEntity) {
@@ -356,6 +503,11 @@ public class RewindContext {
     }
 
     private void loadPlayerSnapshot(ServerPlayer player, EntitySnapshot snapshot) {
+        if (player.containerMenu != player.inventoryMenu) {
+            player.closeContainer();
+        }
+        player.inventoryMenu.setCarried(ItemStack.EMPTY);
+
         CompoundTag tag = snapshot.serializedNbt().copy();
         if (tag.contains("neoforge:attachments")) {
             tag.remove("neoforge:attachments");
@@ -371,5 +523,9 @@ public class RewindContext {
         if (player.containerMenu != player.inventoryMenu) {
             player.containerMenu.broadcastChanges();
         }
+    }
+
+    private void sendRewindEffect(ServerLevel level, Vec3 center, double radius) {
+        PacketDistributor.sendToPlayersNear(level, null, center.x, center.y, center.z, radius, new MandomRewindEffectPacket());
     }
 }

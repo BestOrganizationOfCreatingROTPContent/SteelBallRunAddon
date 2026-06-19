@@ -1,6 +1,7 @@
 package com.bocrc.ripples_balls;
 
 import com.bocrc.ripples_balls.network.MandomResetDeathTimePacket;
+import com.bocrc.ripples_balls.network.MandomRewindEffectPacket;
 import com.bocrc.ripples_balls.network.SpinChargePacket;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
@@ -19,6 +20,7 @@ public class PacketsAddonRegister {
         PayloadRegistrar registrar = event.registrar("1");
         PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToClient, new SpinChargePacket.Handler(RipplesAddon.resLoc("stamina")));
         PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToClient, new MandomResetDeathTimePacket.Handler(RipplesAddon.resLoc("mandom_death_time")));
+        PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToClient, new MandomRewindEffectPacket.Handler(RipplesAddon.resLoc("mandom_rewind_effect")));
     }
 
     public static interface PacketHandler<T extends CustomPacketPayload> {

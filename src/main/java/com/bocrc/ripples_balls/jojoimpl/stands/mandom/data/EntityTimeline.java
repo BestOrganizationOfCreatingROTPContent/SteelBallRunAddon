@@ -58,4 +58,9 @@ public class EntityTimeline {
     public boolean isEmpty() {
         return snapshots.isEmpty();
     }
+
+    public int oldestTick() {
+        EntitySnapshot first = snapshots.peekFirst();
+        return first == null ? 0 : first.tick();
+    }
 }

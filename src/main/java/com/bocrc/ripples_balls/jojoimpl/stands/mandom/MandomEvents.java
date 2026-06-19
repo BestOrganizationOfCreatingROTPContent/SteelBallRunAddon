@@ -15,6 +15,8 @@ import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
 import net.neoforged.neoforge.event.entity.item.ItemTossEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerContainerEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 import java.util.List;
@@ -49,7 +51,6 @@ public class MandomEvents {
         }
 
         RewindContext context = RewindContext.get(serverLevel);
-        context.updateTracking(List.of(event.getPlayer()), RewindContext.DEFAULT_RADIUS);
         context.captureEntitySnapshot(serverLevel, event.getPlayer(), false);
         context.captureEntitySnapshot(serverLevel, event.getEntity(), false);
     }
@@ -61,9 +62,22 @@ public class MandomEvents {
         }
 
         RewindContext context = RewindContext.get(serverLevel);
-        context.updateTracking(List.of(event.getPlayer()), RewindContext.DEFAULT_RADIUS);
         context.captureEntitySnapshot(serverLevel, event.getPlayer(), false);
         context.captureEntitySnapshot(serverLevel, event.getItemEntity(), event.getCurrentStack().isEmpty());
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void onContainerInteract(PlayerInteractEvent.RightClickBlock event) {
+        if (event.getLevel() instanceof ServerLevel serverLevel) {
+            RewindContext.get(serverLevel).onContainerInteract(serverLevel, event.getEntity(), event.getPos());
+        }
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void onContainerClose(PlayerContainerEvent.Close event) {
+        if (event.getEntity().level() instanceof ServerLevel serverLevel) {
+            RewindContext.get(serverLevel).onContainerClose(serverLevel, event.getEntity());
+        }
     }
 
     @SubscribeEvent
@@ -72,7 +86,7 @@ public class MandomEvents {
         for (ServerLevel level : event.getServer().getAllLevels()) {
             RewindContext context = RewindContext.get(level);
             List<ServerPlayer> mandomUsers = level.players().stream()
-                    .filter(MandomEvents::hasSummonedMandom)
+                    .filter(MandomEvents::hasMandom)
                     .toList();
 
             context.updateTracking(mandomUsers, RewindContext.DEFAULT_RADIUS);
@@ -83,11 +97,10 @@ public class MandomEvents {
         }
     }
 
-    private static boolean hasSummonedMandom(Player player) {
+    private static boolean hasMandom(Player player) {
         StandPower standPower = StandPower.get(player);
         return standPower != null
                 && standPower.hasPower()
-                && standPower.getPowerType() == AddonStands.MANDOM.get()
-                && standPower.isSummoned();
+                && standPower.getPowerType() == AddonStands.MANDOM.get();
     }
 }
