@@ -110,5 +110,4 @@ public class MeatHealEntity extends ModdedProjectileEntity {
         }
         return false;
     }
-
 }

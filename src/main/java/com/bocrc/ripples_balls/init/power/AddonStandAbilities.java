@@ -1,8 +1,14 @@
 package com.bocrc.ripples_balls.init.power;
 
+import static com.github.standobyte.jojo.core.JojoRegistries.ABILITY_TYPES;
+
+import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.*;
+import com.bocrc.ripples_balls.jojoimpl.stands.mandom.abilities.TimeRewindAbility;
 import com.github.standobyte.jojo.powersystem.ability.Ability;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
+
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
 import static com.github.standobyte.jojo.core.JojoRegistries.ABILITY_TYPES;
@@ -38,6 +44,9 @@ public final class AddonStandAbilities {
 	public static final DeferredHolder<AbilityType<?>, AbilityType<GiveMeatMaskAction>> MEAT_MASK = ABILITY_TYPES.register(
 			"cs_meat_mask", key -> new AbilityType<>(key, GiveMeatMaskAction::new));
 
+
+    public static final DeferredHolder<AbilityType<?>, AbilityType<TimeRewindAbility>> REWIND = ABILITY_TYPES.register(
+            "time_rewind", key -> new AbilityType<>(key, TimeRewindAbility::new));
 
 	public static final DeferredHolder<AbilityType<?>, AbilityType<Ability>> _PLACEHOLDER = ABILITY_TYPES.register(
 			"test_placeholder", key -> new AbilityType<>(key, Ability::new));

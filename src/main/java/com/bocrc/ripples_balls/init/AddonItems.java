@@ -52,6 +52,9 @@ public final class AddonItems {
 	public static final DeferredItem<Item> STEEL_BALL = ITEMS.registerItem("steel_ball", SteelBallItem::new, new SteelBallItem.Properties()
             .stacksTo(1));
 
+    public static final DeferredItem<Item> RINGO_CLOCK = ITEMS.registerItem("ringo_clock", RingoClockItem::new, new RingoClockItem.Properties()
+            .stacksTo(1));
+
 
     public static final DeferredRegister<Attribute> ATTRIBUTES = DeferredRegister.create(BuiltInRegistries.ATTRIBUTE, RipplesAddon.MOD_ID);
 
@@ -222,6 +225,8 @@ public final class AddonItems {
                     .sorted(discsOrder(event.getParameters().holders()))
                     .map(StandDiscItem::withStand);
             sbrDiscs.forEach(item -> event.accept(item, CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS));
+            event.accept(SteelBallItem.withSpinCharge(0));
+            event.accept(RINGO_CLOCK);
         }
     }
 }

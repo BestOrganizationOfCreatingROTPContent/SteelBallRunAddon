@@ -30,12 +30,14 @@ public class AddonCustomItemRenderers {
         event.registerItem(new ItemRendererProvider(() -> new SteelBallRenderer(mc)), AddonItems.STEEL_BALL);
         ItemProperties.register(AddonItems.SAINTS_EYE.get(), RipplesAddon.resLoc("count"), (itemStack, clientWorld, livingEntity, seed) ->
                 livingEntity != null? itemStack.getCount(): 1);
+        event.registerItem(new ItemRendererProvider(() -> new RingoClockRenderer(mc)), AddonItems.RINGO_CLOCK);
     }
 
     @SubscribeEvent
     public static void setItemModelsAsCustom(ModelEvent.ModifyBakingResult event) {
         Map<ModelResourceLocation, BakedModel> registry = event.getModels();
         AddonCustomItemRenderers.registerCustomBakedModel(AddonItems.STEEL_BALL.getId(), registry, BakedCustomModel::new);
+        AddonCustomItemRenderers.registerCustomBakedModel(AddonItems.RINGO_CLOCK.getId(), registry, BakedCustomModel::new);
     }
 
     public static void registerCustomBakedModel(ResourceLocation itemResLoc,

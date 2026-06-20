@@ -4,12 +4,16 @@ import com.bocrc.ripples_balls.init.AddonItemDataComponents;
 import com.bocrc.ripples_balls.init.power.AddonPlayerPowers;
 import com.bocrc.ripples_balls.jojoimpl.spin.ItemSpinCharge;
 import com.bocrc.ripples_balls.jojoimpl.spin.SpinData;
+import com.bocrc.ripples_balls.jojoimpl.spin.SpinPowerType;
+import com.github.standobyte.jojo.powersystem.PowerData;
+import com.github.standobyte.jojo.powersystem.PowerType;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 import com.github.standobyte.jojo.powersystem.ability.EntityActionAbility;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
 import com.github.standobyte.jojo.powersystem.playerpower.PlayerPower;
+import com.github.standobyte.jojo.powersystem.playerpower.PlayerPowerType;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 
