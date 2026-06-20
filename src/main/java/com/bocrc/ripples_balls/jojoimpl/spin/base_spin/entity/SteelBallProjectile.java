@@ -84,25 +84,25 @@ public class SteelBallProjectile extends ModdedProjectileEntity implements ItemS
     protected void consumeSpin(float spinUsage){
         ItemStack steelBall = getItem();
         ItemSpinCharge spinCharge = steelBall.get(AddonItemComponents.SPIN_CHARGE.get());
-        spinCharge.consumeSpinCharge(spinUsage);
+        if (spinCharge != null) spinCharge.consumeSpinCharge(spinUsage);
     }
 
     protected float getSpinCharge(){
         ItemStack steelBall = getItem();
         ItemSpinCharge spinCharge = steelBall.get(AddonItemComponents.SPIN_CHARGE.get());
-        return spinCharge.getSpinCharge();
+        return spinCharge != null ? spinCharge.getSpinCharge() : 0;
     }
 
     protected void setGoldenRectangle(boolean goldenRectangle){
         ItemStack steelBall = getItem();
         ItemSpinCharge spinCharge = steelBall.get(AddonItemComponents.SPIN_CHARGE.get());
-        spinCharge.setGoldenRectangle(goldenRectangle);
+        if (spinCharge != null) spinCharge.setGoldenRectangle(goldenRectangle);
     }
 
     protected boolean goldenRectangle(){
         ItemStack steelBall = getItem();
         ItemSpinCharge spinCharge = steelBall.get(AddonItemComponents.SPIN_CHARGE.get());
-        return spinCharge.isGoldenRectangle() && spinCharge.getSpinCharge() >= 25;
+        return spinCharge != null && spinCharge.isGoldenRectangle() && spinCharge.getSpinCharge() >= 25;
     }
 
     @Override

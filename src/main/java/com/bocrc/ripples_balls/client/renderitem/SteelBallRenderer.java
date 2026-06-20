@@ -38,10 +38,10 @@ public class SteelBallRenderer extends CustomItemRenderer {
     public void renderByItem(ItemStack itemStack, ItemDisplayContext displayContext, PoseStack poseStack, MultiBufferSource renderTypeBuffer, int light, int overlay) {
         ItemSpinCharge spinCharge = itemStack.get(AddonItemComponents.SPIN_CHARGE.get());
         DyedItemColor color = itemStack.get(DataComponents.DYED_COLOR);
-        if (!Minecraft.getInstance().isPaused() && !Minecraft.getInstance().level.tickRateManager().isFrozen()){
+        if (spinCharge != null && !Minecraft.getInstance().isPaused() && !Minecraft.getInstance().level.tickRateManager().isFrozen()){
             spinCharge.updateRotation();
         }
-        this.rotation = spinCharge.getRotationDegrees();
+        this.rotation = spinCharge != null ? spinCharge.getRotationDegrees() : 0;
         poseStack.popPose();
         switch (displayContext){
             case FIRST_PERSON_RIGHT_HAND, FIRST_PERSON_LEFT_HAND:
@@ -69,7 +69,7 @@ public class SteelBallRenderer extends CustomItemRenderer {
         poseStack.rotateAround(Axis.ZP.rotationDegrees(rotation), 0, 1.35F, 0);
         poseStack.pushPose();
         renderVisuals(spinCharge, poseStack, renderTypeBuffer, light, overlay);
-        doRender(itemStack, displayContext, poseStack, renderTypeBuffer, light, overlay, color.rgb());
+        doRender(itemStack, displayContext, poseStack, renderTypeBuffer, light, overlay, color != null ? color.rgb() : 0xFFFFFF);
     }
 
 
@@ -100,15 +100,20 @@ public class SteelBallRenderer extends CustomItemRenderer {
                             MultiBufferSource renderTypeBuffer, int light, int overlay, int color) {
         VertexConsumer vertexBuilder = ItemRenderer.getFoilBufferDirect(
                 renderTypeBuffer, renderType(texture), false, itemStack.hasFoil());
-        model.getModelRoot().render(poseStack, vertexBuilder, light, overlay, color);
+        if (model.getModelRoot() != null) {
+            model.getModelRoot().render(poseStack, vertexBuilder, light, overlay, color);
+        }
     }
 
     private void renderVisuals(ItemSpinCharge spinCharge, PoseStack poseStack, MultiBufferSource renderTypeBuffer, int light, int overlay){
+        if (spinCharge == null) return;
         VertexConsumer vertexBuilder = ItemRenderer.getFoilBufferDirect(
                 renderTypeBuffer, renderType(RipplesAddon.resLoc("textures/item/steel_ball_visuals.png")), false, true);
         if (spinCharge.isGoldenRectangle() && spinCharge.getSpinCharge() >= 25){
             light = 255;
-            visualsModel.getModelRoot().render(poseStack, vertexBuilder, light, overlay, 0xFFFFFFF);
+            if (visualsModel.getModelRoot() != null) {
+                visualsModel.getModelRoot().render(poseStack, vertexBuilder, light, overlay, 0xFFFFFFF);
+            }
         }
     }
 }

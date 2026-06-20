@@ -2,6 +2,7 @@ package com.bocrc.ripples_balls.client.entityrenderer;
 
 import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.SteelBallProjectile;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
 import com.github.standobyte.jojo.client.itemrender.custommodel.CustomItemRenderer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -24,8 +25,9 @@ public class SteelBallProjectileRenderer extends EntityRenderer<SteelBallProject
 
     public void render(SteelBallProjectile entity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
         if (entity.tickCount >= 2 || !(this.entityRenderDispatcher.camera.getEntity().distanceToSqr(entity) < 12.25)) {
-            float rotation = entity.getItem().get(AddonItemComponents.SPIN_CHARGE.get()).getRotationDegrees();
-            float spinCharge = entity.getItem().get(AddonItemComponents.SPIN_CHARGE.get()).getSpinCharge();
+            ItemSpinCharge charge = entity.getItem().get(AddonItemComponents.SPIN_CHARGE.get());
+            float rotation = charge != null ? charge.getRotationDegrees() : 0;
+            float spinCharge = charge != null ? charge.getSpinCharge() : 0;
             poseStack.pushPose();
             poseStack.mulPose(this.entityRenderDispatcher.cameraOrientation());
             this.itemRenderer.renderByItem(entity.getItem(), ItemDisplayContext.GROUND, poseStack, buffer, packedLight, OverlayTexture.NO_OVERLAY);

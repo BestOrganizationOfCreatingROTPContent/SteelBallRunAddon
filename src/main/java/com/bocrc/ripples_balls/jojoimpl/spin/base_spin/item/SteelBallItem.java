@@ -46,6 +46,7 @@ public class SteelBallItem extends Item implements ProjectileItem, IClientItemEx
     @Override
     public int getBarWidth(ItemStack stack) {
         ItemSpinCharge spinCharge = stack.get(AddonItemComponents.SPIN_CHARGE.get());
+        if (spinCharge == null) return 0;
         return Math.round((float)spinCharge.getSpinCharge() * 12 / (float)spinCharge.getMaxSpinCharge());
     }
 
