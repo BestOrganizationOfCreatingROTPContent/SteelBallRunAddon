@@ -113,7 +113,7 @@
   "stand.ripples_balls.mandom": "Mandom",
 
   "item.ripples_balls.ringo_clock": "Ringo Clock",
-  "tooltip.ripples_balls.ringo_clock": "Only %s seconds. Not a second more, not a second less. For precisely %s seconds."
+  "tooltip.ripples_balls.ringo_clock": "Only %s seconds. Not a second more, not a second less. For precisely %s seconds.",
 
   "ripples_balls.screen.act_selection_wheel": "Select Act"
 }
