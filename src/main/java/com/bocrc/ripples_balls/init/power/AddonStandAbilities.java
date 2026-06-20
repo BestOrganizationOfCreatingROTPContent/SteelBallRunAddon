@@ -11,6 +11,8 @@ import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
+import static com.github.standobyte.jojo.core.JojoRegistries.ABILITY_TYPES;
+
 public final class AddonStandAbilities {
 	public static void load() {}
 

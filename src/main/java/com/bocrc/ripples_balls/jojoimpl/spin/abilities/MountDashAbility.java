@@ -19,7 +19,7 @@ public class MountDashAbility extends EntityActionAbility {
     }
 
     @Override
-    public ConditionCheck checkConditions(Power<?> context) {
+    public ConditionCheck checkSpecificConditions(Power<?> context) {
         if(context.getUser().getVehicle() instanceof Saddleable){
             return ConditionCheck.POSITIVE;
         }

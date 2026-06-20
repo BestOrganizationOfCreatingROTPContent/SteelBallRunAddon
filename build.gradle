@@ -154,3 +154,5 @@ idea {
         downloadJavadoc = true
     }
 }
+
+println("// made with Bob")

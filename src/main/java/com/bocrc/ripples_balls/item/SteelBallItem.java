@@ -3,9 +3,6 @@ package com.bocrc.ripples_balls.item;
 import com.bocrc.ripples_balls.init.AddonItemDataComponents;
 import com.bocrc.ripples_balls.init.AddonItems;
 import com.bocrc.ripples_balls.jojoimpl.spin.ItemSpinCharge;
-import com.github.standobyte.jojo.init.ModItemDataComponents;
-import com.github.standobyte.jojo.init.ModItems;
-import com.github.standobyte.jojo.powersystem.standpower.StandInstance;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 

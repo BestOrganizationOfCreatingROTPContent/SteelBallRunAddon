@@ -1,11 +1,11 @@
 package com.bocrc.ripples_balls;
 
 import com.bocrc.ripples_balls.init.*;
-import com.mojang.logging.LogUtils;
 import com.bocrc.ripples_balls.init.power.AddonPlayerPowers;
 import com.bocrc.ripples_balls.init.power.AddonStandAbilities;
 import com.bocrc.ripples_balls.init.power.AddonStandEffects;
 import com.bocrc.ripples_balls.init.power.AddonStands;
+import com.mojang.logging.LogUtils;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -22,18 +22,23 @@ public class RipplesAddon {
 
     public RipplesAddon(IEventBus modEventBus, ModContainer modContainer) {
         modEventBus.register(this);
-
-        AddonPlayerPowers.PLAYER_POWERS.register(modEventBus);
-        AddonStandAbilities.load();
-        AddonStandEffects.STAND_EFFECT_TYPES.register(modEventBus);
-        AddonStands.STANDS.register(modEventBus);
+        // Vanilla registries
+        AddonContainers.CONTAINERS.register(modEventBus);
         AddonBlocks.BLOCKS.register(modEventBus);
-        AddonEntityTypes.ENTITY_TYPES.register(modEventBus);
-        AddonItemDataComponents.DATA_COMPONENT_TYPES.register(modEventBus);
-        AddonDataAttachmentTypes.ATTACHMENT_TYPES.register(modEventBus);
+        AddonItems.ATTRIBUTES.register(modEventBus);
         AddonItems.ITEMS.register(modEventBus);
-        SteelComponents.DATA_COMPONENT_TYPES.register(modEventBus);
+        AddonItems.CREATIVE_MODE_TABS.register(modEventBus);
+        AddonEntityTypes.ENTITY_TYPES.register(modEventBus);
         AddonSoundEvents.SOUNDS.register(modEventBus);
+        // Data
+        AddonDataAttachmentTypes.ATTACHMENT_TYPES.register(modEventBus);
+        AddonItemDataComponents.DATA_COMPONENT_TYPES.register(modEventBus); // todo REMOVE THIS SHIT @Tilto @MakutaZeml
+        SteelComponents.DATA_COMPONENT_TYPES.register(modEventBus);
+        // Powers
+        AddonStandAbilities.load();
+        AddonPlayerPowers.PLAYER_POWERS.register(modEventBus);
+        AddonStands.STANDS.register(modEventBus);
+        AddonStandEffects.STAND_EFFECT_TYPES.register(modEventBus);
     }
 
     @SubscribeEvent
@@ -53,3 +58,5 @@ public class RipplesAddon {
         return LOGGER;
     }
 }
+
+// Made with Bob

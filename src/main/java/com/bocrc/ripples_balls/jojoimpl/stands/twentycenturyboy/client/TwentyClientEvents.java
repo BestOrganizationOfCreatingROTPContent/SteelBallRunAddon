@@ -41,7 +41,8 @@ public class TwentyClientEvents {
                     opts.keySprint.isActiveAndMatches(inputKey) ||
                     opts.keyShift.isActiveAndMatches(inputKey);
 
-            event.setCanceled(isMovementKey);
+            boolean isPressOrRepeat = event.getAction() != InputConstants.RELEASE;
+            event.setCanceled(isMovementKey && isPressOrRepeat);
         }
     }
 
@@ -75,8 +76,8 @@ public class TwentyClientEvents {
         if (standPower != null
                 && standPower.getPowerType() == AddonStands.TWENTY_CENTURY_BOY.get()
                 && standPower.isSummoned()) {
-
-            event.setCanceled(mc.screen == null);
+            boolean isPress = event.getAction() != InputConstants.RELEASE;
+            event.setCanceled(mc.screen == null && isPress);
         }
     }
 }

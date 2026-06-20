@@ -4,9 +4,9 @@ import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.AddonItems;
 import com.bocrc.ripples_balls.init.AddonSoundEvents;
 import com.bocrc.ripples_balls.init.SteelComponents;
+import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.component.CreamStarterData;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile.MeatHarmEntity;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile.MeatHealEntity;
-import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.component.CreamStarterData;
 import com.github.standobyte.jojo.client.sound.ClientsideSoundsHelper;
 import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
@@ -17,17 +17,12 @@ import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
-import net.minecraft.Util;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.PotionItem;
-import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.phys.Vec3;
 
 public class CreamStarterShotAbility extends CreamStarterAbility{
@@ -42,14 +37,12 @@ public class CreamStarterShotAbility extends CreamStarterAbility{
     }
 
     @Override
-    public ConditionCheck checkConditions(Power<?> context) {
-        if(super.checkConditions(context)==ConditionCheck.POSITIVE){
-            if(context.getUser() instanceof Player player && !player.getCooldowns().isOnCooldown(AddonItems.CREAM_STARTER.get())){
-                return ConditionCheck.POSITIVE;
-            }
-            if(!(context.getUser() instanceof Player)){
-                return ConditionCheck.POSITIVE;
-            }
+    public ConditionCheck checkSpecificConditions(Power<?> context) {
+        if(context.getUser() instanceof Player player && !player.getCooldowns().isOnCooldown(AddonItems.CREAM_STARTER.get())){
+            return ConditionCheck.POSITIVE;
+        }
+        if(!(context.getUser() instanceof Player)){
+            return ConditionCheck.POSITIVE;
         }
         return ConditionCheck.NEGATIVE;
     }
