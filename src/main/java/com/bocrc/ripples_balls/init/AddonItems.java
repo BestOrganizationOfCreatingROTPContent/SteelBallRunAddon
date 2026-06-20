@@ -7,6 +7,11 @@ import com.bocrc.ripples_balls.jojoimpl.corpse.CorpseInventory;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.CreamStarterItem;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.MeatMaskItem;
+import com.github.standobyte.jojo.core.JojoRegistries;
+import com.github.standobyte.jojo.mechanics.clothes.ClothesItem;
+import com.github.standobyte.jojo.mechanics.clothes.itemdata.ClothesDataComponent;
+import com.github.standobyte.jojo.mechanics.clothes.itemdata.ClothesPiece;
+import com.github.standobyte.jojo.mechanics.clothes.itemdata.ClothesSlotType;
 import com.github.standobyte.jojo.mechanics.standdisc.StandDiscItem;
 import com.github.standobyte.jojo.powersystem.standpower.StandInstance;
 import com.github.standobyte.jojo.powersystem.standpower.type.StandType;
@@ -40,10 +45,11 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.stream.Stream;
 
-import static com.github.standobyte.jojo.init.ModItems.MAIN_TAB;
-import static com.github.standobyte.jojo.init.ModItems.discsOrder;
+import static com.github.standobyte.jojo.init.ModItems.*;
 
 @EventBusSubscriber(modid = RipplesAddon.MOD_ID)
 public final class AddonItems {
@@ -223,8 +229,9 @@ public final class AddonItems {
         if (event.getTabKey() == MAIN_TAB.getKey()) {
             event.getParentEntries().stream()
                     .filter(item -> item != null
-                            && item.getItem() instanceof StandDiscItem disc
+                            && ((item.getItem() instanceof StandDiscItem disc
                             && RipplesAddon.MOD_ID.equals(disc.getCreatorModId(item)))
+                            || isAddonClothes(item)))
                     .forEach(item -> event.remove(item, CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS));
         } else if (event.getTabKey() == ADDON_TAB.getKey()) {
             Stream<ItemStack> sbrDiscs = StandType.getAllEnabledStands()
@@ -233,6 +240,35 @@ public final class AddonItems {
                     .sorted(discsOrder(event.getParameters().holders()))
                     .map(StandDiscItem::withStand);
             sbrDiscs.forEach(item -> event.accept(item, CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS));
+
+            ClothesItem clothesFactory = CLOTHES_BASE_ITEM.get();
+
+            event.getParameters().holders()
+                    .lookup(JojoRegistries.CLOTHES_SETS_REG_KEY)
+                    .ifPresent(
+                clothesSets -> clothesSets.listElements()
+                        .filter(setHolder -> setHolder.key().location().getNamespace().equals(RipplesAddon.MOD_ID))
+                        .flatMap(setHolder -> {
+                            List<ClothesDataComponent> components = new ArrayList<>(ClothesSlotType.values().length);
+                            for (ClothesSlotType slot : ClothesSlotType.values()) {
+                                ClothesDataComponent component = ClothesItem.makeItemComponent(setHolder, slot);
+                                if (component != null) {
+                                    components.add(new ClothesDataComponent(setHolder, slot, ClothesPiece.SubClothingPiece.FULL));
+                                }
+                            }
+                            return components.stream();
+                        })
+                        .map(clothesFactory::makeClothesPieceStack)
+                        .forEach(item -> event.accept(item, CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS)));
         }
+    }
+
+    private static boolean isAddonClothes(ItemStack stack) {
+        if (!(stack.getItem() instanceof ClothesItem clothesItem)) return false;
+        ClothesDataComponent data = clothesItem.getPiece(stack);
+        if (data == null) return false;
+        return data.getClothesSet().unwrapKey()
+                .map(key -> key.location().getNamespace().equals(RipplesAddon.MOD_ID))
+                .orElse(false);
     }
 }
