@@ -2,8 +2,12 @@ package com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.client;
 
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.power.AddonStands;
+import com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.client.renderer.TwentyCenturyBoyPoses;
+import com.github.standobyte.jojo.client.entityanim.LivingAnimState;
+import com.github.standobyte.jojo.client.entityanim.RotpAnimDefinition;
 import com.github.standobyte.jojo.client.input.InputHandler;
 import com.github.standobyte.jojo.event.client.PreKeyInputEvent;
+import com.github.standobyte.jojo.event.client.ReplacePlayerModelEvent;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
@@ -64,6 +68,25 @@ public class TwentyClientEvents {
 
             input.forwardImpulse = 0;
             input.leftImpulse = 0;
+        }
+    }
+
+    @SubscribeEvent
+    public static void onReplacePlayerModel(ReplacePlayerModelEvent event) {
+        StandPower standPower = StandPower.get(event.getEntity());
+        if (standPower == null
+                || !standPower.hasPower()
+                || standPower.getPowerType() != AddonStands.TWENTY_CENTURY_BOY.get()
+                || !standPower.isSummoned()) {
+            return;
+        }
+
+        RotpAnimDefinition armorAnim = TwentyCenturyBoyPoses.armorAnim();
+        if (armorAnim != null) {
+            event.setAnimation(armorAnim);
+            LivingAnimState animVars = event.getAnimVariablesToEdit();
+            animVars.actionPhase = null;
+            animVars.time = 0;
         }
     }
 

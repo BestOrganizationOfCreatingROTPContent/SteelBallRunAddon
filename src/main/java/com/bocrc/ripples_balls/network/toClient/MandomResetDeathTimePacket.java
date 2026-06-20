@@ -1,4 +1,4 @@
-package com.bocrc.ripples_balls.network;
+package com.bocrc.ripples_balls.network.toClient;
 
 import com.bocrc.ripples_balls.PacketsAddonRegister;
 import com.github.standobyte.jojo.client.ClientProxy;

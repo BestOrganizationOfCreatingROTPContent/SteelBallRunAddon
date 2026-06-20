@@ -2,6 +2,7 @@ package com.bocrc.ripples_balls.init;
 
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.item.CorpsePartItem;
+import com.bocrc.ripples_balls.item.RingoClockItem;
 import com.bocrc.ripples_balls.item.SteelBallItem;
 import com.bocrc.ripples_balls.jojoimpl.corpse.CorpseInventory;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.CreamStarterItem;
@@ -208,15 +209,17 @@ public final class AddonItems {
                 output.accept(SAINTS_RIGHT_LEG);
                 output.accept(SAINTS_LEFT_LEG);
 
-                output.accept(SteelBallItem.withSpinCharge(0));
+//                output.accept(SteelBallItem.withSpinCharge(0));
+                output.accept(RINGO_CLOCK);
             }).build());
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void addToModCreativeTabLast(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == MAIN_TAB.getKey()) {
             event.getParentEntries().stream()
-                    .filter(item -> item.getItem() instanceof StandDiscItem disc
-                    && RipplesAddon.MOD_ID.equals(disc.getCreatorModId(item)))
+                    .filter(item -> item != null
+                            && item.getItem() instanceof StandDiscItem disc
+                            && RipplesAddon.MOD_ID.equals(disc.getCreatorModId(item)))
                     .forEach(item -> event.remove(item, CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS));
         } else if (event.getTabKey() == ADDON_TAB.getKey()) {
             Stream<ItemStack> sbrDiscs = StandType.getAllEnabledStands()
@@ -225,8 +228,6 @@ public final class AddonItems {
                     .sorted(discsOrder(event.getParameters().holders()))
                     .map(StandDiscItem::withStand);
             sbrDiscs.forEach(item -> event.accept(item, CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS));
-            event.accept(SteelBallItem.withSpinCharge(0));
-            event.accept(RINGO_CLOCK);
         }
     }
 }

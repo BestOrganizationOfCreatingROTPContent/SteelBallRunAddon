@@ -12,11 +12,15 @@ import net.minecraft.world.entity.LivingEntity;
 public final class TwentyCenturyBoyPoses {
     private TwentyCenturyBoyPoses() {}
 
-    public static AnimFramePose armorPose(LivingEntity living, float partialTick) {
+    public static RotpAnimDefinition armorAnim() {
         AnimationSet animSet = AnimationLoader.getInstance().getAnimSet(AddonStands.TWENTY_CENTURY_BOY.getId());
         if (animSet == null) return null;
-        RotpAnimDefinition anim = animSet.getNamedAnim(ActionAnimIdentifier.getOrCreate("twthboy.armor", false));
+        return animSet.getNamedAnim(ActionAnimIdentifier.getOrCreate("twthboy.armor", false));
+    }
+
+    public static AnimFramePose armorPose(LivingEntity living, float partialTick) {
+        RotpAnimDefinition anim = armorAnim();
         if (anim == null) return null;
-        return anim.calcAnimPose(AnimMolangVariables.extract(living, partialTick), null, 0.0F, 1.0F);
+        return anim.calcAnimPose(0.0F, 1.0F, AnimMolangVariables.extract(living, partialTick), null);
     }
 }

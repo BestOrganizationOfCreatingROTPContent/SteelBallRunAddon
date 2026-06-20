@@ -1,8 +1,8 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.mandom.data;
 
 import com.bocrc.ripples_balls.RipplesAddon;
-import com.bocrc.ripples_balls.network.MandomResetDeathTimePacket;
-import com.bocrc.ripples_balls.network.MandomRewindEffectPacket;
+import com.bocrc.ripples_balls.network.toClient.MandomResetDeathTimePacket;
+import com.bocrc.ripples_balls.network.toClient.MandomRewindEffectPacket;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
