@@ -28,7 +28,7 @@ public abstract class ItemInHandLayerMixin<T extends LivingEntity, M extends Ent
 
     @Override
     public void render(PoseStack poseStack, MultiBufferSource buffer, int packedLight, T livingEntity, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
-        if(livingEntity.getItemBySlot(EquipmentSlot.HEAD).get(SteelComponents.MEAT_MASK) == null){
+        if (livingEntity.getItemBySlot(EquipmentSlot.HEAD).get(SteelComponents.MEAT_MASK) == null){
             boolean flag = livingEntity.getMainArm() == HumanoidArm.RIGHT;
             ItemStack itemstack = flag ? livingEntity.getOffhandItem() : livingEntity.getMainHandItem();
             ItemStack itemstack1 = flag ? livingEntity.getMainHandItem() : livingEntity.getOffhandItem();

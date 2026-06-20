@@ -88,8 +88,6 @@
 
   "item.jojo_ripples.stand_disc.stand_author": "Stand created by: %s",
 
-  "stand.ripples_balls.twenty_century_boy": "20th Century BOY",
-  "stand.ripples_balls.twenty_century_boy.desc": "bla bla im lazy",
   "ripples_sbr.msg.cant_control_stand": "You cant control this Stand",
 
   "stand.ripples_balls.debug_stand": "404",
@@ -116,4 +114,6 @@
 
   "item.ripples_balls.ringo_clock": "Ringo Clock",
   "tooltip.ripples_balls.ringo_clock": "Only %s seconds. Not a second more, not a second less. For precisely %s seconds."
+
+  "ripples_balls.screen.act_selection_wheel": "Select Act"
 }
