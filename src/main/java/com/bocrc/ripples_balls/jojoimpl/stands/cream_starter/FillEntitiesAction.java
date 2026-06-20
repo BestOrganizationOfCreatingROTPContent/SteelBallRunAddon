@@ -2,7 +2,7 @@ package com.bocrc.ripples_balls.jojoimpl.stands.cream_starter;
 
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.AddonSoundEvents;
-import com.bocrc.ripples_balls.init.SteelComponents;
+import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.CreamStarterItem;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.component.CreamStarterData;
 import com.github.standobyte.jojo.client.sound.ClientsideSoundsHelper;
@@ -71,7 +71,7 @@ public class FillEntitiesAction extends CreamStarterAbility{
                 if(FillEntitiesAction.target != null){
                     ItemStack stack = CreamStarterUtil.hasCreamStarterOnHand(performer);
                     if(!stack.isEmpty()){
-                        CreamStarterData data = stack.get(SteelComponents.CREAM_STARTER);
+                        CreamStarterData data = stack.get(AddonItemComponents.CREAM_STARTER);
                         if(data != null && data.getMeat() < CreamStarterItem.MAX_AMMO){
                             data.setMeat(Math.round(Math.min(data.getMeat()+2*FillEntitiesAction.target.getHealth(), CreamStarterItem.MAX_AMMO)));
                             if(performer.level().isClientSide){

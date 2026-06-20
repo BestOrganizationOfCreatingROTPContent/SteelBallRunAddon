@@ -3,7 +3,7 @@ package com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item;
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.AddonSoundEvents;
 import com.bocrc.ripples_balls.init.AddonTags;
-import com.bocrc.ripples_balls.init.SteelComponents;
+import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.component.CreamStarterData;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile.MeatHarmEntity;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile.MeatHealEntity;
@@ -36,7 +36,7 @@ public class CreamStarterItem extends Item {
 
     @Override
     public void onUseTick(Level level, LivingEntity livingEntity, ItemStack stack, int remainingUseDuration) {
-        CreamStarterData data = stack.get(SteelComponents.CREAM_STARTER);
+        CreamStarterData data = stack.get(AddonItemComponents.CREAM_STARTER);
         if(data == null || remainingUseDuration <= 1 || data.getMeat() == 0){
             if(!level.isClientSide){
                 livingEntity.releaseUsingItem();
@@ -106,7 +106,7 @@ public class CreamStarterItem extends Item {
     @Override
     public void inventoryTick(ItemStack stack, Level level, Entity entity, int slotId, boolean isSelected) {
         if(!level.isClientSide){
-            CreamStarterData data = stack.get(SteelComponents.CREAM_STARTER);
+            CreamStarterData data = stack.get(AddonItemComponents.CREAM_STARTER);
             if(data!= null){
                 if(data.getMeatEffect() <=0 ){
                     data.setEffect(new ItemStack(Items.STRUCTURE_VOID));
@@ -128,7 +128,7 @@ public class CreamStarterItem extends Item {
 
     @Override
     public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
-        CreamStarterData data = stack.get(SteelComponents.CREAM_STARTER);
+        CreamStarterData data = stack.get(AddonItemComponents.CREAM_STARTER);
         if(target.getType().is(AddonTags.EntityTypes.NO_MEAT) && data !=null && data.getMeat()<MAX_AMMO ){
             data.setMeat(data.getMeat()+2*Math.round(target.getHealth()*2));
         }
@@ -137,7 +137,7 @@ public class CreamStarterItem extends Item {
 
     @Override
     public boolean isBarVisible(ItemStack stack) {
-        CreamStarterData data = stack.get(SteelComponents.CREAM_STARTER);
+        CreamStarterData data = stack.get(AddonItemComponents.CREAM_STARTER);
         if(data != null){
             return data.getMeat()<MAX_AMMO;
         }
@@ -146,7 +146,7 @@ public class CreamStarterItem extends Item {
 
     @Override
     public int getBarColor(ItemStack stack) {
-        CreamStarterData data = stack.get(SteelComponents.CREAM_STARTER);
+        CreamStarterData data = stack.get(AddonItemComponents.CREAM_STARTER);
         if(data != null){
             float f = Math.max(0.0F, ((float)data.getMeat()) / MAX_AMMO);
             return Mth.hsvToRgb(f / 3.0F, 1.0F, 1.0F);
@@ -156,7 +156,7 @@ public class CreamStarterItem extends Item {
 
     @Override
     public int getBarWidth(ItemStack stack) {
-        CreamStarterData data = stack.get(SteelComponents.CREAM_STARTER);
+        CreamStarterData data = stack.get(AddonItemComponents.CREAM_STARTER);
         if(data != null){
             return Math.round((float) 13*data.getMeat() /MAX_AMMO);
         }
@@ -168,7 +168,7 @@ public class CreamStarterItem extends Item {
         if(user instanceof Player){
             AtomicInteger count = new AtomicInteger(0);
             ((Player) user).getInventory().items.forEach(itemStack -> {
-                CreamStarterData data = itemStack.get(SteelComponents.CREAM_STARTER);
+                CreamStarterData data = itemStack.get(AddonItemComponents.CREAM_STARTER);
                 if(data != null){
                     if(data.getUser().isPresent() && data.getUser().get() == user.getUUID()){
                         count.set(count.get()+1);

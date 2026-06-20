@@ -1,0 +1,166 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"charge_spin_b": {
+			"loop": true,
+			"animation_length": 1,
+			"bones": {
+				"torso_bend": {
+					"rotation": {
+						"0.0": [17.5, 0, 0],
+						"0.5": [20, 0, 0],
+						"1.0": [17.5, 0, 0]
+					}
+				},
+				"head_rot": {
+					"rotation": ["-15+query.head_x_rotation", "query.head_y_rotation", 0]
+				},
+				"left_arm": {
+					"rotation": {
+						"0.0": [25, 0, -27.5],
+						"0.5": [24.97911, 1.05627, -29.76603],
+						"1.0": [25, 0, -27.5]
+					}
+				},
+				"left_arm_bend": {
+					"rotation": [-57.99794, 19.3546, 11.70092]
+				},
+				"right_arm": {
+					"rotation": {
+						"0.0": [25, 0, 17.5],
+						"0.5": [24.97911, -1.05627, 19.76603],
+						"1.0": [25, 0, 17.5]
+					}
+				},
+				"right_arm_bend": {
+					"rotation": [-56.87402, -10.51794, -6.79286]
+				}
+			}
+		},
+		"charge_spin_l": {
+			"loop": true,
+			"animation_length": 1,
+			"bones": {
+				"torso_bend": {
+					"rotation": {
+						"0.0": [17.75313, -9.53274, -3.03513],
+						"0.5": [20.28356, -9.39129, -3.45118],
+						"1.0": [17.75313, -9.53274, -3.03513]
+					}
+				},
+				"head_rot": {
+					"rotation": ["-15+query.head_x_rotation", "query.head_y_rotation", 0]
+				},
+				"left_arm": {
+					"rotation": {
+						"0.0": [25, 0, -27.5],
+						"0.5": [24.97911, 1.05627, -29.76603],
+						"1.0": [25, 0, -27.5]
+					}
+				},
+				"left_arm_bend": {
+					"rotation": [-57.99794, 19.3546, 11.70092]
+				}
+			}
+		},
+		"charge_spin_r": {
+			"loop": true,
+			"animation_length": 1,
+			"bones": {
+				"torso_bend": {
+					"rotation": {
+						"0.0": [17.75313, 9.53274, 3.03513],
+						"0.5": [20.15874, 7.04533, 2.57816],
+						"1.0": [17.75313, 9.53274, 3.03513]
+					}
+				},
+				"head_rot": {
+					"rotation": ["-15+query.head_x_rotation", "query.head_y_rotation", 0]
+				},
+				"right_arm": {
+					"rotation": {
+						"0.0": [25, 0, 17.5],
+						"0.5": [24.97911, -1.05627, 19.76603],
+						"1.0": [25, 0, 17.5]
+					}
+				},
+				"right_arm_bend": {
+					"rotation": [-56.87402, -10.51794, -6.79286]
+				}
+			}
+		},
+		"tighten_skin_b": {
+			"loop": true,
+			"bones": {
+				"left_arm": {
+					"rotation": [-17.5, 0, -67.5]
+				},
+				"left_arm_bend": {
+					"rotation": [-116.24538, 24.3683, -5.7632]
+				},
+				"right_arm": {
+					"rotation": [-25, 0, 65]
+				},
+				"right_arm_bend": {
+					"rotation": [-126.33914, -24.94169, 17.23442]
+				}
+			}
+		},
+		"tighten_skin_r": {
+			"loop": true,
+			"bones": {
+				"body": {
+					"rotation": [0, 37.5, 0]
+				},
+				"head_rot": {
+					"rotation": ["query.head_x_rotation", "-37.5+query.head_y_rotation", 0]
+				},
+				"right_arm": {
+					"rotation": [-25, 0, 65]
+				},
+				"right_arm_bend": {
+					"rotation": [-126.33914, -24.94169, 17.23442]
+				}
+			}
+		},
+		"tighten_skin_l": {
+			"loop": true,
+			"bones": {
+				"body": {
+					"rotation": [0, -37.5, 0]
+				},
+				"head": {
+					"rotation": ["-query.head_x_rotation", "37.5+query.head_y_rotation", 0]
+				},
+				"left_arm": {
+					"rotation": [-17.5, 0, -67.5]
+				},
+				"left_arm_bend": {
+					"rotation": [-116.24538, 24.3683, -5.7632]
+				}
+			}
+		},
+		"throw_ball_r": {
+			"loop": "hold_on_last_frame",
+			"bones": {
+				"body": {
+					"rotation": [0, -32.5, 0]
+				},
+				"right_arm": {
+					"rotation": [-81.88997, 22.29711, 3.09472]
+				}
+			}
+		},
+		"throw_ball_l": {
+			"loop": true,
+			"bones": {
+				"body": {
+					"rotation": [0, 32.5, 0]
+				},
+				"left_arm": {
+					"rotation": [-92.81797, -27.47162, 1.30078]
+				}
+			}
+		}
+	}
+}

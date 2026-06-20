@@ -13,6 +13,8 @@
   "client": [
     "HumanoidArmorLayerMixin",
     "ItemInHandLayerMixin",
-    "client.firstperson.ItemInHandRendererMixin"
+    "client.StandSkinActAnimMixin",
+    "client.firstperson.ItemInHandRendererMixin",
+    "client.item_rotation.ItemRendererMixin"
   ]
 }

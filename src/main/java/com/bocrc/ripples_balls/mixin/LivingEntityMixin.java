@@ -1,7 +1,7 @@
 package com.bocrc.ripples_balls.mixin;
 
 import com.bocrc.ripples_balls.init.AddonItems;
-import com.bocrc.ripples_balls.init.SteelComponents;
+import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.component.MeatMaskComponent;
 import net.minecraft.core.Holder;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -26,8 +26,8 @@ public abstract class LivingEntityMixin {
     private void onMaskUse(Entity entity, CallbackInfoReturnable<Double> cir){
         ItemStack itemStack =  this.getItemBySlot(EquipmentSlot.HEAD);
         double prev = cir.getReturnValue();
-        if(itemStack.get(SteelComponents.MEAT_MASK) != null ){
-            MeatMaskComponent data = itemStack.get(SteelComponents.MEAT_MASK);
+        if(itemStack.get(AddonItemComponents.MEAT_MASK) != null ){
+            MeatMaskComponent data = itemStack.get(AddonItemComponents.MEAT_MASK);
             if(data.isHostile()){
                 prev *= .05;
             }

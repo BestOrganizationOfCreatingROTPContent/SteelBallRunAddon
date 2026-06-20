@@ -30,6 +30,7 @@ public class RipplesAddon {
         AddonItems.CREATIVE_MODE_TABS.register(modEventBus);
         AddonEntityTypes.ENTITY_TYPES.register(modEventBus);
         AddonSoundEvents.SOUNDS.register(modEventBus);
+        AddonMobEffects.EFFECTS.register(modEventBus);
         // Data
         AddonDataAttachmentTypes.ATTACHMENT_TYPES.register(modEventBus);
         AddonItemDataComponents.DATA_COMPONENT_TYPES.register(modEventBus); // todo REMOVE THIS SHIT @Tilto @MakutaZeml
