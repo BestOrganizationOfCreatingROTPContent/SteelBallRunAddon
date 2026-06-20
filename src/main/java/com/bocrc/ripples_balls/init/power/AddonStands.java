@@ -4,10 +4,12 @@ import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.power.stands.StandInitCreamStarter;
 import com.bocrc.ripples_balls.init.power.stands.StandInitDebugStand;
 import com.bocrc.ripples_balls.init.power.stands.StandInitTombOfTheBoom;
+import com.bocrc.ripples_balls.init.power.stands.StandInitMandom;
 import com.bocrc.ripples_balls.init.power.stands.StandInitTwentyCenturyBoy;
 import com.bocrc.ripples_balls.powersystem.standpower.type.CreamStarterType;
 import com.bocrc.ripples_balls.powersystem.standpower.type.DebugPowerType;
 import com.bocrc.ripples_balls.powersystem.standpower.type.TombOfTheBoomPowerType;
+import com.bocrc.ripples_balls.powersystem.standpower.type.MandomPowerType;
 import com.bocrc.ripples_balls.powersystem.standpower.type.TwentyCenturyBoyPowerType;
 import com.github.standobyte.jojo.core.JojoRegistries;
 import com.github.standobyte.jojo.init.SimpleTagKey;
@@ -34,6 +36,8 @@ public class AddonStands {
 
     public static final DeferredHolder<StandType, TwentyCenturyBoyPowerType> TWENTY_CENTURY_BOY = STANDS.register("twenty_century_boy", StandInitTwentyCenturyBoy::create);
 
+    public static final DeferredHolder<StandType, MandomPowerType> MANDOM = STANDS.register("mandom", StandInitMandom::create);
+
     public static final DeferredHolder<StandType, TombOfTheBoomPowerType> TOMB_OF_THE_BOOM = STANDS.register("tomb_of_the_boom", StandInitTombOfTheBoom::create);
 
     public static final DeferredHolder<StandType, DebugPowerType> DEBUG_STAND = !FMLEnvironment.production
@@ -42,5 +46,7 @@ public class AddonStands {
 
     static {
         PLAYER_CAN_GET_FROM_CORPSE.add(CREAM_STARTER);
+        PLAYER_CAN_GET_FROM_CORPSE.add(TWENTY_CENTURY_BOY);
+        PLAYER_CAN_GET_FROM_CORPSE.add(MANDOM);
     }
 }

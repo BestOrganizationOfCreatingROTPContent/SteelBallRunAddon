@@ -58,3 +58,5 @@ public class RipplesAddon {
         return LOGGER;
     }
 }
+
+// Made with Bob

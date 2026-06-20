@@ -2,8 +2,12 @@ package com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.client;
 
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.power.AddonStands;
+import com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.client.renderer.TwentyCenturyBoyPoses;
+import com.github.standobyte.jojo.client.entityanim.LivingAnimState;
+import com.github.standobyte.jojo.client.entityanim.RotpAnimDefinition;
 import com.github.standobyte.jojo.client.input.InputHandler;
 import com.github.standobyte.jojo.event.client.PreKeyInputEvent;
+import com.github.standobyte.jojo.event.client.ReplacePlayerModelEvent;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
@@ -41,7 +45,8 @@ public class TwentyClientEvents {
                     opts.keySprint.isActiveAndMatches(inputKey) ||
                     opts.keyShift.isActiveAndMatches(inputKey);
 
-            event.setCanceled(isMovementKey);
+            boolean isPressOrRepeat = event.getAction() != InputConstants.RELEASE;
+            event.setCanceled(isMovementKey && isPressOrRepeat);
         }
     }
 
@@ -67,6 +72,25 @@ public class TwentyClientEvents {
     }
 
     @SubscribeEvent
+    public static void onReplacePlayerModel(ReplacePlayerModelEvent event) {
+        StandPower standPower = StandPower.get(event.getEntity());
+        if (standPower == null
+                || !standPower.hasPower()
+                || standPower.getPowerType() != AddonStands.TWENTY_CENTURY_BOY.get()
+                || !standPower.isSummoned()) {
+            return;
+        }
+
+        RotpAnimDefinition armorAnim = TwentyCenturyBoyPoses.armorAnim();
+        if (armorAnim != null) {
+            event.setAnimation(armorAnim);
+            LivingAnimState animVars = event.getAnimVariablesToEdit();
+            animVars.actionPhase = null;
+            animVars.time = 0;
+        }
+    }
+
+    @SubscribeEvent
     public static void onMouseInput(InputEvent.MouseButton.Pre event) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null) return;
@@ -75,8 +99,8 @@ public class TwentyClientEvents {
         if (standPower != null
                 && standPower.getPowerType() == AddonStands.TWENTY_CENTURY_BOY.get()
                 && standPower.isSummoned()) {
-
-            event.setCanceled(mc.screen == null);
+            boolean isPress = event.getAction() != InputConstants.RELEASE;
+            event.setCanceled(mc.screen == null && isPress);
         }
     }
 }

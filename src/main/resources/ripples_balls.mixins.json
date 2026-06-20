@@ -6,7 +6,9 @@
   "minVersion": "0.8.5",
   "mixins": [
     "LivingEntityMixin",
-    "ServerItemCooldownsMixin"
+    "ServerItemCooldownsMixin",
+    "LevelMixin",
+    "LivingEntityMixin"
   ],
   "client": [
     "HumanoidArmorLayerMixin",
