@@ -26,12 +26,6 @@ public class ActedStandRenderer<
     private float actSwapTimestamp = 0;
 
     @Override
-    protected void scale(T livingEntity, PoseStack poseStack, float partialTickTime) {
-        super.scale(livingEntity, poseStack, partialTickTime);
-        poseStack.translate(0, 0.5F, 0);
-    }
-
-    @Override
     public M getEntityModel(StandSkin standSkin) {
         int act = 1;
         Minecraft mc = Minecraft.getInstance();
