@@ -46,6 +46,8 @@ public class AddonStands {
 
     static {
         PLAYER_CAN_GET_FROM_CORPSE.add(CREAM_STARTER);
+        PLAYER_CAN_GET_FROM_CORPSE.add(TWENTY_CENTURY_BOY);
+        PLAYER_CAN_GET_FROM_CORPSE.add(MANDOM);
     }
 
 }
