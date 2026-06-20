@@ -1,6 +1,9 @@
 package com.bocrc.ripples_balls.init.power;
 
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.*;
+import com.bocrc.ripples_balls.jojoimpl.stands.mandom.abilities.TimeRewindAbility;
+import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.MagnifyParticlesAbility;
+import com.github.standobyte.jojo.powersystem.ability.Ability;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.ActSelectAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.ShootNailAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.test.GiveSpinAbility;
@@ -13,7 +16,7 @@ import static com.github.standobyte.jojo.core.JojoRegistries.ABILITY_TYPES;
 public final class AddonStandAbilities {
 	public static void load() {}
 
-    // CREAM STARTER
+	// <================================== Cream Starter ==================================>
 
 	public static final DeferredHolder<AbilityType<?>, AbilityType<CreamStarterShotAbility>> CS_SHOT = ABILITY_TYPES.register(
 			"cs_shot", key -> new AbilityType<>(key, CreamStarterShotAbility::new));
@@ -43,7 +46,17 @@ public final class AddonStandAbilities {
 	public static final DeferredHolder<AbilityType<?>, AbilityType<GiveMeatMaskAction>> MEAT_MASK = ABILITY_TYPES.register(
 			"cs_meat_mask", key -> new AbilityType<>(key, GiveMeatMaskAction::new));
 
-    // TUSK
+	// <================================== Mandom ==================================>
+
+	public static final DeferredHolder<AbilityType<?>, AbilityType<TimeRewindAbility>> REWIND = ABILITY_TYPES.register(
+			"time_rewind", key -> new AbilityType<>(key, TimeRewindAbility::new));
+
+	// <================================== Tomb of the Boom ==================================>
+
+	public static final DeferredHolder<AbilityType<?>, AbilityType<MagnifyParticlesAbility>> MAGNIFY_PARTICLES = ABILITY_TYPES.register(
+			"tomb_of_the_boom_magnify_particles", key -> new AbilityType<>(key, MagnifyParticlesAbility::new));
+
+    // <================================== Tusk ==================================>
 
     public static final DeferredHolder<AbilityType<?>, AbilityType<ActSelectAbility>> SELECT_ACT_1 = ABILITY_TYPES.register(
             "select_act_1", key -> new AbilityType<>(key, (AbilityType<ActSelectAbility> abilityType, AbilityId abilityId) -> new ActSelectAbility(abilityType, abilityId, 0)));
@@ -57,7 +70,8 @@ public final class AddonStandAbilities {
     public static final DeferredHolder<AbilityType<?>, AbilityType<ShootNailAbility>> SHOOT_NAIL = ABILITY_TYPES.register(
             "shoot_nail", key -> new AbilityType<>(key, ShootNailAbility::new));
 
+    // <================================== Other ==================================>
 
-	public static final DeferredHolder<AbilityType<?>, AbilityType<GiveSpinAbility>> _PLACEHOLDER = ABILITY_TYPES.register(
+    public static final DeferredHolder<AbilityType<?>, AbilityType<GiveSpinAbility>> _PLACEHOLDER = ABILITY_TYPES.register(
 			"test_placeholder", key -> new AbilityType<>(key, GiveSpinAbility::new));
 }

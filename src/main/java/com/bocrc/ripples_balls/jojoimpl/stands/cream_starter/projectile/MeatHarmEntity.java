@@ -1,6 +1,5 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile;
 
-import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonDamageType;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.init.AddonTags;
@@ -41,11 +40,15 @@ public class MeatHarmEntity extends ModdedProjectileEntity {
     @Override
     protected void onHitEntity(EntityHitResult entityRayTraceResult) {
         super.onHitEntity(entityRayTraceResult);
+        if(!level().isClientSide){
+            CreamStarterUtil.addProjectileExp(this,.02F);
+        }
         if(entityRayTraceResult.getEntity() instanceof  LivingEntity livingEntity){
-
             if(this.getItem().getItem() instanceof PotionItem){
-                RipplesAddon.getLogger().debug("Stack {}", this.getItem());
                 CreamStarterUtil.applyEffects(this.getOwner(),livingEntity,getItem());
+                if(!level().isClientSide){
+                    CreamStarterUtil.addProjectileExp(this,.01F);
+                }
             }
         }
     }

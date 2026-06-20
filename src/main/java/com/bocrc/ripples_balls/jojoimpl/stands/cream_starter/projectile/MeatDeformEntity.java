@@ -46,12 +46,13 @@ public class MeatDeformEntity extends ModdedProjectileEntity {
                     }
 
                 }
-                if(entityRayTraceResult.getEntity() instanceof  LivingEntity livingEntity){
+                if(entityRayTraceResult.getEntity() instanceof LivingEntity livingEntity){
                     if(this.getItem().getItem() instanceof PotionItem){
                         CreamStarterUtil.applyEffects(this.getOwner(),livingEntity,getItem());
+                        CreamStarterUtil.addProjectileExp(this,.01F);
                     }
                 }
-
+                CreamStarterUtil.addProjectileExp(this,.035F);
             }
 
         }

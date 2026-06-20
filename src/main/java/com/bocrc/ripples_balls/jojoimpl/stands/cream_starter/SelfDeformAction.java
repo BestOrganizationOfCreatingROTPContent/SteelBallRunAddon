@@ -38,18 +38,14 @@ public class SelfDeformAction extends CreamStarterAbility{
     }
 
     @Override
-    public ConditionCheck checkConditions(Power<?> context) {
-        if(super.checkConditions(context) == ConditionCheck.POSITIVE){
-            LivingEntity user = context.getUser();
-            Level level = user.level();
-            Vec3 to = user.getLookAngle().normalize().scale(3);
-            BlockHitResult result =  HitResultUtil.clipBlocks(new ClipContext(user.getEyePosition(), user.getEyePosition().add(to) , ClipContext.Block.COLLIDER, ClipContext.Fluid.ANY, CollisionContext.of(user)), level);
+    public ConditionCheck checkSpecificConditions(Power<?> context) {
+        LivingEntity user = context.getUser();
+        Level level = user.level();
+        Vec3 to = user.getLookAngle().normalize().scale(3);
+        BlockHitResult result =  HitResultUtil.clipBlocks(new ClipContext(user.getEyePosition(), user.getEyePosition().add(to) , ClipContext.Block.COLLIDER, ClipContext.Fluid.ANY, CollisionContext.of(user)), level);
 
-            return rightAngleAndTarget(result.getBlockPos(), user) && hasFreeSpace(level,getTargetBlock(user,result.getBlockPos()))?
-                    ConditionCheck.POSITIVE:ConditionCheck.NEGATIVE;
-
-        }
-        return ConditionCheck.NEGATIVE;
+        return rightAngleAndTarget(result.getBlockPos(), user) && hasFreeSpace(level,getTargetBlock(user,result.getBlockPos()))?
+                ConditionCheck.POSITIVE:ConditionCheck.NEGATIVE;
     }
 
 
@@ -108,8 +104,10 @@ public class SelfDeformAction extends CreamStarterAbility{
                     delta +=.5F;
                 }
                 performer.teleportTo(vector3d.x, vector3d.y+delta,vector3d.z);
-                if(StandPower.get(performer) != null && StandPower.get(performer).hasPower()){
-                    StandPower.get(performer).consumeStamina(50,false);
+                StandPower stand = StandPower.get(performer);
+                if(stand != null && StandPower.get(performer).hasPower()){
+                    stand.consumeStamina(50,false);
+                    stand.addExp(.15F);
                 }
                 if(level().getBlockState(target.above()).isSolid()){
                     performer.setPose(Pose.CROUCHING);

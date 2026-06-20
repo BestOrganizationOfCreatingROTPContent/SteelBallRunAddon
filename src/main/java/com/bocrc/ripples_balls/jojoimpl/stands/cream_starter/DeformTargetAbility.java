@@ -5,8 +5,8 @@ import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.AddonItems;
 import com.bocrc.ripples_balls.init.AddonSoundEvents;
 import com.bocrc.ripples_balls.init.SteelComponents;
-import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile.MeatDeformEntity;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.component.CreamStarterData;
+import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile.MeatDeformEntity;
 import com.github.standobyte.jojo.client.sound.ClientsideSoundsHelper;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
@@ -72,8 +72,12 @@ public class DeformTargetAbility extends CreamStarterAbility{
                             Entity owner = ((ServerLevel) level()).getEntity(data.getUser().get());
                             if (owner instanceof LivingEntity user) {
                                 user.setData(AddonDataAttachmentTypes.MEAT, data.getMeat());
-                                if (StandPower.get(user) != null && StandPower.get(user).hasPower()) {
-                                    StandPower.get(user).consumeStamina(7.5F, false);
+                                StandPower stand = StandPower.get(user);
+                                if (stand != null && StandPower.get(user).hasPower()) {
+                                    stand.consumeStamina(7.5F, false);
+                                    if(!level().isClientSide){
+                                        stand.addExp(.15F);
+                                    }
                                 }
                             }
                         }

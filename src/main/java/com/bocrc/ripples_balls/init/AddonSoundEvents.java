@@ -12,4 +12,7 @@ public class AddonSoundEvents {
 	public static final DeferredHolder<SoundEvent, SoundEvent> SPRAY = SOUNDS.register("spray", SoundEvent::createVariableRangeEvent);
 	public static final DeferredHolder<SoundEvent, SoundEvent> SHAKE = SOUNDS.register("shake", SoundEvent::createVariableRangeEvent);
 	public static final DeferredHolder<SoundEvent, SoundEvent> ABSORB = SOUNDS.register("absorb", SoundEvent::createVariableRangeEvent);
+
+	public static final DeferredHolder<SoundEvent, SoundEvent> TWENTY_REDIRECT = SOUNDS.register("twenty_redirect", SoundEvent::createVariableRangeEvent);
+	public static final DeferredHolder<SoundEvent, SoundEvent> TWENTY_REDIRECT_PROJECTILE = SOUNDS.register("twenty_redirect_projectile", SoundEvent::createVariableRangeEvent);
 }

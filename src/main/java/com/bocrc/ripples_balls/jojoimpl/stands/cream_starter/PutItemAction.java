@@ -19,7 +19,6 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 import org.apache.logging.log4j.util.TriConsumer;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.function.Predicate;
 
@@ -34,7 +33,7 @@ public class PutItemAction extends CreamStarterAbility{
     }
 
     @Override
-    public ConditionCheck checkConditions(Power<?> context) {
+    public ConditionCheck checkSpecificConditions(Power<?> context) {
         InteractionHand hand = CreamStarterUtil.whichHand(context.getUser());
         if(hand != null){
             InteractionHand item = hand == InteractionHand.MAIN_HAND? InteractionHand.OFF_HAND:InteractionHand.MAIN_HAND;
@@ -49,7 +48,7 @@ public class PutItemAction extends CreamStarterAbility{
                 EntityHitResult result = ProjectileUtil.getEntityHitResult(user, startPos, endPos, searchBox,
                         entity -> entity != user && entity instanceof LivingEntity, distance * distance);
                 if (result != null && result.getEntity() instanceof LivingEntity living) {
-                    return super.checkConditions(context);
+                    return super.checkSpecificConditions(context);
                 }
             }
         }
@@ -79,7 +78,7 @@ public class PutItemAction extends CreamStarterAbility{
                         entity -> entity != performer && entity instanceof LivingEntity, distance * distance);
                 if (result != null && result.getEntity() instanceof LivingEntity target){
                     ItemStack used = performer.getItemInHand(item);
-                    if(!used.isEmpty() && target != null){
+                    if(!used.isEmpty()){
                         boolean happened = CreamStarterUtil.ITEM_ACTION.entrySet().stream().anyMatch(entry->{
                             boolean triggered = false;
                             Predicate<ItemStack> itemCheck = entry.getKey();
@@ -91,7 +90,12 @@ public class PutItemAction extends CreamStarterAbility{
                             }
                             return triggered;
                         });
-
+                        if(happened){
+                            StandPower standPower = StandPower.get(performer);
+                            if(standPower != null && !level().isClientSide){
+                                standPower.addExp(.2F);
+                            }
+                        }
                     }
 
                 }

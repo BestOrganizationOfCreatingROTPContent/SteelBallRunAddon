@@ -83,8 +83,10 @@ public class CreamStarterType extends StandType {
 
     @Override
     public void addAddonCredits() {
-        super.addAddonCredits();
         if (createdIn == StandCreationSource.REGISTRY){
+            discExtraTooltip.add(
+                    Component.translatable("item.jojo_ripples.stand_disc.addon_author", "SBR Team")
+                            .withStyle(ChatFormatting.ITALIC).withColor(0x00b0b0));
             discExtraTooltip.add(
                     Component.translatable("item.jojo_ripples.stand_disc.stand_author", "Makuta Zeml")
                             .withStyle(ChatFormatting.ITALIC).withColor(0x008E3C));

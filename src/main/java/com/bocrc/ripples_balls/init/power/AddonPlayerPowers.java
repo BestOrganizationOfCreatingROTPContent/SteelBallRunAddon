@@ -2,6 +2,7 @@ package com.bocrc.ripples_balls.init.power;
 
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.SpinPowerType;
 import com.bocrc.ripples_balls.RipplesAddon;
+import com.bocrc.ripples_balls.jojoimpl.spin.SpinPowerType;
 import com.github.standobyte.jojo.core.JojoRegistries;
 import com.github.standobyte.jojo.powersystem.playerpower.PlayerPowerType;
 import net.neoforged.neoforge.registries.DeferredRegister;

@@ -6,10 +6,13 @@
   "minVersion": "0.8.5",
   "mixins": [
     "LivingEntityMixin",
+    "ServerItemCooldownsMixin",
+    "LevelMixin",
+    "LivingEntityMixin",
     "client.PreFrameEntityAnimCalcMixin"
   ],
   "client": [
-    "HumanoindArmorLayerMixin",
+    "HumanoidArmorLayerMixin",
     "ItemInHandLayerMixin",
     "client.firstperson.ItemInHandRendererMixin",
     "client.item_rotation.ItemRendererMixin"

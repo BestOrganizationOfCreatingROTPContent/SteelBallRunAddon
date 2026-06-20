@@ -5,6 +5,7 @@ import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.AddonItems;
 import com.bocrc.ripples_balls.init.SteelComponents;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.component.CreamStarterData;
+import com.github.standobyte.jojo.customobjects.entity_projectile.ModdedProjectileEntity;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.util.functions.DamageUtil;
 import net.minecraft.Util;
@@ -160,5 +161,11 @@ public class CreamStarterUtil {
         return ITEM_ACTION.keySet().stream().anyMatch(predicate -> predicate.test(itemStack));
     }
 
+    //I'm too lazy tbh
+    public static void addProjectileExp(ModdedProjectileEntity entity, float amount){
+        if(entity.getOwner() != null){
+            StandPower.addExp(entity.getOwner(),amount);
+        }
+    }
 
 }

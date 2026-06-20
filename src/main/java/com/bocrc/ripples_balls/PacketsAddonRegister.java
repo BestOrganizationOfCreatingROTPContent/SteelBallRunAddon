@@ -1,5 +1,10 @@
 package com.bocrc.ripples_balls;
 
+import com.bocrc.ripples_balls.network.toClient.MandomResetDeathTimePacket;
+import com.bocrc.ripples_balls.network.toClient.MandomRewindEffectPacket;
+import com.bocrc.ripples_balls.network.toClient.SpinChargePacket;
+import com.bocrc.ripples_balls.network.toClient.SyncHadCorpsePacket;
+import com.bocrc.ripples_balls.network.toServer.CorpseScreenOpenPacket;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -15,6 +20,13 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 public class PacketsAddonRegister {
     public static void register(RegisterPayloadHandlersEvent event) {
         PayloadRegistrar registrar = event.registrar("1");
+
+        PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToClient, new SpinChargePacket.Handler(RipplesAddon.resLoc("stamina")));
+        PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToClient, new SyncHadCorpsePacket.Handler(RipplesAddon.resLoc("had_corpse")));
+        PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToClient, new MandomResetDeathTimePacket.Handler(RipplesAddon.resLoc("mandom_reset")));
+        PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToClient, new MandomRewindEffectPacket.Handler(RipplesAddon.resLoc("mandom_rewind_effect")));
+
+        PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToServer, new CorpseScreenOpenPacket.Handler(RipplesAddon.resLoc("corpse_menu")));
 
     }
 

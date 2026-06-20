@@ -4,11 +4,9 @@ import com.bocrc.ripples_balls.init.AddonSoundEvents;
 import com.bocrc.ripples_balls.init.SteelComponents;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.component.CreamStarterData;
 import com.github.standobyte.jojo.client.sound.ClientsideSoundsHelper;
-import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 import com.github.standobyte.jojo.powersystem.ability.AbilityUsageGroup;
-import com.github.standobyte.jojo.powersystem.ability.condition.ConditionCheck;
 import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
@@ -23,11 +21,6 @@ public class AutoHealAbility extends CreamStarterAbility{
         this.usageGroup = AbilityUsageGroup.UTILITY;
         this.setDefaultPhaseLength(ActionPhase.PERFORM,Float.MAX_VALUE);
         this.setDefaultPhaseLength(ActionPhase.RECOVERY, 10);
-    }
-
-    @Override
-    public ConditionCheck checkConditions(Power<?> context) {
-        return super.checkConditions(context);
     }
 
     @Override
@@ -57,8 +50,13 @@ public class AutoHealAbility extends CreamStarterAbility{
                         int meat = AutoHealAbility.meatNeeded;
                         if(data.getMeat() >= meat && user.getHealth() < user.getMaxHealth()){
                             data.setMeat(data.getMeat()-meat);
-                            if(StandPower.get(user) != null && StandPower.get(user).hasPower()){
-                                StandPower.get(user).consumeStamina(8,false);
+                            StandPower power = StandPower.get(user);
+                            if(power != null && StandPower.get(user).hasPower()){
+                                power.consumeStamina(8,false);
+                                if(!user.level().isClientSide){
+                                    power.addExp(.1F);
+                                }
+
                             }
                             if(!user.level().isClientSide){
                                 user.heal(.25F);

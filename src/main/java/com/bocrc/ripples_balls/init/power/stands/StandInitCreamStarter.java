@@ -53,15 +53,15 @@ public class StandInitCreamStarter {
                         .inHotbar(0, InputMethod.CLICK)
 
                         .addSkill(StandUnlockableSkill.startingAbility ("cs_shot"))
-                        .addSkill(StandUnlockableSkill.unlockableAbility("cs_mode",1))
-                        .addSkill(StandUnlockableSkill.unlockableAbility("cs_self_deform",1))
-                        .addSkill(StandUnlockableSkill.unlockableAbility("cs_deform",1).prerequisiteSkill("cs_self_deform"))
-                        .addSkill(StandUnlockableSkill.unlockableAbility("cs_item",2).prerequisiteSkill("cs_deform"))
+                        .addSkill(StandUnlockableSkill.unlockableAbility("cs_mode",100))
+                        .addSkill(StandUnlockableSkill.unlockableAbility("cs_self_deform",100))
+                        .addSkill(StandUnlockableSkill.unlockableAbility("cs_deform",150).prerequisiteSkill("cs_self_deform"))
+                        .addSkill(StandUnlockableSkill.unlockableAbility("cs_item",200).prerequisiteSkill("cs_deform"))
                         .addSkill(StandUnlockableSkill.startingAbility("cs_fill_entities"))
-                        .addSkill(StandUnlockableSkill.unlockableAbility("cs_put_effect",3))
-                        .addSkill(StandUnlockableSkill.unlockableAbility("cs_fill_item",1).prerequisiteSkill("cs_fill_entities"))
-                        .addSkill(StandUnlockableSkill.unlockableAbility("cs_auto_heal",1).prerequisiteSkill("cs_mode"))
-                        .addSkill(StandUnlockableSkill.unlockableAbility("meat_mask",1))
+                        .addSkill(StandUnlockableSkill.unlockableAbility("cs_put_effect",400))
+                        .addSkill(StandUnlockableSkill.unlockableAbility("cs_fill_item",100).prerequisiteSkill("cs_fill_entities"))
+                        .addSkill(StandUnlockableSkill.unlockableAbility("cs_auto_heal",150).prerequisiteSkill("cs_mode"))
+                        .addSkill(StandUnlockableSkill.unlockableAbility("meat_mask",150))
                 ,id);
     }
 }

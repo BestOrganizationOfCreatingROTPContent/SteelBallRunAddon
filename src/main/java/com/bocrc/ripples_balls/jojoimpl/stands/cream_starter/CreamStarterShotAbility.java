@@ -4,9 +4,9 @@ import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.AddonItems;
 import com.bocrc.ripples_balls.init.AddonSoundEvents;
 import com.bocrc.ripples_balls.init.SteelComponents;
+import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.component.CreamStarterData;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile.MeatHarmEntity;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile.MeatHealEntity;
-import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.component.CreamStarterData;
 import com.github.standobyte.jojo.client.sound.ClientsideSoundsHelper;
 import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
@@ -37,14 +37,12 @@ public class CreamStarterShotAbility extends CreamStarterAbility{
     }
 
     @Override
-    public ConditionCheck checkConditions(Power<?> context) {
-        if(super.checkConditions(context)==ConditionCheck.POSITIVE){
-            if(context.getUser() instanceof Player player && !player.getCooldowns().isOnCooldown(AddonItems.CREAM_STARTER.get())){
-                return ConditionCheck.POSITIVE;
-            }
-            if(!(context.getUser() instanceof Player)){
-                return ConditionCheck.POSITIVE;
-            }
+    public ConditionCheck checkSpecificConditions(Power<?> context) {
+        if(context.getUser() instanceof Player player && !player.getCooldowns().isOnCooldown(AddonItems.CREAM_STARTER.get())){
+            return ConditionCheck.POSITIVE;
+        }
+        if(!(context.getUser() instanceof Player)){
+            return ConditionCheck.POSITIVE;
         }
         return ConditionCheck.NEGATIVE;
     }

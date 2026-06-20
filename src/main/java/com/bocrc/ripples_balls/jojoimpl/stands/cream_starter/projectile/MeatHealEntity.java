@@ -47,6 +47,7 @@ public class MeatHealEntity extends ModdedProjectileEntity {
                     zombie.setBaby(false);
                     skeleton.remove(RemovalReason.DISCARDED);
                     level().addFreshEntity(zombie);
+                    CreamStarterUtil.addProjectileExp(this,.2F);
                 }
             }
         }
@@ -61,11 +62,15 @@ public class MeatHealEntity extends ModdedProjectileEntity {
                     if(skeletonHorse.isSaddled()) zombieHorse.equipSaddle(new ItemStack(Items.SADDLE),skeletonHorse.getSoundSource());
                     skeletonHorse.remove(RemovalReason.DISCARDED);
                     level().addFreshEntity(zombieHorse);
+                    CreamStarterUtil.addProjectileExp(this,1F);
                 }
             }
         }
         if(!entityRayTraceResult.getEntity().getType().is(AddonTags.EntityTypes.NO_MEAT) && entityRayTraceResult.getEntity() instanceof LivingEntity livingEntity){
-            livingEntity.heal(.5F);
+            if(!level().isClientSide){
+                livingEntity.heal(.5F);
+                CreamStarterUtil.addProjectileExp(this,.04F);
+            }
         }
         this.breakProjectile(ActionTarget.TargetType.ENTITY, entityRayTraceResult);
     }
