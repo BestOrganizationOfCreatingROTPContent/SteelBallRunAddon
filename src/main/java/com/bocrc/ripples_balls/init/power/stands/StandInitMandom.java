@@ -27,7 +27,6 @@ public class StandInitMandom {
                         .addAbility("time_rewind", AddonStandAbilities.REWIND)
                         .inHotbar(0, InputMethod.CLICK),
 
-                id)
-                .discTooltipWIP();
+                id);
     }
 }
