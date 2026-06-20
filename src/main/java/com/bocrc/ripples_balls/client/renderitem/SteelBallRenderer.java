@@ -100,7 +100,7 @@ public class SteelBallRenderer extends CustomItemRenderer {
                             MultiBufferSource renderTypeBuffer, int light, int overlay, int color) {
         VertexConsumer vertexBuilder = ItemRenderer.getFoilBufferDirect(
                 renderTypeBuffer, renderType(texture), false, itemStack.hasFoil());
-        model.modelRoot.render(poseStack, vertexBuilder, light, overlay, color);
+        model.getModelRoot().render(poseStack, vertexBuilder, light, overlay, color);
     }
 
     private void renderVisuals(ItemSpinCharge spinCharge, PoseStack poseStack, MultiBufferSource renderTypeBuffer, int light, int overlay){
@@ -108,7 +108,7 @@ public class SteelBallRenderer extends CustomItemRenderer {
                 renderTypeBuffer, renderType(RipplesAddon.resLoc("textures/item/steel_ball_visuals.png")), false, true);
         if (spinCharge.isGoldenRectangle() && spinCharge.getSpinCharge() >= 25){
             light = 255;
-            visualsModel.modelRoot.render(poseStack, vertexBuilder, light, overlay, 0xFFFFFFF);
+            visualsModel.getModelRoot().render(poseStack, vertexBuilder, light, overlay, 0xFFFFFFF);
         }
     }
 }

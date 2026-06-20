@@ -27,17 +27,17 @@ public class SpinActionAbility extends EntityActionAbility {
     protected boolean requireSteelBall(){
         return false;
     }
+
     @Override
-    public ConditionCheck checkConditions(Power<?> power) {
+    public ConditionCheck checkSpecificConditions(Power<?> power) {
         ItemStack mainHandtem = power.getUser().getMainHandItem();
         ItemStack offHandItem = power.getUser().getOffhandItem();
         if ((mainHandtem.getItem() instanceof SteelBallItem || offHandItem.getItem() instanceof SteelBallItem || !requireSteelBall())
                 && (mainHandtem.get(AddonItemDataComponents.SPIN_CHARGE.get()) != null || offHandItem.get(AddonItemDataComponents.SPIN_CHARGE.get()) != null || !requireSpinChargedItem())){
-            return super.checkConditions(power);
+            return super.checkSpecificConditions(power);
         }
         return ConditionCheck.NEGATIVE;
     }
-
 
     // Just to overwrite on each movement if it's needed
     public boolean canBothHands(){

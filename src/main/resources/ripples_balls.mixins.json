@@ -8,12 +8,12 @@
     "LivingEntityMixin",
     "ServerItemCooldownsMixin",
     "LevelMixin",
-    "LivingEntityMixin",
-    "client.PreFrameEntityAnimCalcMixin"
+    "LivingEntityMixin"
   ],
   "client": [
     "HumanoidArmorLayerMixin",
     "ItemInHandLayerMixin",
+    "client.StandSkinActAnimMixin",
     "client.firstperson.ItemInHandRendererMixin",
     "client.item_rotation.ItemRendererMixin"
   ]

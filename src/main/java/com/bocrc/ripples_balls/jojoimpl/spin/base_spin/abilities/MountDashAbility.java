@@ -23,9 +23,9 @@ public class MountDashAbility extends SpinActionAbility {
     }
 
     @Override
-    public ConditionCheck checkConditions(Power<?> context) {
+    public ConditionCheck checkSpecificConditions(Power<?> context) {
         if(context.getUser().getVehicle() instanceof Saddleable){
-            return super.checkConditions(context);
+            return super.checkSpecificConditions(context);
         }
         return ConditionCheck.NEGATIVE;
     }

@@ -3,7 +3,6 @@ package com.bocrc.ripples_balls.init;
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.item.CorpsePartItem;
 import com.bocrc.ripples_balls.item.RingoClockItem;
-import com.bocrc.ripples_balls.item.SteelBallItem;
 import com.bocrc.ripples_balls.jojoimpl.corpse.CorpseInventory;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.CreamStarterItem;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.MeatMaskItem;

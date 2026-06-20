@@ -2,6 +2,7 @@ package com.bocrc.ripples_balls.client.renderentity;
 
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.client.entityrenderer.CorpseRenderer;
+import com.bocrc.ripples_balls.client.entityrenderer.SteelBallProjectileRenderer;
 import com.bocrc.ripples_balls.client.renderitem.SteelBallRenderer;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import net.minecraft.client.Minecraft;

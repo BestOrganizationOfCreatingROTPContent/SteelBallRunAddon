@@ -29,7 +29,7 @@ public class BallBarrageAbility extends SpinActionAbility{
     }
 
     @Override
-    public ConditionCheck checkConditions(Power<?> power) {
+    public ConditionCheck checkSpecificConditions(Power<?> power) {
         LivingEntity user = power.getUser();
         ItemStack itemToShoot = user.getOffhandItem();
         if (itemToShoot == null || itemToShoot.isEmpty() || !(itemToShoot.getItem() instanceof BlockItem)) {
@@ -40,7 +40,7 @@ public class BallBarrageAbility extends SpinActionAbility{
         if (!hardMaterial(blockState)) {
             return ConditionCheck.createNegative("item_hard_material");
         }
-        return super.checkConditions(power);
+        return super.checkSpecificConditions(power);
     }
 
     public static class BallBarrage extends EntityActionInstance {
