@@ -2,7 +2,7 @@ package com.bocrc.ripples_balls.client.renderitem;
 
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.client.AddonFirstPersonRender;
-import com.bocrc.ripples_balls.init.AddonItemDataComponents;
+import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
 import com.github.standobyte.jojo.client.entityrender.parsemodel.loader.ResourceModelEntry;
 import com.github.standobyte.jojo.client.entityrender.parsemodel.loader.RotpGeckoModelLoader;
@@ -36,7 +36,7 @@ public class SteelBallRenderer extends CustomItemRenderer {
 
     @Override
     public void renderByItem(ItemStack itemStack, ItemDisplayContext displayContext, PoseStack poseStack, MultiBufferSource renderTypeBuffer, int light, int overlay) {
-        ItemSpinCharge spinCharge = itemStack.get(AddonItemDataComponents.SPIN_CHARGE.get());
+        ItemSpinCharge spinCharge = itemStack.get(AddonItemComponents.SPIN_CHARGE.get());
         DyedItemColor color = itemStack.get(DataComponents.DYED_COLOR);
         if (!Minecraft.getInstance().isPaused() && !Minecraft.getInstance().level.tickRateManager().isFrozen()){
             spinCharge.updateRotation();

@@ -1,7 +1,7 @@
 package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.abilities;
 
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
-import com.bocrc.ripples_balls.init.AddonItemDataComponents;
+import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.init.power.AddonPlayerPowers;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.SpinData;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
@@ -59,11 +59,11 @@ public class ChargeSpinAbility extends SpinActionAbility {
         }
 
         private ItemSpinCharge getOrCreateStackSpinCharge(ItemStack stack){
-            ItemSpinCharge stackSpinCharge = stack.get(AddonItemDataComponents.SPIN_CHARGE.get());
+            ItemSpinCharge stackSpinCharge = stack.get(AddonItemComponents.SPIN_CHARGE.get());
             if (stackSpinCharge == null && stack.getCount() == 1) {
-                stack.set(AddonItemDataComponents.SPIN_CHARGE.get(), new ItemSpinCharge());
+                stack.set(AddonItemComponents.SPIN_CHARGE.get(), new ItemSpinCharge());
             }
-            return stack.get(AddonItemDataComponents.SPIN_CHARGE.get());
+            return stack.get(AddonItemComponents.SPIN_CHARGE.get());
         }
 
         @Override

@@ -1,6 +1,6 @@
 package com.bocrc.ripples_balls.mixin.client.item_rotation;
 
-import com.bocrc.ripples_balls.init.AddonItemDataComponents;
+import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.init.AddonItems;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -20,8 +20,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class ItemRendererMixin {
     @Inject(method = "render", at = @At("HEAD"))
     private void renderRotating(ItemStack itemStack, ItemDisplayContext displayContext, boolean leftHand, PoseStack poseStack, MultiBufferSource bufferSource, int combinedLight, int combinedOverlay, BakedModel p_model, CallbackInfo ci){
-        if (!itemStack.isEmpty() && itemStack.get(AddonItemDataComponents.SPIN_CHARGE.get()) != null && itemStack.getItem() != AddonItems.STEEL_BALL.get()) {
-            ItemSpinCharge spinCharge = itemStack.get(AddonItemDataComponents.SPIN_CHARGE.get());
+        if (!itemStack.isEmpty() && itemStack.get(AddonItemComponents.SPIN_CHARGE.get()) != null && itemStack.getItem() != AddonItems.STEEL_BALL.get()) {
+            ItemSpinCharge spinCharge = itemStack.get(AddonItemComponents.SPIN_CHARGE.get());
             if (!Minecraft.getInstance().isPaused() && !Minecraft.getInstance().level.tickRateManager().isFrozen()){
                 spinCharge.updateRotation();
             }

@@ -4,7 +4,7 @@ import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.AddonItems;
 import com.bocrc.ripples_balls.init.AddonSoundEvents;
-import com.bocrc.ripples_balls.init.SteelComponents;
+import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.component.CreamStarterData;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile.MeatDeformEntity;
 import com.github.standobyte.jojo.client.sound.ClientsideSoundsHelper;
@@ -48,7 +48,7 @@ public class DeformTargetAbility extends CreamStarterAbility{
         public void actionTick() {
             if(phase == ActionPhase.PERFORM){
                 ItemStack stack = CreamStarterUtil.hasCreamStarterOnHand(performer);
-                CreamStarterData data = stack.get(SteelComponents.CREAM_STARTER);
+                CreamStarterData data = stack.get(AddonItemComponents.CREAM_STARTER);
                 if(data != null) {
                     data.setMeat(Math.max(0,data.getMeat()-CreamStarterShotAbility.meatNeeded));
                     data.setMeatEffect(Math.max(0,data.getMeatEffect()-CreamStarterShotAbility.meatNeeded));

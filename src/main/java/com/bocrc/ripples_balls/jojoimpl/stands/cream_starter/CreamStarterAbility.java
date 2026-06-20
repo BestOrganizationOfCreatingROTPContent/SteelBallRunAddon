@@ -1,6 +1,6 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.cream_starter;
 
-import com.bocrc.ripples_balls.init.SteelComponents;
+import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.component.CreamStarterData;
 import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
@@ -35,7 +35,7 @@ public class CreamStarterAbility extends EntityActionAbility {
         if (user != null) {
             ItemStack cream = CreamStarterUtil.hasCreamStarterOnHand(user);
             if (!cream.isEmpty()) {
-                CreamStarterData data = cream.get(SteelComponents.CREAM_STARTER);
+                CreamStarterData data = cream.get(AddonItemComponents.CREAM_STARTER);
                 if (data != null) {
                     return data.getMeat() >= meatNeeded() ? ConditionCheck.POSITIVE : ConditionCheck.NEGATIVE;
                 }

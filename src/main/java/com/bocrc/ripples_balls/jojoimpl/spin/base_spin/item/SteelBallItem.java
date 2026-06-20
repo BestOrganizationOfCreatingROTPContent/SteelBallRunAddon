@@ -1,6 +1,6 @@
 package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item;
 
-import com.bocrc.ripples_balls.init.AddonItemDataComponents;
+import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.init.AddonItems;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.SteelBallProjectile;
 import net.minecraft.core.Direction;
@@ -30,7 +30,7 @@ public class SteelBallItem extends Item implements ProjectileItem, IClientItemEx
     }
     public static ItemStack withSpinCharge(float spinCharge) {
         ItemStack ball = new ItemStack(AddonItems.STEEL_BALL.get());
-        ball.set(AddonItemDataComponents.SPIN_CHARGE, new ItemSpinCharge(50, spinCharge, 0, false, false));
+        ball.set(AddonItemComponents.SPIN_CHARGE, new ItemSpinCharge(50, spinCharge, 0, false, false));
         ball.set(DataComponents.DYED_COLOR, new DyedItemColor(0x26C050, true));
         return ball;
     }
@@ -45,7 +45,7 @@ public class SteelBallItem extends Item implements ProjectileItem, IClientItemEx
 
     @Override
     public int getBarWidth(ItemStack stack) {
-        ItemSpinCharge spinCharge = stack.get(AddonItemDataComponents.SPIN_CHARGE.get());
+        ItemSpinCharge spinCharge = stack.get(AddonItemComponents.SPIN_CHARGE.get());
         return Math.round((float)spinCharge.getSpinCharge() * 12 / (float)spinCharge.getMaxSpinCharge());
     }
 

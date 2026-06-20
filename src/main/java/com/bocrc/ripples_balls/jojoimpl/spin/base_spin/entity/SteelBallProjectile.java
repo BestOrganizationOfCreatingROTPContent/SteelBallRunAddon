@@ -2,7 +2,7 @@ package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity;
 
 import com.bocrc.ripples_balls.init.AddonDamageType;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
-import com.bocrc.ripples_balls.init.AddonItemDataComponents;
+import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
 import com.github.standobyte.jojo.customobjects.DamageSourceModified;
@@ -83,25 +83,25 @@ public class SteelBallProjectile extends ModdedProjectileEntity implements ItemS
 
     protected void consumeSpin(float spinUsage){
         ItemStack steelBall = getItem();
-        ItemSpinCharge spinCharge = steelBall.get(AddonItemDataComponents.SPIN_CHARGE.get());
+        ItemSpinCharge spinCharge = steelBall.get(AddonItemComponents.SPIN_CHARGE.get());
         spinCharge.consumeSpinCharge(spinUsage);
     }
 
     protected float getSpinCharge(){
         ItemStack steelBall = getItem();
-        ItemSpinCharge spinCharge = steelBall.get(AddonItemDataComponents.SPIN_CHARGE.get());
+        ItemSpinCharge spinCharge = steelBall.get(AddonItemComponents.SPIN_CHARGE.get());
         return spinCharge.getSpinCharge();
     }
 
     protected void setGoldenRectangle(boolean goldenRectangle){
         ItemStack steelBall = getItem();
-        ItemSpinCharge spinCharge = steelBall.get(AddonItemDataComponents.SPIN_CHARGE.get());
+        ItemSpinCharge spinCharge = steelBall.get(AddonItemComponents.SPIN_CHARGE.get());
         spinCharge.setGoldenRectangle(goldenRectangle);
     }
 
     protected boolean goldenRectangle(){
         ItemStack steelBall = getItem();
-        ItemSpinCharge spinCharge = steelBall.get(AddonItemDataComponents.SPIN_CHARGE.get());
+        ItemSpinCharge spinCharge = steelBall.get(AddonItemComponents.SPIN_CHARGE.get());
         return spinCharge.isGoldenRectangle() && spinCharge.getSpinCharge() >= 25;
     }
 

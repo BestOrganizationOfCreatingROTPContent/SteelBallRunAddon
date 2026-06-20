@@ -1,7 +1,7 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.cream_starter;
 
 import com.bocrc.ripples_balls.init.AddonSoundEvents;
-import com.bocrc.ripples_balls.init.SteelComponents;
+import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.component.CreamStarterData;
 import com.github.standobyte.jojo.client.sound.ClientsideSoundsHelper;
 import com.github.standobyte.jojo.powersystem.Power;
@@ -36,7 +36,7 @@ public class ChangeModeAbility extends CreamStarterAbility{
     public HeldInput onKeyPress(Level level, LivingEntity user, FriendlyByteBuf extraClientInput, InputMethod inputMethod, float clickHoldResolveTime, ActionInputBuffer.BufferingState bufferingState) {
         ItemStack stack = CreamStarterUtil.hasCreamStarterOnHand(user);
         if(!stack.isEmpty()){
-            CreamStarterData data = stack.get(SteelComponents.CREAM_STARTER);
+            CreamStarterData data = stack.get(AddonItemComponents.CREAM_STARTER);
             if(data != null){
                 data.setHealing(!data.isHealing());
             }
@@ -60,7 +60,7 @@ public class ChangeModeAbility extends CreamStarterAbility{
         if(context.getUser() instanceof LivingEntity user){
             ItemStack stack = CreamStarterUtil.hasCreamStarterOnHand(user);
             if(!stack.isEmpty()){
-                CreamStarterData data = stack.get(SteelComponents.CREAM_STARTER);
+                CreamStarterData data = stack.get(AddonItemComponents.CREAM_STARTER);
                 if(data != null){
                     return Component.translatable("jojo_ripples.ability.cs_mode",data.isHealing()?heal:damage);
                 }
@@ -77,7 +77,7 @@ public class ChangeModeAbility extends CreamStarterAbility{
         if(context.getUser() instanceof LivingEntity user){
             ItemStack stack = CreamStarterUtil.hasCreamStarterOnHand(user);
             if(!stack.isEmpty()){
-                CreamStarterData data = stack.get(SteelComponents.CREAM_STARTER);
+                CreamStarterData data = stack.get(AddonItemComponents.CREAM_STARTER);
                 if(data != null){
                     return data.isHealing()?healing:damaging;
                 }

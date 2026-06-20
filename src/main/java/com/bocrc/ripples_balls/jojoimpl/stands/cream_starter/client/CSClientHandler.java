@@ -2,7 +2,7 @@ package com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.client;
 
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonItems;
-import com.bocrc.ripples_balls.init.SteelComponents;
+import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.component.MeatMaskComponent;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.core.component.DataComponents;
@@ -27,7 +27,7 @@ public class CSClientHandler {
         LivingEntity entity = renderLivingEvent.getEntity();
         if(renderLivingEvent.getRenderer().getModel() instanceof HumanoidModel<?> model){
             ItemStack head =  entity.getItemBySlot(EquipmentSlot.HEAD);
-            MeatMaskComponent data = head.get(SteelComponents.MEAT_MASK);
+            MeatMaskComponent data = head.get(AddonItemComponents.MEAT_MASK);
             if(data != null || (head.get(DataComponents.PROFILE) != null  && head.getItem() == AddonItems.MEAT_MASK.asItem())){
                 model.setAllVisible(false);
             }
@@ -39,7 +39,7 @@ public class CSClientHandler {
         Entity entity = event.getEntity();
         if(entity instanceof LivingEntity living){
             ItemStack head = living.getItemBySlot(EquipmentSlot.HEAD);
-            MeatMaskComponent data = head.get(SteelComponents.MEAT_MASK);
+            MeatMaskComponent data = head.get(AddonItemComponents.MEAT_MASK);
             if(data != null){
                 event.setCanRender(TriState.FALSE);
             } else if (head.getItem() == AddonItems.MEAT_MASK.asItem() && head.get(DataComponents.PROFILE) != null){

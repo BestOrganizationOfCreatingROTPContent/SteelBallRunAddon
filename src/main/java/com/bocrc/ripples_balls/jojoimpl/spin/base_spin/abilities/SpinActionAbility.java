@@ -1,6 +1,6 @@
 package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.abilities;
 
-import com.bocrc.ripples_balls.init.AddonItemDataComponents;
+import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
 import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
@@ -33,7 +33,7 @@ public class SpinActionAbility extends EntityActionAbility {
         ItemStack mainHandtem = power.getUser().getMainHandItem();
         ItemStack offHandItem = power.getUser().getOffhandItem();
         if ((mainHandtem.getItem() instanceof SteelBallItem || offHandItem.getItem() instanceof SteelBallItem || !requireSteelBall())
-                && (mainHandtem.get(AddonItemDataComponents.SPIN_CHARGE.get()) != null || offHandItem.get(AddonItemDataComponents.SPIN_CHARGE.get()) != null || !requireSpinChargedItem())){
+                && (mainHandtem.get(AddonItemComponents.SPIN_CHARGE.get()) != null || offHandItem.get(AddonItemComponents.SPIN_CHARGE.get()) != null || !requireSpinChargedItem())){
             return super.checkSpecificConditions(power);
         }
         return ConditionCheck.NEGATIVE;

@@ -3,7 +3,7 @@ package com.bocrc.ripples_balls.jojoimpl.stands.cream_starter;
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.AddonItems;
 import com.bocrc.ripples_balls.init.AddonSoundEvents;
-import com.bocrc.ripples_balls.init.SteelComponents;
+import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.component.CreamStarterData;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile.MeatHarmEntity;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile.MeatHealEntity;
@@ -58,7 +58,7 @@ public class CreamStarterShotAbility extends CreamStarterAbility{
             switch (phase){
                 case PERFORM -> {
                     ItemStack stack = CreamStarterUtil.hasCreamStarterOnHand(performer);
-                    CreamStarterData data = stack.get(SteelComponents.CREAM_STARTER);
+                    CreamStarterData data = stack.get(AddonItemComponents.CREAM_STARTER);
                     if(data != null){
                         if(!data.isHealing()){
                             if(!level().isClientSide){

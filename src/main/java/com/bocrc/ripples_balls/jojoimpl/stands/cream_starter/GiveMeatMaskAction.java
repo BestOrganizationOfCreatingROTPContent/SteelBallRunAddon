@@ -3,7 +3,7 @@ package com.bocrc.ripples_balls.jojoimpl.stands.cream_starter;
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.AddonItems;
 import com.bocrc.ripples_balls.init.AddonSoundEvents;
-import com.bocrc.ripples_balls.init.SteelComponents;
+import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.component.CreamStarterData;
 import com.github.standobyte.jojo.client.sound.ClientsideSoundsHelper;
 import com.github.standobyte.jojo.powersystem.Power;
@@ -51,7 +51,7 @@ public class GiveMeatMaskAction extends CreamStarterAbility{
                     standPower.addExp(.02F);
                 }
             }
-            CreamStarterData data = CreamStarterUtil.hasCreamStarterOnHand(user).get(SteelComponents.CREAM_STARTER);
+            CreamStarterData data = CreamStarterUtil.hasCreamStarterOnHand(user).get(AddonItemComponents.CREAM_STARTER);
             if(data != null){
                 data.setMeat(data.getMeat()-GiveMeatMaskAction.meatNeed);
                 if(!level.isClientSide){

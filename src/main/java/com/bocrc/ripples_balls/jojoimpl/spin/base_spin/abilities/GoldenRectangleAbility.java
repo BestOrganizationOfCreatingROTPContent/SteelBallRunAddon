@@ -1,6 +1,6 @@
 package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.abilities;
 
-import com.bocrc.ripples_balls.init.AddonItemDataComponents;
+import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
@@ -29,11 +29,11 @@ public class GoldenRectangleAbility extends SpinActionAbility {
             ItemStack mainHandItem = performer.getMainHandItem();
             ItemStack offHandItem = performer.getOffhandItem();
             if (mainHandItem.getItem() instanceof SteelBallItem){
-                ItemSpinCharge spinCharge = mainHandItem.get(AddonItemDataComponents.SPIN_CHARGE.get());
+                ItemSpinCharge spinCharge = mainHandItem.get(AddonItemComponents.SPIN_CHARGE.get());
                 spinCharge.setGoldenRectangle(true);
             }
             else if (offHandItem.getItem() instanceof SteelBallItem) {
-                ItemSpinCharge spinCharge = offHandItem.get(AddonItemDataComponents.SPIN_CHARGE.get());
+                ItemSpinCharge spinCharge = offHandItem.get(AddonItemComponents.SPIN_CHARGE.get());
                 spinCharge.setGoldenRectangle(true);
             }
         }
