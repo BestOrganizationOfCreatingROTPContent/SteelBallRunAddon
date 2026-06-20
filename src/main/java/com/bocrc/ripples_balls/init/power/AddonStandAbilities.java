@@ -2,6 +2,7 @@ package com.bocrc.ripples_balls.init.power;
 
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.*;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.ActSelectAbility;
+import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.ShootNailAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.test.GiveSpinAbility;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
@@ -11,6 +12,8 @@ import static com.github.standobyte.jojo.core.JojoRegistries.ABILITY_TYPES;
 
 public final class AddonStandAbilities {
 	public static void load() {}
+
+    // CREAM STARTER
 
 	public static final DeferredHolder<AbilityType<?>, AbilityType<CreamStarterShotAbility>> CS_SHOT = ABILITY_TYPES.register(
 			"cs_shot", key -> new AbilityType<>(key, CreamStarterShotAbility::new));
@@ -40,6 +43,8 @@ public final class AddonStandAbilities {
 	public static final DeferredHolder<AbilityType<?>, AbilityType<GiveMeatMaskAction>> MEAT_MASK = ABILITY_TYPES.register(
 			"cs_meat_mask", key -> new AbilityType<>(key, GiveMeatMaskAction::new));
 
+    // TUSK
+
     public static final DeferredHolder<AbilityType<?>, AbilityType<ActSelectAbility>> SELECT_ACT_1 = ABILITY_TYPES.register(
             "select_act_1", key -> new AbilityType<>(key, (AbilityType<ActSelectAbility> abilityType, AbilityId abilityId) -> new ActSelectAbility(abilityType, abilityId, 0)));
     public static final DeferredHolder<AbilityType<?>, AbilityType<ActSelectAbility>> SELECT_ACT_2 = ABILITY_TYPES.register(
@@ -48,6 +53,9 @@ public final class AddonStandAbilities {
             "select_act_3", key -> new AbilityType<>(key, (AbilityType<ActSelectAbility> abilityType, AbilityId abilityId) -> new ActSelectAbility(abilityType, abilityId, 2)));
     public static final DeferredHolder<AbilityType<?>, AbilityType<ActSelectAbility>> SELECT_ACT_4 = ABILITY_TYPES.register(
             "select_act_4", key -> new AbilityType<>(key, (AbilityType<ActSelectAbility> abilityType, AbilityId abilityId) -> new ActSelectAbility(abilityType, abilityId, 3)));
+
+    public static final DeferredHolder<AbilityType<?>, AbilityType<ShootNailAbility>> SHOOT_NAIL = ABILITY_TYPES.register(
+            "shoot_nail", key -> new AbilityType<>(key, ShootNailAbility::new));
 
 
 	public static final DeferredHolder<AbilityType<?>, AbilityType<GiveSpinAbility>> _PLACEHOLDER = ABILITY_TYPES.register(

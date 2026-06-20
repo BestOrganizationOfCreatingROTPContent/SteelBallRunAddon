@@ -6,6 +6,7 @@ import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.SteelBallProjectil
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile.MeatDeformEntity;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile.MeatHarmEntity;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile.MeatHealEntity;
+import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.NailProjectile;
 import com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.TwentyCenturyBoyEntity;
 import com.bocrc.ripples_balls.powersystem.standpower.act.ActedStandEntity;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntity;
@@ -51,7 +52,7 @@ public final class AddonEntityTypes {
     @SubscribeEvent
     public static void registerAttributes(EntityAttributeCreationEvent event) {
         event.put(TWENTY_CENTURY_BOY.get(), TwentyCenturyBoyEntity.createAttributes().build());
-        event.put(TUSK.get(), StandEntity.createAttributes().build());
+        event.put(ACTED_STAND.get(), StandEntity.createAttributes().build());
     }
 
     public static final DeferredHolder<EntityType<?>, EntityType<TwentyCenturyBoyEntity>> TWENTY_CENTURY_BOY = ENTITY_TYPES.register("twenty_century_boy_stand", key ->
@@ -78,6 +79,14 @@ public final class AddonEntityTypes {
 
     public static final DeferredHolder<EntityType<?>, EntityType<SteelBallProjectile>> STEEL_BALL = ENTITY_TYPES.register("steel_ball", key ->
             EntityType.Builder.<SteelBallProjectile>of(SteelBallProjectile::new, MobCategory.MISC)
+//			.noLootTable()
+                    .sized(0.25F, 0.25F)
+                    .clientTrackingRange(4)
+                    .updateInterval(10)
+                    .build(createIDFor(key)));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<NailProjectile>> NAIL = ENTITY_TYPES.register("nail", key ->
+            EntityType.Builder.<NailProjectile>of(NailProjectile::new, MobCategory.MISC)
 //			.noLootTable()
                     .sized(0.25F, 0.25F)
                     .clientTrackingRange(4)

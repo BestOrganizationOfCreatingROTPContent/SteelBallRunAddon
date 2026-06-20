@@ -2,12 +2,17 @@
 	"format_version": "1.8.0",
 	"animations": {
 		"idle": {
-			"loop": true
+			"loop": true,
+			"bones": {
+				"head_rot": {
+					"rotation": ["-math.max(query.head_x_rotation, -45)", "query.head_y_rotation", 0]
+				}
+			}
 		},
 		"summon1": {
 			"loop": true,
 			"bones": {
-				"act4": {
+				"root": {
 					"rotation": {
 						"vector": [0, 12.5, 0]
 					}
@@ -102,7 +107,7 @@
 		"summon2": {
 			"loop": true,
 			"bones": {
-				"act4": {
+				"root": {
 					"rotation": {
 						"vector": [-10, 22.5, 0]
 					}

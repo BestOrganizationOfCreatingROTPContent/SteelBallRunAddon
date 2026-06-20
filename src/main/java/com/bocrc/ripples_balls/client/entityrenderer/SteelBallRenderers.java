@@ -8,6 +8,7 @@ import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.client.renderer.Mea
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.client.renderer.MeatHarmRenderer;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.client.renderer.MeatHealRender;
 import com.github.standobyte.jojo.client.entityrender.entities.SimpleEntityModel;
+import com.github.standobyte.jojo.client.entityrender.entities.SimpleEntityRenderer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
@@ -31,7 +32,10 @@ public class SteelBallRenderers {
 
         Minecraft mc = Minecraft.getInstance();
         event.registerEntityRenderer(AddonEntityTypes.STEEL_BALL.get(), ctx -> new SteelBallProjectileRenderer(ctx, new SteelBallRenderer(mc)));
-        event.registerEntityRenderer(AddonEntityTypes.BLOCK_BALL.get(), ctx -> new BlockBallProjectileRenderer(ctx).initResourceModel(RipplesAddon.resLoc("block_ball"), SimpleEntityModel::new, true));
+        event.registerEntityRenderer(AddonEntityTypes.BLOCK_BALL.get(), ctx -> new BlockBallProjectileRenderer(ctx).initResourceModel(RipplesAddon.resLoc("block_ball"), SimpleEntityModel::new, false));
+        event.registerEntityRenderer(AddonEntityTypes.NAIL.get(), ctx -> new SimpleEntityRenderer<>(ctx)
+                .initResourceModel(RipplesAddon.resLoc("nail"), SimpleEntityModel::new, true)
+                .initTexture(RipplesAddon.resLoc("textures/entity/nail.png"), true));
     }
 
     @SubscribeEvent

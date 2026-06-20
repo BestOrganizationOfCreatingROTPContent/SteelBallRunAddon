@@ -11,20 +11,12 @@ import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 public class ActSelectAbility extends TuskAbility {
     private final int act;
     public ActSelectAbility(AbilityType<?> abilityType, AbilityId abilityId, int act) {
-        super(abilityType, abilityId);
+        super(abilityType, abilityId, (type) -> new SelectAct(type, act));
         this.act = act;
     }
 
-    @Override
-    public int requiredAct() {
-        return -1;
-    }
     public int getAct() {
         return act;
-    }
-    @Override
-    public EntityActionInstance createActionObj() {
-        return new ActSelectAbility.SelectAct(this, act);
     }
 
     public static class SelectAct extends EntityActionInstance {

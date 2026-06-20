@@ -24,10 +24,10 @@ public class ActedStandEntity extends StandEntity {
         }
     }
 
-    @Override
-    public ResourceLocation getStandType() {
-        return getSkinByAct();
-    }
+//    @Override
+//    public ResourceLocation getStandType() {
+//        return getSkinByAct();
+//    }
 
     private ResourceLocation getSkinByAct() {
         int act = getAct();

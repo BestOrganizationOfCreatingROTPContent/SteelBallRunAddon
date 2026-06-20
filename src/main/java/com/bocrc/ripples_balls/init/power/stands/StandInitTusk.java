@@ -2,6 +2,7 @@ package com.bocrc.ripples_balls.init.power.stands;
 
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.init.power.AddonStandAbilities;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.SpinPowerType;
 import com.bocrc.ripples_balls.powersystem.standpower.type.TuskPowerType;
 import com.github.standobyte.jojo.powersystem.MovesetBuilder;
 import com.github.standobyte.jojo.powersystem.ability.controls.InputKey;
@@ -43,19 +44,24 @@ public class StandInitTusk {
                         .build()
                 },
                 new MovesetBuilder()
+                .addAbility("shoot_nail", AddonStandAbilities.SHOOT_NAIL)
+                .addAbility("charge_spin", SpinPowerType.CHARGE_SPIN)
                 .addAbility("select_act_1", AddonStandAbilities.SELECT_ACT_1)
                 .addAbility("select_act_2", AddonStandAbilities.SELECT_ACT_2)
                 .addAbility("select_act_3", AddonStandAbilities.SELECT_ACT_3)
                 .addAbility("select_act_4", AddonStandAbilities.SELECT_ACT_4)
-                .makeControlScheme("act_selection")
-                        .makeHotbar(1, InputKey.MMB, InputKey.Z)
-                        .addToHotbar("select_act_1", 1, InputMethod.CLICK)
-                        .addToHotbar("select_act_2", 1, InputMethod.CLICK)
-                        .addToHotbar("select_act_3", 1, InputMethod.CLICK)
-                        .addToHotbar("select_act_4", 1, InputMethod.CLICK)
-                .finalizeControlScheme(),
-                AddonEntityTypes.TUSK.get(),
+                .makeControlScheme("hotbar")
+                .bind("shoot_nail", InputMethod.CLICK, InputKey.LMB)
+                .bind("charge_spin", InputMethod.HOLD, InputKey.RMB)
+                .makeHotbar(0, InputKey.MMB, InputKey.Z)
+                .addToHotbar("select_act_1", 0, InputMethod.CLICK)
+                .addToHotbar("select_act_2", 0, InputMethod.CLICK)
+                .addToHotbar("select_act_3", 0, InputMethod.CLICK)
+                .addToHotbar("select_act_4", 0, InputMethod.CLICK)
+                .finalizeControlScheme()
+                ,
+                AddonEntityTypes.ACTED_STAND.get(),
                 id)
-                .discTooltipWIP();
+                .discTooltipExperimental();
     }
 }

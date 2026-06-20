@@ -1,8 +1,9 @@
 package com.bocrc.ripples_balls.init;
 
 import com.bocrc.ripples_balls.RipplesAddon;
-
+import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.NailData;
 import com.mojang.serialization.Codec;
+import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
@@ -16,5 +17,6 @@ public final class AddonDataAttachmentTypes {
 			"meat", () -> AttachmentType.builder(() -> 100).serialize(Codec.INT).build()
 	);
 
-
+    public static final Supplier<AttachmentType<NailData>> NAILS = ATTACHMENT_TYPES.register("nails",
+            () -> AttachmentType.serializable(obj -> obj instanceof LivingEntity entity ? new NailData(entity) : null).build());
 }

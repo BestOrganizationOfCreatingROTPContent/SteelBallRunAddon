@@ -1,9 +1,11 @@
 package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.abilities;
 
+import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.AddonItemDataComponents;
 import com.bocrc.ripples_balls.init.power.AddonPlayerPowers;
-import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.SpinData;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
+import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.NailData;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
@@ -32,6 +34,7 @@ public class ChargeSpinAbility extends SpinActionAbility {
         @Override
         public void actionTick() {
             if (performer != null && PlayerPower.get(performer) != null && PlayerPower.get(performer).getPowerType() == AddonPlayerPowers.SPIN.get()) {
+                // Charge steel balls
                 SpinData spin = PlayerPower.getPowerData(getPowerUser(), AddonPlayerPowers.SPIN).orElse(null);
                 ItemStack mainHandBall = performer.getItemInHand(InteractionHand.MAIN_HAND);
                 ItemStack offHandBall = performer.getItemInHand(InteractionHand.OFF_HAND);
@@ -44,6 +47,14 @@ public class ChargeSpinAbility extends SpinActionAbility {
                     offHandBallSpinCharge.consumeSpinCharge(-0.5F);
                 }
                 if (!(mainHandBallSpinCharge != null && mainHandBallSpinCharge.canCharge()) || !(offHandBallSpinCharge != null && offHandBallSpinCharge.canCharge())) spin.consumeBodySpin(-0.5F);
+                // Charge Tusk nails
+                NailData nails = getPowerUser().getData(AddonDataAttachmentTypes.NAILS.get());
+                for (NailData.Nail nail : nails.getNails()){
+                    if (nail.getSpinCharge() < NailData.NAIL_MAX_SPIN_CHARGE){
+                        nail.consumeSpinCharge(-1);
+                        break;
+                    }
+                }
             }
         }
 
