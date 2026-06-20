@@ -30,11 +30,11 @@ public class GoldenRectangleAbility extends SpinActionAbility {
             ItemStack offHandItem = performer.getOffhandItem();
             if (mainHandItem.getItem() instanceof SteelBallItem){
                 ItemSpinCharge spinCharge = mainHandItem.get(AddonItemComponents.SPIN_CHARGE.get());
-                spinCharge.setGoldenRectangle(true);
+                if (spinCharge != null) spinCharge.setGoldenRectangle(true);
             }
             else if (offHandItem.getItem() instanceof SteelBallItem) {
                 ItemSpinCharge spinCharge = offHandItem.get(AddonItemComponents.SPIN_CHARGE.get());
-                spinCharge.setGoldenRectangle(true);
+                if (spinCharge != null) spinCharge.setGoldenRectangle(true);
             }
         }
     }

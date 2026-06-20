@@ -33,8 +33,7 @@ public class RipplesAddon {
         AddonMobEffects.EFFECTS.register(modEventBus);
         // Data
         AddonDataAttachmentTypes.ATTACHMENT_TYPES.register(modEventBus);
-        AddonItemDataComponents.DATA_COMPONENT_TYPES.register(modEventBus); // todo REMOVE THIS SHIT @Tilto @MakutaZeml
-        SteelComponents.DATA_COMPONENT_TYPES.register(modEventBus);
+        AddonItemComponents.DATA_COMPONENT_TYPES.register(modEventBus);
         // Powers
         AddonStandAbilities.load();
         AddonPlayerPowers.PLAYER_POWERS.register(modEventBus);
