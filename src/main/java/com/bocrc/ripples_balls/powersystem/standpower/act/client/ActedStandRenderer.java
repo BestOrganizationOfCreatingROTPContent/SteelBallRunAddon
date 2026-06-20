@@ -7,9 +7,12 @@ import com.github.standobyte.jojo.client.entityrender.stand.StandEntityRenderSta
 import com.github.standobyte.jojo.client.entityrender.stand.StandEntityRenderer;
 import com.github.standobyte.jojo.client.standskin.StandSkin;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
+import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
+import com.mojang.blaze3d.vertex.PoseStack;
 
 public class ActedStandRenderer<
         T extends ActedStandEntity,
@@ -21,6 +24,12 @@ public class ActedStandRenderer<
 
     private int currentAct = 1;
     private float actSwapTimestamp = 0;
+
+    @Override
+    protected void scale(T livingEntity, PoseStack poseStack, float partialTickTime) {
+        super.scale(livingEntity, poseStack, partialTickTime);
+        poseStack.translate(0, 0.5F, 0);
+    }
 
     @Override
     public M getEntityModel(StandSkin standSkin) {
