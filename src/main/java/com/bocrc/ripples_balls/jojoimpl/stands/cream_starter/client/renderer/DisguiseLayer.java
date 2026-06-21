@@ -1,7 +1,7 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.client.renderer;
 
 import com.bocrc.ripples_balls.RipplesAddon;
-import com.bocrc.ripples_balls.init.SteelComponents;
+import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.component.MeatMaskComponent;
 import com.github.standobyte.jojo.client.firstperson.FirstPersonModelLayer;
 import com.github.standobyte.v1_21_4_stuff.renderstate.EntityRenderState;
@@ -48,7 +48,7 @@ public class DisguiseLayer <T extends LivingEntity, M extends HumanoidModel<T>> 
             return;
         }
         ItemStack stack =t.getItemBySlot(EquipmentSlot.HEAD);
-        MeatMaskComponent data = stack.get(SteelComponents.MEAT_MASK);
+        MeatMaskComponent data = stack.get(AddonItemComponents.MEAT_MASK);
         ResolvableProfile profile = stack.get(DataComponents.PROFILE);
         Minecraft mc = Minecraft.getInstance();
         EntityRenderDispatcher entityRendererManager = mc.getEntityRenderDispatcher();

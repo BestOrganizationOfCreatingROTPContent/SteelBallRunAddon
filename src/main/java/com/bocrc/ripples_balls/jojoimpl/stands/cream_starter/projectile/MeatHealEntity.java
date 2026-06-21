@@ -2,11 +2,10 @@ package com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile;
 
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.init.AddonTags;
-import com.bocrc.ripples_balls.init.SteelComponents;
+import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.CreamStarterUtil;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.component.CreamStarterData;
 import com.github.standobyte.jojo.customobjects.entity_projectile.ModdedProjectileEntity;
-import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.subsystems.target.ActionTarget;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -99,7 +98,7 @@ public class MeatHealEntity extends ModdedProjectileEntity {
     protected boolean ticksTrans(MeatHealEntity healEntity, int ticks){
         if(healEntity.getOwner() != null){
             ItemStack cream = CreamStarterUtil.hasCreamStarterOnHand(healEntity.getOwner());
-            CreamStarterData data = cream.get(SteelComponents.CREAM_STARTER);
+            CreamStarterData data = cream.get(AddonItemComponents.CREAM_STARTER);
             if(data != null){
                 if(data.getHealingTicks() >= ticks){
                     data.setHealingTicks(0);
@@ -111,5 +110,4 @@ public class MeatHealEntity extends ModdedProjectileEntity {
         }
         return false;
     }
-
 }

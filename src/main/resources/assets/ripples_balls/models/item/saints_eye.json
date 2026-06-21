@@ -1,0 +1,14 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "ripples_balls:item/saints_eye"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "ripples_balls:count": 2
+      },
+      "model": "ripples_balls:item/saints_eyes"
+    }
+  ]
+}

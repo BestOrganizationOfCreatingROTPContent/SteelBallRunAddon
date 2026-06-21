@@ -3,7 +3,7 @@ package com.bocrc.ripples_balls.jojoimpl.stands.cream_starter;
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.AddonItems;
-import com.bocrc.ripples_balls.init.SteelComponents;
+import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.component.CreamStarterData;
 import com.github.standobyte.jojo.customobjects.entity_projectile.ModdedProjectileEntity;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
@@ -29,7 +29,9 @@ import net.neoforged.neoforge.event.entity.EntityTeleportEvent;
 import org.apache.logging.log4j.util.TriConsumer;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.*;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Optional;
 import java.util.function.Predicate;
 
 public class CreamStarterUtil {
@@ -37,7 +39,7 @@ public class CreamStarterUtil {
     public static void giveCreamStarter(LivingEntity user, StandPower standPower){
         ItemStack creamStarter = new ItemStack(AddonItems.CREAM_STARTER.asItem());
         CreamStarterData data = new CreamStarterData(Optional.of(user.getUUID()),user.getData(AddonDataAttachmentTypes.MEAT),false,new ItemStack( Items.STRUCTURE_VOID),0,0);
-        creamStarter.set(SteelComponents.CREAM_STARTER,data);
+        creamStarter.set(AddonItemComponents.CREAM_STARTER,data);
         if(!user.getItemInHand(InteractionHand.MAIN_HAND).isEmpty()){
             if(user.getItemInHand(InteractionHand.OFF_HAND).isEmpty()){
                 user.setItemInHand(InteractionHand.OFF_HAND,creamStarter);
@@ -53,11 +55,11 @@ public class CreamStarterUtil {
     }
 
     public static ItemStack hasCreamStarterOnHand(LivingEntity user){
-        CreamStarterData mainData = user.getItemInHand(InteractionHand.MAIN_HAND).get(SteelComponents.CREAM_STARTER);
+        CreamStarterData mainData = user.getItemInHand(InteractionHand.MAIN_HAND).get(AddonItemComponents.CREAM_STARTER);
         if(mainData != null && mainData.getUser().isPresent() && mainData.getUser().equals(Optional.of(user.getUUID()))){
             return user.getItemInHand(InteractionHand.MAIN_HAND);
         }
-        CreamStarterData offData = user.getItemInHand(InteractionHand.OFF_HAND).get(SteelComponents.CREAM_STARTER);
+        CreamStarterData offData = user.getItemInHand(InteractionHand.OFF_HAND).get(AddonItemComponents.CREAM_STARTER);
         if(offData != null && offData.getUser().isPresent() && offData.getUser().equals(Optional.of(user.getUUID()))){
             return user.getItemInHand(InteractionHand.OFF_HAND);
         }
@@ -66,11 +68,11 @@ public class CreamStarterUtil {
 
     @Nullable
     public static InteractionHand whichHand(LivingEntity user){
-        CreamStarterData mainData = user.getItemInHand(InteractionHand.MAIN_HAND).get(SteelComponents.CREAM_STARTER);
+        CreamStarterData mainData = user.getItemInHand(InteractionHand.MAIN_HAND).get(AddonItemComponents.CREAM_STARTER);
         if(mainData != null && mainData.getUser().isPresent() && mainData.getUser().equals(Optional.of(user.getUUID()))){
             return InteractionHand.MAIN_HAND;
         }
-        CreamStarterData offData = user.getItemInHand(InteractionHand.OFF_HAND).get(SteelComponents.CREAM_STARTER);
+        CreamStarterData offData = user.getItemInHand(InteractionHand.OFF_HAND).get(AddonItemComponents.CREAM_STARTER);
         if(offData != null && offData.getUser().isPresent() && offData.getUser().equals(Optional.of(user.getUUID()))){
             return InteractionHand.OFF_HAND;
         }
@@ -79,9 +81,9 @@ public class CreamStarterUtil {
 
     public static boolean isLeft(LivingEntity user){
         if(user.getMainArm() == HumanoidArm.LEFT){
-            return user.getItemInHand(InteractionHand.MAIN_HAND).get(SteelComponents.CREAM_STARTER) != null;
+            return user.getItemInHand(InteractionHand.MAIN_HAND).get(AddonItemComponents.CREAM_STARTER) != null;
         }
-        return user.getItemInHand(InteractionHand.MAIN_HAND).get(SteelComponents.CREAM_STARTER) == null;
+        return user.getItemInHand(InteractionHand.MAIN_HAND).get(AddonItemComponents.CREAM_STARTER) == null;
     }
 
     public static void applyEffects(@Nullable LivingEntity user,LivingEntity target, ItemStack stack){

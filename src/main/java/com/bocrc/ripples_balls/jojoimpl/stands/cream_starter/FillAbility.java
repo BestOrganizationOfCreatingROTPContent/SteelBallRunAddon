@@ -2,7 +2,7 @@ package com.bocrc.ripples_balls.jojoimpl.stands.cream_starter;
 
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.AddonSoundEvents;
-import com.bocrc.ripples_balls.init.SteelComponents;
+import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.CreamStarterItem;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.component.CreamStarterData;
 import com.github.standobyte.jojo.client.sound.ClientsideSoundsHelper;
@@ -32,10 +32,10 @@ public class FillAbility extends CreamStarterAbility {
     }
 
     @Override
-    public ConditionCheck checkConditions(Power<?> context) {
+    public ConditionCheck checkSpecificConditions(Power<?> context) {
         LivingEntity user = context.getUser();
         if(user != null && !hasMeatInHand(user).isEmpty()){
-            return super.checkConditions(context);
+            return super.checkSpecificConditions(context);
         }
         return ConditionCheck.NEGATIVE;
     }
@@ -82,7 +82,7 @@ public class FillAbility extends CreamStarterAbility {
                     ItemStack stack = CreamStarterUtil.hasCreamStarterOnHand(user);
                     ItemStack meat = hasMeatInHand(user);
                     if(!stack.isEmpty() && !meat.isEmpty()){
-                        CreamStarterData data = stack.get(SteelComponents.CREAM_STARTER);
+                        CreamStarterData data = stack.get(AddonItemComponents.CREAM_STARTER);
                         if(data != null && data.getMeat() < CreamStarterItem.MAX_AMMO){
                             if(meat.getFoodProperties(user)!= null){
                                 if(ticks%30==2){

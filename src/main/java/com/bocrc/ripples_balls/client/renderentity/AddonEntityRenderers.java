@@ -1,6 +1,8 @@
 package com.bocrc.ripples_balls.client.renderentity;
 
 import com.bocrc.ripples_balls.RipplesAddon;
+import com.bocrc.ripples_balls.client.entityrenderer.CorpseRenderer;
+import com.bocrc.ripples_balls.client.entityrenderer.SteelBallProjectileRenderer;
 import com.bocrc.ripples_balls.client.renderitem.SteelBallRenderer;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import net.minecraft.client.Minecraft;
@@ -16,5 +18,6 @@ public class AddonEntityRenderers {
     public static void registerEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
         Minecraft mc = Minecraft.getInstance();
         event.registerEntityRenderer(AddonEntityTypes.STEEL_BALL.get(), ctx -> new SteelBallProjectileRenderer(ctx, new SteelBallRenderer(mc)));
+        event.registerEntityRenderer(AddonEntityTypes.CORPSE.get(), CorpseRenderer::new);
     }
 }
