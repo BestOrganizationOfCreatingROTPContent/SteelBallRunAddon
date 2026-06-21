@@ -91,7 +91,7 @@
   "ripples_sbr.msg.cant_control_stand": "You cant control this Stand",
 
   "stand.ripples_balls.debug_stand": "404",
-  "stand.ripples_balls.debug_stand.desc": "secret stand in SBR... be careful...",
+  "stand.ripples_balls.debug_stand.desc": "Debug stand for SBR Team. Appears only in dev environment",
 
   "stand.ripples_balls.chocolate_disco": "Chocolate Disco",
   "stand.ripples_balls.chocolate_disco.desc": "An armlet Stand that projects a coordinate grid on the ground. By pressing buttons on the armlet, the user can instantly teleport any flying projectile or object to the cell, redirecting attacks with absolute precision",
@@ -99,7 +99,6 @@
   "jojo_ripples.ability.cs_select_grid": "Select Cell",
   "jojo_ripples.skill.cs_select_grid": "Select Cell",
   "jojo_ripples.skill.cs_select_grid.desc": "Aim at a grid cell to make it the teleport target: anything flying over the grid gets teleported there. Aim outside the grid to re-project it on the ground in front of you",
-  "stand.ripples_balls.debug_stand.desc": "secret stand in SBR... be careful...",
 
   "ripples_balls.menu.player.corpse": "Saint's Corpse",
 
@@ -124,7 +123,6 @@
   "tooltip.ripples_balls.ringo_clock": "Only %s seconds. Not a second more, not a second less. For precisely %s seconds.",
 
   "ripples_balls.screen.act_selection_wheel": "Select Act",
-  "stand.ripples_balls.debug_stand.desc": "secret stand in SBR... be careful...",
 
   "stand.ripples_balls.bnrwk": "Boku no Rhythm wo Kiitekure",
   "stand.ripples_balls.bnrwk.desc": "A mid-ranged stand which can put bombs into any material he touches"
