@@ -2,6 +2,7 @@ package com.bocrc.ripples_balls.init;
 
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
+import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.BNRWKItemBombComponent;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.component.CreamStarterData;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.component.MeatMaskComponent;
 import net.minecraft.core.component.DataComponentType;
@@ -33,5 +34,12 @@ public class AddonItemComponents {
             builder -> builder
                     .persistent(ItemSpinCharge.CODEC)
                     .networkSynchronized(ItemSpinCharge.STREAM_CODEC)
+                    .cacheEncoding());
+
+
+    public static final Supplier<DataComponentType<BNRWKItemBombComponent>> BNRWK_BOMBS = DATA_COMPONENT_TYPES.registerComponentType("item_bnrwk_bombs",
+            builder -> builder
+                    .persistent(BNRWKItemBombComponent.CODEC)
+                    .networkSynchronized(BNRWKItemBombComponent.STREAM_CODEC)
                     .cacheEncoding());
 }

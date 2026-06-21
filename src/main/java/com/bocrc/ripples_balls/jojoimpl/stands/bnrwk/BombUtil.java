@@ -1,7 +1,7 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.bnrwk;
 
 import com.bocrc.ripples_balls.RipplesAddon;
-import com.bocrc.ripples_balls.init.AddonItemDataComponents;
+import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.init.power.AddonStandEffects;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.powersystem.standpower.effect.StandEffectInstance;
@@ -64,7 +64,7 @@ public class BombUtil {
     @SubscribeEvent
     public static void onItemTooltip(ItemTooltipEvent event){
         ItemStack stack = event.getItemStack();
-        if (stack.has(AddonItemDataComponents.BNRWK_BOMBS.get())){
+        if (stack.has(AddonItemComponents.BNRWK_BOMBS.get())){
             event.getToolTip().add(Component.translatable(RipplesAddon.MOD_ID + ".tooltip.has_bombs").withStyle(ChatFormatting.LIGHT_PURPLE));
         }
     }

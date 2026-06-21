@@ -5,7 +5,6 @@ import com.bocrc.ripples_balls.network.toClient.MandomRewindEffectPacket;
 import com.bocrc.ripples_balls.network.toClient.SyncHadCorpsePacket;
 import com.bocrc.ripples_balls.network.toServer.CorpseScreenOpenPacket;
 import com.bocrc.ripples_balls.network.BombSyncPacket;
-import com.bocrc.ripples_balls.network.SpinChargePacket;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -29,7 +28,6 @@ public class PacketsAddonRegister {
         PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToServer, new CorpseScreenOpenPacket.Handler(RipplesAddon.resLoc("corpse_menu")));
 
         PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToClient, new BombSyncPacket.Handler(RipplesAddon.resLoc("bomb_ticks")));
-        PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToClient, new SpinChargePacket.Handler(RipplesAddon.resLoc("stamina")));
     }
 
     public static interface PacketHandler<T extends CustomPacketPayload> {

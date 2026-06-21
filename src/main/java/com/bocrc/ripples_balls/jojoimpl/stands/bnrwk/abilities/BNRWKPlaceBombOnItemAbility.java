@@ -1,6 +1,6 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.abilities;
 
-import com.bocrc.ripples_balls.init.AddonItemDataComponents;
+import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.BNRWKItemBombComponent;
 import com.github.standobyte.jojo.init.ModItemDataComponents;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
@@ -48,11 +48,11 @@ public class BNRWKPlaceBombOnItemAbility extends StandEntityAbility {
         }
 
         private BNRWKItemBombComponent getOrCreateStackBombComponent(ItemStack stack, UUID trackerUUID) {
-            BNRWKItemBombComponent stackSpinCharge = stack.get(AddonItemDataComponents.BNRWK_BOMBS.get());
+            BNRWKItemBombComponent stackSpinCharge = stack.get(AddonItemComponents.BNRWK_BOMBS.get());
             if (stackSpinCharge == null && stack.getCount() == 1) {
-                stack.set(AddonItemDataComponents.BNRWK_BOMBS.get(), new BNRWKItemBombComponent(trackerUUID, new  ArrayList<>()));
+                stack.set(AddonItemComponents.BNRWK_BOMBS.get(), new BNRWKItemBombComponent(trackerUUID, new  ArrayList<>()));
             }
-            return stack.get(AddonItemDataComponents.BNRWK_BOMBS.get());
+            return stack.get(AddonItemComponents.BNRWK_BOMBS.get());
         }
     }
 }

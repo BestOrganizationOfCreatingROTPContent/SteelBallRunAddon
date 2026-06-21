@@ -12,8 +12,6 @@ import com.bocrc.ripples_balls.powersystem.standpower.act.ActedStandEntity;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntity;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.BNRWKBombEntity;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile.*;
-import com.bocrc.ripples_balls.entity.SteelBallProjectile;
-import com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.TwentyCenturyBoyEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;

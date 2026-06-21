@@ -1,7 +1,7 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.bnrwk;
 
 import com.bocrc.ripples_balls.RipplesAddon;
-import com.bocrc.ripples_balls.init.AddonItemDataComponents;
+import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.github.standobyte.jojo.subsystems.itemtracking.ItemTracker;
 import com.github.standobyte.jojo.subsystems.itemtracking.ItemTracking;
 import com.mojang.serialization.Codec;
@@ -44,7 +44,7 @@ public class BNRWKItemBombComponent {
             for (ItemTracker tracker : trackers.values()) {
                 if ("bnrwk_bomb".equals(tracker.context) && tracker.checkItemIsThere(level)) {
                     ItemStack stack = tracker.getItem();
-                    BNRWKItemBombComponent stackBomb = stack.get(AddonItemDataComponents.BNRWK_BOMBS.get());
+                    BNRWKItemBombComponent stackBomb = stack.get(AddonItemComponents.BNRWK_BOMBS.get());
                     if (stackBomb != null) {
                         List<BombData> bombsToRemove = new ArrayList<>();
                         int c = 0;
@@ -61,7 +61,7 @@ public class BNRWKItemBombComponent {
                             stackBomb.bombs.remove(bombData);
                         }
                         if (stackBomb.bombs.isEmpty()) {
-                            stack.remove(AddonItemDataComponents.BNRWK_BOMBS.get());
+                            stack.remove(AddonItemComponents.BNRWK_BOMBS.get());
                             tracker.setDisappeared(level);
                         }
                     }
