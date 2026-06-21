@@ -26,8 +26,7 @@ public class ItemRendererMixin {
                 spinCharge.updateRotation();
             }
             float rotation = spinCharge.getRotationDegrees();
-            boolean inHand = displayContext == ItemDisplayContext.FIRST_PERSON_LEFT_HAND || displayContext == ItemDisplayContext.FIRST_PERSON_RIGHT_HAND;
-            poseStack.rotateAround(inHand ? Axis.XP.rotationDegrees(rotation) : Axis.ZP.rotationDegrees(rotation), 0, 0.135F, 0);
+            poseStack.rotateAround(Axis.YP.rotationDegrees(rotation), 0, 0.135F, 0);
         }
     }
 }
