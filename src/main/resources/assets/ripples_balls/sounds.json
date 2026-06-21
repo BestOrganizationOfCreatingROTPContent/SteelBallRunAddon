@@ -12,5 +12,13 @@
   "absorb": {
     "subtitle": "ripples_balls.subtitle.absorb",
     "sounds": [ "ripples_balls:cream_starter/cs_absorb"]
+  },
+  "twenty_redirect": {
+    "subtitle": "ripples_balls.subtitle.twenty_redirect",
+    "sounds": [ "ripples_balls:twenty_century_boy/deflect1", "ripples_balls:twenty_century_boy/deflect2" ]
+  },
+  "twenty_redirect_projectile": {
+    "subtitle": "ripples_balls.subtitle.twenty_redirect",
+    "sounds": [ "ripples_balls:twenty_century_boy/redirect_projectile1", "ripples_balls:twenty_century_boy/redirect_projectile2", "ripples_balls:twenty_century_boy/redirect_projectile3","ripples_balls:twenty_century_boy/redirect_projectile4", "ripples_balls:twenty_century_boy/redirect_projectile5" ]
   }
 }

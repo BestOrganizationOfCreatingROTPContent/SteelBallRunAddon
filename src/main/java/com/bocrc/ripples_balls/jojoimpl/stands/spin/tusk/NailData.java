@@ -1,0 +1,152 @@
+package com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk;
+
+import com.github.standobyte.jojo.entityattachment.SynchronizablePlayerData;
+import com.github.standobyte.jojo.entityattachment.TickingEntityData;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.neoforged.neoforge.common.util.INBTSerializable;
+
+public class NailData implements INBTSerializable<CompoundTag>, TickingEntityData, SynchronizablePlayerData {
+    private LivingEntity thisLivingEntity;
+
+    private final Nail[] nails = new Nail[10];
+
+    public static int NAIL_RECHARGE_TIME = 60;
+    public static int NAIL_MAX_SPIN_CHARGE = 25;
+
+    public NailData(LivingEntity entity){
+        thisLivingEntity = entity;
+        addSynchronization(entity);
+        addTicking(entity);
+        for (int i = 0; i < nails.length; i++) {
+            nails[i] = new Nail(0, 0, false);
+        }
+    }
+
+    @Override
+    public CompoundTag serializeNBT(HolderLookup.Provider provider) {
+        CompoundTag tag = new CompoundTag();
+        ListTag nailsTag = new ListTag();
+        for (Nail nail: nails){
+            nailsTag.add(nail.toNBT());
+        }
+        tag.put("Nails", nailsTag);
+        return tag;
+    }
+
+    @Override
+    public void deserializeNBT(HolderLookup.Provider provider, CompoundTag nbt) {
+        ListTag nailsTag = (ListTag) nbt.get("Nails");
+        int index = 0;
+        for (Tag nailTag : nailsTag.stream().toList()){
+            CompoundTag nailCompoundTag = (CompoundTag) nailTag;
+            nails[index] = new Nail(nailCompoundTag.getInt("TicksUntilRegrowth"), nailCompoundTag.getInt("SpinCharge"), nailCompoundTag.getBoolean("IsGoldenRectangle"));
+        }
+    }
+
+    @Override
+    public void syncToPlayer(ServerPlayer entityAsPlayer) {
+
+    }
+
+    @Override
+    public void onPlayerClone(Player newPlayer, boolean wasDeath) {
+
+    }
+
+    @Override
+    public void syncToTracking(ServerPlayer trackingPlayer) {
+
+    }
+
+    public Nail[] getNails(){
+        return nails;
+    }
+
+    @Override
+    public void tick() {
+        for (Nail nail : nails) {
+            if (nail == null) nail = new Nail(0, 0, false);
+            nail.tick();
+        }
+    }
+
+    public NailProjectile nailToShoot() {
+        for (Nail nail : nails) {
+            if (nail != null && nail.readyToShoot()) {
+                NailProjectile nailProjectile = new NailProjectile(thisLivingEntity, thisLivingEntity.level(), nail);
+                nail.setTicksUntilRegrowth(NAIL_RECHARGE_TIME);
+                nail.setSpinCharge(0);
+                return nailProjectile;
+            }
+        }
+        return null;
+    }
+
+    public static class Nail {
+        private int ticksUntilRegrowth;
+        private int spinCharge;
+        private boolean isGoldenRectangle;
+
+        public Nail(int ticksUntilRegrowth, int spinCharge, boolean isGoldenRectangle){
+            this.ticksUntilRegrowth = ticksUntilRegrowth;
+            this.spinCharge = spinCharge;
+            this.isGoldenRectangle = isGoldenRectangle;
+        }
+
+        public int getSpinCharge() {
+            return spinCharge;
+        }
+
+        public void setSpinCharge(int spinCharge) {
+            this.spinCharge = spinCharge;
+        }
+
+        public void consumeSpinCharge(int charge){
+            setSpinCharge(Math.max(0, spinCharge - charge));
+        }
+
+        public boolean canCharge(){
+            return getSpinCharge() <= NAIL_MAX_SPIN_CHARGE;
+        }
+
+        public void setTicksUntilRegrowth(int ticksUntilRegrowth){
+            this.ticksUntilRegrowth = ticksUntilRegrowth;
+        }
+
+        public int getTicksUntilRegrowth() {
+            return ticksUntilRegrowth;
+        }
+
+        public boolean isGoldenRectangle() {
+            return isGoldenRectangle;
+        }
+
+        public void tick() {
+            ticksUntilRegrowth = Math.max(0, ticksUntilRegrowth-1);
+        }
+
+        public boolean readyToShoot() {
+            return ticksUntilRegrowth <= 0;
+        }
+
+        public CompoundTag toNBT() {
+            CompoundTag tag = new CompoundTag();
+            tag.putInt("TicksUntilRegrowth", getSpinCharge());
+            tag.putInt("SpinCharge", getSpinCharge());
+            tag.putBoolean("IsGoldenRectangle", isGoldenRectangle());
+            return tag;
+        }
+
+        public void fromNBT(CompoundTag tag) {
+            ticksUntilRegrowth = tag.getInt("TicksUntilRegrowth");
+            spinCharge = tag.getInt("SpinCharge");
+            isGoldenRectangle = tag.getBoolean("IsGoldenRectangle");
+        }
+    }
+}

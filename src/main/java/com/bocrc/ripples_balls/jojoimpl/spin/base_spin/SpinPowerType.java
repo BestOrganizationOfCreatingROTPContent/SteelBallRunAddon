@@ -1,0 +1,73 @@
+package com.bocrc.ripples_balls.jojoimpl.spin.base_spin;
+
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.abilities.*;
+import com.github.standobyte.jojo.powersystem.MovesetBuilder;
+import com.github.standobyte.jojo.powersystem.ability.Ability;
+import com.github.standobyte.jojo.powersystem.ability.AbilityType;
+import com.github.standobyte.jojo.powersystem.ability.controls.InputKey;
+import com.github.standobyte.jojo.powersystem.ability.controls.InputMethod;
+import com.github.standobyte.jojo.powersystem.playerpower.PlayerPowerType;
+import net.minecraft.resources.ResourceLocation;
+import net.neoforged.neoforge.registries.DeferredHolder;
+
+import static com.bocrc.ripples_balls.init.power.AddonPlayerPowers.PLAYER_POWERS;
+import static com.github.standobyte.jojo.core.JojoRegistries.ABILITY_TYPES;
+
+public class SpinPowerType extends PlayerPowerType<SpinData> {
+    public static final DeferredHolder<AbilityType<?>, AbilityType<Ability>> CHARGE_SPIN = ABILITY_TYPES.register(
+            "charge_spin", key -> new AbilityType<>(key, ChargeSpinAbility::new));
+
+    public static final DeferredHolder<AbilityType<?>, AbilityType<Ability>> GOLDEN_RECTANGLE = ABILITY_TYPES.register(
+            "golden_rectangle", key -> new AbilityType<>(key, GoldenRectangleAbility::new));
+
+    public static final DeferredHolder<AbilityType<?>, AbilityType<Ability>> SPIN_PUSH = ABILITY_TYPES.register(
+            "spin_push", key -> new AbilityType<>(key, SpinPushAbility::new));
+
+    public static final DeferredHolder<AbilityType<?>, AbilityType<Ability>> MOUNT_DASH = ABILITY_TYPES.register(
+            "mount_dash", key -> new AbilityType<>(key, MountDashAbility::new));
+
+    public static final DeferredHolder<AbilityType<?>, AbilityType<Ability>> THROW_BALL = ABILITY_TYPES.register(
+            "throw_ball", key -> new AbilityType<>(key, BallThrowAbility::new));
+
+    public static final DeferredHolder<AbilityType<?>, AbilityType<Ability>> THROW_DISARMING_BALL = ABILITY_TYPES.register(
+            "throw_disarming_ball", key -> new AbilityType<>(key, DisarmingThrowAbility::new));
+
+    public static final DeferredHolder<AbilityType<?>, AbilityType<Ability>> TIGHTEN_SKIN = ABILITY_TYPES.register(
+            "tighten_skin", key -> new AbilityType<>(key, TightenSkinAbility::new));
+
+    public static final DeferredHolder<AbilityType<?>, AbilityType<Ability>> BALL_BARRAGE = ABILITY_TYPES.register(
+            "ball_barrage", key -> new AbilityType<>(key, BallBarrageAbility::new));
+
+
+    public static final DeferredHolder<PlayerPowerType<?>, SpinPowerType> SPIN = PLAYER_POWERS.register(
+            "spin", key -> new SpinPowerType(key, new MovesetBuilder()
+                    .addAbility("charge_spin", CHARGE_SPIN)
+                    .addAbility("golden_rectangle", GOLDEN_RECTANGLE)
+                    .addAbility("spin_push", SPIN_PUSH)
+                    .addAbility("tighten_skin", TIGHTEN_SKIN)
+                    .addAbility("throw_ball", THROW_BALL)
+                    .addAbility("throw_disarming_ball", THROW_DISARMING_BALL)
+                    .addAbility("mount_dash", MOUNT_DASH)
+                    .addAbility("ball_barrage", BALL_BARRAGE)
+                    .makeControlScheme("keybinds")
+                    .makeHotbar(1, InputKey.LMB, InputKey.V)
+                    .addToHotbar("throw_ball", 1, InputMethod.CLICK)
+                    .addToHotbar("spin_push", 1, InputMethod.CLICK)
+                    .addToHotbar("throw_disarming_ball", 1, InputMethod.CLICK)
+                    .addToHotbar("ball_barrage", 1, InputMethod.HOLD)
+                    .bind("charge_spin", InputMethod.HOLD, InputKey.MMB)
+                    .bind("golden_rectangle", InputMethod.CLICK, InputKey.MMB.withModifier(InputKey.Modifier.CONTROL))
+                    .bind("tighten_skin", InputMethod.HOLD, InputKey.RMB)
+                    .bind("mount_dash", InputMethod.CLICK, InputKey.X)
+                    .finalizeControlScheme()
+            ));
+
+    protected SpinPowerType(ResourceLocation registryKey, MovesetBuilder abilitySet) {
+        super(registryKey, abilitySet);
+    }
+
+    @Override
+    public SpinData newDataInstance() {
+        return new SpinData();
+    }
+}

@@ -1,11 +1,14 @@
 package com.bocrc.ripples_balls.client;
 
 import com.bocrc.ripples_balls.RipplesAddon;
+import com.bocrc.ripples_balls.client.ui.RipplesBallsTabs;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
-import com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.TwentyCenturyBoyEntity;
-import com.github.standobyte.jojo.client.entityrender.stand.StandEntityRenderer;
-import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.renderer.MultiBufferSource;
+import com.bocrc.ripples_balls.init.power.AddonStands;
+import com.bocrc.ripples_balls.powersystem.standpower.act.client.ActedCosmeticStandStats;
+import com.bocrc.ripples_balls.powersystem.standpower.act.client.ActedStandRenderer;
+import com.github.standobyte.jojo.client.ui.StandStatsRenderer;
+import com.github.standobyte.jojo.powersystem.standpower.StandPower;
+import com.bocrc.ripples_balls.client.ui.screen_jojomenu.SBRMenuTabs;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -26,19 +29,23 @@ public class ClientSetUp {
 //                return super.statRankLetter(stat, standData, statConvertedValue);
 //            }
 //        });
+        SBRMenuTabs.initDefaults();
+        RipplesBallsTabs.initDefaults();
+        StandStatsRenderer.overrideCosmeticStats(AddonStands.TWENTY_CENTURY_BOY.getId(), new StandStatsRenderer.CosmeticStandStats() {
+            @Override
+            public String statRankLetter(StandStatsRenderer.HexagonStandStat stat, StandPower standData, double statConvertedValue) {
+                if (stat.name().equals(StandStatsRenderer.HexagonStandStat.RANGE.name())) {
+                    return "∅";
+                }
+                return super.statRankLetter(stat, standData, statConvertedValue);
+            }
+        });
+
+        StandStatsRenderer.overrideCosmeticStats(AddonStands.TUSK.getId(), new ActedCosmeticStandStats());
     }
 
     @SubscribeEvent
     public static void registerEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerEntityRenderer(AddonEntityTypes.TWENTY_CENTURY_BOY.get(), c -> new StandEntityRenderer<>(c) {
-            @Override
-            public void render(TwentyCenturyBoyEntity entity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource bufferSource, int light) {
-            }
-
-            @Override
-            protected float getShadowRadius(TwentyCenturyBoyEntity entity) {
-                return 0.0f;
-            }
-        });
+        event.registerEntityRenderer(AddonEntityTypes.ACTED_STAND.get(), ActedStandRenderer::new);
     }
 }

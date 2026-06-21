@@ -5,13 +5,22 @@ import static com.github.standobyte.jojo.core.JojoRegistries.ABILITY_TYPES;
 import com.bocrc.ripples_balls.jojoimpl.stands.chocolate_disco.ability.CSCoordinateAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.chocolate_disco.ability.CSSelectGrid;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.*;
+import com.bocrc.ripples_balls.jojoimpl.stands.mandom.abilities.TimeRewindAbility;
+import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.MagnifyParticlesAbility;
 import com.github.standobyte.jojo.powersystem.ability.Ability;
+import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.ActSelectAbility;
+import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.ShootNailAbility;
+import com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.test.GiveSpinAbility;
+import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
-
 import net.neoforged.neoforge.registries.DeferredHolder;
+
+import static com.github.standobyte.jojo.core.JojoRegistries.ABILITY_TYPES;
 
 public final class AddonStandAbilities {
 	public static void load() {}
+
+	// <================================== Cream Starter ==================================>
 
 	public static final DeferredHolder<AbilityType<?>, AbilityType<CreamStarterShotAbility>> CS_SHOT = ABILITY_TYPES.register(
 			"cs_shot", key -> new AbilityType<>(key, CreamStarterShotAbility::new));
@@ -41,34 +50,35 @@ public final class AddonStandAbilities {
 	public static final DeferredHolder<AbilityType<?>, AbilityType<GiveMeatMaskAction>> MEAT_MASK = ABILITY_TYPES.register(
 			"cs_meat_mask", key -> new AbilityType<>(key, GiveMeatMaskAction::new));
 
-	// chocolate disco
+	// <================================== Mandom ==================================>
+
+	public static final DeferredHolder<AbilityType<?>, AbilityType<TimeRewindAbility>> REWIND = ABILITY_TYPES.register(
+			"time_rewind", key -> new AbilityType<>(key, TimeRewindAbility::new));
+
+	// <================================== Tomb of the Boom ==================================>
+
+	public static final DeferredHolder<AbilityType<?>, AbilityType<MagnifyParticlesAbility>> MAGNIFY_PARTICLES = ABILITY_TYPES.register(
+			"tomb_of_the_boom_magnify_particles", key -> new AbilityType<>(key, MagnifyParticlesAbility::new));
+
+    // <================================== Chocolate Disco ==================================>
 	public static final DeferredHolder<AbilityType<?>, AbilityType<CSSelectGrid>> CS_SELECT_GRID = ABILITY_TYPES.register("cs_select_grid", key -> new AbilityType<>(key, CSSelectGrid::new));
 
-	public static final DeferredHolder<AbilityType<?>, AbilityType<CSCoordinateAbility>> CS_LETTER_A = ABILITY_TYPES.register("cs_letter_a", key -> new AbilityType<>(key, (t, id) -> new CSCoordinateAbility(t, id, true, 0)));
-	public static final DeferredHolder<AbilityType<?>, AbilityType<CSCoordinateAbility>> CS_LETTER_B = ABILITY_TYPES.register("cs_letter_b", key -> new AbilityType<>(key, (t, id) -> new CSCoordinateAbility(t, id, true, 1)));
-	public static final DeferredHolder<AbilityType<?>, AbilityType<CSCoordinateAbility>> CS_LETTER_C = ABILITY_TYPES.register("cs_letter_c", key -> new AbilityType<>(key, (t, id) -> new CSCoordinateAbility(t, id, true, 2)));
-	public static final DeferredHolder<AbilityType<?>, AbilityType<CSCoordinateAbility>> CS_LETTER_D = ABILITY_TYPES.register("cs_letter_d", key -> new AbilityType<>(key, (t, id) -> new CSCoordinateAbility(t, id, true, 3)));
-	public static final DeferredHolder<AbilityType<?>, AbilityType<CSCoordinateAbility>> CS_LETTER_E = ABILITY_TYPES.register("cs_letter_e", key -> new AbilityType<>(key, (t, id) -> new CSCoordinateAbility(t, id, true, 4)));
-	public static final DeferredHolder<AbilityType<?>, AbilityType<CSCoordinateAbility>> CS_LETTER_F = ABILITY_TYPES.register("cs_letter_f", key -> new AbilityType<>(key, (t, id) -> new CSCoordinateAbility(t, id, true, 5)));
-	public static final DeferredHolder<AbilityType<?>, AbilityType<CSCoordinateAbility>> CS_LETTER_G = ABILITY_TYPES.register("cs_letter_g", key -> new AbilityType<>(key, (t, id) -> new CSCoordinateAbility(t, id, true, 6)));
-	public static final DeferredHolder<AbilityType<?>, AbilityType<CSCoordinateAbility>> CS_LETTER_H = ABILITY_TYPES.register("cs_letter_h", key -> new AbilityType<>(key, (t, id) -> new CSCoordinateAbility(t, id, true, 7)));
-	public static final DeferredHolder<AbilityType<?>, AbilityType<CSCoordinateAbility>> CS_LETTER_I = ABILITY_TYPES.register("cs_letter_i", key -> new AbilityType<>(key, (t, id) -> new CSCoordinateAbility(t, id, true, 8)));
-	public static final DeferredHolder<AbilityType<?>, AbilityType<CSCoordinateAbility>> CS_LETTER_J = ABILITY_TYPES.register("cs_letter_j", key -> new AbilityType<>(key, (t, id) -> new CSCoordinateAbility(t, id, true, 9)));
-	public static final DeferredHolder<AbilityType<?>, AbilityType<CSCoordinateAbility>> CS_LETTER_K = ABILITY_TYPES.register("cs_letter_k", key -> new AbilityType<>(key, (t, id) -> new CSCoordinateAbility(t, id, true, 10)));
+    // <================================== Tusk ==================================>
 
-	public static final DeferredHolder<AbilityType<?>, AbilityType<CSCoordinateAbility>> CS_NUMBER_1 = ABILITY_TYPES.register("cs_number_1", key -> new AbilityType<>(key, (t, id) -> new CSCoordinateAbility(t, id, false, 0)));
-	public static final DeferredHolder<AbilityType<?>, AbilityType<CSCoordinateAbility>> CS_NUMBER_2 = ABILITY_TYPES.register("cs_number_2", key -> new AbilityType<>(key, (t, id) -> new CSCoordinateAbility(t, id, false, 1)));
-	public static final DeferredHolder<AbilityType<?>, AbilityType<CSCoordinateAbility>> CS_NUMBER_3 = ABILITY_TYPES.register("cs_number_3", key -> new AbilityType<>(key, (t, id) -> new CSCoordinateAbility(t, id, false, 2)));
-	public static final DeferredHolder<AbilityType<?>, AbilityType<CSCoordinateAbility>> CS_NUMBER_4 = ABILITY_TYPES.register("cs_number_4", key -> new AbilityType<>(key, (t, id) -> new CSCoordinateAbility(t, id, false, 3)));
-	public static final DeferredHolder<AbilityType<?>, AbilityType<CSCoordinateAbility>> CS_NUMBER_5 = ABILITY_TYPES.register("cs_number_5", key -> new AbilityType<>(key, (t, id) -> new CSCoordinateAbility(t, id, false, 4)));
-	public static final DeferredHolder<AbilityType<?>, AbilityType<CSCoordinateAbility>> CS_NUMBER_6 = ABILITY_TYPES.register("cs_number_6", key -> new AbilityType<>(key, (t, id) -> new CSCoordinateAbility(t, id, false, 5)));
-	public static final DeferredHolder<AbilityType<?>, AbilityType<CSCoordinateAbility>> CS_NUMBER_7 = ABILITY_TYPES.register("cs_number_7", key -> new AbilityType<>(key, (t, id) -> new CSCoordinateAbility(t, id, false, 6)));
-	public static final DeferredHolder<AbilityType<?>, AbilityType<CSCoordinateAbility>> CS_NUMBER_8 = ABILITY_TYPES.register("cs_number_8", key -> new AbilityType<>(key, (t, id) -> new CSCoordinateAbility(t, id, false, 7)));
-	public static final DeferredHolder<AbilityType<?>, AbilityType<CSCoordinateAbility>> CS_NUMBER_9 = ABILITY_TYPES.register("cs_number_9", key -> new AbilityType<>(key, (t, id) -> new CSCoordinateAbility(t, id, false, 8)));
-	public static final DeferredHolder<AbilityType<?>, AbilityType<CSCoordinateAbility>> CS_NUMBER_10 = ABILITY_TYPES.register("cs_number_10", key -> new AbilityType<>(key, (t, id) -> new CSCoordinateAbility(t, id, false, 9)));
-	public static final DeferredHolder<AbilityType<?>, AbilityType<CSCoordinateAbility>> CS_NUMBER_11 = ABILITY_TYPES.register("cs_number_11", key -> new AbilityType<>(key, (t, id) -> new CSCoordinateAbility(t, id, false, 10)));
+    public static final DeferredHolder<AbilityType<?>, AbilityType<ActSelectAbility>> SELECT_ACT_1 = ABILITY_TYPES.register(
+            "select_act_1", key -> new AbilityType<>(key, (AbilityType<ActSelectAbility> abilityType, AbilityId abilityId) -> new ActSelectAbility(abilityType, abilityId, 0)));
+    public static final DeferredHolder<AbilityType<?>, AbilityType<ActSelectAbility>> SELECT_ACT_2 = ABILITY_TYPES.register(
+            "select_act_2", key -> new AbilityType<>(key, (AbilityType<ActSelectAbility> abilityType, AbilityId abilityId) -> new ActSelectAbility(abilityType, abilityId, 1)));
+    public static final DeferredHolder<AbilityType<?>, AbilityType<ActSelectAbility>> SELECT_ACT_3 = ABILITY_TYPES.register(
+            "select_act_3", key -> new AbilityType<>(key, (AbilityType<ActSelectAbility> abilityType, AbilityId abilityId) -> new ActSelectAbility(abilityType, abilityId, 2)));
+    public static final DeferredHolder<AbilityType<?>, AbilityType<ActSelectAbility>> SELECT_ACT_4 = ABILITY_TYPES.register(
+            "select_act_4", key -> new AbilityType<>(key, (AbilityType<ActSelectAbility> abilityType, AbilityId abilityId) -> new ActSelectAbility(abilityType, abilityId, 3)));
 
+    public static final DeferredHolder<AbilityType<?>, AbilityType<ShootNailAbility>> SHOOT_NAIL = ABILITY_TYPES.register(
+            "shoot_nail", key -> new AbilityType<>(key, ShootNailAbility::new));
 
-	public static final DeferredHolder<AbilityType<?>, AbilityType<Ability>> _PLACEHOLDER = ABILITY_TYPES.register(
-			"test_placeholder", key -> new AbilityType<>(key, Ability::new));
+    // <================================== Other ==================================>
+
+    public static final DeferredHolder<AbilityType<?>, AbilityType<GiveSpinAbility>> _PLACEHOLDER = ABILITY_TYPES.register(
+			"test_placeholder", key -> new AbilityType<>(key, GiveSpinAbility::new));
 }

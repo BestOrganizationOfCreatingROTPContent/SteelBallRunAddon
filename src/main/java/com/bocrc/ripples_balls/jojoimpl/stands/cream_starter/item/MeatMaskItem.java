@@ -1,6 +1,6 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item;
 
-import com.bocrc.ripples_balls.init.SteelComponents;
+import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.component.MeatMaskComponent;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -24,7 +24,7 @@ public class MeatMaskItem extends Item {
     }
     @Override
     public @NotNull InteractionResult interactLivingEntity(ItemStack stack, Player player, LivingEntity interactionTarget, InteractionHand usedHand) {
-        MeatMaskComponent data = stack.get(SteelComponents.MEAT_MASK.get());
+        MeatMaskComponent data = stack.get(AddonItemComponents.MEAT_MASK.get());
         if(stack.get(DataComponents.PROFILE) == null && data == null){
             boolean side = player.level().isClientSide;
             if(!side){
@@ -38,7 +38,7 @@ public class MeatMaskItem extends Item {
                 }else {
                     MeatMaskComponent meatMaskComponent = new MeatMaskComponent(interactionTarget.getType().getDescriptionId(),interactionTarget.getClassification(false)==MobCategory.MONSTER);
                     ItemStack newStack = stack.copyAndClear();
-                    newStack.set(SteelComponents.MEAT_MASK.get(),meatMaskComponent);
+                    newStack.set(AddonItemComponents.MEAT_MASK.get(),meatMaskComponent);
                     player.setItemInHand(usedHand,newStack);
                     newStack.set(DataComponents.ITEM_NAME, Component.translatable(displayName, interactionTarget.getDisplayName()));
 

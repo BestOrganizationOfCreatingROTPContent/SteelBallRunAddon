@@ -2,7 +2,7 @@ package com.bocrc.ripples_balls.jojoimpl.stands.cream_starter;
 
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.AddonSoundEvents;
-import com.bocrc.ripples_balls.init.SteelComponents;
+import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.CreamStarterItem;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.component.CreamStarterData;
 import com.github.standobyte.jojo.client.sound.ClientsideSoundsHelper;
@@ -37,25 +37,23 @@ public class FillEntitiesAction extends CreamStarterAbility{
     }
 
     @Override
-    public ConditionCheck checkConditions(Power<?> context) {
-        if (super.checkConditions(context) == ConditionCheck.POSITIVE) {
-            LivingEntity user = context.getUser();
+    public ConditionCheck checkSpecificConditions(Power<?> context) {
+        LivingEntity user = context.getUser();
 
-            Vec3 lookVec = user.getLookAngle();
-            Vec3 startPos = user.getEyePosition();
-            double distance = 3.0;
-            Vec3 endPos = startPos.add(lookVec.scale(distance));
-            AABB searchBox = user.getBoundingBox().inflate(distance).move(lookVec.scale(distance * 0.5));
+        Vec3 lookVec = user.getLookAngle();
+        Vec3 startPos = user.getEyePosition();
+        double distance = 3.0;
+        Vec3 endPos = startPos.add(lookVec.scale(distance));
+        AABB searchBox = user.getBoundingBox().inflate(distance).move(lookVec.scale(distance * 0.5));
 
-            EntityHitResult result = ProjectileUtil.getEntityHitResult(user, startPos, endPos, searchBox,
-                    entity -> entity != user && entity instanceof LivingEntity, distance * distance);
+        EntityHitResult result = ProjectileUtil.getEntityHitResult(user, startPos, endPos, searchBox,
+                entity -> entity != user && entity instanceof LivingEntity, distance * distance);
 
-            if (result != null && result.getEntity() instanceof LivingEntity living) {
-                target = living;
-                return ConditionCheck.POSITIVE;
-            } else {
-                target = null;
-            }
+        if (result != null && result.getEntity() instanceof LivingEntity living) {
+            target = living;
+            return ConditionCheck.POSITIVE;
+        } else {
+            target = null;
         }
         return ConditionCheck.NEGATIVE;
     }
@@ -73,7 +71,7 @@ public class FillEntitiesAction extends CreamStarterAbility{
                 if(FillEntitiesAction.target != null){
                     ItemStack stack = CreamStarterUtil.hasCreamStarterOnHand(performer);
                     if(!stack.isEmpty()){
-                        CreamStarterData data = stack.get(SteelComponents.CREAM_STARTER);
+                        CreamStarterData data = stack.get(AddonItemComponents.CREAM_STARTER);
                         if(data != null && data.getMeat() < CreamStarterItem.MAX_AMMO){
                             data.setMeat(Math.round(Math.min(data.getMeat()+2*FillEntitiesAction.target.getHealth(), CreamStarterItem.MAX_AMMO)));
                             if(performer.level().isClientSide){
