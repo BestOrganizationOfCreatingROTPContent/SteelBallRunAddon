@@ -1,14 +1,20 @@
 package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.abilities;
 
 import com.bocrc.ripples_balls.RipplesAddon;
+import com.github.standobyte.jojo.init.ModStatusEffects;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.LivingComponentAction;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
+import com.github.standobyte.jojo.util.functions.MathUtil;
+import com.github.standobyte.jojo.util.functions.StatusEffectUtil;
+import com.github.standobyte.jojoimpl.stands.crazydiamond.CrazyDHealAbility;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.ProjectileDeflection;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -56,10 +62,27 @@ public class TightenSkinAbility extends SpinActionAbility {
             super(ability);
         }
 
+        public CrazyDHealAbility.BleedingTimer bleedingTimer;
+
         @Override
         public void actionTick() {
             performer.setDeltaMovement(performer.getDeltaMovement().multiply(0, 1, 0));
+            MobEffectInstance bleeding = performer.getEffect(ModStatusEffects.BLEEDING);
+            Level level = performer.level();
+            if (bleeding != null) {
+                if (!level.isClientSide()) {
+                    int reduceBleeding = MathUtil.fractionRandomInc(4);
+                    if (bleedingTimer == null) bleedingTimer = new CrazyDHealAbility.BleedingTimer();
+                    // reduce bleeding by 5~6 ticks
+                    StatusEffectUtil.reduceEffect(performer, ModStatusEffects.BLEEDING, reduceBleeding, 0);
+                    if (bleedingTimer.tick(20) && bleeding.getAmplifier() > 0) {
+                        // once every 14 ticks, reduce bleeding level by 1, unless it's already at the lowest level
+                        StatusEffectUtil.reduceEffect(performer, ModStatusEffects.BLEEDING, 0, 1);
+                    }
+                }
+            }
         }
+
         @Override
         public void onButtonStopHold() {
             if (getPhase() != ActionPhase.RECOVERY) {
