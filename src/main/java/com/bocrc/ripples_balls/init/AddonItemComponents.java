@@ -30,11 +30,12 @@ public class AddonItemComponents {
                     .build()
     );
 
-    public static final Supplier<DataComponentType<ItemSpinCharge>> SPIN_CHARGE = DATA_COMPONENT_TYPES.registerComponentType("item_spin_charge",
-            builder -> builder
+    public static final Supplier<DataComponentType<ItemSpinCharge>> SPIN_CHARGE = DATA_COMPONENT_TYPES.register("item_spin_charge",
+            () -> DataComponentType.<ItemSpinCharge>builder()
                     .persistent(ItemSpinCharge.CODEC)
                     .networkSynchronized(ItemSpinCharge.STREAM_CODEC)
-                    .cacheEncoding());
+                    .cacheEncoding()
+                    .build());
 
 
     public static final Supplier<DataComponentType<BNRWKItemBombComponent>> BNRWK_BOMBS = DATA_COMPONENT_TYPES.registerComponentType("item_bnrwk_bombs",

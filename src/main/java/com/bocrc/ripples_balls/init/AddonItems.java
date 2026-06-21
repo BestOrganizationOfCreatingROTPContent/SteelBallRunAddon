@@ -4,7 +4,7 @@ import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.item.CorpsePartItem;
 import com.bocrc.ripples_balls.item.RingoClockItem;
 import com.bocrc.ripples_balls.jojoimpl.corpse.CorpseInventory;
-import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.CreamStarterItem;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.MeatMaskItem;
 import com.github.standobyte.jojo.core.JojoRegistries;
@@ -16,7 +16,6 @@ import com.github.standobyte.jojo.mechanics.standdisc.StandDiscItem;
 import com.github.standobyte.jojo.powersystem.standpower.StandInstance;
 import com.github.standobyte.jojo.powersystem.standpower.type.StandType;
 import net.minecraft.core.Holder;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -28,11 +27,9 @@ import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.CreativeModeTab;
-import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
-import net.minecraft.world.item.component.DyedItemColor;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -60,8 +57,6 @@ public final class AddonItems {
     public static final DeferredItem<Item> MEAT_MASK = ITEMS.registerItem("meat_mask", MeatMaskItem::new, new Item.Properties().stacksTo(1));
 
 	public static final DeferredItem<Item> STEEL_BALL = ITEMS.register("steel_ball", () -> new SteelBallItem(new SteelBallItem.Properties()
-            .component(AddonItemComponents.SPIN_CHARGE, new ItemSpinCharge())
-            .component(DataComponents.DYED_COLOR, new DyedItemColor(0xFFFFFF, true))
             .stacksTo(1)));
 
     public static final DeferredItem<Item> RINGO_CLOCK = ITEMS.registerItem("ringo_clock", RingoClockItem::new, new RingoClockItem.Properties()

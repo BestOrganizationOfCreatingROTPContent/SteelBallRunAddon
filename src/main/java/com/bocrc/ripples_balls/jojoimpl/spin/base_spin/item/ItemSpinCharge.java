@@ -2,20 +2,23 @@ package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.core.UUIDUtil;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 
 import java.util.Objects;
+import java.util.UUID;
 
 public class ItemSpinCharge {
-
+    private UUID id;
     private final float maxSpinCharge;
     private float spinCharge;
     private float rotationDegrees;
     private boolean goldenRectangle;
     private boolean isThrowerOnHorse;
 
-    public ItemSpinCharge(float maxSpinCharge, float spinCharge, float rotationDegrees, boolean goldenRectangle, boolean isThrowerOnHorse){
+    public ItemSpinCharge(UUID id, float maxSpinCharge, float spinCharge, float rotationDegrees, boolean goldenRectangle, boolean isThrowerOnHorse){
+        this.id = id;
         this.maxSpinCharge = maxSpinCharge;
         this.spinCharge = spinCharge;
         this.rotationDegrees = rotationDegrees;
@@ -24,6 +27,7 @@ public class ItemSpinCharge {
     }
 
     public ItemSpinCharge(){
+        this.id = UUID.randomUUID();
         this.maxSpinCharge = 50;
         this.spinCharge = 0;
         this.rotationDegrees = 0;
@@ -60,7 +64,15 @@ public class ItemSpinCharge {
         }
     }
 
+    public void setId(UUID id){
+        this.id = id;
+    }
+    public UUID getId(){
+        return id;
+    }
+
     private static void encode(FriendlyByteBuf buf, ItemSpinCharge data) {
+        buf.writeUUID(data.id);
         buf.writeFloat(data.maxSpinCharge);
         buf.writeFloat(data.spinCharge);
         buf.writeFloat(data.rotationDegrees);
@@ -69,12 +81,13 @@ public class ItemSpinCharge {
     }
 
     private static ItemSpinCharge decode(FriendlyByteBuf buf) {
+        UUID id = buf.readUUID();
         float maxSpinCharge = buf.readFloat();
         float spinCharge = buf.readFloat();
         float rotationDegrees = buf.readFloat();
         boolean goldenRectangle = buf.readBoolean();
         boolean isThrowerOnHorse = buf.readBoolean();
-        return new ItemSpinCharge(maxSpinCharge, spinCharge, rotationDegrees, goldenRectangle, isThrowerOnHorse);
+        return new ItemSpinCharge(id, maxSpinCharge, spinCharge, rotationDegrees, goldenRectangle, isThrowerOnHorse);
     }
 
     @Override
@@ -82,16 +95,18 @@ public class ItemSpinCharge {
         if (this == obj) return true;
         if (obj == null || getClass() != obj.getClass()) return false;
         ItemSpinCharge that = (ItemSpinCharge) obj;
-        return spinCharge == that.spinCharge && rotationDegrees == that.rotationDegrees;
+        if (that.getId().equals(this.getId())) that.setId(UUID.randomUUID());
+        return false;
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(spinCharge, rotationDegrees);
+        return Objects.hash(id);
     }
 
     public static final Codec<ItemSpinCharge> CODEC = RecordCodecBuilder.create(instance ->
             instance.group(
+                    UUIDUtil.CODEC.optionalFieldOf("id", UUID.randomUUID()).forGetter(ItemSpinCharge::getId),
                     Codec.FLOAT.optionalFieldOf("maxSpinCharge", 50.0F).forGetter(ItemSpinCharge::getMaxSpinCharge),
                     Codec.FLOAT.optionalFieldOf("spinCharge", 0.0F).forGetter(ItemSpinCharge::getSpinCharge),
                     Codec.FLOAT.optionalFieldOf("rotationDegrees", 0.0F).forGetter(ItemSpinCharge::getRotationDegrees),

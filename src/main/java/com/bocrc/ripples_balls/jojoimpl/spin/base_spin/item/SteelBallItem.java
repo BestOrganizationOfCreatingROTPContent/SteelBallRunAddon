@@ -14,6 +14,8 @@ import net.minecraft.world.item.component.DyedItemColor;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 
+import java.util.UUID;
+
 public class SteelBallItem extends Item implements ProjectileItem, IClientItemExtensions {
 
     public SteelBallItem(Item.Properties properties) {
@@ -23,21 +25,32 @@ public class SteelBallItem extends Item implements ProjectileItem, IClientItemEx
     public static float getMaxSpinCharge(){
         return 50;
     }
+
+    @Override
+    public ItemStack getDefaultInstance() {
+        ItemStack ball = new ItemStack(AddonItems.STEEL_BALL.get());
+        ball.set(AddonItemComponents.SPIN_CHARGE, new ItemSpinCharge(UUID.randomUUID(), 50, 0, 0, false, false));
+        return ball;
+    }
+
     @Override
     public Projectile asProjectile(Level level, Position pos, ItemStack stack, Direction direction) {
         return new SteelBallProjectile(null, level, stack, false);
 
     }
+
     public static ItemStack withSpinCharge(float spinCharge) {
         ItemStack ball = new ItemStack(AddonItems.STEEL_BALL.get());
-        ball.set(AddonItemComponents.SPIN_CHARGE, new ItemSpinCharge(50, spinCharge, 0, false, false));
+        ball.set(AddonItemComponents.SPIN_CHARGE, new ItemSpinCharge(UUID.randomUUID(), 50, spinCharge, 0, false, false));
         ball.set(DataComponents.DYED_COLOR, new DyedItemColor(0x26C050, true));
         return ball;
     }
+
     @Override
     public int getBarColor(ItemStack stack) {
         return 0x28D658;
     }
+
     @Override
     public boolean isBarVisible(ItemStack stack) {
         return true;
