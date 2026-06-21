@@ -10,6 +10,10 @@ import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.SteelBallProjectil
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.NailProjectile;
 import com.bocrc.ripples_balls.powersystem.standpower.act.ActedStandEntity;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntity;
+import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.BNRWKBombEntity;
+import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile.*;
+import com.bocrc.ripples_balls.entity.SteelBallProjectile;
+import com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.TwentyCenturyBoyEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
@@ -67,6 +71,12 @@ public final class AddonEntityTypes {
                     .sized(0.25F, 0.25F)
                     .clientTrackingRange(4)
                     .updateInterval(10)
+                    .build(createIDFor(key)));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<BNRWKBombEntity>> BNRWK_BOMB = ENTITY_TYPES.register("bnrwk_bomb", key ->
+            EntityType.Builder.<BNRWKBombEntity>of(BNRWKBombEntity::new, MobCategory.MISC)
+//			.noLootTable()
+                    .sized(0.4F, 0.4F)
                     .build(createIDFor(key)));
 
 	public static final DeferredHolder<EntityType<?>, EntityType<CorpseEntity>> CORPSE = ENTITY_TYPES.register("corpse", key ->

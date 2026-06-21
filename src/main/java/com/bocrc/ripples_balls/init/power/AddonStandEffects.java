@@ -15,6 +15,9 @@ public final class AddonStandEffects {
 	public static final DeferredHolder<EntityCustomEffectType<?>, EntityCustomEffectType<MagnifyParticlesEffect>> EFFECT_MAGNIFY_PARTICLES = STAND_EFFECT_TYPES.register(
             "tomb_of_the_boom_magnify_particles", key -> new EntityCustomEffectType<>(key, MagnifyParticlesEffect::new));
 
+    public static final DeferredHolder<EntityCustomEffectType<?>, EntityCustomEffectType<BNRWKBombEffect>> EFFECT_BNRWK_BOMB = STAND_EFFECT_TYPES.register(
+            "bnrwk_bomb", key -> new EntityCustomEffectType<>(key, effectType -> new BNRWKBombEffect(effectType, 0)));
+
     public static final DeferredHolder<EntityCustomEffectType<?>, EntityCustomEffectType<ActDataStandEffect>> ACT_DATA = STAND_EFFECT_TYPES.register(
             "act_data", key -> new EntityCustomEffectType<>(key, ActDataStandEffect::new));
 

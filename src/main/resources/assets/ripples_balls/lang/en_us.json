@@ -123,5 +123,9 @@
   "item.ripples_balls.ringo_clock": "Ringo Clock",
   "tooltip.ripples_balls.ringo_clock": "Only %s seconds. Not a second more, not a second less. For precisely %s seconds.",
 
-  "ripples_balls.screen.act_selection_wheel": "Select Act"
+  "ripples_balls.screen.act_selection_wheel": "Select Act",
+  "stand.ripples_balls.debug_stand.desc": "secret stand in SBR... be careful...",
+
+  "stand.ripples_balls.bnrwk": "Boku no Rhythm wo Kiitekure",
+  "stand.ripples_balls.bnrwk.desc": "A mid-ranged stand which can put bombs into any material he touches"
 }

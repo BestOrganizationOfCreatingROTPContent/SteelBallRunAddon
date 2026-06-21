@@ -4,6 +4,7 @@ import static com.github.standobyte.jojo.core.JojoRegistries.ABILITY_TYPES;
 
 import com.bocrc.ripples_balls.jojoimpl.stands.chocolate_disco.ability.CSCoordinateAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.chocolate_disco.ability.CSSelectGrid;
+import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.abilities.*;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.*;
 import com.bocrc.ripples_balls.jojoimpl.stands.mandom.abilities.TimeRewindAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.MagnifyParticlesAbility;
@@ -76,6 +77,14 @@ public final class AddonStandAbilities {
 
     public static final DeferredHolder<AbilityType<?>, AbilityType<ShootNailAbility>> SHOOT_NAIL = ABILITY_TYPES.register(
             "shoot_nail", key -> new AbilityType<>(key, ShootNailAbility::new));
+
+    // <================================== Boku No Rhythm Wo Kiitekure ==================================>
+    public static final DeferredHolder<AbilityType<?>, AbilityType<BNRWKPlaceBombAbility>> BNRWK_BOMB = ABILITY_TYPES.register(
+            "bnrwk_bomb", key -> new AbilityType<>(key, BNRWKPlaceBombAbility::new));
+
+    public static final DeferredHolder<AbilityType<?>, AbilityType<BNRWKPlaceBombOnItemAbility>> BNRWK_ITEM_BOMB = ABILITY_TYPES.register(
+            "bnrwk_item_bomb", key -> new AbilityType<>(key, BNRWKPlaceBombOnItemAbility::new));
+
 
     // <================================== Other ==================================>
 
