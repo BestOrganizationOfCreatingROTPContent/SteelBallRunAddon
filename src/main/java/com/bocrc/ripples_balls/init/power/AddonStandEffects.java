@@ -3,6 +3,7 @@ package com.bocrc.ripples_balls.init.power;
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.MagnifyParticlesEffect;
 import com.bocrc.ripples_balls.powersystem.standpower.act.ActDataStandEffect;
+import com.bocrc.ripples_balls.jojoimpl.stands.chocolate_disco.ChocolateDiscoStandEffect;
 import com.github.standobyte.jojo.core.JojoRegistries;
 import com.github.standobyte.jojo.entityattachment.custom_effect.EntityCustomEffectType;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -17,4 +18,6 @@ public final class AddonStandEffects {
     public static final DeferredHolder<EntityCustomEffectType<?>, EntityCustomEffectType<ActDataStandEffect>> ACT_DATA = STAND_EFFECT_TYPES.register(
             "act_data", key -> new EntityCustomEffectType<>(key, ActDataStandEffect::new));
 
+	public static final DeferredHolder<EntityCustomEffectType<?>, EntityCustomEffectType<ChocolateDiscoStandEffect>> CHOCOLATE_DISCO = STAND_EFFECT_TYPES.register(
+			"chocolate_disco", key -> new EntityCustomEffectType<>(key, ChocolateDiscoStandEffect::new));
 }

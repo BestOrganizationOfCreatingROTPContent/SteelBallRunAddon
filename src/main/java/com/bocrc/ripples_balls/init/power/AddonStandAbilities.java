@@ -1,5 +1,9 @@
 package com.bocrc.ripples_balls.init.power;
 
+import static com.github.standobyte.jojo.core.JojoRegistries.ABILITY_TYPES;
+
+import com.bocrc.ripples_balls.jojoimpl.stands.chocolate_disco.ability.CSCoordinateAbility;
+import com.bocrc.ripples_balls.jojoimpl.stands.chocolate_disco.ability.CSSelectGrid;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.*;
 import com.bocrc.ripples_balls.jojoimpl.stands.mandom.abilities.TimeRewindAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.MagnifyParticlesAbility;
@@ -55,6 +59,9 @@ public final class AddonStandAbilities {
 
 	public static final DeferredHolder<AbilityType<?>, AbilityType<MagnifyParticlesAbility>> MAGNIFY_PARTICLES = ABILITY_TYPES.register(
 			"tomb_of_the_boom_magnify_particles", key -> new AbilityType<>(key, MagnifyParticlesAbility::new));
+
+    // <================================== Chocolate Disco ==================================>
+	public static final DeferredHolder<AbilityType<?>, AbilityType<CSSelectGrid>> CS_SELECT_GRID = ABILITY_TYPES.register("cs_select_grid", key -> new AbilityType<>(key, CSSelectGrid::new));
 
     // <================================== Tusk ==================================>
 

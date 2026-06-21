@@ -1,5 +1,12 @@
 package com.bocrc.ripples_balls.init.power;
 
+import com.bocrc.ripples_balls.init.power.stands.StandInitChocolateDisco;
+import com.bocrc.ripples_balls.init.power.stands.StandInitCreamStarter;
+import com.bocrc.ripples_balls.init.power.stands.StandInitDebugStand;
+import com.bocrc.ripples_balls.init.power.stands.StandInitTwentyCenturyBoy;
+import com.bocrc.ripples_balls.powersystem.standpower.type.ChocolateDiscoPowerType;
+import com.bocrc.ripples_balls.powersystem.standpower.type.DebugPowerType;
+import com.bocrc.ripples_balls.powersystem.standpower.type.TwentyCenturyBoyPowerType;
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.power.stands.*;
 import com.bocrc.ripples_balls.powersystem.standpower.type.*;
@@ -33,6 +40,8 @@ public class AddonStands {
     public static final DeferredHolder<StandType, TombOfTheBoomPowerType> TOMB_OF_THE_BOOM = STANDS.register("tomb_of_the_boom", StandInitTombOfTheBoom::create);
 
     public static final DeferredHolder<StandType, TuskPowerType> TUSK = STANDS.register("tusk", StandInitTusk::create);
+
+    public static final DeferredHolder<StandType, ChocolateDiscoPowerType> CHOCOLATE_DISCO = STANDS.register("chocolate_disco", StandInitChocolateDisco::create);
 
     public static final DeferredHolder<StandType, DebugPowerType> DEBUG_STAND = !FMLEnvironment.production
             ? STANDS.register("debug_stand", StandInitDebugStand::create)

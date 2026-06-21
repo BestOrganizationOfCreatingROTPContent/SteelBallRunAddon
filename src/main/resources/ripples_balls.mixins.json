@@ -8,7 +8,8 @@
     "LivingEntityMixin",
     "ServerItemCooldownsMixin",
     "LevelMixin",
-    "LivingEntityMixin"
+    "LivingEntityMixin",
+    "client.InputHandlerMixin"
   ],
   "client": [
     "HumanoidArmorLayerMixin",
