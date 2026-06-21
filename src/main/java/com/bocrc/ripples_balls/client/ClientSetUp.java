@@ -1,18 +1,33 @@
 package com.bocrc.ripples_balls.client;
 
 import com.bocrc.ripples_balls.RipplesAddon;
+import com.bocrc.ripples_balls.client.entityrenderer.BlockBallProjectileRenderer;
+import com.bocrc.ripples_balls.client.entityrenderer.CorpseRenderer;
+import com.bocrc.ripples_balls.client.entityrenderer.SteelBallProjectileRenderer;
+import com.bocrc.ripples_balls.client.renderitem.SteelBallRenderer;
 import com.bocrc.ripples_balls.client.ui.RipplesBallsTabs;
+import com.bocrc.ripples_balls.client.ui.screen_jojomenu.SBRMenuTabs;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
+import com.bocrc.ripples_balls.init.AddonParticles;
 import com.bocrc.ripples_balls.init.power.AddonStands;
+import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.client.BNRWKBombEntityRenderer;
+import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.client.BNRWKBombMarker;
+import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.client.BNRWKBombParticle;
+import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.client.renderer.DisguiseLayer;
+import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.client.renderer.MeatDeformRender;
+import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.client.renderer.MeatHarmRenderer;
+import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.client.renderer.MeatHealRender;
 import com.bocrc.ripples_balls.powersystem.standpower.act.client.ActedCosmeticStandStats;
 import com.bocrc.ripples_balls.powersystem.standpower.act.client.ActedStandRenderer;
+import com.github.standobyte.jojo.client.entityrender.entities.SimpleEntityModel;
+import com.github.standobyte.jojo.client.entityrender.entities.SimpleEntityRenderer;
 import com.github.standobyte.jojo.client.ui.StandStatsRenderer;
+import com.github.standobyte.jojo.client.ui.marker.MarkerRenderer;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
-import com.bocrc.ripples_balls.client.ui.screen_jojomenu.SBRMenuTabs;
-import com.bocrc.ripples_balls.init.AddonParticles;
-import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.client.BNRWKBombEntityRenderer;
-import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.client.BNRWKBombParticle;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.renderer.entity.LivingEntityRenderer;
+import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -21,10 +36,12 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 
+import static com.github.standobyte.jojo.client.ModEntityTypeRenderers.castToHumanoid;
+
 @EventBusSubscriber(modid = RipplesAddon.MOD_ID, value = Dist.CLIENT)
 public class ClientSetUp {
     @SubscribeEvent(priority = EventPriority.HIGHEST)
-    public static void onClientSetup0(FMLClientSetupEvent event) {
+    public static void onClientSetup(FMLClientSetupEvent event) {
         SBRMenuTabs.initDefaults();
         RipplesBallsTabs.initDefaults();
         StandStatsRenderer.overrideCosmeticStats(AddonStands.TWENTY_CENTURY_BOY.getId(), new StandStatsRenderer.CosmeticStandStats() {
@@ -39,7 +56,7 @@ public class ClientSetUp {
 
         StandStatsRenderer.overrideCosmeticStats(AddonStands.TUSK.getId(), new ActedCosmeticStandStats());
         Minecraft mc = Minecraft.getInstance();
-        AddonMarkers.registerMarkers(mc);
+        registerMarkers(mc);
     }
 
     @SubscribeEvent
@@ -49,7 +66,38 @@ public class ClientSetUp {
 
     @SubscribeEvent
     public static void registerEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        Minecraft mc = Minecraft.getInstance();
+
         event.registerEntityRenderer(AddonEntityTypes.ACTED_STAND.get(), ActedStandRenderer::new);
         event.registerEntityRenderer(AddonEntityTypes.BNRWK_BOMB.get(), BNRWKBombEntityRenderer::new);
+        event.registerEntityRenderer(AddonEntityTypes.STEEL_BALL.get(), ctx -> new SteelBallProjectileRenderer(ctx, new SteelBallRenderer(mc)));
+        event.registerEntityRenderer(AddonEntityTypes.CORPSE.get(), CorpseRenderer::new);
+        event.registerEntityRenderer(AddonEntityTypes.MEAT_HARM.get(), MeatHarmRenderer::new);
+        event.registerEntityRenderer(AddonEntityTypes.MEAT_HEAL.get(), MeatHealRender::new);
+        event.registerEntityRenderer(AddonEntityTypes.MEAT_DEFORM.get(), MeatDeformRender::new);
+        event.registerEntityRenderer(AddonEntityTypes.BLOCK_BALL.get(), ctx -> new BlockBallProjectileRenderer(ctx).initResourceModel(RipplesAddon.resLoc("block_ball"), SimpleEntityModel::new, false));
+        event.registerEntityRenderer(AddonEntityTypes.NAIL.get(), ctx -> new SimpleEntityRenderer<>(ctx)
+                .initResourceModel(RipplesAddon.resLoc("nail"), SimpleEntityModel::new, true)
+                .initTexture(RipplesAddon.resLoc("textures/entity/nail.png"), true));
+    }
+
+    public static void registerMarkers(Minecraft mc) {
+        MarkerRenderer.registerMarkerRenderer(new BNRWKBombMarker(mc));
+    }
+
+    @SubscribeEvent
+    public static void addLayers(EntityRenderersEvent.AddLayers event) {
+        var renderers = Minecraft.getInstance().getEntityRenderDispatcher();
+
+        for (var renderer : renderers.renderers.values()) {
+            castToHumanoid(renderer).ifPresent(ClientSetUp::addHumanoidLayers);
+        }
+        for (var playerRenderer : renderers.getSkinMap().values()) {
+            castToHumanoid(playerRenderer).ifPresent(ClientSetUp::addHumanoidLayers);
+        }
+    }
+
+    private static <T extends LivingEntity, M extends HumanoidModel<T>> void addHumanoidLayers(LivingEntityRenderer<T, M> renderer) {
+        renderer.addLayer(new DisguiseLayer<>(renderer));
     }
 }
