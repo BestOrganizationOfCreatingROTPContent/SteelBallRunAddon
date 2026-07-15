@@ -1,6 +1,7 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom;
 
 import com.bocrc.ripples_balls.RipplesAddon;
+import com.bocrc.ripples_balls.util.AddonMathUtil;
 import com.bocrc.ripples_balls.util.AddonUtil;
 import com.github.standobyte.jojo.entityattachment.custom_effect.EntityCustomEffectType;
 import com.github.standobyte.jojo.powersystem.standpower.effect.StandEffectInstance;
@@ -16,14 +17,16 @@ import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.Tags;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
+
 
 public class MagnifyParticlesEffect extends StandEffectInstance {
     private final List<LivingEntity> targets = new ArrayList<>();
 
-    private static double SLOWDOWN_BASE = 0.1;
+    private final Map<LivingEntity, Double> cachedDistance = new HashMap<>();
+    private static final double UPDATE_DISTANCE = 0.1;
+
+    private final static double SLOWDOWN_BASE = 0.1;
 
     public static final ResourceLocation MAGNIFY_PARTICLES_SLOWDOWN_ID = RipplesAddon.resLoc("magnify_particles_slowdown");
 
@@ -58,24 +61,30 @@ public class MagnifyParticlesEffect extends StandEffectInstance {
                     return;
                 }
                 double distance = MathUtil.getAABBDistance(target.getBoundingBox(), this.getEntity().getBoundingBox());
-                AttributeInstance attribute = target.getAttribute(Attributes.MOVEMENT_SPEED);
+                cachedDistance.putIfAbsent(target, distance);
 
-                double rangeMultiplier = 2.0; // for balance’s sake
-                double rangeEffective = userPower.getPowerType().getStandStats().rangeEffective() * rangeMultiplier;
-                double rangeMax = userPower.getPowerType().getStandStats().rangeMax() * rangeMultiplier;
+                if (AddonMathUtil.approximatelyCompare(cachedDistance.get(target), distance, UPDATE_DISTANCE) != 0.0) {
+                    cachedDistance.put(target, distance);
 
-                if (distance <= rangeMax) {
-                    // calculates multiplier based on point between range effective and range max
-                    double effectStrength = rangeMax != rangeEffective?
-                            1 - (Math.max(distance - rangeEffective, 0) / (rangeMax - rangeEffective))
-                            : 1;
-                    if (attribute != null) {
-                        double slownessStrength = SLOWDOWN_BASE + getSlowdownStrengthByLocation(target, (int) rangeMax);
-                        attribute.addOrUpdateTransientModifier(new AttributeModifier(MAGNIFY_PARTICLES_SLOWDOWN_ID, -slownessStrength * effectStrength, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+                    AttributeInstance attribute = target.getAttribute(Attributes.MOVEMENT_SPEED);
+
+                    double rangeMultiplier = 2.0; // for balance’s sake
+                    double rangeEffective = userPower.getPowerType().getStandStats().rangeEffective() * rangeMultiplier;
+                    double rangeMax = userPower.getPowerType().getStandStats().rangeMax() * rangeMultiplier;
+
+                    if (distance <= rangeMax) {
+                        // calculates multiplier based on point between range effective and range max
+                        double effectStrength = rangeMax != rangeEffective ?
+                                1 - (Math.max(distance - rangeEffective, 0) / (rangeMax - rangeEffective))
+                                : 1;
+                        if (attribute != null) {
+                            double slownessStrength = SLOWDOWN_BASE + getSlowdownStrengthByLocation(target, (int) rangeMax);
+                            attribute.addOrUpdateTransientModifier(new AttributeModifier(MAGNIFY_PARTICLES_SLOWDOWN_ID, -slownessStrength * effectStrength, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+                        }
+                    } else {
+                        if (attribute != null)
+                            attribute.removeModifier(MAGNIFY_PARTICLES_SLOWDOWN_ID);
                     }
-                } else {
-                    if (attribute != null)
-                        attribute.removeModifier(MAGNIFY_PARTICLES_SLOWDOWN_ID);
                 }
             }
         }
