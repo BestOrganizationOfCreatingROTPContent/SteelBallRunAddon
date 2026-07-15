@@ -1,21 +1,29 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom;
 
 import com.bocrc.ripples_balls.RipplesAddon;
+import com.bocrc.ripples_balls.util.AddonUtil;
 import com.github.standobyte.jojo.entityattachment.custom_effect.EntityCustomEffectType;
 import com.github.standobyte.jojo.powersystem.standpower.effect.StandEffectInstance;
 import com.github.standobyte.jojo.util.functions.MathUtil;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.level.block.Block;
+import net.neoforged.neoforge.common.Tags;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 public class MagnifyParticlesEffect extends StandEffectInstance {
     private final List<LivingEntity> targets = new ArrayList<>();
+
+    private static double SLOWDOWN_BASE = 0.1;
 
     public static final ResourceLocation MAGNIFY_PARTICLES_SLOWDOWN_ID = RipplesAddon.resLoc("magnify_particles_slowdown");
 
@@ -62,7 +70,7 @@ public class MagnifyParticlesEffect extends StandEffectInstance {
                             1 - (Math.max(distance - rangeEffective, 0) / (rangeMax - rangeEffective))
                             : 1;
                     if (attribute != null) {
-                        double slownessStrength = 0.4; // todo need to determine this by amount of sand blocks nearby
+                        double slownessStrength = SLOWDOWN_BASE + getSlowdownStrengthByLocation(target, (int) rangeMax);
                         attribute.addOrUpdateTransientModifier(new AttributeModifier(MAGNIFY_PARTICLES_SLOWDOWN_ID, -slownessStrength * effectStrength, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
                     }
                 } else {
@@ -82,5 +90,26 @@ public class MagnifyParticlesEffect extends StandEffectInstance {
                     attribute.removeModifier(MAGNIFY_PARTICLES_SLOWDOWN_ID);
             }
         }
+    }
+    public static Set<TagKey<Block>> MAGNET_TAGS = Set.of(
+            BlockTags.SAND,
+            BlockTags.SOUL_SPEED_BLOCKS,
+            Tags.Blocks.GRAVELS,
+            Tags.Blocks.SANDS,
+            Tags.Blocks.SANDSTONE_BLOCKS,
+            Tags.Blocks.SANDSTONE_SLABS,
+            Tags.Blocks.SANDSTONE_STAIRS
+    );
+    // for manual block adding (check out both vanilla and neo-/forge tags)
+    public static Set<Block> MAGNET_BLOCKS = Set.of();
+
+    private double getSlowdownStrengthByLocation(LivingEntity target, int range) {
+        int blocksCount = AddonUtil.getBlockInSqArea(target.level(),
+                        target.getBlockPosBelowThatAffectsMyMovement(),
+                        range,
+                        state -> MAGNET_TAGS.stream().anyMatch(state::is) ||
+                                MAGNET_BLOCKS.stream().anyMatch(state::is))
+                        .size();
+        return 0.005 * Math.sqrt(blocksCount);
     }
 }
