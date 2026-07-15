@@ -13,6 +13,8 @@ import com.github.standobyte.jojo.subsystems.target.ActionTarget;
 import com.github.standobyte.jojo.subsystems.target.HitResultUtil;
 import net.minecraft.world.entity.LivingEntity;
 
+import java.util.Optional;
+
 public class MagnifyParticlesAbility extends EntityActionAbility {
     public MagnifyParticlesAbility(AbilityType<?> abilityType, AbilityId abilityId) {
         super(abilityType, abilityId, MagnifyParticles::new);
@@ -20,6 +22,14 @@ public class MagnifyParticlesAbility extends EntityActionAbility {
 
     @Override
     public ConditionCheck checkSpecificConditions(Power<?> context) {
+        if (context instanceof StandPower power) {
+            Optional<MagnifyParticlesEffect> effect =
+                    power.userStandEffects.getEffectOfType(AddonStandEffects.EFFECT_MAGNIFY_PARTICLES.get());
+            if (effect.isPresent() && effect.get().isEntitiesLimitReached()) {
+                return ConditionCheck.NEGATIVE;
+            }
+        }
+
         ActionTarget target = HitResultUtil.clipEntityLook(context.getUser(), e -> e instanceof LivingEntity, 0);
         if (target.getType().equals(ActionTarget.TargetType.ENTITY)) {
             return super.checkSpecificConditions(context);
@@ -33,15 +43,14 @@ public class MagnifyParticlesAbility extends EntityActionAbility {
 
         @Override
         public void actionPerformStart() {
-            if (!this.getPerformer().level().isClientSide()) {
-                ActionTarget target = HitResultUtil.clipEntityLook(this.getPerformer(), e -> e instanceof LivingEntity, 0);
-                LivingEntity targetEntity = (LivingEntity) target.getEntity();
-                if (targetEntity != null) {
-                    StandPower power = StandPower.get(getPerformer());
-                    MagnifyParticlesEffect effect = power.userStandEffects.getOrCreateEffect(AddonStandEffects.EFFECT_MAGNIFY_PARTICLES.get());
-                    effect.withEntity(this.getPerformer());
-                    effect.addTarget(targetEntity);
-                }
+            // not sure if it doesn't need "if (!level.isClientSide())"
+            ActionTarget target = HitResultUtil.clipEntityLook(this.getPerformer(), e -> e instanceof LivingEntity, 0);
+            LivingEntity targetEntity = (LivingEntity) target.getEntity();
+            if (targetEntity != null) {
+                StandPower power = StandPower.get(getPerformer());
+                MagnifyParticlesEffect effect = power.userStandEffects.getOrCreateEffect(AddonStandEffects.EFFECT_MAGNIFY_PARTICLES.get());
+                effect.withEntity(this.getPerformer());
+                effect.addTarget(targetEntity);
             }
         }
     }

@@ -25,6 +25,7 @@ public class MagnifyParticlesEffect extends StandEffectInstance {
 
     private final Map<LivingEntity, Double> cachedDistance = new HashMap<>();
     private static final double UPDATE_DISTANCE = 0.1;
+    private static final int ENTITIES_LIMIT = 3;
 
     private final static double SLOWDOWN_BASE = 0.1;
 
@@ -36,7 +37,7 @@ public class MagnifyParticlesEffect extends StandEffectInstance {
     }
 
     public void addTarget(LivingEntity target) {
-        if (!this.targets.contains(target)) this.targets.add(target);
+        if (!this.targets.contains(target) && this.targets.size() <= ENTITIES_LIMIT) this.targets.add(target);
     }
 
     public void removeTarget(LivingEntity target) {
@@ -120,5 +121,9 @@ public class MagnifyParticlesEffect extends StandEffectInstance {
                                 MAGNET_BLOCKS.stream().anyMatch(state::is))
                         .size();
         return 0.005 * Math.sqrt(blocksCount);
+    }
+
+    public boolean isEntitiesLimitReached() {
+        return targets.size() >= ENTITIES_LIMIT;
     }
 }
