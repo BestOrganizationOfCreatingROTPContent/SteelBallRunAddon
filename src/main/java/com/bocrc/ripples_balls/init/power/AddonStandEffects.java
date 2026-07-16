@@ -2,9 +2,9 @@ package com.bocrc.ripples_balls.init.power;
 
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.BNRWKBombEffect;
+import com.bocrc.ripples_balls.jojoimpl.stands.chocolate_disco.ChocolateDiscoStandEffect;
 import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.MagnifyParticlesEffect;
 import com.bocrc.ripples_balls.powersystem.standpower.act.ActDataStandEffect;
-import com.bocrc.ripples_balls.jojoimpl.stands.chocolate_disco.ChocolateDiscoStandEffect;
 import com.github.standobyte.jojo.core.JojoRegistries;
 import com.github.standobyte.jojo.entityattachment.custom_effect.EntityCustomEffectType;
 import net.neoforged.neoforge.registries.DeferredHolder;

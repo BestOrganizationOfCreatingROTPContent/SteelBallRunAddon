@@ -1,8 +1,8 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile;
 
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
-import com.bocrc.ripples_balls.init.AddonTags;
 import com.bocrc.ripples_balls.init.AddonItemComponents;
+import com.bocrc.ripples_balls.init.AddonTags;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.CreamStarterUtil;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.component.CreamStarterData;
 import com.github.standobyte.jojo.customobjects.entity_projectile.ModdedProjectileEntity;

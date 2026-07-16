@@ -1,10 +1,10 @@
 package com.bocrc.ripples_balls;
 
+import com.bocrc.ripples_balls.network.BombSyncPacket;
 import com.bocrc.ripples_balls.network.toClient.MandomResetDeathTimePacket;
 import com.bocrc.ripples_balls.network.toClient.MandomRewindEffectPacket;
 import com.bocrc.ripples_balls.network.toClient.SyncHadCorpsePacket;
 import com.bocrc.ripples_balls.network.toServer.CorpseScreenOpenPacket;
-import com.bocrc.ripples_balls.network.BombSyncPacket;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
