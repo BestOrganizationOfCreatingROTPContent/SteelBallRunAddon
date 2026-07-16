@@ -27,7 +27,7 @@ public class MagnifyParticlesEffect extends StandEffectInstance {
     private static final double UPDATE_DISTANCE = 0.1;
     private static final int ENTITIES_LIMIT = 3;
 
-    private final static double SLOWDOWN_BASE = 0.1;
+    private final static double SLOWDOWN_BASE = 0.15;
 
     public static final ResourceLocation MAGNIFY_PARTICLES_SLOWDOWN_ID = RipplesAddon.resLoc("magnify_particles_slowdown");
 
@@ -71,15 +71,15 @@ public class MagnifyParticlesEffect extends StandEffectInstance {
 
                     double rangeMultiplier = 2.0; // for balance’s sake
                     double rangeEffective = userPower.getPowerType().getStandStats().rangeEffective() * rangeMultiplier;
-                    double rangeMax = userPower.getPowerType().getStandStats().rangeMax() * rangeMultiplier;
+                    double rangeMaxMultiplied = userPower.getPowerType().getStandStats().rangeMax() * rangeMultiplier;
 
-                    if (distance <= rangeMax) {
+                    if (distance <= rangeMaxMultiplied) {
                         // calculates multiplier based on point between range effective and range max
-                        double effectStrength = rangeMax != rangeEffective ?
-                                1 - (Math.max(distance - rangeEffective, 0) / (rangeMax - rangeEffective))
+                        double effectStrength = rangeMaxMultiplied != rangeEffective ?
+                                1 - (Math.max(distance - rangeEffective, 0) / (rangeMaxMultiplied - rangeEffective))
                                 : 1;
                         if (attribute != null) {
-                            double slownessStrength = SLOWDOWN_BASE + getSlowdownStrengthByLocation(target, (int) rangeMax);
+                            double slownessStrength = SLOWDOWN_BASE + getSlowdownStrengthByLocation(target, (int) userPower.getPowerType().getStandStats().rangeMax());
                             attribute.addOrUpdateTransientModifier(new AttributeModifier(MAGNIFY_PARTICLES_SLOWDOWN_ID, -slownessStrength * effectStrength, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
                         }
                     } else {
@@ -120,10 +120,14 @@ public class MagnifyParticlesEffect extends StandEffectInstance {
                         state -> MAGNET_TAGS.stream().anyMatch(state::is) ||
                                 MAGNET_BLOCKS.stream().anyMatch(state::is))
                         .size();
-        return 0.005 * Math.sqrt(blocksCount);
+        return (5 / Math.pow(range, 3)) * Math.sqrt(blocksCount);
     }
 
     public boolean isEntitiesLimitReached() {
         return targets.size() >= ENTITIES_LIMIT;
+    }
+
+    private void applyAttributesEffect(LivingEntity target, AttributeInstance attributeInstance, ResourceLocation attributeId) {
+
     }
 }

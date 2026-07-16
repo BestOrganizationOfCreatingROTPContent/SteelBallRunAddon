@@ -4,22 +4,24 @@ import com.bocrc.ripples_balls.init.power.AddonStandEffects;
 import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
-import com.github.standobyte.jojo.powersystem.ability.EntityActionAbility;
 import com.github.standobyte.jojo.powersystem.ability.condition.ConditionCheck;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
+import com.github.standobyte.jojo.powersystem.entityaction.LivingComponentAction;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
+import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntity;
+import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntityAbility;
 import com.github.standobyte.jojo.subsystems.target.ActionTarget;
-import com.github.standobyte.jojo.subsystems.target.HitResultUtil;
+import com.github.standobyte.jojo.subsystems.target.ActionTargetAim;
 import net.minecraft.world.entity.LivingEntity;
 
 import java.util.Optional;
 
-public class MagnifyParticlesAbility extends EntityActionAbility {
+public class MagnifyParticlesAbility extends StandEntityAbility {
     public MagnifyParticlesAbility(AbilityType<?> abilityType, AbilityId abilityId) {
         super(abilityType, abilityId, MagnifyParticles::new);
     }
-
+    // todo fix arms-only mode being unable to cast this
     @Override
     public ConditionCheck checkSpecificConditions(Power<?> context) {
         if (context instanceof StandPower power) {
@@ -28,13 +30,14 @@ public class MagnifyParticlesAbility extends EntityActionAbility {
             if (effect.isPresent() && effect.get().isEntitiesLimitReached()) {
                 return ConditionCheck.NEGATIVE;
             }
-        }
+            LivingEntity aiming = power.getSummonedStandEntity() != null? power.getSummonedStandEntity(): power.getUser();
 
-        ActionTarget target = HitResultUtil.clipEntityLook(context.getUser(), e -> e instanceof LivingEntity, 0);
-        if (target.getType().equals(ActionTarget.TargetType.ENTITY)) {
-            return super.checkSpecificConditions(context);
-        } else
-            return ConditionCheck.NEGATIVE;
+            ActionTargetAim target = LivingComponentAction.getAim(aiming);
+            if (target != null && ActionTarget.TargetType.ENTITY.equals(target.getTarget().getType())) {
+                return super.checkSpecificConditions(context);
+            }
+        }
+        return ConditionCheck.NEGATIVE;
     }
 
     public static class MagnifyParticles extends EntityActionInstance {
@@ -44,12 +47,16 @@ public class MagnifyParticlesAbility extends EntityActionAbility {
         @Override
         public void actionPerformStart() {
             // not sure if it doesn't need "if (!level.isClientSide())"
-            ActionTarget target = HitResultUtil.clipEntityLook(this.getPerformer(), e -> e instanceof LivingEntity, 0);
+            StandEntity stand = performer instanceof StandEntity s? s: null;
+            StandPower power = stand.getUserPower();
+
+            LivingEntity aiming = power.getSummonedStandEntity() != null? power.getSummonedStandEntity(): power.getUser();
+
+            ActionTarget target = LivingComponentAction.getAim(aiming).getTarget();
             LivingEntity targetEntity = (LivingEntity) target.getEntity();
             if (targetEntity != null) {
-                StandPower power = StandPower.get(getPerformer());
                 MagnifyParticlesEffect effect = power.userStandEffects.getOrCreateEffect(AddonStandEffects.EFFECT_MAGNIFY_PARTICLES.get());
-                effect.withEntity(this.getPerformer());
+                effect.withStand(power);
                 effect.addTarget(targetEntity);
             }
         }
