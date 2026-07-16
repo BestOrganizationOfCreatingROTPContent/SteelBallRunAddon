@@ -10,6 +10,9 @@ import com.github.standobyte.jojo.powersystem.standpower.StandUnlockableSkill;
 import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.ApiStatus;
 
+import static com.github.standobyte.jojo.init.power.ModStands.SWITCH_SPECIAL;
+import static com.github.standobyte.jojo.init.power.ModStands.USE_SPECIAL;
+
 public class StandInitTombOfTheBoom {
     @ApiStatus.Internal
     public static TombOfTheBoomPowerType create(ResourceLocation id) {
@@ -24,12 +27,15 @@ public class StandInitTombOfTheBoom {
 
                 new MovesetBuilder()
                         .addAbility("magnify_particles", AddonStandAbilities.MAGNIFY_PARTICLES)
+                        .addAbility("cancel_magnify_particles", AddonStandAbilities.CANCEL_MAGNIFY_PARTICLES)
 
                         .makeControlScheme("hotbar")
-                        .bind("magnify_particles", InputMethod.CLICK, InputKey.RMB)
+                        .makeHotbar(0, USE_SPECIAL, SWITCH_SPECIAL)
+                        .addToHotbar("magnify_particles", 0, InputMethod.CLICK)
+                        .addHotbarSlotVariation("cancel_magnify_particles", "magnify_particles", InputKey.Modifier.CONTROL, InputMethod.CLICK)
                         .finalizeControlScheme()
 
-                        .addSkill(StandUnlockableSkill.startingAbility("magnify_particles"))
+                        .addSkill(StandUnlockableSkill.unlockableAbility("magnify_particles", 300).withAbility("cancel_magnify_particles"))
                         .addHumanoidStandStuff()
 
         ,id).discTooltipWIP();

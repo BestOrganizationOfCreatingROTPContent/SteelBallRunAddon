@@ -61,6 +61,13 @@ public class MagnifyParticlesEffect extends StandEffectInstance {
 
     public void removeTarget(LivingEntity target) {
         this.targets.remove(target);
+
+        Arrays.stream(AFFECTED_ATTRIBUTES.values()).forEach(a -> {
+            var instance = target.getAttribute(a.attribute);
+            if (instance != null) {
+                instance.removeModifier(a.id);
+            }
+        });
     }
 
     public List<LivingEntity> getTargets() {

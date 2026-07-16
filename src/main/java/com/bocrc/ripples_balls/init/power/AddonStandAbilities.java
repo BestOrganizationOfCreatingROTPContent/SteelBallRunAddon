@@ -1,16 +1,14 @@
 package com.bocrc.ripples_balls.init.power;
 
-import static com.github.standobyte.jojo.core.JojoRegistries.ABILITY_TYPES;
-
-import com.bocrc.ripples_balls.jojoimpl.stands.chocolate_disco.ability.CSCoordinateAbility;
+import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.abilities.BNRWKPlaceBombAbility;
+import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.abilities.BNRWKPlaceBombOnItemAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.chocolate_disco.ability.CSSelectGrid;
-import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.abilities.*;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.*;
 import com.bocrc.ripples_balls.jojoimpl.stands.mandom.abilities.TimeRewindAbility;
-import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.MagnifyParticlesAbility;
-import com.github.standobyte.jojo.powersystem.ability.Ability;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.ActSelectAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.ShootNailAbility;
+import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.CancelMagnifyParticlesAbility;
+import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.MagnifyParticlesAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.test.GiveSpinAbility;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
@@ -59,7 +57,9 @@ public final class AddonStandAbilities {
 	// <================================== Tomb of the Boom ==================================>
 
 	public static final DeferredHolder<AbilityType<?>, AbilityType<MagnifyParticlesAbility>> MAGNIFY_PARTICLES = ABILITY_TYPES.register(
-			"tomb_of_the_boom_magnify_particles", key -> new AbilityType<>(key, MagnifyParticlesAbility::new));
+			"totb_magnify_particles", key -> new AbilityType<>(key, MagnifyParticlesAbility::new));
+	public static final DeferredHolder<AbilityType<?>, AbilityType<CancelMagnifyParticlesAbility>> CANCEL_MAGNIFY_PARTICLES = ABILITY_TYPES.register(
+			"totb_cancel_magnify_particles", key -> new AbilityType<>(key, CancelMagnifyParticlesAbility::new));
 
     // <================================== Chocolate Disco ==================================>
 	public static final DeferredHolder<AbilityType<?>, AbilityType<CSSelectGrid>> CS_SELECT_GRID = ABILITY_TYPES.register("cs_select_grid", key -> new AbilityType<>(key, CSSelectGrid::new));
