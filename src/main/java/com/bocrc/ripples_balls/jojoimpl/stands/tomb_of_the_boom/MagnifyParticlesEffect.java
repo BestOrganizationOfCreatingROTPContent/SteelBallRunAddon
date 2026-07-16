@@ -6,10 +6,12 @@ import com.bocrc.ripples_balls.util.AddonUtil;
 import com.github.standobyte.jojo.entityattachment.custom_effect.EntityCustomEffectType;
 import com.github.standobyte.jojo.powersystem.standpower.effect.StandEffectInstance;
 import com.github.standobyte.jojo.util.functions.MathUtil;
+import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -27,9 +29,26 @@ public class MagnifyParticlesEffect extends StandEffectInstance {
     private static final double UPDATE_DISTANCE = 0.1;
     private static final int ENTITIES_LIMIT = 3;
 
-    private final static double SLOWDOWN_BASE = 0.15;
+    private enum AFFECTED_ATTRIBUTES {
+        MOVEMENT_SPEED(Attributes.MOVEMENT_SPEED, MAGNIFY_PARTICLES_SLOWDOWN_ID),
+        JUMP_STRENGTH(Attributes.JUMP_STRENGTH, MAGNIFY_PARTICLES_JUMP_STRENGTH_ID),
+        ATTACK_SPEED(Attributes.ATTACK_SPEED, MAGNIFY_PARTICLES_ATTACK_SPEED_ID),
+        BLOCK_BREAK_SPEED(Attributes.BLOCK_BREAK_SPEED, MAGNIFY_PARTICLES_BREAK_SPEED_ID);
+
+        final Holder<Attribute> attribute;
+        final ResourceLocation id;
+
+        AFFECTED_ATTRIBUTES(Holder<Attribute> attribute, ResourceLocation id) {
+            this.attribute = attribute;
+            this.id = id;
+        }
+    }
+    private static final double SLOWDOWN_BASE = 0.15;
 
     public static final ResourceLocation MAGNIFY_PARTICLES_SLOWDOWN_ID = RipplesAddon.resLoc("magnify_particles_slowdown");
+    public static final ResourceLocation MAGNIFY_PARTICLES_JUMP_STRENGTH_ID = RipplesAddon.resLoc("magnify_particles_jump_strength");
+    public static final ResourceLocation MAGNIFY_PARTICLES_ATTACK_SPEED_ID = RipplesAddon.resLoc("magnify_particles_attack_speed");
+    public static final ResourceLocation MAGNIFY_PARTICLES_BREAK_SPEED_ID = RipplesAddon.resLoc("magnify_particles_break_speed");
 
     public MagnifyParticlesEffect(@NotNull EntityCustomEffectType<?> effectType) {
         super(effectType);
@@ -67,8 +86,6 @@ public class MagnifyParticlesEffect extends StandEffectInstance {
                 if (AddonMathUtil.approximatelyCompare(cachedDistance.get(target), distance, UPDATE_DISTANCE) != 0.0) {
                     cachedDistance.put(target, distance);
 
-                    AttributeInstance attribute = target.getAttribute(Attributes.MOVEMENT_SPEED);
-
                     double rangeMultiplier = 2.0; // for balance’s sake
                     double rangeEffective = userPower.getPowerType().getStandStats().rangeEffective() * rangeMultiplier;
                     double rangeMaxMultiplied = userPower.getPowerType().getStandStats().rangeMax() * rangeMultiplier;
@@ -78,13 +95,19 @@ public class MagnifyParticlesEffect extends StandEffectInstance {
                         double effectStrength = rangeMaxMultiplied != rangeEffective ?
                                 1 - (Math.max(distance - rangeEffective, 0) / (rangeMaxMultiplied - rangeEffective))
                                 : 1;
-                        if (attribute != null) {
-                            double slownessStrength = SLOWDOWN_BASE + getSlowdownStrengthByLocation(target, (int) userPower.getPowerType().getStandStats().rangeMax());
-                            attribute.addOrUpdateTransientModifier(new AttributeModifier(MAGNIFY_PARTICLES_SLOWDOWN_ID, -slownessStrength * effectStrength, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
-                        }
+                        double slownessStrength = SLOWDOWN_BASE + getSlowdownStrengthByLocation(target, (int) userPower.getPowerType().getStandStats().rangeMax());
+
+                        Arrays.stream(AFFECTED_ATTRIBUTES.values()).forEach(a -> {
+                            AttributeInstance instance = target.getAttribute(a.attribute);
+                            if (instance != null)
+                                instance.addOrUpdateTransientModifier(new AttributeModifier(a.id, -slownessStrength * effectStrength, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+                        });
                     } else {
-                        if (attribute != null)
-                            attribute.removeModifier(MAGNIFY_PARTICLES_SLOWDOWN_ID);
+                        Arrays.stream(AFFECTED_ATTRIBUTES.values()).forEach(a -> {
+                            AttributeInstance instance = target.getAttribute(a.attribute);
+                            if (instance != null)
+                                instance.removeModifier(a.id);
+                        });
                     }
                 }
             }
