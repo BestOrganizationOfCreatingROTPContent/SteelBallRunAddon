@@ -51,6 +51,7 @@ public class StandInitChocolateDisco {
 //                        .addAbility("cs_number_10", AddonStandAbilities.CS_NUMBER_10).inHotbar(1, InputMethod.CLICK)
 //                        .addAbility("cs_number_11", AddonStandAbilities.CS_NUMBER_11).inHotbar(1, InputMethod.CLICK)
                 , id)
-                .discTooltipWIP();
+                .discTooltipWIP()
+                .init(stand -> stand.discStoryPartPriority = 65);
     }
 }

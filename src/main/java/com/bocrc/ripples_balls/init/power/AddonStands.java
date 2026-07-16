@@ -33,6 +33,31 @@ public class AddonStands {
      * "∅" - 0
      */
 
+    /*
+     * Stand story order (with priorities as a debut chapter):
+     * Hey Ya! = 9
+     * Tomb of the Boom = 15
+     * Oh! Lonesome Me = 17
+     * BnRwK = 23
+     * Tusk (Act 1–4) = 0 (as a proto) 26
+     * Wired = 26
+     * Scary Monsters = 28
+     * Cream Starter = 33
+     * Mandom = 34
+     * Catch the Rainbow = 36
+     * In a Silent Way = 43
+     * Sugar Mountain = 45
+     * Tatoo you = 46
+     * Tubular Bells = 48
+     * 20th century boy = 52
+     * Civil War = 56
+     * D4C = 62 & 78 (for love train)
+     * Chocolate Disco = 65
+     * Ticket to Ride = 71
+     * Ball Breaker = 83
+     * THE WORLD = 90
+     */
+
     public static final SimpleTagKey<StandType> PLAYER_CAN_GET_FROM_CORPSE = SimpleTagKey.create(StandType.class, RipplesAddon.resLoc("player_can_get_from_corpse"));
 
 	public static final DeferredHolder<StandType, CreamStarterType> CREAM_STARTER = STANDS.register("cream_starter", StandInitCreamStarter::create);

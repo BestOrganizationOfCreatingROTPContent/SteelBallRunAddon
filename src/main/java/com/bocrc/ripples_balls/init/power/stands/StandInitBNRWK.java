@@ -26,6 +26,7 @@ public class StandInitBNRWK {
                         .addAbility("place_item_bomb", AddonStandAbilities.BNRWK_ITEM_BOMB)
                         .withBind(InputMethod.CLICK, InputKey.LMB)
                 , id)
-                .discTooltipWIP();
+                .discTooltipWIP()
+                .init(stand -> stand.discStoryPartPriority = 23);
     }
 }
