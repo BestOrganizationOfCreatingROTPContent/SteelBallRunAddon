@@ -7,9 +7,7 @@ import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.*;
 import com.bocrc.ripples_balls.jojoimpl.stands.mandom.abilities.TimeRewindAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.ActSelectAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.ShootNailAbility;
-import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.MagnifyParticlesAbility;
-import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.CancelMagnifyParticlesAbility;
-import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.MagnifyParticlesAbility;
+import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.*;
 import com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.test.GiveSpinAbility;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
@@ -61,6 +59,11 @@ public final class AddonStandAbilities {
 			"totb_magnify_particles", key -> new AbilityType<>(key, MagnifyParticlesAbility::new));
 	public static final DeferredHolder<AbilityType<?>, AbilityType<CancelMagnifyParticlesAbility>> CANCEL_MAGNIFY_PARTICLES = ABILITY_TYPES.register(
 			"totb_cancel_magnify_particles", key -> new AbilityType<>(key, CancelMagnifyParticlesAbility::new));
+
+	public static final DeferredHolder<AbilityType<?>, AbilityType<EntityMagnetsAbility>> ENTITY_MAGNETS = ABILITY_TYPES.register(
+			"totb_entity_magnets", key -> new AbilityType<>(key, EntityMagnetsAbility::new));
+	public static final DeferredHolder<AbilityType<?>, AbilityType<CancelEntityMagnetsAbility>> CANCEL_ENTITY_MAGNETS = ABILITY_TYPES.register(
+			"totb_cancel_entity_magnets", key -> new AbilityType<>(key, CancelEntityMagnetsAbility::new));
 
     // <================================== Chocolate Disco ==================================>
 	public static final DeferredHolder<AbilityType<?>, AbilityType<CSSelectGrid>> CS_SELECT_GRID = ABILITY_TYPES.register("cs_select_grid", key -> new AbilityType<>(key, CSSelectGrid::new));
