@@ -28,6 +28,7 @@ public class MagnifyParticlesEffect extends StandEffectInstance {
     private final Map<LivingEntity, Double> cachedDistance = new HashMap<>();
     private static final double UPDATE_DISTANCE = 0.1;
     private static final int ENTITIES_LIMIT = 3;
+    public static final double RANGE_MULTIPLIER = 2.0; // for balance’s sake
 
     private enum AFFECTED_ATTRIBUTES {
         MOVEMENT_SPEED(Attributes.MOVEMENT_SPEED, MAGNIFY_PARTICLES_SLOWDOWN_ID),
@@ -97,9 +98,8 @@ public class MagnifyParticlesEffect extends StandEffectInstance {
                 if (AddonMathUtil.approximatelyCompare(cachedDistance.get(target), distance, UPDATE_DISTANCE) != 0.0) {
                     cachedDistance.put(target, distance);
 
-                    double rangeMultiplier = 2.0; // for balance’s sake
-                    double rangeEffective = userPower.getPowerType().getStandStats().rangeEffective() * rangeMultiplier;
-                    double rangeMaxMultiplied = userPower.getPowerType().getStandStats().rangeMax() * rangeMultiplier;
+                    double rangeEffective = userPower.getPowerType().getStandStats().rangeEffective() * RANGE_MULTIPLIER;
+                    double rangeMaxMultiplied = userPower.getPowerType().getStandStats().rangeMax() * RANGE_MULTIPLIER;
 
                     if (distance <= rangeMaxMultiplied) {
                         // calculates multiplier based on point between range effective and range max
