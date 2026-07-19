@@ -160,8 +160,4 @@ public class MagnifyParticlesEffect extends StandEffectInstance {
     public boolean isEntitiesLimitReached() {
         return targets.size() >= ENTITIES_LIMIT;
     }
-
-    private void applyAttributesEffect(LivingEntity target, AttributeInstance attributeInstance, ResourceLocation attributeId) {
-
-    }
 }
