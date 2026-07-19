@@ -37,7 +37,8 @@ public class StandInitTombOfTheBoom {
 
                         .addSkill(StandUnlockableSkill.unlockableAbility("magnify_particles", 75).withAbility("cancel_magnify_particles"))
                         .addHumanoidStandStuff()
-
-        ,id).discTooltipWIP();
+                , id)
+                .discTooltipWIP()
+                .init(stand -> stand.discStoryPartPriority = 15);
     }
 }

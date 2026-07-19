@@ -27,6 +27,7 @@ public class StandInitMandom {
                         .addAbility("time_rewind", AddonStandAbilities.REWIND)
                         .inHotbar(0, InputMethod.CLICK),
 
-                id);
+                id)
+                .init(stand -> stand.discStoryPartPriority = 34);
     }
 }

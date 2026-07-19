@@ -7,6 +7,7 @@ import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.*;
 import com.bocrc.ripples_balls.jojoimpl.stands.mandom.abilities.TimeRewindAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.ActSelectAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.ShootNailAbility;
+import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.MagnifyParticlesAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.CancelMagnifyParticlesAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.MagnifyParticlesAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.test.GiveSpinAbility;

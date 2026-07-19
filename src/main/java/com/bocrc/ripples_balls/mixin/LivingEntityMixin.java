@@ -1,7 +1,7 @@
 package com.bocrc.ripples_balls.mixin;
 
-import com.bocrc.ripples_balls.init.AddonItems;
 import com.bocrc.ripples_balls.init.AddonItemComponents;
+import com.bocrc.ripples_balls.init.AddonItems;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.component.MeatMaskComponent;
 import net.minecraft.core.Holder;
 import net.minecraft.world.effect.MobEffectInstance;

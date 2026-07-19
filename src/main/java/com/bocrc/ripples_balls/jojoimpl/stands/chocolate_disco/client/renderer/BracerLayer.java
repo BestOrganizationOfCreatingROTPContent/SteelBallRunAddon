@@ -24,11 +24,8 @@ import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
-
-import java.util.WeakHashMap;
 
 public class BracerLayer<T extends LivingEntity, M extends HumanoidModel<T>> extends RenderLayer<T, M> implements FirstPersonModelLayer {
     private final ResourceLocation TEXTURE_ID = ResourceLocation.fromNamespaceAndPath(RipplesAddon.MOD_ID, "textures/stand/chocolate_disco_bracer.png");

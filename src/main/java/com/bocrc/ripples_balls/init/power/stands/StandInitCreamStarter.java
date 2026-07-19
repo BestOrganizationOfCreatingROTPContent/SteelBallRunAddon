@@ -62,6 +62,7 @@ public class StandInitCreamStarter {
                         .addSkill(StandUnlockableSkill.unlockableAbility("cs_fill_item",100).prerequisiteSkill("cs_fill_entities"))
                         .addSkill(StandUnlockableSkill.unlockableAbility("cs_auto_heal",150).prerequisiteSkill("cs_mode"))
                         .addSkill(StandUnlockableSkill.unlockableAbility("meat_mask",150))
-                ,id);
+                ,id)
+                .init(stand -> stand.discStoryPartPriority = 33);
     }
 }
