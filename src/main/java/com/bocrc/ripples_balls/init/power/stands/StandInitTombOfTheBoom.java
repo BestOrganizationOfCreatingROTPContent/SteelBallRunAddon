@@ -35,7 +35,7 @@ public class StandInitTombOfTheBoom {
                         .addHotbarSlotVariation("cancel_magnify_particles", "magnify_particles", InputKey.Modifier.CONTROL, InputMethod.CLICK)
                         .finalizeControlScheme()
 
-                        .addSkill(StandUnlockableSkill.unlockableAbility("magnify_particles", 300).withAbility("cancel_magnify_particles"))
+                        .addSkill(StandUnlockableSkill.unlockableAbility("magnify_particles", 75).withAbility("cancel_magnify_particles"))
                         .addHumanoidStandStuff()
 
         ,id).discTooltipWIP();
