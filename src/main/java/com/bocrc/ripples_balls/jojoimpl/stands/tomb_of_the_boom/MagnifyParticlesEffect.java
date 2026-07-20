@@ -80,9 +80,7 @@ public class MagnifyParticlesEffect extends StandEffectInstance {
     }
 
     @Override
-    protected void start() {
-
-    }
+    protected void start() {}
 
     @Override
     protected void tick() {

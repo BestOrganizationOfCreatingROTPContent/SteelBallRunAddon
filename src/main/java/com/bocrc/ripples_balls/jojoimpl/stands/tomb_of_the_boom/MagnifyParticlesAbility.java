@@ -48,15 +48,15 @@ public class MagnifyParticlesAbility extends StandEntityAbility {
 
         @Override
         public void actionPerformStart() {
+            // todo rewrite with spread (multiple) stand effects
             // not sure if it doesn't need "if (!level.isClientSide())"
             StandEntity stand = performer instanceof StandEntity s? s: null;
             StandPower power = stand.getUserPower();
 
-            LivingEntity aiming = power.getSummonedStandEntity() != null? power.getSummonedStandEntity(): power.getUser();
+            LivingEntity aiming = power.getSummonedStandEntity();
 
             ActionTarget target = LivingComponentAction.getAim(aiming).getTarget();
-            LivingEntity targetEntity = (LivingEntity) target.getEntity();
-            if (targetEntity != null) {
+            if (target.getEntity() instanceof LivingEntity targetEntity) {
                 MagnifyParticlesEffect effect = power.userStandEffects.getOrCreateEffect(AddonStandEffects.EFFECT_MAGNIFY_PARTICLES.get());
                 effect.withStand(power);
                 effect.addTarget(targetEntity);

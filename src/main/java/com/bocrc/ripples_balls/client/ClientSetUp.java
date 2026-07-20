@@ -17,6 +17,7 @@ import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.client.renderer.Dis
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.client.renderer.MeatDeformRender;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.client.renderer.MeatHarmRenderer;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.client.renderer.MeatHealRender;
+import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.client.TotBEntityMagnetsMarker;
 import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.client.TotBMagnifyParticlesMarker;
 import com.bocrc.ripples_balls.powersystem.standpower.act.client.ActedCosmeticStandStats;
 import com.bocrc.ripples_balls.powersystem.standpower.act.client.ActedStandRenderer;
@@ -85,6 +86,7 @@ public class ClientSetUp {
     public static void registerMarkers(Minecraft mc) {
         MarkerRenderer.registerMarkerRenderer(new BNRWKBombMarker(mc));
         MarkerRenderer.registerMarkerRenderer(new TotBMagnifyParticlesMarker(mc));
+        MarkerRenderer.registerMarkerRenderer(new TotBEntityMagnetsMarker(mc));
     }
 
     @SubscribeEvent
