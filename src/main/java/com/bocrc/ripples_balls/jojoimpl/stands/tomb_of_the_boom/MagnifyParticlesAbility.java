@@ -21,7 +21,7 @@ public class MagnifyParticlesAbility extends StandEntityAbility {
     public MagnifyParticlesAbility(AbilityType<?> abilityType, AbilityId abilityId) {
         super(abilityType, abilityId, MagnifyParticles::new);
     }
-    // todo fix arms-only mode being unable to cast this
+
     @Override
     public ConditionCheck checkSpecificConditions(Power<?> context) {
         if (context instanceof StandPower power) {
@@ -48,7 +48,7 @@ public class MagnifyParticlesAbility extends StandEntityAbility {
 
         @Override
         public void actionPerformStart() {
-            // todo rewrite with spread (multiple) stand effects
+            // I need to rewrite with spread (multiple) stand effects (or not?)
             // not sure if it doesn't need "if (!level.isClientSide())"
             StandEntity stand = performer instanceof StandEntity s? s: null;
             StandPower power = stand.getUserPower();

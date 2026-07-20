@@ -87,7 +87,7 @@ public class MagnifyParticlesEffect extends StandEffectInstance {
         if (!this.entity.level().isClientSide()) {
             for (LivingEntity target : targets) {
                 if (!target.isAlive()) {
-                    targets.remove(target);
+                    removeTarget(target);
                     return;
                 }
                 double distance = MathUtil.getAABBDistance(target.getBoundingBox(), this.getEntity().getBoundingBox());
