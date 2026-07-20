@@ -22,7 +22,7 @@ public class EntityMagnetsEffect extends StandEffectInstance {
             remove();
             return;
         }
-        if (!this.getTarget().isAlive()) {
+        if (!this.getTarget().isAlive() || this.getTarget() == null) {
             remove();
             return;
         }
