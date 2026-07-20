@@ -84,7 +84,7 @@ public class MagnifyParticlesEffect extends StandEffectInstance {
 
     @Override
     protected void tick() {
-        if (!this.entity.level().isClientSide()) {
+        if (!level.isClientSide()) {
             for (LivingEntity target : targets) {
                 if (!target.isAlive()) {
                     removeTarget(target);
@@ -125,7 +125,7 @@ public class MagnifyParticlesEffect extends StandEffectInstance {
 
     @Override
     protected void stop() {
-        if (!this.entity.level().isClientSide()) {
+        if (!level.isClientSide()) {
             for (LivingEntity target : targets) {
                 AttributeInstance attribute = target.getAttribute(Attributes.MOVEMENT_SPEED);
                 if (attribute != null)
