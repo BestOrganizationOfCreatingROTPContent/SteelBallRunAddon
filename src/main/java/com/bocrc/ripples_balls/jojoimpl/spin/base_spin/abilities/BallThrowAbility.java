@@ -46,8 +46,8 @@ public class BallThrowAbility extends SpinActionAbility {
             }
         }
 
-        public SteelBallProjectile getProjectile(ItemStack ballStack){
-            return new SteelBallProjectile(performer, level(), ballStack, false);
+        public SteelBallProjectile getProjectile(ItemStack ballStack) {
+            return new SteelBallProjectile(performer, level(), ballStack, SteelBallProjectile.BallThrow.BASE_THROW);
         }
     }
 }

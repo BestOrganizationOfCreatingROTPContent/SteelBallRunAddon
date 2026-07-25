@@ -35,7 +35,7 @@ public class SteelBallItem extends Item implements ProjectileItem, IClientItemEx
 
     @Override
     public Projectile asProjectile(Level level, Position pos, ItemStack stack, Direction direction) {
-        return new SteelBallProjectile(null, level, stack, false);
+        return new SteelBallProjectile(null, level, stack, SteelBallProjectile.BallThrow.BASE_THROW);
 
     }
 

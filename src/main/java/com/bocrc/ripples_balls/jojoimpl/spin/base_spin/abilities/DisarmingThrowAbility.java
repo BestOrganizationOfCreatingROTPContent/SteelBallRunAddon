@@ -23,7 +23,7 @@ public class DisarmingThrowAbility extends SpinActionAbility {
 
         @Override
         public SteelBallProjectile getProjectile(ItemStack ballStack){
-            return new SteelBallProjectile(performer, level(), ballStack, true);
+            return new SteelBallProjectile(performer, level(), ballStack, SteelBallProjectile.BallThrow.DISARMING_THROW);
         }
     }
 }
