@@ -75,7 +75,7 @@ public class ClientSetUp {
         event.registerEntityRenderer(AddonEntityTypes.MEAT_HARM.get(), MeatHarmRenderer::new);
         event.registerEntityRenderer(AddonEntityTypes.MEAT_HEAL.get(), MeatHealRender::new);
         event.registerEntityRenderer(AddonEntityTypes.MEAT_DEFORM.get(), MeatDeformRender::new);
-        event.registerEntityRenderer(AddonEntityTypes.BLOCK_BALL.get(), ctx -> new BlockBallProjectileRenderer(ctx).initResourceModel(RipplesAddon.resLoc("block_ball"), SimpleEntityModel::new, false));
+        event.registerEntityRenderer(AddonEntityTypes.BLOCK_BALL.get(), ctx -> new BlockBallProjectileRenderer(ctx).initResourceModel(RipplesAddon.resLoc("block_ball"), SimpleEntityModel::new, true));
         event.registerEntityRenderer(AddonEntityTypes.NAIL.get(), ctx -> new SimpleEntityRenderer<>(ctx)
                 .initResourceModel(RipplesAddon.resLoc("nail"), SimpleEntityModel::new, true)
                 .initTexture(RipplesAddon.resLoc("textures/entity/nail.png"), true));

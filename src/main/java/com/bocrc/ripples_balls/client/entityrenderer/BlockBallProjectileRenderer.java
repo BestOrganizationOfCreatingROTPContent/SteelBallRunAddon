@@ -25,7 +25,6 @@ public class BlockBallProjectileRenderer extends SimpleEntityRenderer<BlockBallP
 
     public BlockBallProjectileRenderer(EntityRendererProvider.Context renderManager) {
         super(renderManager);
-        //
     }
 
     @Override
@@ -74,9 +73,9 @@ public class BlockBallProjectileRenderer extends SimpleEntityRenderer<BlockBallP
             poseStack.pushPose();
             poseStack.mulPose(this.entityRenderDispatcher.cameraOrientation());
             poseStack.popPose();
-            poseStack.rotateAround(Axis.ZP.rotationDegrees(-entity.rotationDegrees), 0, 0.15F, 0);
+            poseStack.rotateAround(Axis.ZP.rotationDegrees(-entity.rotationDegrees), 0, 0F, 0);
             super.render(entity, entityYaw, partialTicks, poseStack, buffer, packedLight);
-            poseStack.rotateAround(Axis.ZP.rotationDegrees(entity.rotationDegrees), 0, 0.15F, 0);
+            poseStack.rotateAround(Axis.ZP.rotationDegrees(entity.rotationDegrees), 0, 0F, 0);
         }
     }
 }
