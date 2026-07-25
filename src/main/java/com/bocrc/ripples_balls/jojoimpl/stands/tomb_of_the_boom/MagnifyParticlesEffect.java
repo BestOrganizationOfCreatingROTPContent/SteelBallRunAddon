@@ -21,7 +21,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.*;
 
-
+// todo rewrite this to multiple instances
 public class MagnifyParticlesEffect extends StandEffectInstance {
     private final List<LivingEntity> targets = new ArrayList<>();
 

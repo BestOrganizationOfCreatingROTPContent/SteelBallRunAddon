@@ -22,13 +22,15 @@ public class EntityMagnetsAbility extends StandEntityAbility {
 
         @Override
         public void actionPerformStart() {
-            StandEntity stand = performer instanceof StandEntity s? s: null;
-            StandPower power = stand.getUserPower();
+            if (!level().isClientSide()) {
+                StandEntity stand = performer instanceof StandEntity s ? s : null;
+                StandPower power = stand.getUserPower();
 
-            ActionTarget target = LivingComponentAction.getAim(performer).getTarget();
-            if (target.getEntity() instanceof LivingEntity targetEntity) {
-                EntityMagnetsEffect effect = power.userStandEffects.getOrCreateEffect(AddonStandEffects.EFFECT_ENTITY_MAGNETS.get(), targetEntity);
-                effect.withStand(power);
+                ActionTarget target = LivingComponentAction.getAim(performer).getTarget();
+                if (target.getEntity() instanceof LivingEntity targetEntity) {
+                    EntityMagnetsEffect effect = power.userStandEffects.getOrCreateEffect(AddonStandEffects.EFFECT_ENTITY_MAGNETS.get(), targetEntity);
+                    effect.withStand(power);
+                }
             }
         }
     }

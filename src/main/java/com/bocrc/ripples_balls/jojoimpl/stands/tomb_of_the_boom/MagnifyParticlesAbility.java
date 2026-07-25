@@ -45,22 +45,24 @@ public class MagnifyParticlesAbility extends StandEntityAbility {
     public static class MagnifyParticles extends EntityActionInstance {
 
         public MagnifyParticles(EntityActionType ability) { super(ability); }
-
         @Override
         public void actionPerformStart() {
             // I need to rewrite with spread (multiple) stand effects (or not?)
             // not sure if it doesn't need "if (!level.isClientSide())"
-            StandEntity stand = performer instanceof StandEntity s? s: null;
-            StandPower power = stand.getUserPower();
+            // IT NEEDS IN ORDER TO CREATE ONLY ONE STAND EFFECT INSTANCE!
+            //if (!level().isClientSide()) { // todo uncomment after effect rewrite
+                StandEntity stand = performer instanceof StandEntity s ? s : null;
+                StandPower power = stand.getUserPower();
 
-            LivingEntity aiming = power.getSummonedStandEntity();
+                LivingEntity aiming = power.getSummonedStandEntity();
 
-            ActionTarget target = LivingComponentAction.getAim(aiming).getTarget();
-            if (target.getEntity() instanceof LivingEntity targetEntity) {
-                MagnifyParticlesEffect effect = power.userStandEffects.getOrCreateEffect(AddonStandEffects.EFFECT_MAGNIFY_PARTICLES.get());
-                effect.withStand(power);
-                effect.addTarget(targetEntity);
-            }
+                ActionTarget target = LivingComponentAction.getAim(aiming).getTarget();
+                if (target.getEntity() instanceof LivingEntity targetEntity) {
+                    MagnifyParticlesEffect effect = power.userStandEffects.getOrCreateEffect(AddonStandEffects.EFFECT_MAGNIFY_PARTICLES.get());
+                    effect.withStand(power);
+                    effect.addTarget(targetEntity);
+                }
+            //}
         }
     }
 }

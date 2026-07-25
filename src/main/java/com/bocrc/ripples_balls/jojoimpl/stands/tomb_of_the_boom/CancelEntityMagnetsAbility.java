@@ -27,7 +27,6 @@ public class CancelEntityMagnetsAbility extends StandEntityAbility {
                 if (target.getEntity() instanceof LivingEntity targetEntity) {
                     StandEffectsTarget.getEffectsReadOnly(targetEntity)
                             .filter(e -> e.effectType == AddonStandEffects.EFFECT_ENTITY_MAGNETS.get())
-                            // todo fix ts being not removing markers on use
                             .forEach(EntityCustomEffect::remove);
                 }
             }
