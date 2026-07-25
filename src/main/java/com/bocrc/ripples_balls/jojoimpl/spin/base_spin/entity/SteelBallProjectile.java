@@ -1,10 +1,13 @@
 package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity;
 
 import com.bocrc.ripples_balls.init.AddonDamageType;
+import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.init.AddonItemComponents;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.attachments.BlockTransparencyTracker;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
+import com.bocrc.ripples_balls.network.toClient.BlockTransparencySyncPacket;
 import com.github.standobyte.jojo.customobjects.DamageSourceModified;
 import com.github.standobyte.jojo.customobjects.entity_projectile.ModdedProjectileEntity;
 import com.github.standobyte.jojo.subsystems.target.ActionTarget;
@@ -12,8 +15,10 @@ import com.github.standobyte.jojo.util.functions.DamageUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.Entity;
@@ -28,24 +33,41 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.network.PacketDistributor;
 
 public class SteelBallProjectile extends ModdedProjectileEntity implements ItemSupplier {
 
     private boolean isReturning;
-    private boolean disarming;
+
+    public enum BallThrow {
+        BASE_THROW(1, 1),
+        DISARMING_THROW(0.5F, 2),
+        VIBRATION_SENSING_THROW(0, 2);
+
+        public final float damageMultiplier;
+
+        public final float spinConsumptionMultiplier;
+
+        BallThrow(float damageMultiplier, float spinConsumptionMultiplier){
+            this.damageMultiplier = damageMultiplier;
+            this.spinConsumptionMultiplier = spinConsumptionMultiplier;
+        }
+    }
+
+    protected BallThrow ballThrow;
 
     public SteelBallProjectile(EntityType<? extends SteelBallProjectile> type, Level level) {
         super(type, level);
         this.steelBall = SteelBallItem.withSpinCharge(1);
-        this.disarming = false;
+        this.ballThrow = BallThrow.BASE_THROW;
     }
 
      protected ItemStack steelBall;
 
-    public SteelBallProjectile(LivingEntity shooter, Level level, ItemStack steelBall, boolean disarming) {
+    public SteelBallProjectile(LivingEntity shooter, Level level, ItemStack steelBall, BallThrow ballThrow) {
         super(AddonEntityTypes.STEEL_BALL.get(), shooter, level);
         this.steelBall = steelBall;
-        this.disarming = disarming;
+        this.ballThrow = ballThrow;
     }
 
     @Override
@@ -74,11 +96,7 @@ public class SteelBallProjectile extends ModdedProjectileEntity implements ItemS
     }
     @Override
     protected float getDamageAmount() {
-        return isDisarming() ? 0 : (getSpinCharge()/10F) + getBaseDamage();
-    }
-
-    public boolean isDisarming(){
-        return disarming;
+        return ((getSpinCharge()/10F) + getBaseDamage()) * ballThrow.damageMultiplier;
     }
 
     protected void consumeSpin(float spinUsage){
@@ -136,9 +154,9 @@ public class SteelBallProjectile extends ModdedProjectileEntity implements ItemS
                 case BLOCK:
                     BlockPos blockPos = ((BlockHitResult)result).getBlockPos();
                     BlockState block = level().getBlockState(blockPos);
-                    return goldenRectangle() ? 1 : block.getDestroySpeed(level(), blockPos) + 1;
+                    return goldenRectangle() ? 1 : (block.getDestroySpeed(level(), blockPos) + 1) * ballThrow.spinConsumptionMultiplier;
                 case ENTITY:
-                    return isDisarming() ? 5 : getDamageAmount();
+                    return getDamageAmount() * ballThrow.spinConsumptionMultiplier;
                 default:
                     return 1;
             }
@@ -150,14 +168,51 @@ public class SteelBallProjectile extends ModdedProjectileEntity implements ItemS
     protected void onHitEntity(EntityHitResult entityRayTraceResult) {
         super.onHitEntity(entityRayTraceResult);
         Entity hitEntity = entityRayTraceResult.getEntity();
-        if (hitEntity instanceof LivingEntity hitLivingEntity){
-            hitLivingEntity.stopUsingItem();
-            hitLivingEntity.getHandSlots().forEach(itemStack -> {
-                ItemStack stack = itemStack.copyAndClear();
-                hitLivingEntity.spawnAtLocation(stack, 0.1F);
-            });
+        switch (ballThrow){
+            case DISARMING_THROW:
+                if (hitEntity instanceof LivingEntity hitLivingEntity){
+                    hitLivingEntity.stopUsingItem();
+                    hitLivingEntity.getHandSlots().forEach(itemStack -> {
+                        ItemStack stack = itemStack.copyAndClear();
+                        hitLivingEntity.spawnAtLocation(stack, 0.1F);
+                    });
+                }
+                return;
+            default:
+                return;
         }
+
     }
+
+    @Override
+    protected void onHitBlock(BlockHitResult blockHitResult) {
+        BlockPos pos = blockHitResult.getBlockPos();
+        Level level = this.level();
+        BlockTransparencyTracker transparencyTracker = level.getData(AddonDataAttachmentTypes.SCAN);
+        switch (ballThrow){
+            case VIBRATION_SENSING_THROW:
+                for (int x = -1; x < 2; x++) {
+                    for (int y = -1; y < 2; y++) {
+                        for (int z = -1; z < 2; z++) {
+                            BlockPos scanPos = pos.offset(x, y, z);
+                            if (level.getBlockState(scanPos).canOcclude() && !level.getBlockState(scanPos).is(BlockTags.AIR)){
+                                transparencyTracker.addBlockTransparency(scanPos);
+                            }
+                        }
+                    }
+                }
+                breakProjectile(ActionTarget.TargetType.BLOCK, blockHitResult);
+                if (this.level() instanceof ServerLevel serverLevel) PacketDistributor.sendToPlayersInDimension(serverLevel, new BlockTransparencySyncPacket(transparencyTracker.transparentBlocks));
+                return;
+            default:
+                super.onHitBlock(blockHitResult);
+                return;
+        }
+
+    }
+
+
+
 
     protected void dropTheBall(){
         ItemEntity item = new ItemEntity(level(), position().x(), position().y() + 0.1, position().z(), getItem());
@@ -208,14 +263,12 @@ public class SteelBallProjectile extends ModdedProjectileEntity implements ItemS
     public void writeSpawnData(RegistryFriendlyByteBuf buffer) {
         super.writeSpawnData(buffer);
         ItemStack.STREAM_CODEC.encode(buffer, steelBall);
-        buffer.writeBoolean(disarming);
     }
 
     @Override
     public void readSpawnData(RegistryFriendlyByteBuf additionalData) {
         super.readSpawnData(additionalData);
         steelBall = ItemStack.STREAM_CODEC.decode(additionalData);
-        disarming = additionalData.readBoolean();
     }
     public boolean isReturning() {
         return isReturning;
@@ -223,6 +276,7 @@ public class SteelBallProjectile extends ModdedProjectileEntity implements ItemS
 
     public void setReturning(boolean returning) {
         isReturning = returning;
+        this.setDeltaMovement(new Vec3(0, 0, 0));
     }
 
     //This somehow crashes
