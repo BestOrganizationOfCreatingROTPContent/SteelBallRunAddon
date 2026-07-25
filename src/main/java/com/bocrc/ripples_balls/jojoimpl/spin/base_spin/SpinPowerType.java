@@ -32,6 +32,9 @@ public class SpinPowerType extends PlayerPowerType<SpinData> {
     public static final DeferredHolder<AbilityType<?>, AbilityType<Ability>> THROW_DISARMING_BALL = ABILITY_TYPES.register(
             "throw_disarming_ball", key -> new AbilityType<>(key, DisarmingThrowAbility::new));
 
+    public static final DeferredHolder<AbilityType<?>, AbilityType<Ability>> THROW_SCANNING_BALL = ABILITY_TYPES.register(
+            "throw_scanning_ball", key -> new AbilityType<>(key, VibrationSensingBallThrowAbility::new));
+
     public static final DeferredHolder<AbilityType<?>, AbilityType<Ability>> TIGHTEN_SKIN = ABILITY_TYPES.register(
             "tighten_skin", key -> new AbilityType<>(key, TightenSkinAbility::new));
 
@@ -47,6 +50,7 @@ public class SpinPowerType extends PlayerPowerType<SpinData> {
                     .addAbility("tighten_skin", TIGHTEN_SKIN)
                     .addAbility("throw_ball", THROW_BALL)
                     .addAbility("throw_disarming_ball", THROW_DISARMING_BALL)
+                    .addAbility("throw_scanning_ball", THROW_SCANNING_BALL)
                     .addAbility("mount_dash", MOUNT_DASH)
                     .addAbility("ball_barrage", BALL_BARRAGE)
                     .makeControlScheme("keybinds")
@@ -54,6 +58,7 @@ public class SpinPowerType extends PlayerPowerType<SpinData> {
                     .addToHotbar("throw_ball", 1, InputMethod.CLICK)
                     .addToHotbar("spin_push", 1, InputMethod.CLICK)
                     .addToHotbar("throw_disarming_ball", 1, InputMethod.CLICK)
+                    .addToHotbar("throw_scanning_ball", 1, InputMethod.CLICK)
                     .addToHotbar("ball_barrage", 1, InputMethod.HOLD)
                     .bind("charge_spin", InputMethod.HOLD, InputKey.MMB)
                     .bind("golden_rectangle", InputMethod.CLICK, InputKey.MMB.withModifier(InputKey.Modifier.CONTROL))

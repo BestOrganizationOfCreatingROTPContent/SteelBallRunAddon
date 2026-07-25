@@ -1,11 +1,13 @@
 package com.bocrc.ripples_balls.init;
 
 import com.bocrc.ripples_balls.RipplesAddon;
-import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.NailData;
 import com.bocrc.ripples_balls.jojoimpl.corpse.CorpseData;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.attachments.BlockTransparencyTracker;
+import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.NailData;
 import com.mojang.serialization.Codec;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
@@ -23,4 +25,7 @@ public final class AddonDataAttachmentTypes {
 
 	public static final Supplier<AttachmentType<CorpseData>> CORPSE_HOLDER = ATTACHMENT_TYPES.register("corpse_holder",
 			() -> AttachmentType.serializable(obj -> obj instanceof Player entity? new CorpseData(entity): null).build());
+
+    public static final Supplier<AttachmentType<BlockTransparencyTracker>> SCAN = ATTACHMENT_TYPES.register("scan",
+            () -> AttachmentType.serializable(obj -> obj instanceof Level level ? new BlockTransparencyTracker(level) : null).build());
 }
