@@ -34,9 +34,10 @@ public class EntityMagnetsEffect extends StandEffectInstance {
         userPower.userStandEffects.getEffectsOfType((EntityCustomEffectType<? extends StandEffectInstance>) this.effectType).forEach(effect -> {
             if (effect != this && effect.getTarget() != null) {
                 Entity entity = effect.getTarget();
-                if (entity.isControlledByLocalInstance() && !entity.isEffectiveAi()) {
+                if (entity.isEffectiveAi()) {
                     moveTowards(entity);
-                } else if (!level.isClientSide()) {
+                }
+                if (!level.isClientSide()) {
                     moveTowards(entity);
                     // this feels like something off to this stand, gotta focus on natural knife storage tm
 //                    level.getEntities(entity, entity.getBoundingBox().inflate(0.2)).forEach(e -> {
