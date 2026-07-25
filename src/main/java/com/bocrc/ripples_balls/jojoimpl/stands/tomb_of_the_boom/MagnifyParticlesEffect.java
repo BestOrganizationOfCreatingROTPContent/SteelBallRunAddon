@@ -100,6 +100,7 @@ public class MagnifyParticlesEffect extends StandEffectInstance {
                     double rangeMaxMultiplied = userPower.getPowerType().getStandStats().rangeMax() * RANGE_MULTIPLIER;
 
                     if (distance <= rangeMaxMultiplied) {
+                        // todo use StandStatsFormulas.standStrengthFactor
                         // calculates multiplier based on point between range effective and range max
                         double effectStrength = rangeMaxMultiplied != rangeEffective ?
                                 1 - (Math.max(distance - rangeEffective, 0) / (rangeMaxMultiplied - rangeEffective))
