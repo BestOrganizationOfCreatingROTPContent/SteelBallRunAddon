@@ -23,4 +23,10 @@ public final class AddonDataAttachmentTypes {
 
 	public static final Supplier<AttachmentType<CorpseData>> CORPSE_HOLDER = ATTACHMENT_TYPES.register("corpse_holder",
 			() -> AttachmentType.serializable(obj -> obj instanceof Player entity? new CorpseData(entity): null).build());
+
+	public static final Supplier<AttachmentType<Integer>> HEY_YA_INVULN = ATTACHMENT_TYPES.register("hey_ya_invuln",
+			() -> AttachmentType.builder(() -> 0).serialize(Codec.INT).build());
+
+	public static final Supplier<AttachmentType<Integer>> HEY_YA_SAVE_COOLDOWN = ATTACHMENT_TYPES.register("hey_ya_save_cooldown",
+			() -> AttachmentType.builder(() -> 0).serialize(Codec.INT).build());
 }
