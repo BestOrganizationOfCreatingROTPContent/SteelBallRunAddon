@@ -10,10 +10,6 @@
   "item.ripples_balls.cream_starter": "Cream Starter",
   "item.ripples_balls.meat_mask": "Meat Mask",
   "item.ripples_balls.meat_mask_used": "Meat Mask of %s",
-  "item.ripples_balls.hot_pants_head": "Hot Pants Fur Hat",
-  "item.ripples_balls.hot_pants_chest": "Hot Pants Long Blouse",
-  "item.ripples_balls.hot_pants_legs": "Hot Pants Stripped pants",
-  "item.ripples_balls.hot_pants_feet": "Hot Pants Boots",
 
   "item.ripples_balls.saints_eye": "Saint's Eye",
   "item.ripples_balls.saints_eyes": "Saint's Eyes",
@@ -95,7 +91,6 @@
   "ripples_sbr.msg.cant_control_stand": "You cant control this Stand",
 
   "stand.ripples_balls.debug_stand": "404",
-
   "stand.ripples_balls.debug_stand.desc": "Debug stand for SBR Team. Appears only in dev environment",
 
   "stand.ripples_balls.chocolate_disco": "Chocolate Disco",
@@ -131,10 +126,4 @@
 
   "stand.ripples_balls.bnrwk": "Boku no Rhythm wo Kiitekure",
   "stand.ripples_balls.bnrwk.desc": "A mid-ranged stand which can put bombs into any material he touches"
-  
-  
-  "character.ripples_balls.hot_pants": "Hot Pants",
-  "character.ripples_balls.hot_pants.short": "Hot Pants",
-  "clothes.ripples_balls.hot_pants_race": "Steel Bal Run Race Suit"
-
 }
