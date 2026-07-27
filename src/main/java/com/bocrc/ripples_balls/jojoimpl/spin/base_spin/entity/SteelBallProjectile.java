@@ -87,7 +87,7 @@ public class SteelBallProjectile extends ModdedProjectileEntity implements ItemS
         if (spinCharge != null) spinCharge.consumeSpinCharge(spinUsage);
     }
 
-    protected float getSpinCharge(){
+    public float getSpinCharge(){
         ItemStack steelBall = getItem();
         ItemSpinCharge spinCharge = steelBall.get(AddonItemComponents.SPIN_CHARGE.get());
         return spinCharge != null ? spinCharge.getSpinCharge() : 0;

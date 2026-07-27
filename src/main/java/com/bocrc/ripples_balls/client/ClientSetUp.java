@@ -13,6 +13,8 @@ import com.bocrc.ripples_balls.init.power.AddonStands;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.client.BNRWKBombEntityRenderer;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.client.BNRWKBombMarker;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.client.BNRWKBombParticle;
+import com.bocrc.ripples_balls.jojoimpl.stands.catchtr.client.CTRLayer;
+import com.bocrc.ripples_balls.jojoimpl.stands.catchtr.client.entityrenderer.RainKnifeRenderer;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.client.renderer.DisguiseLayer;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.client.renderer.MeatDeformRender;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.client.renderer.MeatHarmRenderer;
@@ -79,6 +81,7 @@ public class ClientSetUp {
         event.registerEntityRenderer(AddonEntityTypes.NAIL.get(), ctx -> new SimpleEntityRenderer<>(ctx)
                 .initResourceModel(RipplesAddon.resLoc("nail"), SimpleEntityModel::new, true)
                 .initTexture(RipplesAddon.resLoc("textures/entity/nail.png"), true));
+        event.registerEntityRenderer(AddonEntityTypes.RAIN_KNIFE.get(), RainKnifeRenderer::new);
     }
 
     public static void registerMarkers(Minecraft mc) {
@@ -99,5 +102,6 @@ public class ClientSetUp {
 
     private static <T extends LivingEntity, M extends HumanoidModel<T>> void addHumanoidLayers(LivingEntityRenderer<T, M> renderer) {
         renderer.addLayer(new DisguiseLayer<>(renderer));
+        renderer.addLayer(new CTRLayer<>(renderer));
     }
 }
