@@ -191,9 +191,9 @@ public class SteelBallProjectile extends ModdedProjectileEntity implements ItemS
         BlockTransparencyTracker transparencyTracker = level.getData(AddonDataAttachmentTypes.SCAN);
         switch (ballThrow){
             case VIBRATION_SENSING_THROW:
-                for (int x = -1; x < 2; x++) {
-                    for (int y = -1; y < 2; y++) {
-                        for (int z = -1; z < 2; z++) {
+                for (int x = -2; x < 3; x++) {
+                    for (int y = -2; y < 3; y++) {
+                        for (int z = -2; z < 3; z++) {
                             BlockPos scanPos = pos.offset(x, y, z);
                             if (level.getBlockState(scanPos).canOcclude() && !level.getBlockState(scanPos).is(BlockTags.AIR)){
                                 transparencyTracker.addBlockTransparency(scanPos);

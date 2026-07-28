@@ -1,6 +1,5 @@
 package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.attachments;
 
-import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -10,7 +9,6 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -44,13 +42,7 @@ public class BlockTransparencyTracker implements INBTSerializable<CompoundTag> {
             BlockTransparency blockTransparency = transparencyTracker.transparentBlocks.get(blockPos);
             if (blockTransparency != null) {
                 blockTransparency.tick();
-                if (level.isClientSide()) {
-                    level.setBlockAndUpdate(blockPos, Blocks.BARRIER.defaultBlockState());
-                }
                 if (blockTransparency.getTicksBeforeReverting() == 0) {
-                    if (level.isClientSide()) {
-                        level.setBlockAndUpdate(blockPos, transparencyTracker.transparentBlocks.get(blockPos).getPrevState());
-                    }
                     blockPoses.remove();
                 }
             }
@@ -58,7 +50,6 @@ public class BlockTransparencyTracker implements INBTSerializable<CompoundTag> {
                 blockPoses.remove();
             }
         }
-        RipplesAddon.getLogger().info("{}", transparencyTracker.transparentBlocks.size());
     }
 
     public void addBlockTransparency(BlockPos pos){
