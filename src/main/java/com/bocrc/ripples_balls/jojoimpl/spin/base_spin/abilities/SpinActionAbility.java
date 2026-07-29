@@ -70,14 +70,5 @@ public class SpinActionAbility extends EntityActionAbility {
         2 Left
         3 Both
         * */
-    public static int getHandBall(LivingEntity user, boolean canBoth){
-        boolean isInMain = user.getMainHandItem().getItem() instanceof SteelBallItem;
-        boolean isInOff = user.getOffhandItem().getItem() instanceof SteelBallItem;
-        if(canBoth){
-            if(isInMain && isInOff) return 3;
-        }
-        if(isInMain) return user.getMainArm() == HumanoidArm.RIGHT?1:2;
-        if(isInOff) return user.getMainArm() == HumanoidArm.RIGHT?2:1;
-        return 0;
-    }
+
 }

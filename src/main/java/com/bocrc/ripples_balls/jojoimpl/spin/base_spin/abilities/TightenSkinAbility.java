@@ -1,9 +1,11 @@
 package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.abilities;
 
 import com.bocrc.ripples_balls.RipplesAddon;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
 import com.github.standobyte.jojo.init.ModStatusEffects;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
+import com.github.standobyte.jojo.powersystem.entityaction.ActionAnimIdentifier;
 import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.LivingComponentAction;
@@ -12,6 +14,7 @@ import com.github.standobyte.jojo.util.functions.MathUtil;
 import com.github.standobyte.jojo.util.functions.StatusEffectUtil;
 import com.github.standobyte.jojoimpl.stands.crazydiamond.CrazyDHealAbility;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.ProjectileDeflection;
 import net.minecraft.world.level.Level;
@@ -34,6 +37,36 @@ public class TightenSkinAbility extends SpinActionAbility {
     @Override
     protected boolean requireSteelBall() {
         return true;
+    }
+
+    //In this case the old system works
+    @Override
+    public ActionAnimIdentifier getEntityAnim(EntityActionInstance action) {
+        if(action.getPowerUser() instanceof LivingEntity livingEntity && this.requireSteelBall()){
+            switch (getHandBall(livingEntity,this.canBothHands())){
+                case 1 ->{
+                    return ActionAnimIdentifier.getOrCreate(abilityId.nameInMoveset().concat("_r"),false);
+                }
+                case 2 ->{
+                    return ActionAnimIdentifier.getOrCreate(abilityId.nameInMoveset().concat("_l"),false);
+                }
+                case 3 ->{
+                    return ActionAnimIdentifier.getOrCreate(abilityId.nameInMoveset().concat("_b"),false);
+                }
+            }
+        }
+        return super.getEntityAnim(action);
+    }
+
+    public static int getHandBall(LivingEntity user, boolean canBoth){
+        boolean isInMain = user.getMainHandItem().getItem() instanceof SteelBallItem;
+        boolean isInOff = user.getOffhandItem().getItem() instanceof SteelBallItem;
+        if(canBoth){
+            if(isInMain && isInOff) return 3;
+        }
+        if(isInMain) return user.getMainArm() == HumanoidArm.RIGHT?1:2;
+        if(isInOff) return user.getMainArm() == HumanoidArm.RIGHT?2:1;
+        return 0;
     }
 
     @SubscribeEvent
