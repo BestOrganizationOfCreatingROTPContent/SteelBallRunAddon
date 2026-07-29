@@ -28,4 +28,7 @@ public final class AddonDataAttachmentTypes {
 
     public static final Supplier<AttachmentType<BlockTransparencyTracker>> SCAN = ATTACHMENT_TYPES.register("scan",
             () -> AttachmentType.serializable(obj -> obj instanceof Level level ? new BlockTransparencyTracker(level) : null).build());
+
+	public static final Supplier<AttachmentType<Integer>> ANIM_ID = ATTACHMENT_TYPES.register("anim_id",
+			()->AttachmentType.builder(()->0).build());
 }

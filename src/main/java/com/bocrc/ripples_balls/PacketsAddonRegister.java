@@ -1,9 +1,6 @@
 package com.bocrc.ripples_balls;
 
-import com.bocrc.ripples_balls.network.toClient.BlockTransparencySyncPacket;
-import com.bocrc.ripples_balls.network.toClient.MandomResetDeathTimePacket;
-import com.bocrc.ripples_balls.network.toClient.MandomRewindEffectPacket;
-import com.bocrc.ripples_balls.network.toClient.SyncHadCorpsePacket;
+import com.bocrc.ripples_balls.network.toClient.*;
 import com.bocrc.ripples_balls.network.toServer.CorpseScreenOpenPacket;
 import com.bocrc.ripples_balls.network.BombSyncPacket;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -31,6 +28,8 @@ public class PacketsAddonRegister {
         PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToClient, new BombSyncPacket.Handler(RipplesAddon.resLoc("bomb_ticks")));
 
         PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToClient, new BlockTransparencySyncPacket.Handler(RipplesAddon.resLoc("block_transparency")));
+        PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToClient, new AnimIDPacket.Handler(RipplesAddon.resLoc("anim_id")));
+
     }
 
     public static interface PacketHandler<T extends CustomPacketPayload> {

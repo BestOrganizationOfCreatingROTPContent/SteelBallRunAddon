@@ -1,5 +1,6 @@
 package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.abilities;
 
+import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
 import com.github.standobyte.jojo.powersystem.Power;
@@ -46,8 +47,9 @@ public class SpinActionAbility extends EntityActionAbility {
 
     @Override
     public ActionAnimIdentifier getEntityAnim(EntityActionInstance action) {
-        if(action.getPowerUser() instanceof LivingEntity livingEntity && this.requireSteelBall()){
-            switch (getHandBall(livingEntity,this.canBothHands())){
+        LivingEntity livingEntity = action.getPowerUser();
+        if(livingEntity != null){
+            switch (livingEntity.getData(AddonDataAttachmentTypes.ANIM_ID)){
                 case 1 ->{
                     return ActionAnimIdentifier.getOrCreate(abilityId.nameInMoveset().concat("_r"),false);
                 }
