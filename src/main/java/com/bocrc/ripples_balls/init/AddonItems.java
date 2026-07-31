@@ -2,7 +2,7 @@ package com.bocrc.ripples_balls.init;
 
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.item.CorpsePartItem;
-import com.bocrc.ripples_balls.item.RingoClockItem;
+import com.bocrc.ripples_balls.item.RingosWatchItem;
 import com.bocrc.ripples_balls.item.ThrowableExplosiveItem;
 import com.bocrc.ripples_balls.jojoimpl.corpse.CorpseInventory;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
@@ -114,8 +114,8 @@ public final class AddonItems {
             .component(AddonItemComponents.SPIN_CHARGE, new ItemSpinCharge())
             .component(DataComponents.DYED_COLOR, new DyedItemColor(0xFFFFFF, true))
             .stacksTo(1)));
-    // todo rename clock to watch
-    public static final DeferredItem<Item> RINGO_CLOCK = ITEMS.registerItem("ringo_clock", RingoClockItem::new, new RingoClockItem.Properties()
+
+    public static final DeferredItem<Item> RINGOS_WATCH = ITEMS.registerItem("ringos_watch", RingosWatchItem::new, new RingosWatchItem.Properties()
             .stacksTo(1));
 
     public static final DeferredItem<Item> EXPLOSIVE = ITEMS.registerItem("explosive",
@@ -227,7 +227,7 @@ public final class AddonItems {
                 output.accept(SAINTS_LEFT_LEG);
 
                 output.accept(SteelBallItem.withSpinCharge(0));
-                output.accept(RINGO_CLOCK);
+                output.accept(RINGOS_WATCH);
             }).build());
 
     @SubscribeEvent(priority = EventPriority.LOWEST)

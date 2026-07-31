@@ -1,7 +1,7 @@
 {
   "parent": "item/handheld",
   "textures": {
-    "layer0": "ripples_balls:item/ringo_clock_icon"
+    "layer0": "ripples_balls:item/ringos_watch_icon"
   },
   "display": {
     "thirdperson_righthand": {

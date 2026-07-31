@@ -14,10 +14,10 @@
   "item.ripples_balls.meat_mask": "Meat Mask",
   "item.ripples_balls.meat_mask_used": "Meat Mask of %s",
 
-  "item.ripples_balls.ringo_clock": "Ringo Clock",
-  "tooltip.ripples_balls.ringo_clock": "Only %s seconds. Not a second more, not a second less. For precisely %s seconds.",
+  "item.ripples_balls.ringos_watch": "Ringo's Watch",
+  "tooltip.ripples_balls.ringos_watch": "Only %s seconds. Not a second more, not a second less. For precisely %s seconds.",
 
-  "items.ripples_balls.explosive": "Explosive",
+  "item.ripples_balls.explosive": "Explosive",
 
   "item.ripples_balls.saints_eye": "Saint's Eye",
   "item.ripples_balls.saints_eyes": "Saint's Eyes",
