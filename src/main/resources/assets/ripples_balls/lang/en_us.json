@@ -14,6 +14,11 @@
   "item.ripples_balls.meat_mask": "Meat Mask",
   "item.ripples_balls.meat_mask_used": "Meat Mask of %s",
 
+  "item.ripples_balls.ringo_clock": "Ringo Clock",
+  "tooltip.ripples_balls.ringo_clock": "Only %s seconds. Not a second more, not a second less. For precisely %s seconds.",
+
+  "items.ripples_balls.explosive": "Explosive",
+
   "item.ripples_balls.saints_eye": "Saint's Eye",
   "item.ripples_balls.saints_eyes": "Saint's Eyes",
   "item.ripples_balls.saints_skull": "Saint's Skull",
@@ -121,9 +126,6 @@
   "jojo_ripples.ability.time_rewind": "Time Rewind",
 
   "stand.ripples_balls.mandom": "Mandom",
-
-  "item.ripples_balls.ringo_clock": "Ringo Clock",
-  "tooltip.ripples_balls.ringo_clock": "Only %s seconds. Not a second more, not a second less. For precisely %s seconds.",
 
   "ripples_balls.screen.act_selection_wheel": "Select Act",
 

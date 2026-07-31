@@ -3,6 +3,7 @@ package com.bocrc.ripples_balls.init;
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.item.CorpsePartItem;
 import com.bocrc.ripples_balls.item.RingoClockItem;
+import com.bocrc.ripples_balls.item.ThrowableExplosiveItem;
 import com.bocrc.ripples_balls.jojoimpl.corpse.CorpseInventory;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
@@ -55,21 +56,9 @@ import static com.github.standobyte.jojo.init.ModItems.*;
 public final class AddonItems {
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, RipplesAddon.MOD_ID);
 	public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(RipplesAddon.MOD_ID);
-
-	public static final DeferredItem<Item> CREAM_STARTER = ITEMS.registerItem("cream_starter", CreamStarterItem::new, new Item.Properties().stacksTo(1));
-    public static final DeferredItem<Item> MEAT_MASK = ITEMS.registerItem("meat_mask", MeatMaskItem::new, new Item.Properties().stacksTo(1));
-
-	public static final DeferredItem<Item> STEEL_BALL = ITEMS.register("steel_ball", () -> new SteelBallItem(new SteelBallItem.Properties()
-            .component(AddonItemComponents.SPIN_CHARGE, new ItemSpinCharge())
-            .component(DataComponents.DYED_COLOR, new DyedItemColor(0xFFFFFF, true))
-            .stacksTo(1)));
-
-    public static final DeferredItem<Item> RINGO_CLOCK = ITEMS.registerItem("ringo_clock", RingoClockItem::new, new RingoClockItem.Properties()
-            .stacksTo(1));
-
-
     public static final DeferredRegister<Attribute> ATTRIBUTES = DeferredRegister.create(BuiltInRegistries.ATTRIBUTE, RipplesAddon.MOD_ID);
 
+    // <====== Attributes ======>
     public static final Holder<Attribute> BASE_ABILITY_COOLDOWN = ATTRIBUTES.register("generic.base_ability_cooldown",
             () -> new PercentageAttribute("attributes." + RipplesAddon.MOD_ID + ".generic.base_ability_cooldown", 1, 0, 1024).setSyncable(true).setSentiment(Attribute.Sentiment.NEGATIVE));
     public static final Holder<Attribute> BASE_ITEM_COOLDOWN = ATTRIBUTES.register("generic.base_item_cooldown",
@@ -117,7 +106,24 @@ public final class AddonItems {
         }
     }
 
+    // <====== Items ======>
+	public static final DeferredItem<Item> CREAM_STARTER = ITEMS.registerItem("cream_starter", CreamStarterItem::new, new Item.Properties().stacksTo(1));
+    public static final DeferredItem<Item> MEAT_MASK = ITEMS.registerItem("meat_mask", MeatMaskItem::new, new Item.Properties().stacksTo(1));
 
+	public static final DeferredItem<Item> STEEL_BALL = ITEMS.register("steel_ball", () -> new SteelBallItem(new SteelBallItem.Properties()
+            .component(AddonItemComponents.SPIN_CHARGE, new ItemSpinCharge())
+            .component(DataComponents.DYED_COLOR, new DyedItemColor(0xFFFFFF, true))
+            .stacksTo(1)));
+    // todo rename clock to watch
+    public static final DeferredItem<Item> RINGO_CLOCK = ITEMS.registerItem("ringo_clock", RingoClockItem::new, new RingoClockItem.Properties()
+            .stacksTo(1));
+
+    public static final DeferredItem<Item> EXPLOSIVE = ITEMS.registerItem("explosive",
+            ThrowableExplosiveItem::new, new Item.Properties()
+                    .stacksTo(16));
+
+
+    // <====== Saint's corpse ======>
     public static final DeferredItem<CorpsePartItem> SAINTS_EYE = ITEMS.registerItem("saints_eye",
             p -> new CorpsePartItem(p, CorpseInventory.CorpseParts.EYES), new Item.Properties()
                     .stacksTo(2)
