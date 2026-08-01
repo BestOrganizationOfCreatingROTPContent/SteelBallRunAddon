@@ -28,8 +28,12 @@ public class AddonCustomItemRenderers {
     public static void registerItemRenderers(RegisterClientExtensionsEvent event) {
         Minecraft mc = Minecraft.getInstance();
         event.registerItem(new ItemRendererProvider(() -> new SteelBallRenderer(mc)), AddonItems.STEEL_BALL);
+
         ItemProperties.register(AddonItems.SAINTS_EYE.get(), RipplesAddon.resLoc("count"), (itemStack, clientWorld, livingEntity, seed) ->
                 livingEntity != null? itemStack.getCount(): 1);
+        ItemProperties.register(AddonItems.EXPLOSIVE.get(), RipplesAddon.resLoc("count"), ((itemStack, clientWorld, livingEntity, seed) ->
+                livingEntity != null? itemStack.getCount(): 1));
+
         event.registerItem(new ItemRendererProvider(() -> new RingoClockRenderer(mc)), AddonItems.RINGOS_WATCH);
     }
 

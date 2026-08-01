@@ -228,6 +228,7 @@ public final class AddonItems {
 
                 output.accept(SteelBallItem.withSpinCharge(0));
                 output.accept(RINGOS_WATCH);
+                output.accept(EXPLOSIVE);
             }).build());
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
