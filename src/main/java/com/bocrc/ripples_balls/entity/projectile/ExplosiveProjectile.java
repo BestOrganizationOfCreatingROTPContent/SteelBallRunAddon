@@ -63,17 +63,20 @@ public class ExplosiveProjectile extends ModdedProjectileEntity implements ItemS
         if (entityRayTraceResult.getEntity() instanceof LivingEntity)
             this.tryExplode();
     }
-    // todo recalc bounce
+
     @Override
     protected void onHitBlock(BlockHitResult blockRayTraceResult) {
         if (!level().isClientSide()) {
             Vec3 normal = Vec3.atLowerCornerOf(blockRayTraceResult.getDirection().getNormal());
-            Vec3 dif = this.getDeltaMovement().multiply(normal).scale(-1.5);
-            this.setDeltaMovement(this.getDeltaMovement().add(dif));
-            this.hasImpulse = true;
-            this.setIsDeflected(dif, this.position());
+            double dif = this.getDeltaMovement().dot(normal);
+            if (dif < 0) {
+                Vec3 deflection = this.getDeltaMovement().subtract(normal.scale(2 * dif).scale(0.7));
+                this.setDeltaMovement(deflection);
+                this.hasImpulse = true;
+                this.setIsDeflected(deflection, this.position());
 
-            this.onDeflection(null, false);
+                this.onDeflection(null, false);
+            }
         }
     }
 
