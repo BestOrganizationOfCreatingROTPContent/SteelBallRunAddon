@@ -20,10 +20,17 @@ public class ThrowableExplosiveItem extends Item implements ProjectileItem {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand usedHand) {
         ItemStack stack = player.getItemInHand(usedHand);
+        int toThrow = player.isShiftKeyDown()? 1: Math.min(8, stack.getCount());
 
-        ExplosiveProjectile explosive = new ExplosiveProjectile(player, level, stack);
-        explosive.shootFromRotation(player, 1f, 0.1f);
-        level.addFreshEntity(explosive);
+        for (int i = 0; i < toThrow; i++) {
+            ExplosiveProjectile explosive = new ExplosiveProjectile(player, level, stack, 90 - (8 * toThrow + i));
+            explosive.shootFromRotation(player, 1f, 1.2f * toThrow);
+            level.addFreshEntity(explosive);
+        }
+
+        if (!player.getAbilities().instabuild)
+            stack.consume(toThrow, player);
+        player.getCooldowns().addCooldown(stack.getItem(), (toThrow - 1) * 10);
 
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
     }

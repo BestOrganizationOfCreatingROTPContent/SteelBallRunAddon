@@ -6,11 +6,13 @@ import com.bocrc.ripples_balls.init.AddonItems;
 import com.github.standobyte.jojo.customobjects.entity_projectile.ModdedProjectileEntity;
 import com.github.standobyte.jojo.util.functions.DamageUtil;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.ItemSupplier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Explosion;
+import net.minecraft.world.level.ExplosionDamageCalculator;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
@@ -19,7 +21,9 @@ import org.jetbrains.annotations.NotNull;
 
 public class ExplosiveProjectile extends ModdedProjectileEntity implements ItemSupplier {
     protected ItemStack item;
+
     private boolean beenInWater;
+    protected int ticksLifespan = 90;
 
     public ExplosiveProjectile(EntityType<? extends ModdedProjectileEntity> type, Level level) {
         super(type, level);
@@ -34,6 +38,12 @@ public class ExplosiveProjectile extends ModdedProjectileEntity implements ItemS
         this.noPhysics = false;
     }
 
+    public ExplosiveProjectile(LivingEntity shooter, Level level, ItemStack itemStack, int ticksLifespan) {
+        this(shooter, level, itemStack);
+
+        this.ticksLifespan = ticksLifespan;
+    }
+
     @Override
     public void tick() {
         super.tick();
@@ -42,7 +52,6 @@ public class ExplosiveProjectile extends ModdedProjectileEntity implements ItemS
         if (this.isInWaterRainOrBubble())
             this.beenInWater = true;
         if (this.getDeltaMovement().lengthSqr() < 0.005 || beenInWater) {
-            this.tryExplode();
             tickCount++;
         }
         if (tickCount >= ticksLifespan() - 1) {
@@ -53,10 +62,26 @@ public class ExplosiveProjectile extends ModdedProjectileEntity implements ItemS
     protected void tryExplode() {
         if (!this.beenInWater && !level().isClientSide()) {
             DamageSource damageSource = new DamageSource(DamageUtil.type(level(), AddonDamageType.EXPLOSION), this, getOwner(), this.position());
-            Explosion explosion = level().explode(this, damageSource, null,
-                    position(), 1.0f, false, Level.ExplosionInteraction.NONE);
+            Explosion explosion = level().explode(this, damageSource, new DamageCalculator(),
+                    position(), 2.0f, false, Level.ExplosionInteraction.NONE);
             explosion.finalizeExplosion(true);
             discard();
+        }
+    }
+
+    public static class DamageCalculator extends ExplosionDamageCalculator {
+        @Override
+        public float getKnockbackMultiplier(Entity entity) {
+            return 0.1f;
+        }
+
+        @Override
+        public float getEntityDamageAmount(Explosion explosion, Entity entity) {
+            float force = explosion.radius();
+            Vec3 center = explosion.center();
+            double damageFactor = Math.sqrt(entity.distanceToSqr(center)) / force;
+            double damage = (1 - damageFactor) * Explosion.getSeenPercent(center, entity);
+            return (float)((damage * damage + damage) / 2.0 * 7.0 * force + 1);
         }
     }
 
@@ -84,7 +109,7 @@ public class ExplosiveProjectile extends ModdedProjectileEntity implements ItemS
 
     @Override
     public int ticksLifespan() {
-        return 80;
+        return ticksLifespan;
     }
 
     @Override
@@ -104,7 +129,7 @@ public class ExplosiveProjectile extends ModdedProjectileEntity implements ItemS
 
     @Override
     protected double getDefaultGravity() {
-        return 0.001;
+        return 0.02;
     }
 
     @Override
