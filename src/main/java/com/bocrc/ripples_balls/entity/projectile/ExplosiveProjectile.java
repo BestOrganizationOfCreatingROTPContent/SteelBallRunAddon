@@ -5,6 +5,7 @@ import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.init.AddonItems;
 import com.github.standobyte.jojo.customobjects.entity_projectile.ModdedProjectileEntity;
 import com.github.standobyte.jojo.util.functions.DamageUtil;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -56,6 +57,9 @@ public class ExplosiveProjectile extends ModdedProjectileEntity implements ItemS
         }
         if (tickCount >= ticksLifespan() - 1) {
             this.tryExplode();
+        }
+        if (level().isClientSide() && this.random.nextInt(100) < 20) {
+            level().addParticle(ParticleTypes.SMOKE, position().x, position().y + this.getBbHeight() * 2, position().z, 0.0, 0.0, 0.0);
         }
     }
 
