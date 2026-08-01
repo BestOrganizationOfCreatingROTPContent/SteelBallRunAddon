@@ -38,17 +38,21 @@ public class ExplosiveProjectile extends ModdedProjectileEntity implements ItemS
 
         if (this.isInWaterRainOrBubble())
             this.beenInWater = true;
-        if (this.getDeltaMovement().lengthSqr() < 0.01 || beenInWater) {
+        if (this.getDeltaMovement().lengthSqr() < 0.005 || beenInWater) {
             this.tryExplode();
             tickCount++;
+        }
+        if (tickCount >= ticksLifespan() - 1) {
+            this.tryExplode();
         }
     }
 
     protected void tryExplode() {
-        if (!this.beenInWater) {
-            Explosion explosion = new Explosion(this.level(), this,
-                    position().x, position().y, position().z, 4.0F, false, Explosion.BlockInteraction.KEEP);
-            explosion.explode();
+        if (!this.beenInWater && !level().isClientSide()) {
+            // Explosion explosion = new Explosion(this.level(), this,
+            //        position().x, position().y, position().z, 4.0F, false, Explosion.BlockInteraction.KEEP);
+            Explosion explosion = level().explode(this,
+                    position().x, position().y, position().z, 1.0f, Level.ExplosionInteraction.NONE);
             explosion.finalizeExplosion(true);
             discard();
         }
@@ -59,7 +63,7 @@ public class ExplosiveProjectile extends ModdedProjectileEntity implements ItemS
         if (entityRayTraceResult.getEntity() instanceof LivingEntity)
             this.tryExplode();
     }
-
+    // todo recalc bounce
     @Override
     protected void onHitBlock(BlockHitResult blockRayTraceResult) {
         if (!level().isClientSide()) {
@@ -81,13 +85,6 @@ public class ExplosiveProjectile extends ModdedProjectileEntity implements ItemS
     @Override
     protected float getBaseDamage() {
         return 0;
-    }
-
-    @Override
-    public void remove(RemovalReason reason) {
-        if (tickCount > ticksLifespan())
-            tryExplode();
-        super.remove(reason);
     }
 
     @Override
