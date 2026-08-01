@@ -1,0 +1,127 @@
+package com.bocrc.ripples_balls.entity.projectile;
+
+import com.bocrc.ripples_balls.init.AddonEntityTypes;
+import com.bocrc.ripples_balls.init.AddonItems;
+import com.github.standobyte.jojo.customobjects.entity_projectile.ModdedProjectileEntity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.projectile.ItemSupplier;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Explosion;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.NotNull;
+
+public class ExplosiveProjectile extends ModdedProjectileEntity implements ItemSupplier {
+    protected ItemStack item;
+    private boolean beenInWater;
+
+    public ExplosiveProjectile(EntityType<? extends ModdedProjectileEntity> type, Level level) {
+        super(type, level);
+    }
+
+    public ExplosiveProjectile(LivingEntity shooter, Level level, ItemStack itemStack) {
+        super(AddonEntityTypes.EXPLOSIVE.get(), shooter, level);
+        beenInWater = false;
+
+        this.item = itemStack;
+        this.setNoGravity(false);
+        this.noPhysics = false;
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        this.applyGravity();
+
+        if (this.isInWaterRainOrBubble())
+            this.beenInWater = true;
+        if (this.getDeltaMovement().lengthSqr() < 0.01 || beenInWater) {
+            this.tryExplode();
+            tickCount++;
+        }
+    }
+
+    protected void tryExplode() {
+        if (!this.beenInWater) {
+            Explosion explosion = new Explosion(this.level(), this,
+                    position().x, position().y, position().z, 4.0F, false, Explosion.BlockInteraction.KEEP);
+            explosion.explode();
+            explosion.finalizeExplosion(true);
+            discard();
+        }
+    }
+
+    @Override
+    protected void onHitEntity(EntityHitResult entityRayTraceResult) {
+        if (entityRayTraceResult.getEntity() instanceof LivingEntity)
+            this.tryExplode();
+    }
+
+    @Override
+    protected void onHitBlock(BlockHitResult blockRayTraceResult) {
+        if (!level().isClientSide()) {
+            Vec3 normal = Vec3.atLowerCornerOf(blockRayTraceResult.getDirection().getNormal());
+            Vec3 dif = this.getDeltaMovement().multiply(normal).scale(-1.5);
+            this.setDeltaMovement(this.getDeltaMovement().add(dif));
+            this.hasImpulse = true;
+            this.setIsDeflected(dif, this.position());
+
+            this.onDeflection(null, false);
+        }
+    }
+
+    @Override
+    public int ticksLifespan() {
+        return 80;
+    }
+
+    @Override
+    protected float getBaseDamage() {
+        return 0;
+    }
+
+    @Override
+    public void remove(RemovalReason reason) {
+        if (tickCount > ticksLifespan())
+            tryExplode();
+        super.remove(reason);
+    }
+
+    @Override
+    protected float getMaxHardnessBreakable() {
+        return 0;
+    }
+
+    @Override
+    public boolean standDamage() {
+        return false;
+    }
+
+    @Override
+    protected double getDefaultGravity() {
+        return 0.001;
+    }
+
+    @Override
+    protected double getInertia() {
+        return 0.9;
+    }
+
+    @Override
+    protected boolean constVelocity() {
+        return false;
+    }
+
+    @Override
+    public boolean ignoreExplosion(Explosion explosion) {
+        return true;
+    }
+
+    @Override @NotNull
+    public ItemStack getItem() {
+        return AddonItems.EXPLOSIVE.toStack();
+    }
+}
