@@ -1,8 +1,11 @@
 package com.bocrc.ripples_balls.entity.projectile;
 
+import com.bocrc.ripples_balls.init.AddonDamageType;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.init.AddonItems;
 import com.github.standobyte.jojo.customobjects.entity_projectile.ModdedProjectileEntity;
+import com.github.standobyte.jojo.util.functions.DamageUtil;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.ItemSupplier;
@@ -49,10 +52,9 @@ public class ExplosiveProjectile extends ModdedProjectileEntity implements ItemS
 
     protected void tryExplode() {
         if (!this.beenInWater && !level().isClientSide()) {
-            // Explosion explosion = new Explosion(this.level(), this,
-            //        position().x, position().y, position().z, 4.0F, false, Explosion.BlockInteraction.KEEP);
-            Explosion explosion = level().explode(this,
-                    position().x, position().y, position().z, 1.0f, Level.ExplosionInteraction.NONE);
+            DamageSource damageSource = new DamageSource(DamageUtil.type(level(), AddonDamageType.EXPLOSION), this, getOwner(), this.position());
+            Explosion explosion = level().explode(this, damageSource, null,
+                    position(), 1.0f, false, Level.ExplosionInteraction.NONE);
             explosion.finalizeExplosion(true);
             discard();
         }

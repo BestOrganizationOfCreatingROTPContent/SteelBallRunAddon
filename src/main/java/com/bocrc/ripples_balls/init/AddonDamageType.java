@@ -8,10 +8,14 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageType;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.data.event.GatherDataEvent;
 
+@EventBusSubscriber
 public class AddonDamageType {
-
+    // todo REWRITE TS LIKE I DID WITH EXPLOSION IN ORDER TO AUTO-COMPLETE DATA (use run Data task)
     public static final TagHelper<DamageType> DAMAGE_TYPES = new TagHelper<>(RipplesAddon.MOD_ID, Registries.DAMAGE_TYPE);
 
     public static final ResourceKey<DamageType> ROTTEN = DAMAGE_TYPES.withTags(JojoMod.resLoc("rotten"));
@@ -27,8 +31,18 @@ public class AddonDamageType {
             DamageTypeTags.IS_EXPLOSION,
             Tags.DamageTypes.IS_ENVIRONMENT);
 
+    public static final ResourceKey<DamageType> EXPLOSION = DAMAGE_TYPES.withTags(RipplesAddon.resLoc("explosion"),
+            DamageTypeTags.BYPASSES_COOLDOWN,
+            DamageTypeTags.IS_EXPLOSION,
+            DamageTypeTags.PANIC_ENVIRONMENTAL_CAUSES,
+            Tags.DamageTypes.IS_ENVIRONMENT);
+
     public static final ResourceKey<DamageType> SPIN = ResourceKey.create(Registries.DAMAGE_TYPE, RipplesAddon.resLoc("spin"));
 
     public static final ResourceKey<DamageType> GOLDEN_SPIN = ResourceKey.create(Registries.DAMAGE_TYPE, RipplesAddon.resLoc("golden_spin"));
 
+    @SubscribeEvent
+    public static void gatherData(GatherDataEvent event) {
+        event.getGenerator().addProvider(event.includeServer(), DAMAGE_TYPES.makeTagsDatagenProvider(event));
+    }
 }
