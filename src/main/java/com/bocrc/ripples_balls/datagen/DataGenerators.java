@@ -1,5 +1,6 @@
 package com.bocrc.ripples_balls.datagen;
 
+import com.bocrc.ripples_balls.RipplesAddon;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
@@ -12,7 +13,7 @@ import java.util.concurrent.CompletableFuture;
 
 import static com.bocrc.ripples_balls.init.AddonDamageType.DAMAGE_TYPES;
 
-@EventBusSubscriber
+@EventBusSubscriber(modid = RipplesAddon.MOD_ID)
 public class DataGenerators {
     @SubscribeEvent
     public static void gatherData(GatherDataEvent event) {

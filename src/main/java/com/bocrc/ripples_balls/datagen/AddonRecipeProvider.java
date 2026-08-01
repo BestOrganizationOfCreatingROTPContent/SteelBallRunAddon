@@ -1,5 +1,6 @@
 package com.bocrc.ripples_balls.datagen;
 
+import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonItems;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -16,15 +17,16 @@ public class AddonRecipeProvider extends RecipeProvider implements IConditionBui
 
     @Override
     protected void buildRecipes(RecipeOutput recipeOutput) {
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.COMBAT, AddonItems.EXPLOSIVE, 4)
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.COMBAT, AddonItems.EXPLOSIVE, 8)
                 .requires(Items.TNT)
                 .unlockedBy("has_tnt", has(Items.TNT))
                 .save(recipeOutput);
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, Items.TNT, 1)
-                .pattern("II")
-                .pattern("II")
+                .pattern("III")
+                .pattern("I I")
+                .pattern("III")
                 .define('I', AddonItems.EXPLOSIVE)
                 .unlockedBy("has_explosives", has(AddonItems.EXPLOSIVE))
-                .save(recipeOutput);
+                .save(recipeOutput, RipplesAddon.resLoc("tnt"));
     }
 }

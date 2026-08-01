@@ -121,6 +121,8 @@ public final class AddonItems {
     public static final DeferredItem<Item> EXPLOSIVE = ITEMS.registerItem("explosive",
             ThrowableExplosiveItem::new, new Item.Properties()
                     .stacksTo(16));
+    public static final DeferredItem<Item> KAMIKAZE_BELT = ITEMS.registerItem("kamikaze_belt.json",
+            Item::new, new Item.Properties());
 
 
     // <====== Saint's corpse ======>
@@ -229,6 +231,7 @@ public final class AddonItems {
                 output.accept(SteelBallItem.withSpinCharge(0));
                 output.accept(RINGOS_WATCH);
                 output.accept(EXPLOSIVE);
+                output.accept(KAMIKAZE_BELT);
             }).build());
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
