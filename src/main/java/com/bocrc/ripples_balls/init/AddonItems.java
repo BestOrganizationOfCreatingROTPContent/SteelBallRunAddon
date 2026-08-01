@@ -121,7 +121,7 @@ public final class AddonItems {
     public static final DeferredItem<Item> EXPLOSIVE = ITEMS.registerItem("explosive",
             ThrowableExplosiveItem::new, new Item.Properties()
                     .stacksTo(16));
-    public static final DeferredItem<Item> KAMIKAZE_BELT = ITEMS.registerItem("kamikaze_belt.json",
+    public static final DeferredItem<Item> KAMIKAZE_BELT = ITEMS.registerItem("kamikaze_belt",
             Item::new, new Item.Properties());
 
 

@@ -27,6 +27,14 @@ public class AddonRecipeProvider extends RecipeProvider implements IConditionBui
                 .pattern("III")
                 .define('I', AddonItems.EXPLOSIVE)
                 .unlockedBy("has_explosives", has(AddonItems.EXPLOSIVE))
-                .save(recipeOutput, RipplesAddon.resLoc("tnt"));
+                .save(recipeOutput, RipplesAddon.resLoc("tnt")); // <- to be sure recipe won't be replaced
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, AddonItems.KAMIKAZE_BELT)
+                .pattern("I I")
+                .pattern("III")
+                .pattern("III")
+                .define('I', AddonItems.EXPLOSIVE)
+                .unlockedBy("has_explosives", has(AddonItems.EXPLOSIVE))
+                .save(recipeOutput);
     }
 }
