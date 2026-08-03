@@ -14,7 +14,11 @@ public class AddonDamageType {
     // todo REWRITE TS LIKE I DID WITH EXPLOSION IN ORDER TO AUTO-COMPLETE DATA (use run Data task)
     public static final TagHelper<DamageType> DAMAGE_TYPES = new TagHelper<>(RipplesAddon.MOD_ID, Registries.DAMAGE_TYPE);
 
-    public static final ResourceKey<DamageType> ROTTEN = DAMAGE_TYPES.withTags(JojoMod.resLoc("rotten"));
+    public static final ResourceKey<DamageType> ROTTEN = DAMAGE_TYPES.withTags(RipplesAddon.resLoc("rotten"),
+            DamageTypeTags.ALWAYS_HURTS_ENDER_DRAGONS,
+            DamageTypeTags.BYPASSES_ENCHANTMENTS,
+            DamageTypeTags.PANIC_CAUSES,
+            Tags.DamageTypes.IS_ENVIRONMENT);
 
     public static final ResourceKey<DamageType> STAND_EXPLOSION = DAMAGE_TYPES.withTags(RipplesAddon.resLoc("stand_explosion"),
             ModDamageTypes.CAN_HURT_STANDS,
