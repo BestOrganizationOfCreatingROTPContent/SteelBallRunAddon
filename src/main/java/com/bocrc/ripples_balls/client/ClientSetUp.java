@@ -3,6 +3,7 @@ package com.bocrc.ripples_balls.client;
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.client.entityrenderer.BlockBallProjectileRenderer;
 import com.bocrc.ripples_balls.client.entityrenderer.CorpseRenderer;
+import com.bocrc.ripples_balls.client.entityrenderer.KamikazeBeltLayer;
 import com.bocrc.ripples_balls.client.entityrenderer.SteelBallProjectileRenderer;
 import com.bocrc.ripples_balls.client.renderitem.SteelBallRenderer;
 import com.bocrc.ripples_balls.client.ui.RipplesBallsTabs;
@@ -101,5 +102,6 @@ public class ClientSetUp {
 
     private static <T extends LivingEntity, M extends HumanoidModel<T>> void addHumanoidLayers(LivingEntityRenderer<T, M> renderer) {
         renderer.addLayer(new DisguiseLayer<>(renderer));
+        renderer.addLayer(new KamikazeBeltLayer<>(renderer));
     }
 }

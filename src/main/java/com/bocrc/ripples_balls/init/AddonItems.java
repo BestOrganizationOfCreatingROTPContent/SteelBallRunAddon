@@ -2,6 +2,7 @@ package com.bocrc.ripples_balls.init;
 
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.item.CorpsePartItem;
+import com.bocrc.ripples_balls.item.KamikazeBelt;
 import com.bocrc.ripples_balls.item.RingosWatchItem;
 import com.bocrc.ripples_balls.item.ThrowableExplosiveItem;
 import com.bocrc.ripples_balls.jojoimpl.corpse.CorpseInventory;
@@ -122,7 +123,8 @@ public final class AddonItems {
             ThrowableExplosiveItem::new, new Item.Properties()
                     .stacksTo(16));
     public static final DeferredItem<Item> KAMIKAZE_BELT = ITEMS.registerItem("kamikaze_belt",
-            Item::new, new Item.Properties());
+            KamikazeBelt::new, new Item.Properties()
+                    .stacksTo(1));
 
 
     // <====== Saint's corpse ======>
