@@ -4,6 +4,9 @@ import com.bocrc.ripples_balls.init.AddonDamageType;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.init.AddonItems;
 import com.github.standobyte.jojo.customobjects.entity_projectile.ModdedProjectileEntity;
+import com.github.standobyte.jojo.subsystems.itemtracking.ItemTracker;
+import com.github.standobyte.jojo.subsystems.itemtracking.ItemTracking;
+import com.github.standobyte.jojo.subsystems.itemtracking.KnownItemState;
 import com.github.standobyte.jojo.util.functions.DamageUtil;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -160,6 +163,14 @@ public class ExplosiveProjectile extends ModdedProjectileEntity implements ItemS
 
     public void setItem(ItemStack stack) {
         this.getEntityData().set(DATA_ITEM_STACK, stack);
+        Level level = level();
+        if (!level.isClientSide()) {
+            ItemStack item = getItem();
+            ItemTracker tracker = ItemTracking.getItemTracker(item, level);
+            if (tracker != null) {
+                tracker.setAtEntity(item, this.getId(), level, KnownItemState.ENTITY_IS_ITEM, null);
+            }
+        }
     }
 
     @Override @NotNull
