@@ -161,6 +161,14 @@ public class BNRWKBombEntity extends Entity implements IEntityWithComplexSpawn {
         this.setDeltaMovement(this.getDeltaMovement().multiply((double)f, 0.98, (double)f));
 
         this.move(MoverType.SELF, this.getDeltaMovement());
+
+        /* the countdown is the server's business. the client used to run it too, and it only takes one tick of disagreement
+         * about the fluid check (the bomb bobs right at the water surface, and its client side position is half lerped from
+         * the server anyway) for the client to call explode(), bail out on the isClientSide check and leave the counter stuck
+         * at 0 - which kills the bomb particle for good while the server keeps happily jumping the entity around
+         */
+        if (level().isClientSide()) return;
+
         setTicksBeforeExplosion(Math.max(0, getTicksBeforeExplosion() - 1));
         if (getTicksBeforeExplosion() == 0){
             if (isInWall() || isInPowderSnow || this.getFluidTypeHeight(fluidType) > 0.1F) {
