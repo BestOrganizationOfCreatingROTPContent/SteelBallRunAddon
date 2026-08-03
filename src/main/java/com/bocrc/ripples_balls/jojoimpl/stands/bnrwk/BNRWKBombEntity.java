@@ -4,6 +4,7 @@ import com.bocrc.ripples_balls.client.particle.AddonParticleUtil;
 import com.bocrc.ripples_balls.init.AddonDamageType;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.network.BombSyncPacket;
+import com.github.standobyte.jojo.customobjects.explosion.CustomExplosion;
 import com.github.standobyte.jojo.subsystems.entity_playerwrapper.EntityAsPlayerWrapper;
 import com.github.standobyte.jojo.util.functions.DamageUtil;
 import net.minecraft.core.BlockPos;
@@ -109,11 +110,12 @@ public class BNRWKBombEntity extends Entity implements IEntityWithComplexSpawn {
     }
 
     protected void explode() {
+        if (this.level().isClientSide) return;
+
         ResourceKey<DamageType> damageTypeKey = AddonDamageType.STAND_EXPLOSION;
         DamageSource damageSource = new DamageSource(DamageUtil.type(level(), damageTypeKey), this, getOwner(), this.position());
-        BNRWKExplosion explosion = new BNRWKExplosion(this.level(), getOwner(), damageSource, this.position(), 4, false, Explosion.BlockInteraction.DESTROY_WITH_DECAY);
-        explosion.explode();
-        explosion.finalizeExplosion(true);
+        BNRWKExplosion explosion = new BNRWKExplosion(this.level(), getOwner(), damageSource, this.position().add(0, getBbHeight() * 0.5, 0), 4, false, Explosion.BlockInteraction.DESTROY_WITH_DECAY);
+        CustomExplosion.explode(explosion);
         this.remove(RemovalReason.DISCARDED);
 
     }
