@@ -6,6 +6,9 @@ import com.bocrc.ripples_balls.init.AddonItems;
 import com.github.standobyte.jojo.customobjects.entity_projectile.ModdedProjectileEntity;
 import com.github.standobyte.jojo.util.functions.DamageUtil;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -21,7 +24,7 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 
 public class ExplosiveProjectile extends ModdedProjectileEntity implements ItemSupplier {
-    protected ItemStack item;
+    private static final EntityDataAccessor<ItemStack> DATA_ITEM_STACK = SynchedEntityData.defineId(ExplosiveProjectile.class, EntityDataSerializers.ITEM_STACK);
 
     private boolean beenInWater;
     protected int ticksLifespan = 90;
@@ -34,7 +37,7 @@ public class ExplosiveProjectile extends ModdedProjectileEntity implements ItemS
         super(AddonEntityTypes.EXPLOSIVE.get(), shooter, level);
         beenInWater = false;
 
-        this.item = itemStack;
+        this.setItem(itemStack);
         this.setNoGravity(false);
         this.noPhysics = false;
     }
@@ -151,8 +154,22 @@ public class ExplosiveProjectile extends ModdedProjectileEntity implements ItemS
         return true;
     }
 
+    private ItemStack getDefaultItem() {
+        return new ItemStack(AddonItems.EXPLOSIVE.get());
+    }
+
+    public void setItem(ItemStack stack) {
+        this.getEntityData().set(DATA_ITEM_STACK, stack);
+    }
+
     @Override @NotNull
     public ItemStack getItem() {
-        return AddonItems.EXPLOSIVE.toStack();
+        return this.getEntityData().get(DATA_ITEM_STACK);
+    }
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(DATA_ITEM_STACK, this.getDefaultItem());
     }
 }

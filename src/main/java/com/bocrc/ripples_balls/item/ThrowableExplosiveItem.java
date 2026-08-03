@@ -26,22 +26,23 @@ public class ThrowableExplosiveItem extends Item implements ProjectileItem {
 
         if (player.getAbilities().instabuild ||
                 player.getInventory().contains(s -> s.getItem() instanceof FlintAndSteelItem)) {
-            int toThrow = player.isShiftKeyDown() ? 1 : Math.min(8, stack.getCount());
+            if (!level.isClientSide()) {
+                int toThrow = player.isShiftKeyDown() ? 1 : Math.min(8, stack.getCount());
 
-            for (int i = 0; i < toThrow; i++) {
-                ExplosiveProjectile explosive = new ExplosiveProjectile(player, level, stack, 90 - (8 * toThrow + i));
-                explosive.shootFromRotation(player, 1f, 1.2f * toThrow);
-                level.addFreshEntity(explosive);
+                for (int i = 0; i < toThrow; i++) {
+                    ExplosiveProjectile explosive = new ExplosiveProjectile(player, level, stack, 90 - (8 * toThrow + i));
+                    explosive.shootFromRotation(player, 1f, 1.2f * toThrow);
+                    level.addFreshEntity(explosive);
+                }
+                level.playSound(player, player.position().x, player.position().y, player.position().z,
+                        SoundEvents.TNT_PRIMED, SoundSource.PLAYERS,
+                        0.9f + player.getRandom().nextFloat() * 0.2f,
+                        0.9f * toThrow + player.getRandom().nextFloat() * 0.2f);
+
+                if (!player.getAbilities().instabuild)
+                    stack.consume(toThrow, player);
+                player.getCooldowns().addCooldown(stack.getItem(), (toThrow - 1) * 10);
             }
-            level.playSound(player, player.position().x, player.position().y, player.position().z,
-                    SoundEvents.TNT_PRIMED, SoundSource.PLAYERS,
-                    0.9f + player.getRandom().nextFloat() * 0.2f,
-                    0.9f * toThrow + player.getRandom().nextFloat() * 0.2f);
-
-            if (!player.getAbilities().instabuild)
-                stack.consume(toThrow, player);
-            player.getCooldowns().addCooldown(stack.getItem(), (toThrow - 1) * 10);
-
             return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
         }
 
