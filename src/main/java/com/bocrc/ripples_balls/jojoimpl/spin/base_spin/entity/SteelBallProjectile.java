@@ -8,10 +8,12 @@ import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.attachments.BlockTranspar
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
 import com.bocrc.ripples_balls.network.toClient.BlockTransparencySyncPacket;
+import com.bocrc.ripples_balls.network.toClient.SteelBallSyncPacket;
 import com.github.standobyte.jojo.customobjects.DamageSourceModified;
 import com.github.standobyte.jojo.customobjects.entity_projectile.ModdedProjectileEntity;
 import com.github.standobyte.jojo.subsystems.target.ActionTarget;
 import com.github.standobyte.jojo.util.functions.DamageUtil;
+import com.github.standobyte.jojo.util.functions.JojoModUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.resources.ResourceKey;
@@ -35,9 +37,13 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.PacketDistributor;
 
-public class SteelBallProjectile extends ModdedProjectileEntity implements ItemSupplier {
+import java.util.ArrayList;
+import java.util.List;
+
+public class SteelBallProjectile extends ModdedProjectileEntity implements ItemSupplier, ProjectileWithTracer {
 
     private boolean isReturning;
+    private boolean isBreakingBlock;
 
     public enum BallThrow {
         BASE_THROW(1, 1),
@@ -72,7 +78,7 @@ public class SteelBallProjectile extends ModdedProjectileEntity implements ItemS
 
     @Override
     protected boolean hasGravity() {
-        return true;
+        return !isReturning();
     }
 
     @Override
@@ -132,6 +138,8 @@ public class SteelBallProjectile extends ModdedProjectileEntity implements ItemS
         knockback.jojo_ripples$modifyKnockback(0, .35F);
         return damageSource;
     }
+
+
 
     @Override
     protected void breakProjectile(ActionTarget.TargetType targetType, HitResult hitTarget) {
@@ -205,13 +213,21 @@ public class SteelBallProjectile extends ModdedProjectileEntity implements ItemS
                 if (this.level() instanceof ServerLevel serverLevel) PacketDistributor.sendToPlayersInDimension(serverLevel, new BlockTransparencySyncPacket(transparencyTracker.transparentBlocks));
                 return;
             default:
-                super.onHitBlock(blockHitResult);
+                BlockState blockstate = this.level().getBlockState(blockHitResult.getBlockPos());
+                blockstate.onProjectileHit(this.level(), blockstate, blockHitResult, this);
+                if (!level.isClientSide() && isAlive()) {
+                    BlockPos blockPos = blockHitResult.getBlockPos();
+                    LivingEntity owner = getOwner();
+                    boolean brokenBlock = owner != null && !JojoModUtil.canEntityDestroy(level, blockPos, level.getBlockState(blockPos), owner) ?
+                            false
+                            : destroyBlock(blockHitResult);
+                    afterBlockHit(blockHitResult, brokenBlock);
+                    breakProjectile(ActionTarget.TargetType.BLOCK, blockHitResult);
+                }
                 return;
         }
 
     }
-
-
 
 
     protected void dropTheBall(){
@@ -228,11 +244,11 @@ public class SteelBallProjectile extends ModdedProjectileEntity implements ItemS
             this.discard();
             spawnAtLocation(getItem(), 0.1F);
         }
-        if (isReturning() && getOwner() != null){
-            Vec3 vectorToOwner = position().vectorTo(getOwner().getEyePosition().add(0, -1, 0));
-            Vec3 rotationsToOwner = new Vec3(vectorToOwner.x()/vectorToOwner.length(), vectorToOwner.y()/vectorToOwner.length(), vectorToOwner.z()/vectorToOwner.length());
-            Vec3 returnVector = new Vec3(1.5, 1.5, 1.5).multiply(rotationsToOwner);
-            this.setDeltaMovement(returnVector);
+        if (isReturning() && getOwner() != null) {
+            Vec3 vectorToOwner = position().vectorTo(getOwner().getEyePosition().add(0, 0, 0));
+            Vec3 rotationsToOwner = vectorToOwner.normalize();
+//            Vec3 returnVector = new Vec3(1.5, 1.5, 1.5).multiply(rotationsToOwner);
+            this.setDeltaMovement(this.getDeltaMovement().scale(0.3F).add(rotationsToOwner.scale(0.7F)));
             if (vectorToOwner.length() <= 0.75F){
                 this.discard();
                 dropTheBall();
@@ -276,11 +292,23 @@ public class SteelBallProjectile extends ModdedProjectileEntity implements ItemS
 
     public void setReturning(boolean returning) {
         isReturning = returning;
+        if (this.level() instanceof ServerLevel serverLevel) PacketDistributor.sendToPlayersInDimension(serverLevel, new SteelBallSyncPacket(this.getId(), returning));
         this.setDeltaMovement(new Vec3(0, 0, 0));
     }
 
     //This somehow crashes
     @Override
     public void playSound(SoundEvent sound, float volume, float pitch) {
+    }
+
+    private final List<Vec3> trailPoints = new ArrayList<>();
+
+    @Override
+    public List<Vec3> getTrailPoints() {
+        return trailPoints;
+    }
+    @Override
+    public float trailLength() {
+        return 20;
     }
 }
