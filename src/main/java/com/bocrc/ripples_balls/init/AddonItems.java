@@ -1,10 +1,7 @@
 package com.bocrc.ripples_balls.init;
 
 import com.bocrc.ripples_balls.RipplesAddon;
-import com.bocrc.ripples_balls.item.CorpsePartItem;
-import com.bocrc.ripples_balls.item.KamikazeBelt;
-import com.bocrc.ripples_balls.item.RingosWatchItem;
-import com.bocrc.ripples_balls.item.ThrowableExplosiveItem;
+import com.bocrc.ripples_balls.item.*;
 import com.bocrc.ripples_balls.jojoimpl.corpse.CorpseInventory;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
@@ -123,7 +120,10 @@ public final class AddonItems {
             ThrowableExplosiveItem::new, new Item.Properties()
                     .stacksTo(16));
     public static final DeferredItem<Item> KAMIKAZE_BELT = ITEMS.registerItem("kamikaze_belt",
-            KamikazeBelt::new, new Item.Properties()
+            KamikazeBeltItem::new, new Item.Properties()
+                    .stacksTo(1));
+    public static final DeferredItem<Item> DETONATOR = ITEMS.registerItem("detonator",
+            DetonatorItem::new, new Item.Properties()
                     .stacksTo(1));
 
 
@@ -234,6 +234,7 @@ public final class AddonItems {
                 output.accept(RINGOS_WATCH);
                 output.accept(EXPLOSIVE);
                 output.accept(KAMIKAZE_BELT);
+                output.accept(DETONATOR);
             }).build());
 
     @SubscribeEvent(priority = EventPriority.LOWEST)

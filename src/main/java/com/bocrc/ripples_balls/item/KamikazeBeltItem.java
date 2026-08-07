@@ -10,8 +10,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 
-public class KamikazeBelt extends Item implements Equipable {
-    public KamikazeBelt(Properties properties) {
+public class KamikazeBeltItem extends Item implements Equipable {
+    public KamikazeBeltItem(Properties properties) {
         super(properties);
     }
 

@@ -2,7 +2,7 @@ package com.bocrc.ripples_balls.client.entityrenderer;
 
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonItems;
-import com.bocrc.ripples_balls.item.KamikazeBelt;
+import com.bocrc.ripples_balls.item.KamikazeBeltItem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.EntityModel;
@@ -26,7 +26,7 @@ public class KamikazeBeltLayer<T extends LivingEntity, M extends EntityModel<T>>
     public void render(@NotNull PoseStack poseStack, @NotNull MultiBufferSource buffer, int packedLight,
                        @NotNull T t, float limbSwing, float limbSwingAmount,
                        float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
-        if (!(t.getItemBySlot(t.getEquipmentSlotForItem(AddonItems.KAMIKAZE_BELT.toStack())).getItem() instanceof KamikazeBelt))
+        if (!(t.getItemBySlot(t.getEquipmentSlotForItem(AddonItems.KAMIKAZE_BELT.toStack())).getItem() instanceof KamikazeBeltItem))
             return;
 
         M model = getParentModel();
