@@ -2,12 +2,15 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
     "I": {
       "item": "ripples_balls:explosive"
     }
   },
   "pattern": [
-    "I I",
+    "IAI",
     "III",
     "III"
   ],
