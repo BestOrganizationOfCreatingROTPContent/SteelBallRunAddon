@@ -9,5 +9,13 @@
       "translation": [ 0, 1, 1 ],
       "scale": [ 0.55, 0.55, 0.55 ]
     }
-  }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "ripples_balls:countdown": 1
+      },
+      "model": "ripples_balls:item/detonator_activated"
+    }
+  ]
 }

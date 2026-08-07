@@ -2,6 +2,7 @@ package com.bocrc.ripples_balls.client.renderitem;
 
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonItems;
+import com.bocrc.ripples_balls.item.DetonatorItem;
 import com.github.standobyte.jojo.client.itemrender.custommodel.BakedCustomModel;
 import com.github.standobyte.jojo.client.itemrender.custommodel.ItemRendererProvider;
 import com.mojang.logging.LogUtils;
@@ -33,6 +34,8 @@ public class AddonCustomItemRenderers {
                 livingEntity != null? itemStack.getCount(): 1);
         ItemProperties.register(AddonItems.EXPLOSIVE.get(), RipplesAddon.resLoc("count"), ((itemStack, clientWorld, livingEntity, seed) ->
                 livingEntity != null? itemStack.getCount(): 1));
+        ItemProperties.register(AddonItems.DETONATOR.get(), RipplesAddon.resLoc("countdown"), ((itemStack, clientLevel, livingEntity, seed) ->
+                livingEntity != null? ((DetonatorItem)itemStack.getItem()).getCountDown(itemStack): 0));
 
         event.registerItem(new ItemRendererProvider(() -> new RingoClockRenderer(mc)), AddonItems.RINGOS_WATCH);
     }

@@ -1,9 +1,81 @@
 package com.bocrc.ripples_balls.item;
 
+import com.bocrc.ripples_balls.init.AddonItemComponents;
+import com.bocrc.ripples_balls.item.component.DetonatorItemComponent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.Nullable;
 
 public class DetonatorItem extends Item {
+    private static final int defaultDelay = 10;
+
     public DetonatorItem(Properties properties) {
         super(properties);
+    }
+
+    @Override
+    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand usedHand) {
+        ItemStack stack = player.getItemInHand(usedHand);
+
+        click(player, stack);
+        return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
+    }
+
+    @Override
+    public void inventoryTick(ItemStack stack, Level level, Entity entity, int slotId, boolean isSelected) {
+        if (isActive(stack)) {
+            int countDown = getCountDown(stack);
+            if (countDown == 0) {
+                detonate(entity, stack);
+            }
+            setCountDown(countDown - 1, stack);
+        }
+    }
+
+    protected void click(Entity owner, ItemStack stack) {
+        owner.playSound(SoundEvents.STONE_BUTTON_CLICK_ON);
+
+        setCountDown(getDelay(stack), stack);
+    }
+
+    protected void detonate(Entity owner, ItemStack stack) {
+        owner.playSound(SoundEvents.STONE_BUTTON_CLICK_OFF);
+    }
+
+    public void setDelay(int delay, ItemStack stack) {
+        stack.set(AddonItemComponents.DETONATOR, new DetonatorItemComponent(delay, getCountDown(stack)));
+    }
+
+    public int getDelay(ItemStack stack) {
+        var component = getComponent(stack);
+        if (component != null) {
+            return component.delay();
+        } else return defaultDelay;
+    }
+
+    public boolean isActive(ItemStack stack) {
+        return getCountDown(stack) > -1;
+    }
+
+    public void setCountDown(int countDown, ItemStack stack) {
+        stack.set(AddonItemComponents.DETONATOR, new DetonatorItemComponent(getDelay(stack), countDown));
+    }
+
+    public int getCountDown(ItemStack stack) {
+        var component = getComponent(stack);
+        if (component != null) {
+            return component.countDown();
+        } else return -1; // if countDown is not initialized
+    }
+
+    @Nullable
+    private DetonatorItemComponent getComponent(ItemStack stack) {
+        return stack.get(AddonItemComponents.DETONATOR);
     }
 }
