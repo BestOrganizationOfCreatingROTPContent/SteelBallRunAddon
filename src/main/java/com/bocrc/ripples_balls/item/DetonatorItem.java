@@ -1,6 +1,7 @@
 package com.bocrc.ripples_balls.item;
 
 import com.bocrc.ripples_balls.init.AddonItemComponents;
+import com.bocrc.ripples_balls.init.AddonItems;
 import com.bocrc.ripples_balls.item.component.DetonatorItemComponent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
@@ -13,7 +14,7 @@ import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 
 public class DetonatorItem extends Item {
-    private static final int defaultDelay = 10;
+    public static final int DEFAULT_DELAY = 10;
 
     public DetonatorItem(Properties properties) {
         super(properties);
@@ -22,6 +23,23 @@ public class DetonatorItem extends Item {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand usedHand) {
         ItemStack stack = player.getItemInHand(usedHand);
+
+        InteractionHand otherHand;
+
+        switch (usedHand) {
+            case MAIN_HAND -> otherHand = InteractionHand.OFF_HAND;
+            default -> otherHand = InteractionHand.MAIN_HAND;
+        }
+
+        ItemStack otherStack = player.getItemInHand(otherHand);
+        if (otherStack.is(AddonItems.KAMIKAZE_BELT)) {
+            var component = getComponent(stack);
+            if (component != null) {
+                component.addTarget(otherStack.get(AddonItemComponents.DETONATIVE));
+                player.swing(otherHand);
+                return InteractionResultHolder.success(stack);
+            }
+        }
 
         click(player, stack);
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
@@ -46,6 +64,11 @@ public class DetonatorItem extends Item {
 
     protected void detonate(Entity owner, ItemStack stack) {
         owner.playSound(SoundEvents.STONE_BUTTON_CLICK_OFF);
+
+        if (!owner.level().isClientSide()) {
+            var component = getComponent(stack);
+            if (component != null) component.tryExplode(owner);
+        }
     }
 
     public void setDelay(int delay, ItemStack stack) {
@@ -56,7 +79,7 @@ public class DetonatorItem extends Item {
         var component = getComponent(stack);
         if (component != null) {
             return component.delay();
-        } else return defaultDelay;
+        } else return DEFAULT_DELAY;
     }
 
     public boolean isActive(ItemStack stack) {

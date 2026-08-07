@@ -2,6 +2,8 @@ package com.bocrc.ripples_balls.init;
 
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.item.*;
+import com.bocrc.ripples_balls.item.component.DetonativeItemComponent;
+import com.bocrc.ripples_balls.item.component.DetonatorItemComponent;
 import com.bocrc.ripples_balls.jojoimpl.corpse.CorpseInventory;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
@@ -119,12 +121,14 @@ public final class AddonItems {
     public static final DeferredItem<Item> EXPLOSIVE = ITEMS.registerItem("explosive",
             ThrowableExplosiveItem::new, new Item.Properties()
                     .stacksTo(16));
-    public static final DeferredItem<Item> KAMIKAZE_BELT = ITEMS.registerItem("kamikaze_belt",
-            KamikazeBeltItem::new, new Item.Properties()
-                    .stacksTo(1));
-    public static final DeferredItem<Item> DETONATOR = ITEMS.registerItem("detonator",
-            DetonatorItem::new, new Item.Properties()
-                    .stacksTo(1));
+    public static final DeferredItem<Item> KAMIKAZE_BELT = ITEMS.register("kamikaze_belt",
+            () -> new KamikazeBeltItem(new Item.Properties()
+                    .component(AddonItemComponents.DETONATIVE, new DetonativeItemComponent(3f))
+                    .stacksTo(1)));
+    public static final DeferredItem<Item> DETONATOR = ITEMS.register("detonator",
+            () -> new DetonatorItem(new Item.Properties()
+                    .component(AddonItemComponents.DETONATOR, new DetonatorItemComponent(DetonatorItem.DEFAULT_DELAY, -1))
+                    .stacksTo(1)));
 
 
     // <====== Saint's corpse ======>

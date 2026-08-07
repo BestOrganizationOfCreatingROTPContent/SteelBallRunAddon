@@ -1,6 +1,7 @@
 package com.bocrc.ripples_balls.init;
 
 import com.bocrc.ripples_balls.RipplesAddon;
+import com.bocrc.ripples_balls.item.component.DetonativeItemComponent;
 import com.bocrc.ripples_balls.item.component.DetonatorItemComponent;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.BNRWKItemBombComponent;
@@ -48,4 +49,10 @@ public class AddonItemComponents {
             builder -> builder
                     .persistent(DetonatorItemComponent.CODEC)
                     .networkSynchronized(DetonatorItemComponent.STREAM_CODEC));
+
+    public static final Supplier<DataComponentType<DetonativeItemComponent>> DETONATIVE = DATA_COMPONENT_TYPES.registerComponentType("item_detonative",
+            builder -> builder
+                    .persistent(DetonativeItemComponent.CODEC)
+                    .networkSynchronized(DetonativeItemComponent.UNIT_STREAM_CODEC)
+                    .cacheEncoding());
 }
