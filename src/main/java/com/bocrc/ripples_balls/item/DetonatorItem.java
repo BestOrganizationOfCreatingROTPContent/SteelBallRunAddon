@@ -13,6 +13,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.UUID;
+
 public class DetonatorItem extends Item {
     public static final int DEFAULT_DELAY = 10;
 
@@ -36,7 +38,7 @@ public class DetonatorItem extends Item {
             var component = getComponent(stack);
             if (component != null) {
                 if (!level.isClientSide())
-                    component.addTarget(otherStack.get(AddonItemComponents.DETONATIVE));
+                    component.copyUUID(otherStack);
                 player.swing(otherHand);
                 return InteractionResultHolder.success(stack);
             }
@@ -88,7 +90,11 @@ public class DetonatorItem extends Item {
     }
 
     public void setCountDown(int countDown, ItemStack stack) {
-        stack.set(AddonItemComponents.DETONATOR, new DetonatorItemComponent(getDelay(stack), countDown));
+        UUID uuid;
+        if (stack.get(AddonItemComponents.DETONATOR) != null) {
+            uuid = stack.get(AddonItemComponents.DETONATOR).uuid();
+        } else uuid = UUID.randomUUID();
+        stack.set(AddonItemComponents.DETONATOR, new DetonatorItemComponent(getDelay(stack), countDown, uuid));
     }
 
     public int getCountDown(ItemStack stack) {

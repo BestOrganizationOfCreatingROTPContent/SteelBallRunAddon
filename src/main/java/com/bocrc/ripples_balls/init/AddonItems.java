@@ -123,7 +123,7 @@ public final class AddonItems {
                     .stacksTo(16));
     public static final DeferredItem<Item> KAMIKAZE_BELT = ITEMS.register("kamikaze_belt",
             () -> new KamikazeBeltItem(new Item.Properties()
-                    .component(AddonItemComponents.DETONATIVE, new DetonativeItemComponent(3f))
+                    .component(AddonItemComponents.DETONATIVE, new DetonativeItemComponent(null, 3f))
                     .stacksTo(1)));
     public static final DeferredItem<Item> DETONATOR = ITEMS.register("detonator",
             () -> new DetonatorItem(new Item.Properties()

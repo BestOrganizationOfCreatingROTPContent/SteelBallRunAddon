@@ -1,12 +1,10 @@
 package com.bocrc.ripples_balls.item.component;
 
-import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.netty.buffer.ByteBuf;
-import net.minecraft.ChatFormatting;
-import net.minecraft.network.chat.Component;
+import net.minecraft.core.UUIDUtil;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.entity.Entity;
@@ -14,76 +12,60 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Objects;
+import java.util.UUID;
 
-@EventBusSubscriber
 public class DetonatorItemComponent {
-    private int delay;
-    private int countDown;
-    private List<DetonativeItemComponent> targets = new ArrayList<>();
+    private final int delay;
+    private final int countDown;
+    private final UUID uuid;
     private static float RANGE = 20f;
 
     public DetonatorItemComponent(int delay, int countDown) {
         this.delay = delay;
         this.countDown = countDown;
+        this.uuid = UUID.randomUUID();
     }
 
-    public DetonatorItemComponent(int delay, int countDown, List<DetonativeItemComponent> targets) {
+    public DetonatorItemComponent(int delay, int countDown, UUID uuid) {
         this.delay = delay;
         this.countDown = countDown;
-        this.targets = targets;
+        this.uuid = uuid;
     }
 
     public static final Codec<DetonatorItemComponent> CODEC = RecordCodecBuilder.create(instance ->
             instance.group(
-                    Codec.INT.fieldOf("delay").forGetter(DetonatorItemComponent::delay),
-                    Codec.INT.fieldOf("countDown").forGetter(DetonatorItemComponent::countDown),
-                    DetonativeItemComponent.CODEC.listOf().optionalFieldOf("targets", new ArrayList<>()).forGetter(DetonatorItemComponent::targets)
+            Codec.INT.fieldOf("delay").forGetter(DetonatorItemComponent::delay),
+            Codec.INT.fieldOf("countDown").forGetter(DetonatorItemComponent::countDown),
+            UUIDUtil.CODEC.optionalFieldOf("uuid", UUID.fromString("e93f20ac-01b2-4a14-816c-ecec98388b1a")).forGetter(DetonatorItemComponent::uuid)
             ).apply(instance, DetonatorItemComponent::new));
 
     public static final StreamCodec<ByteBuf, DetonatorItemComponent> STREAM_CODEC = StreamCodec.composite(
             ByteBufCodecs.INT, DetonatorItemComponent::delay,
             ByteBufCodecs.INT, DetonatorItemComponent::countDown,
-            DetonativeItemComponent.STREAM_CODEC.apply(ByteBufCodecs.list()), DetonatorItemComponent::targets,
+            UUIDUtil.STREAM_CODEC, DetonatorItemComponent::uuid,
             DetonatorItemComponent::new
     );
 
     public void tryExplode(Entity owner) {
         if (!owner.level().isClientSide()) {
             AABB boundingBox = owner.getBoundingBox().inflate(RANGE);
-            owner.level().getEntities(owner, boundingBox, e -> e instanceof ItemEntity).forEach(e -> {
+            for (var e : owner.level().getEntities(owner, boundingBox, e -> e instanceof ItemEntity)) {
                 ItemEntity item = (ItemEntity) e;
                 var component = item.getItem().get(AddonItemComponents.DETONATIVE);
-                if (component != null && targets().contains(component)) {
-                    targets.remove(component);
-                    component.explode(item);
+                if (component != null && uuid.equals(component.uuid())) {
+                    component.explodeAndShrink(item);
                 }
-            });
-            owner.level().getEntities((Entity) null, boundingBox, e -> e instanceof LivingEntity).forEach(e -> {
+            }
+            for (var e : owner.level().getEntities((Entity) null, boundingBox, e -> e instanceof LivingEntity)) {
                 LivingEntity living = (LivingEntity) e;
                 living.getAllSlots().forEach(item -> {
                     var component = item.get(AddonItemComponents.DETONATIVE);
-                    if (component != null && targets.contains(component)) {
-                        targets.remove(component);
-                        component.explode(living);
+                    if (component != null && uuid.equals(component.uuid())) {
+                        component.explodeAndShrink(living, item);
                     }
                 });
-            });
-        }
-    }
-
-    @SubscribeEvent @SuppressWarnings("all")
-    public static void onItemTooltip(ItemTooltipEvent event){
-        ItemStack stack = event.getItemStack();
-        if (stack.has(AddonItemComponents.DETONATOR.get())){
-            if (!stack.get(AddonItemComponents.DETONATOR).targets().isEmpty()) {
-                event.getToolTip().add(Component.translatable(RipplesAddon.MOD_ID + ".tooltip.detonator_has_target").withStyle(ChatFormatting.LIGHT_PURPLE));
             }
         }
     }
@@ -96,12 +78,15 @@ public class DetonatorItemComponent {
         return countDown;
     }
 
-    public void addTarget(DetonativeItemComponent target) {
-        targets.add(target);
+    public void copyUUID(ItemStack target) {
+        var component = target.get(AddonItemComponents.DETONATIVE);
+        if (component != null) {
+            target.set(AddonItemComponents.DETONATIVE, new DetonativeItemComponent(uuid(), component.explosionPower()));
+        }
     }
 
-    public List<DetonativeItemComponent> targets() {
-        return targets;
+    public UUID uuid() {
+        return uuid;
     }
 
     @Override
@@ -117,7 +102,7 @@ public class DetonatorItemComponent {
             return obj instanceof DetonatorItemComponent ex
                     && this.delay == ex.delay
                     && this.countDown == ex.countDown
-                    && this.targets == ex.targets;
+                    && this.uuid.equals(ex.uuid);
         }
     }
 }

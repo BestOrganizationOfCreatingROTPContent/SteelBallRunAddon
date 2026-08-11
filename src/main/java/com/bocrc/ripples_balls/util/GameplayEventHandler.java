@@ -54,8 +54,7 @@ public class GameplayEventHandler {
                 if (itemStack.get(AddonItemComponents.DETONATIVE) != null) {
                     EquipmentSlot slot = equipable.getEquipmentSlot();
                     if (living.getItemBySlot(slot).equals(itemStack)) {
-                        itemStack.get(AddonItemComponents.DETONATIVE).explode(living);
-                        itemStack.shrink(1);
+                        itemStack.get(AddonItemComponents.DETONATIVE).explodeAndShrink(living, itemStack);
                     }
                 }
             }
