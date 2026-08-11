@@ -90,23 +90,23 @@ public class DetonatorItem extends Item {
         }
     }
 
-    public void setDelay(int delay, ItemStack stack) {
+    public static void setDelay(int delay, ItemStack stack) {
         var uuid = stack.get(AddonItemComponents.DETONATOR).uuid();
         stack.set(AddonItemComponents.DETONATOR, new DetonatorItemComponent(delay, getCountDown(stack), uuid));
     }
 
-    public int getDelay(ItemStack stack) {
+    public static int getDelay(ItemStack stack) {
         var component = getComponent(stack);
         if (component != null) {
             return component.delay();
         } else return DEFAULT_DELAY;
     }
 
-    public boolean isActive(ItemStack stack) {
+    public static boolean isActive(ItemStack stack) {
         return getCountDown(stack) > -1;
     }
 
-    public void setCountDown(int countDown, ItemStack stack) {
+    public static void setCountDown(int countDown, ItemStack stack) {
         Optional<UUID> uuid;
         if (stack.get(AddonItemComponents.DETONATOR) != null) {
             uuid = stack.get(AddonItemComponents.DETONATOR).uuid();
@@ -114,7 +114,7 @@ public class DetonatorItem extends Item {
         stack.set(AddonItemComponents.DETONATOR, new DetonatorItemComponent(getDelay(stack), countDown, uuid));
     }
 
-    public int getCountDown(ItemStack stack) {
+    public static int getCountDown(ItemStack stack) {
         var component = getComponent(stack);
         if (component != null) {
             return component.countDown();
@@ -122,7 +122,7 @@ public class DetonatorItem extends Item {
     }
 
     @Nullable
-    private DetonatorItemComponent getComponent(ItemStack stack) {
+    private static DetonatorItemComponent getComponent(ItemStack stack) {
         return stack.get(AddonItemComponents.DETONATOR);
     }
 
