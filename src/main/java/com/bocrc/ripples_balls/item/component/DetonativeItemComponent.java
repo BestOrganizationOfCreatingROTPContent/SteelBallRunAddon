@@ -10,11 +10,15 @@ import net.minecraft.core.UUIDUtil;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Explosion;
+import net.minecraft.world.level.ExplosionDamageCalculator;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
@@ -38,14 +42,46 @@ public record DetonativeItemComponent(UUID uuid, float explosionPower) {
         stack.set(AddonItemComponents.DETONATIVE, new DetonativeItemComponent(uuid, explosionPower));
     }
 
-    public void explode(Entity owner) {
-        var explosion = owner.level().explode(owner, owner.position().x, owner.position().y, owner.position().z,
-                explosionPower(), Level.ExplosionInteraction.TNT);
+    public void explode(Entity owner, float power) {
+        DamageSource source = owner.level().damageSources().explosion(null);
+        var calculator = new DamageCalculator(power);
+
+        var explosion = owner.level().explode(owner, source, calculator, owner.position(),
+                explosionPower() * power, false, Level.ExplosionInteraction.TNT);
         explosion.finalizeExplosion(true);
+        float selfDamage = calculator.getEntityDamageAmount(explosion, owner);
+        selfDamage = owner instanceof Player? selfDamage / (2 * power * power): selfDamage;
+        owner.hurt(source, selfDamage);
+    }
+
+    public void explode(Entity owner) {
+        explode(owner, 1.0f);
+    }
+
+    public static class DamageCalculator extends ExplosionDamageCalculator {
+        private final float power;
+        public DamageCalculator(float power) {
+            this.power = power;
+        }
+
+        @Override
+        public float getKnockbackMultiplier(Entity entity) {
+            return 0.85f;
+        }
+
+        @Override
+        public float getEntityDamageAmount(Explosion explosion, Entity entity) {
+            float force = explosion.radius() * explosion.radius();
+            Vec3 center = explosion.center();
+            double damageFactor = Math.sqrt(entity.distanceToSqr(center)) / force;
+            double damage = power * (1 - damageFactor) * Explosion.getSeenPercent(center, entity);
+            return (float)((damage * damage + damage) / 2.0 * 7.0 * force + 1);
+        }
     }
 
     public void explodeAndShrink(Entity owner, ItemStack itemStack) {
-        explode(owner);
+        float power = owner instanceof Player p && isBeltHidden(p, itemStack)? 0.5f: 1.0f;
+        explode(owner, power);
         itemStack.shrink(1);
     }
 
@@ -73,5 +109,13 @@ public record DetonativeItemComponent(UUID uuid, float explosionPower) {
                 return true;
             return false;
         });
+    }
+
+    private static boolean isBeltHidden(Player player, ItemStack stack) {
+        for (var item : player.getAllSlots()) {
+            if (item.equals(stack))
+                return false;
+        }
+        return true;
     }
 }
