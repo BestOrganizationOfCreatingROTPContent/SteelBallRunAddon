@@ -35,7 +35,8 @@ public class DetonatorItem extends Item {
         if (otherStack.is(AddonItems.KAMIKAZE_BELT)) {
             var component = getComponent(stack);
             if (component != null) {
-                component.addTarget(otherStack.get(AddonItemComponents.DETONATIVE));
+                if (!level.isClientSide())
+                    component.addTarget(otherStack.get(AddonItemComponents.DETONATIVE));
                 player.swing(otherHand);
                 return InteractionResultHolder.success(stack);
             }

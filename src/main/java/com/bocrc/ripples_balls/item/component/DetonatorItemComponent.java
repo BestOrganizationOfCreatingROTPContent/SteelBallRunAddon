@@ -18,15 +18,15 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
-import java.util.HashSet;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
-import java.util.Set;
 
 @EventBusSubscriber
 public class DetonatorItemComponent {
     private int delay;
     private int countDown;
-    private Set<DetonativeItemComponent> targets = new HashSet<>();
+    private List<DetonativeItemComponent> targets = new ArrayList<>();
     private static float RANGE = 20f;
 
     public DetonatorItemComponent(int delay, int countDown) {
@@ -34,15 +34,23 @@ public class DetonatorItemComponent {
         this.countDown = countDown;
     }
 
+    public DetonatorItemComponent(int delay, int countDown, List<DetonativeItemComponent> targets) {
+        this.delay = delay;
+        this.countDown = countDown;
+        this.targets = targets;
+    }
+
     public static final Codec<DetonatorItemComponent> CODEC = RecordCodecBuilder.create(instance ->
             instance.group(
                     Codec.INT.fieldOf("delay").forGetter(DetonatorItemComponent::delay),
-                    Codec.INT.fieldOf("countDown").forGetter(DetonatorItemComponent::countDown)
+                    Codec.INT.fieldOf("countDown").forGetter(DetonatorItemComponent::countDown),
+                    DetonativeItemComponent.CODEC.listOf().optionalFieldOf("targets", new ArrayList<>()).forGetter(DetonatorItemComponent::targets)
             ).apply(instance, DetonatorItemComponent::new));
 
     public static final StreamCodec<ByteBuf, DetonatorItemComponent> STREAM_CODEC = StreamCodec.composite(
             ByteBufCodecs.INT, DetonatorItemComponent::delay,
             ByteBufCodecs.INT, DetonatorItemComponent::countDown,
+            DetonativeItemComponent.UNIT_STREAM_CODEC.apply(ByteBufCodecs.list()), DetonatorItemComponent::targets,
             DetonatorItemComponent::new
     );
 
@@ -52,7 +60,7 @@ public class DetonatorItemComponent {
             owner.level().getEntities(owner, boundingBox, e -> e instanceof ItemEntity).forEach(e -> {
                 ItemEntity item = (ItemEntity) e;
                 var component = item.getItem().get(AddonItemComponents.DETONATIVE);
-                if (component != null && targets.contains(component)) {
+                if (component != null && targets().contains(component)) {
                     targets.remove(component);
                     component.explode(item);
                 }
@@ -70,11 +78,13 @@ public class DetonatorItemComponent {
         }
     }
 
-    @SubscribeEvent
+    @SubscribeEvent @SuppressWarnings("all")
     public static void onItemTooltip(ItemTooltipEvent event){
         ItemStack stack = event.getItemStack();
         if (stack.has(AddonItemComponents.DETONATOR.get())){
-            event.getToolTip().add(Component.translatable(RipplesAddon.MOD_ID + ".tooltip.detonator_has_target").withStyle(ChatFormatting.LIGHT_PURPLE));
+            if (!stack.get(AddonItemComponents.DETONATOR).targets().isEmpty()) {
+                event.getToolTip().add(Component.translatable(RipplesAddon.MOD_ID + ".tooltip.detonator_has_target").withStyle(ChatFormatting.LIGHT_PURPLE));
+            }
         }
     }
 
@@ -90,7 +100,7 @@ public class DetonatorItemComponent {
         targets.add(target);
     }
 
-    public Set<DetonativeItemComponent> getTargets() {
+    public List<DetonativeItemComponent> targets() {
         return targets;
     }
 
@@ -106,7 +116,8 @@ public class DetonatorItemComponent {
         } else {
             return obj instanceof DetonatorItemComponent ex
                     && this.delay == ex.delay
-                    && this.countDown == ex.countDown;
+                    && this.countDown == ex.countDown
+                    && this.targets == ex.targets;
         }
     }
 }
