@@ -5,6 +5,7 @@ import com.bocrc.ripples_balls.init.AddonItems;
 import com.bocrc.ripples_balls.item.DetonatorItem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
@@ -36,12 +37,9 @@ public class ClientEventHandler {
                     if (DetonatorItem.getDelay(stack) + deltaDelay >= DetonatorItem.DEFAULT_DELAY) {
                         int finalDelay = Math.max(DetonatorItem.DEFAULT_DELAY, DetonatorItem.getDelay(stack) + deltaDelay);
                         DetonatorItem.setDelay(finalDelay, stack);
-                        boolean isPlaying = mc.getSoundManager().soundEngine.instanceToChannel.keySet().stream()
-                                .anyMatch(instance ->
-                                        instance.getLocation().equals(SoundEvents.UI_BUTTON_CLICK.getKey().location()));
-                        if (isPlaying)
-                            mc.getSoundManager().stop(SoundEvents.UI_BUTTON_CLICK.getKey().location(), null);
+                        mc.getSoundManager().stop(SoundEvents.UI_BUTTON_CLICK.getKey().location(), null);
                         player.playSound(SoundEvents.UI_BUTTON_CLICK.value());
+                        mc.gui.setOverlayMessage(Component.translatable(String.format("tip.%s.detonator_delay", RipplesAddon.MOD_ID), DetonatorItem.getDelay(stack)), false);
 
                     }
                     event.setCanceled(true);

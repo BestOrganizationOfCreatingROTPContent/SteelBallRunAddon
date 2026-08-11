@@ -25,6 +25,8 @@
   "tooltip.ripples_balls.detonator_delay": "Current delay is %s ticks",
   "tooltip.ripples_balls.detonative_is_rigged": "Rigged",
 
+  "tip.ripples_balls.detonator_delay": "Set delay to %s",
+
   "item.ripples_balls.saints_eye": "Saint's Eye",
   "item.ripples_balls.saints_eyes": "Saint's Eyes",
   "item.ripples_balls.saints_skull": "Saint's Skull",
