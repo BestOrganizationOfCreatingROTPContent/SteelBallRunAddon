@@ -98,7 +98,7 @@ public record DetonativeItemComponent(Optional<UUID> uuid, float explosionPower)
         if (stack.has(AddonItemComponents.DETONATIVE.get())){
             if (stack.get(AddonItemComponents.DETONATIVE).uuid().isPresent() &&
                     hasDetonatorForItem(event.getEntity(), stack.get(AddonItemComponents.DETONATIVE))) {
-                event.getToolTip().add(Component.translatable(RipplesAddon.MOD_ID + ".tooltip.detonative_is_rigged").withStyle(ChatFormatting.DARK_RED));
+                event.getToolTip().add(Component.translatable(String.format("tooltip.%s.detonative_is_rigged", RipplesAddon.MOD_ID)).withStyle(ChatFormatting.DARK_RED));
             }
         }
     }
