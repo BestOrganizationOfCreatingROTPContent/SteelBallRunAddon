@@ -14,6 +14,19 @@
   "item.ripples_balls.meat_mask": "Meat Mask",
   "item.ripples_balls.meat_mask_used": "Meat Mask of %s",
 
+  "item.ripples_balls.ringos_watch": "Ringo's Watch",
+  "tooltip.ripples_balls.ringos_watch": "Only %s seconds. Not a second more, not a second less. For precisely %s seconds.",
+
+  "item.ripples_balls.explosive": "Explosive",
+  "item.ripples_balls.kamikaze_belt": "Kamikaze Belt",
+  "item.ripples_balls.detonator": "Detonator",
+
+  "tooltip.ripples_balls.detonator_link": "Use it to link with detonative",
+  "tooltip.ripples_balls.detonator_delay": "Current delay is %s ticks",
+  "tooltip.ripples_balls.detonative_is_rigged": "Rigged",
+
+  "tip.ripples_balls.detonator_delay": "Set delay to %s",
+
   "item.ripples_balls.saints_eye": "Saint's Eye",
   "item.ripples_balls.saints_eyes": "Saint's Eyes",
   "item.ripples_balls.saints_skull": "Saint's Skull",
@@ -121,9 +134,6 @@
   "jojo_ripples.ability.time_rewind": "Time Rewind",
 
   "stand.ripples_balls.mandom": "Mandom",
-
-  "item.ripples_balls.ringo_clock": "Ringo Clock",
-  "tooltip.ripples_balls.ringo_clock": "Only %s seconds. Not a second more, not a second less. For precisely %s seconds.",
 
   "ripples_balls.screen.act_selection_wheel": "Select Act",
 

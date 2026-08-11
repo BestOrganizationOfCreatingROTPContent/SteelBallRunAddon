@@ -1,0 +1,63 @@
+package com.bocrc.ripples_balls.datagen;
+
+import com.bocrc.ripples_balls.RipplesAddon;
+import com.bocrc.ripples_balls.init.AddonItems;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.data.PackOutput;
+import net.minecraft.data.recipes.*;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.item.Items;
+import net.neoforged.neoforge.common.conditions.IConditionBuilder;
+
+import java.util.concurrent.CompletableFuture;
+
+public class AddonRecipeProvider extends RecipeProvider implements IConditionBuilder {
+    public AddonRecipeProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+        super(output, registries);
+    }
+
+    @Override
+    protected void buildRecipes(RecipeOutput recipeOutput) {
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.COMBAT, AddonItems.EXPLOSIVE, 8)
+                .requires(Items.TNT)
+                .unlockedBy("has_tnt", has(Items.TNT))
+                .save(recipeOutput, RipplesAddon.resLoc("explosives_from_tnt"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, Items.TNT, 1)
+                .pattern("III")
+                .pattern("I I")
+                .pattern("III")
+                .define('I', AddonItems.EXPLOSIVE)
+                .unlockedBy("has_explosives", has(AddonItems.EXPLOSIVE))
+                .save(recipeOutput, RipplesAddon.resLoc("tnt")); // <- to be sure recipe won't be replaced
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, AddonItems.KAMIKAZE_BELT)
+                .pattern("IAI")
+                .pattern("III")
+                .pattern("III")
+                .define('I', AddonItems.EXPLOSIVE)
+                .define('A', Items.AMETHYST_SHARD)
+                .unlockedBy("has_explosives", has(AddonItems.EXPLOSIVE))
+                .save(recipeOutput, RipplesAddon.resLoc("kamikaze_belt"));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.COMBAT, AddonItems.EXPLOSIVE, 8)
+                .requires(AddonItems.KAMIKAZE_BELT)
+                .unlockedBy("has_kamikaze_belt", has(AddonItems.KAMIKAZE_BELT))
+                .save(recipeOutput, RipplesAddon.resLoc("explosives_from_belt"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, AddonItems.DETONATOR)
+                .pattern("^*^")
+                .pattern("#@#")
+                .pattern(" A ")
+                .define('^', Items.REDSTONE)
+                .define('*', ItemTags.BUTTONS)
+                .define('#', ItemTags.STONE_CRAFTING_MATERIALS)
+                .define('@', Items.CLOCK)
+                .define('A', Items.AMETHYST_SHARD)
+                .unlockedBy("has_kamikaze_belt", has(AddonItems.KAMIKAZE_BELT))
+                .save(recipeOutput, RipplesAddon.resLoc("detonator"));
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, AddonItems.DETONATOR)
+                .requires(AddonItems.DETONATOR)
+                .unlockedBy("has_detonator", has(AddonItems.DETONATOR))
+                .save(recipeOutput, RipplesAddon.resLoc("detonator_reset"));
+    }
+}

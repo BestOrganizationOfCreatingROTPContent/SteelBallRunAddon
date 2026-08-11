@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "ripples_balls:kamikaze_belt"
+    }
+  ],
+  "result": {
+    "count": 8,
+    "id": "ripples_balls:explosive"
+  }
+}
