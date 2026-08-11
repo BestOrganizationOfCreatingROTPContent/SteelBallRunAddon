@@ -41,6 +41,7 @@ public class StandInitTombOfTheBoom {
 
                         .addSkill(StandUnlockableSkill.unlockableAbility("magnify_particles", 75).withAbility("cancel_magnify_particles"))
                         .addSkill(StandUnlockableSkill.unlockableAbility("entity_magnets", 90).withAbility("cancel_entity_magnets"))
+                        .addSkill(StandUnlockableSkill.unlockableAbility("projectile_magnets", 45))
                         .addHumanoidStandStuff()
                 , id)
                 .discTooltipWIP()
