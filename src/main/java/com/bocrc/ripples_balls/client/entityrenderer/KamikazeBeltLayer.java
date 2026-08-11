@@ -17,9 +17,11 @@ import org.jetbrains.annotations.NotNull;
 
 public class KamikazeBeltLayer<T extends LivingEntity, M extends EntityModel<T>> extends RenderLayer<T, M> {
     protected static final ResourceLocation TEXTURE = RipplesAddon.resLoc("textures/item/layer/kamikaze_belt.png");
+    protected final EntityModel<T> layerModel;
 
-    public KamikazeBeltLayer(RenderLayerParent<T, M> renderer) {
+    public KamikazeBeltLayer(RenderLayerParent<T, M> renderer, EntityModel<T> layerModel) {
         super(renderer);
+        this.layerModel = layerModel;
     }
 
     @Override
@@ -30,13 +32,15 @@ public class KamikazeBeltLayer<T extends LivingEntity, M extends EntityModel<T>>
             return;
 
         M model = getParentModel();
+        model.copyPropertiesTo(layerModel);
+
         VertexConsumer vertex = buffer.getBuffer(RenderType.armorCutoutNoCull(TEXTURE));
 
         poseStack.pushPose();
-        float scale = 1.1f;
+        float scale = 0.9f;
         poseStack.scale(scale, scale, scale);
 
-        model.renderToBuffer(poseStack, vertex, packedLight, LivingEntityRenderer.getOverlayCoords(t, 0f));
+        layerModel.renderToBuffer(poseStack, vertex, packedLight, LivingEntityRenderer.getOverlayCoords(t, 0f));
         poseStack.popPose();
     }
 }

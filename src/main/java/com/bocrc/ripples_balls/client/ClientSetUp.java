@@ -26,7 +26,10 @@ import com.github.standobyte.jojo.client.ui.StandStatsRenderer;
 import com.github.standobyte.jojo.client.ui.marker.MarkerRenderer;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.model.HumanoidArmorModel;
 import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.model.geom.ModelLayers;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.world.entity.LivingEntity;
@@ -91,17 +94,19 @@ public class ClientSetUp {
     @SubscribeEvent
     public static void addLayers(EntityRenderersEvent.AddLayers event) {
         var renderers = Minecraft.getInstance().getEntityRenderDispatcher();
+        var context = event.getContext();
 
         for (var renderer : renderers.renderers.values()) {
-            castToHumanoid(renderer).ifPresent(ClientSetUp::addHumanoidLayers);
+            castToHumanoid(renderer).ifPresent(r -> addHumanoidLayers(r, context));
         }
         for (var playerRenderer : renderers.getSkinMap().values()) {
-            castToHumanoid(playerRenderer).ifPresent(ClientSetUp::addHumanoidLayers);
+            castToHumanoid(playerRenderer).ifPresent(r -> addHumanoidLayers(r, context));
         }
     }
 
-    private static <T extends LivingEntity, M extends HumanoidModel<T>> void addHumanoidLayers(LivingEntityRenderer<T, M> renderer) {
+    private static <T extends LivingEntity, M extends HumanoidModel<T>> void addHumanoidLayers(LivingEntityRenderer<T, M> renderer, EntityRendererProvider.Context context) {
         renderer.addLayer(new DisguiseLayer<>(renderer));
-        renderer.addLayer(new KamikazeBeltLayer<>(renderer));
+        renderer.addLayer(new KamikazeBeltLayer<>(renderer,
+                new HumanoidArmorModel<>(context.bakeLayer(ModelLayers.PLAYER_OUTER_ARMOR))));
     }
 }
