@@ -39,6 +39,7 @@ public class ClientEventHandler {
                         DetonatorItem.setDelay(finalDelay, stack);
                         mc.getSoundManager().stop(SoundEvents.UI_BUTTON_CLICK.getKey().location(), null);
                         player.playSound(SoundEvents.UI_BUTTON_CLICK.value());
+                        // todo sync with server
                         mc.gui.setOverlayMessage(Component.translatable(String.format("tip.%s.detonator_delay", RipplesAddon.MOD_ID), DetonatorItem.getDelay(stack)), false);
 
                     }

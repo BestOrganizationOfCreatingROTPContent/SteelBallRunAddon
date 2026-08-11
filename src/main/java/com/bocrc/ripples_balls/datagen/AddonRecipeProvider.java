@@ -54,5 +54,10 @@ public class AddonRecipeProvider extends RecipeProvider implements IConditionBui
                 .define('A', Items.AMETHYST_SHARD)
                 .unlockedBy("has_kamikaze_belt", has(AddonItems.KAMIKAZE_BELT))
                 .save(recipeOutput, RipplesAddon.resLoc("detonator"));
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, AddonItems.DETONATOR)
+                .requires(AddonItems.DETONATOR)
+                .unlockedBy("has_detonator", has(AddonItems.DETONATOR))
+                .save(recipeOutput, RipplesAddon.resLoc("detonator_reset"));
     }
 }
