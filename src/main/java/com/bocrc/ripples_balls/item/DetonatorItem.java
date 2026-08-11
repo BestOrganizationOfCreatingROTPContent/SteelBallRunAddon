@@ -1,8 +1,11 @@
 package com.bocrc.ripples_balls.item;
 
+import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.item.component.DetonativeItemComponent;
 import com.bocrc.ripples_balls.item.component.DetonatorItemComponent;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -10,9 +13,11 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -119,5 +124,11 @@ public class DetonatorItem extends Item {
     @Nullable
     private DetonatorItemComponent getComponent(ItemStack stack) {
         return stack.get(AddonItemComponents.DETONATOR);
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
+        tooltipComponents.add(Component.translatable(String.format("tooltip.%s.detonator_link", RipplesAddon.MOD_ID)).withStyle(ChatFormatting.GRAY));
+        tooltipComponents.add(Component.translatable(String.format("tooltip.%s.detonator_delay", RipplesAddon.MOD_ID), getDelay(stack)).withStyle(ChatFormatting.GRAY));
     }
 }

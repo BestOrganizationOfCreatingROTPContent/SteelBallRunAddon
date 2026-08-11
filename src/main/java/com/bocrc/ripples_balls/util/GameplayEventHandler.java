@@ -49,16 +49,16 @@ public class GameplayEventHandler {
     private static void triggerKamikaze(LivingDeathEvent event) {
         LivingEntity living = event.getEntity();
         if (!living.level().isClientSide()) {
-        for (ItemStack itemStack : living.getAllSlots()) {
-            if (itemStack.getItem() instanceof Equipable equipable) {
-                if (itemStack.get(AddonItemComponents.DETONATIVE) != null) {
-                    EquipmentSlot slot = equipable.getEquipmentSlot();
-                    if (living.getItemBySlot(slot).equals(itemStack)) {
-                        itemStack.get(AddonItemComponents.DETONATIVE).explodeAndShrink(living, itemStack);
+            for (ItemStack itemStack : living.getAllSlots()) {
+                if (itemStack.getItem() instanceof Equipable equipable) {
+                    if (itemStack.get(AddonItemComponents.DETONATIVE) != null) {
+                        EquipmentSlot slot = equipable.getEquipmentSlot();
+                        if (living.getItemBySlot(slot).equals(itemStack)) {
+                            itemStack.get(AddonItemComponents.DETONATIVE).explodeAndShrink(living, itemStack);
+                        }
                     }
                 }
             }
-        }
         }
     }
 }
