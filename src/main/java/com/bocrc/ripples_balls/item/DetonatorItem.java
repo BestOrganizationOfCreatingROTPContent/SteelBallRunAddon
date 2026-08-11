@@ -1,7 +1,6 @@
 package com.bocrc.ripples_balls.item;
 
 import com.bocrc.ripples_balls.init.AddonItemComponents;
-import com.bocrc.ripples_balls.init.AddonItems;
 import com.bocrc.ripples_balls.item.component.DetonatorItemComponent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
@@ -13,6 +12,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.Optional;
 import java.util.UUID;
 
 public class DetonatorItem extends Item {
@@ -34,11 +34,15 @@ public class DetonatorItem extends Item {
         }
 
         ItemStack otherStack = player.getItemInHand(otherHand);
-        if (otherStack.is(AddonItems.KAMIKAZE_BELT)) {
+        var otherComponent = otherStack.get(AddonItemComponents.DETONATIVE);
+        if (otherComponent != null) {
             var component = getComponent(stack);
             if (component != null) {
-                if (!level.isClientSide())
-                    component.copyUUID(otherStack);
+                if (component.uuid().isEmpty()) {
+                    component = new DetonatorItemComponent(component.delay(), component.countDown(), Optional.of(UUID.randomUUID()));
+                    stack.set(AddonItemComponents.DETONATOR, component);
+                }
+                component.copyUUID(otherStack);
                 player.swing(otherHand);
                 return InteractionResultHolder.success(stack);
             }
@@ -75,7 +79,8 @@ public class DetonatorItem extends Item {
     }
 
     public void setDelay(int delay, ItemStack stack) {
-        stack.set(AddonItemComponents.DETONATOR, new DetonatorItemComponent(delay, getCountDown(stack)));
+        var uuid = stack.get(AddonItemComponents.DETONATOR).uuid();
+        stack.set(AddonItemComponents.DETONATOR, new DetonatorItemComponent(delay, getCountDown(stack), uuid));
     }
 
     public int getDelay(ItemStack stack) {
@@ -90,10 +95,10 @@ public class DetonatorItem extends Item {
     }
 
     public void setCountDown(int countDown, ItemStack stack) {
-        UUID uuid;
+        Optional<UUID> uuid;
         if (stack.get(AddonItemComponents.DETONATOR) != null) {
             uuid = stack.get(AddonItemComponents.DETONATOR).uuid();
-        } else uuid = UUID.randomUUID();
+        } else uuid = Optional.of(UUID.randomUUID());
         stack.set(AddonItemComponents.DETONATOR, new DetonatorItemComponent(getDelay(stack), countDown, uuid));
     }
 

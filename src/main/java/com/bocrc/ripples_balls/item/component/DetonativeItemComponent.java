@@ -12,6 +12,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -58,9 +59,19 @@ public record DetonativeItemComponent(UUID uuid, float explosionPower) {
     public static void onItemTooltip(ItemTooltipEvent event){
         ItemStack stack = event.getItemStack();
         if (stack.has(AddonItemComponents.DETONATIVE.get())){
-            if (stack.get(AddonItemComponents.DETONATIVE).uuid() != null) {
+            if (stack.get(AddonItemComponents.DETONATIVE).uuid() != null &&
+                    hasDetonatorForItem(event.getEntity(), stack.get(AddonItemComponents.DETONATIVE))) {
                 event.getToolTip().add(Component.translatable(RipplesAddon.MOD_ID + ".tooltip.detonative_is_rigged").withStyle(ChatFormatting.DARK_RED));
             }
         }
+    }
+
+    private static boolean hasDetonatorForItem(Player player, DetonativeItemComponent detonative) {
+        return player.getInventory().contains(item -> {
+            var component = item.get(AddonItemComponents.DETONATOR);
+            if (component != null && component.uuid().isPresent() && component.uuid().get().equals(detonative.uuid()))
+                return true;
+            return false;
+        });
     }
 }
