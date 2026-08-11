@@ -1,6 +1,7 @@
 package com.bocrc.ripples_balls.item;
 
 import com.bocrc.ripples_balls.init.AddonItemComponents;
+import com.bocrc.ripples_balls.item.component.DetonativeItemComponent;
 import com.bocrc.ripples_balls.item.component.DetonatorItemComponent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
@@ -37,13 +38,19 @@ public class DetonatorItem extends Item {
         var otherComponent = otherStack.get(AddonItemComponents.DETONATIVE);
         if (otherComponent != null) {
             var component = getComponent(stack);
-            if (component != null) {
-                if (component.uuid().isEmpty()) {
-                    component = new DetonatorItemComponent(component.delay(), component.countDown(), Optional.of(UUID.randomUUID()));
-                    stack.set(AddonItemComponents.DETONATOR, component);
+            if (component != null &&
+                    ((player.isShiftKeyDown() && !otherComponent.uuid().isEmpty()) ||
+                    (!player.isShiftKeyDown() && otherComponent.uuid().isEmpty()))) {
+                if (!player.isShiftKeyDown()) {
+                    if (component.uuid().isEmpty()) {
+                        component = new DetonatorItemComponent(component.delay(), component.countDown(), Optional.of(UUID.randomUUID()));
+                        stack.set(AddonItemComponents.DETONATOR, component);
+                    }
+                    component.copyUUID(otherStack);
+                    player.swing(otherHand);
+                } else {
+                    otherStack.set(AddonItemComponents.DETONATIVE, new DetonativeItemComponent(Optional.empty(), otherComponent.explosionPower()));
                 }
-                component.copyUUID(otherStack);
-                player.swing(otherHand);
                 return InteractionResultHolder.success(stack);
             }
         }

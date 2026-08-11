@@ -48,6 +48,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Stream;
 
 import static com.github.standobyte.jojo.init.ModItems.*;
@@ -123,7 +124,7 @@ public final class AddonItems {
                     .stacksTo(16));
     public static final DeferredItem<Item> KAMIKAZE_BELT = ITEMS.register("kamikaze_belt",
             () -> new KamikazeBeltItem(new Item.Properties()
-                    .component(AddonItemComponents.DETONATIVE, new DetonativeItemComponent(null, 3f))
+                    .component(AddonItemComponents.DETONATIVE, new DetonativeItemComponent(Optional.empty(), 3f))
                     .stacksTo(1)));
     public static final DeferredItem<Item> DETONATOR = ITEMS.register("detonator",
             () -> new DetonatorItem(new Item.Properties()

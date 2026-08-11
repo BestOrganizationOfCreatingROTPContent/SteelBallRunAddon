@@ -45,7 +45,7 @@ public record DetonatorItemComponent(int delay, int countDown, Optional<UUID> uu
             for (var e : owner.level().getEntities(owner, boundingBox, e -> e instanceof ItemEntity)) {
                 ItemEntity item = (ItemEntity) e;
                 var component = item.getItem().get(AddonItemComponents.DETONATIVE);
-                if (component != null && uuid.get().equals(component.uuid())) {
+                if (component != null && component.uuid().isPresent() && uuid.get().equals(component.uuid().get())) {
                     component.explodeAndShrink(item);
                 }
             }
@@ -55,14 +55,14 @@ public record DetonatorItemComponent(int delay, int countDown, Optional<UUID> uu
                     for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
                         ItemStack item = player.getInventory().getItem(i);
                         var component = item.get(AddonItemComponents.DETONATIVE);
-                        if (component != null && uuid.get().equals(component.uuid())) {
+                        if (component != null && component.uuid().isPresent() &&  uuid.get().equals(component.uuid().get())) {
                             component.explodeAndShrink(living, item);
                         }
                     }
                 } else {
                     living.getAllSlots().forEach(item -> {
                         var component = item.get(AddonItemComponents.DETONATIVE);
-                        if (component != null && uuid.get().equals(component.uuid())) {
+                        if (component != null && component.uuid().isPresent() &&  uuid.get().equals(component.uuid().get())) {
                             component.explodeAndShrink(living, item);
                         }
                     });
@@ -74,7 +74,7 @@ public record DetonatorItemComponent(int delay, int countDown, Optional<UUID> uu
     public void copyUUID(ItemStack target) {
         var component = target.get(AddonItemComponents.DETONATIVE);
         if (component != null) {
-            target.set(AddonItemComponents.DETONATIVE, new DetonativeItemComponent(uuid().get(), component.explosionPower()));
+            target.set(AddonItemComponents.DETONATIVE, new DetonativeItemComponent(uuid(), component.explosionPower()));
         }
     }
 }

@@ -23,23 +23,24 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
+import java.util.Optional;
 import java.util.UUID;
 
 @EventBusSubscriber
-public record DetonativeItemComponent(UUID uuid, float explosionPower) {
+public record DetonativeItemComponent(Optional<UUID> uuid, float explosionPower) {
     public static final Codec<DetonativeItemComponent> CODEC = RecordCodecBuilder.create(instance ->
             instance.group(
-                UUIDUtil.CODEC.optionalFieldOf("uuid", UUID.fromString("e92283d5-e2de-4640-abb0-30ae2bb19181")).forGetter(DetonativeItemComponent::uuid),
+                UUIDUtil.CODEC.optionalFieldOf("uuid").forGetter(DetonativeItemComponent::uuid),
                 Codec.FLOAT.fieldOf("explosionPower").forGetter(DetonativeItemComponent::explosionPower)
             ).apply(instance, DetonativeItemComponent::new));
 
     public static final StreamCodec<ByteBuf, DetonativeItemComponent> STREAM_CODEC = StreamCodec.composite(
-            UUIDUtil.STREAM_CODEC, DetonativeItemComponent::uuid,
+            UUIDUtil.STREAM_CODEC.apply(ByteBufCodecs::optional), DetonativeItemComponent::uuid,
             ByteBufCodecs.FLOAT, DetonativeItemComponent::explosionPower,
         DetonativeItemComponent::new);
 
     public static void setExplosionPower(ItemStack stack, UUID uuid, float explosionPower) {
-        stack.set(AddonItemComponents.DETONATIVE, new DetonativeItemComponent(uuid, explosionPower));
+        stack.set(AddonItemComponents.DETONATIVE, new DetonativeItemComponent(Optional.of(uuid), explosionPower));
     }
 
     public void explode(Entity owner, float power) {
@@ -95,7 +96,7 @@ public record DetonativeItemComponent(UUID uuid, float explosionPower) {
     public static void onItemTooltip(ItemTooltipEvent event){
         ItemStack stack = event.getItemStack();
         if (stack.has(AddonItemComponents.DETONATIVE.get())){
-            if (stack.get(AddonItemComponents.DETONATIVE).uuid() != null &&
+            if (stack.get(AddonItemComponents.DETONATIVE).uuid().isPresent() &&
                     hasDetonatorForItem(event.getEntity(), stack.get(AddonItemComponents.DETONATIVE))) {
                 event.getToolTip().add(Component.translatable(RipplesAddon.MOD_ID + ".tooltip.detonative_is_rigged").withStyle(ChatFormatting.DARK_RED));
             }
@@ -105,9 +106,8 @@ public record DetonativeItemComponent(UUID uuid, float explosionPower) {
     private static boolean hasDetonatorForItem(Player player, DetonativeItemComponent detonative) {
         return player.getInventory().contains(item -> {
             var component = item.get(AddonItemComponents.DETONATOR);
-            if (component != null && component.uuid().isPresent() && component.uuid().get().equals(detonative.uuid()))
-                return true;
-            return false;
+            return component != null && component.uuid().isPresent() &&
+                    detonative.uuid().isPresent() && component.uuid().get().equals(detonative.uuid().get());
         });
     }
 
