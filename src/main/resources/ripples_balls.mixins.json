@@ -5,10 +5,10 @@
   "refmap": "mixins.ripples_balls.refmap.json",
   "minVersion": "0.8.5",
   "mixins": [
-    "LivingEntityMixin",
-    "ServerItemCooldownsMixin",
     "LevelMixin",
-    "LivingEntityMixin"
+    "LivingEntityMixin",
+    "MobMixin",
+    "ServerItemCooldownsMixin"
   ],
   "client": [
     "HumanoidArmorLayerMixin",
