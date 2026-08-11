@@ -50,7 +50,7 @@ public class DetonatorItemComponent {
     public static final StreamCodec<ByteBuf, DetonatorItemComponent> STREAM_CODEC = StreamCodec.composite(
             ByteBufCodecs.INT, DetonatorItemComponent::delay,
             ByteBufCodecs.INT, DetonatorItemComponent::countDown,
-            DetonativeItemComponent.UNIT_STREAM_CODEC.apply(ByteBufCodecs.list()), DetonatorItemComponent::targets,
+            DetonativeItemComponent.STREAM_CODEC.apply(ByteBufCodecs.list()), DetonatorItemComponent::targets,
             DetonatorItemComponent::new
     );
 

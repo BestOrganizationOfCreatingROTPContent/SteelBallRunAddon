@@ -4,6 +4,7 @@ import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.netty.buffer.ByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
@@ -15,8 +16,8 @@ public record DetonativeItemComponent(float explosionPower) {
                 Codec.FLOAT.fieldOf("explosionPower").forGetter(DetonativeItemComponent::explosionPower)
             ).apply(instance, DetonativeItemComponent::new));
 
-    public static final StreamCodec<ByteBuf, DetonativeItemComponent> UNIT_STREAM_CODEC =
-            StreamCodec.unit(new DetonativeItemComponent(0));
+    public static final StreamCodec<ByteBuf, DetonativeItemComponent> STREAM_CODEC =
+            ByteBufCodecs.FLOAT.map(DetonativeItemComponent::new, DetonativeItemComponent::explosionPower);
 
     public static void setExplosionPower(ItemStack stack, float explosionPower) {
         stack.set(AddonItemComponents.DETONATIVE, new DetonativeItemComponent(explosionPower));

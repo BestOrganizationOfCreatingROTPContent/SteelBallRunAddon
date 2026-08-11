@@ -53,6 +53,6 @@ public class AddonItemComponents {
     public static final Supplier<DataComponentType<DetonativeItemComponent>> DETONATIVE = DATA_COMPONENT_TYPES.registerComponentType("item_detonative",
             builder -> builder
                     .persistent(DetonativeItemComponent.CODEC)
-                    .networkSynchronized(DetonativeItemComponent.UNIT_STREAM_CODEC)
+                    .networkSynchronized(DetonativeItemComponent.STREAM_CODEC)
                     .cacheEncoding());
 }
