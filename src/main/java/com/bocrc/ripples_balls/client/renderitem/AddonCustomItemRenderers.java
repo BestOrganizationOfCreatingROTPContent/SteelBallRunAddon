@@ -2,6 +2,7 @@ package com.bocrc.ripples_balls.client.renderitem;
 
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonItems;
+import com.bocrc.ripples_balls.item.DetonatorItem;
 import com.github.standobyte.jojo.client.itemrender.custommodel.BakedCustomModel;
 import com.github.standobyte.jojo.client.itemrender.custommodel.ItemRendererProvider;
 import com.mojang.logging.LogUtils;
@@ -28,16 +29,22 @@ public class AddonCustomItemRenderers {
     public static void registerItemRenderers(RegisterClientExtensionsEvent event) {
         Minecraft mc = Minecraft.getInstance();
         event.registerItem(new ItemRendererProvider(() -> new SteelBallRenderer(mc)), AddonItems.STEEL_BALL);
+
         ItemProperties.register(AddonItems.SAINTS_EYE.get(), RipplesAddon.resLoc("count"), (itemStack, clientWorld, livingEntity, seed) ->
                 livingEntity != null? itemStack.getCount(): 1);
-        event.registerItem(new ItemRendererProvider(() -> new RingoClockRenderer(mc)), AddonItems.RINGO_CLOCK);
+        ItemProperties.register(AddonItems.EXPLOSIVE.get(), RipplesAddon.resLoc("count"), ((itemStack, clientWorld, livingEntity, seed) ->
+                livingEntity != null? itemStack.getCount(): 1));
+        ItemProperties.register(AddonItems.DETONATOR.get(), RipplesAddon.resLoc("countdown"), ((itemStack, clientLevel, livingEntity, seed) ->
+                livingEntity != null? ((DetonatorItem)itemStack.getItem()).getCountDown(itemStack): 0));
+
+        event.registerItem(new ItemRendererProvider(() -> new RingoClockRenderer(mc)), AddonItems.RINGOS_WATCH);
     }
 
     @SubscribeEvent
     public static void setItemModelsAsCustom(ModelEvent.ModifyBakingResult event) {
         Map<ModelResourceLocation, BakedModel> registry = event.getModels();
         AddonCustomItemRenderers.registerCustomBakedModel(AddonItems.STEEL_BALL.getId(), registry, BakedCustomModel::new);
-        AddonCustomItemRenderers.registerCustomBakedModel(AddonItems.RINGO_CLOCK.getId(), registry, BakedCustomModel::new);
+        AddonCustomItemRenderers.registerCustomBakedModel(AddonItems.RINGOS_WATCH.getId(), registry, BakedCustomModel::new);
     }
 
     public static void registerCustomBakedModel(ResourceLocation itemResLoc,

@@ -2,6 +2,7 @@ package com.bocrc.ripples_balls.init;
 
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.entity.CorpseEntity;
+import com.bocrc.ripples_balls.entity.projectile.ExplosiveProjectile;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.BlockBallProjectile;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.SteelBallProjectile;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.BNRWKBombEntity;
@@ -97,6 +98,13 @@ public final class AddonEntityTypes {
                     .clientTrackingRange(4)
                     .updateInterval(10)
                     .build(createIDFor(key)));
+
+	public static final DeferredHolder<EntityType<?>, EntityType<ExplosiveProjectile>> EXPLOSIVE = ENTITY_TYPES.register("explosive", key ->
+			EntityType.Builder.<ExplosiveProjectile>of(ExplosiveProjectile::new, MobCategory.MISC)
+					.sized(0.25F, 0.25F)
+					.clientTrackingRange(4)
+					.updateInterval(10)
+					.build(createIDFor(key)));
 
 
 	@SubscribeEvent

@@ -48,9 +48,6 @@ public class BNRWKBombParticle extends TextureSheetParticle {
         yo = bombEntity.yo;
         zo = bombEntity.zo;
         lifetime = bombEntity.getTicksBeforeExplosion();
-        if (lifetime <= 0) {
-            remove();
-        }
     }
 
     public void setBombEntity(BNRWKBombEntity bombEntity) {

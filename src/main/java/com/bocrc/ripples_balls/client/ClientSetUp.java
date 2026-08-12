@@ -3,6 +3,7 @@ package com.bocrc.ripples_balls.client;
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.client.entityrenderer.BlockBallProjectileRenderer;
 import com.bocrc.ripples_balls.client.entityrenderer.CorpseRenderer;
+import com.bocrc.ripples_balls.client.entityrenderer.KamikazeBeltLayer;
 import com.bocrc.ripples_balls.client.entityrenderer.SteelBallProjectileRenderer;
 import com.bocrc.ripples_balls.client.renderitem.SteelBallRenderer;
 import com.bocrc.ripples_balls.client.ui.RipplesBallsTabs;
@@ -27,8 +28,12 @@ import com.github.standobyte.jojo.client.ui.StandStatsRenderer;
 import com.github.standobyte.jojo.client.ui.marker.MarkerRenderer;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.model.HumanoidArmorModel;
 import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.model.geom.ModelLayers;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
+import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.EventPriority;
@@ -81,6 +86,7 @@ public class ClientSetUp {
         event.registerEntityRenderer(AddonEntityTypes.NAIL.get(), ctx -> new SimpleEntityRenderer<>(ctx)
                 .initResourceModel(RipplesAddon.resLoc("nail"), SimpleEntityModel::new, true)
                 .initTexture(RipplesAddon.resLoc("textures/entity/nail.png"), true));
+        event.registerEntityRenderer(AddonEntityTypes.EXPLOSIVE.get(), ctx -> new ThrownItemRenderer<>(ctx, 1f, false));
     }
 
     public static void registerMarkers(Minecraft mc) {
@@ -92,16 +98,19 @@ public class ClientSetUp {
     @SubscribeEvent
     public static void addLayers(EntityRenderersEvent.AddLayers event) {
         var renderers = Minecraft.getInstance().getEntityRenderDispatcher();
+        var context = event.getContext();
 
         for (var renderer : renderers.renderers.values()) {
-            castToHumanoid(renderer).ifPresent(ClientSetUp::addHumanoidLayers);
+            castToHumanoid(renderer).ifPresent(r -> addHumanoidLayers(r, context));
         }
         for (var playerRenderer : renderers.getSkinMap().values()) {
-            castToHumanoid(playerRenderer).ifPresent(ClientSetUp::addHumanoidLayers);
+            castToHumanoid(playerRenderer).ifPresent(r -> addHumanoidLayers(r, context));
         }
     }
 
-    private static <T extends LivingEntity, M extends HumanoidModel<T>> void addHumanoidLayers(LivingEntityRenderer<T, M> renderer) {
+    private static <T extends LivingEntity, M extends HumanoidModel<T>> void addHumanoidLayers(LivingEntityRenderer<T, M> renderer, EntityRendererProvider.Context context) {
         renderer.addLayer(new DisguiseLayer<>(renderer));
+        renderer.addLayer(new KamikazeBeltLayer<>(renderer,
+                new HumanoidArmorModel<>(context.bakeLayer(ModelLayers.PLAYER_OUTER_ARMOR))));
     }
 }
