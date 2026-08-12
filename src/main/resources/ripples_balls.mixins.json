@@ -8,7 +8,7 @@
     "LevelMixin",
     "LivingEntityMixin",
     "MobMixin",
-    "ServerItemCooldownsMixin"
+    "ServerItemCooldownsMixin",
     "LivingEntityMixin",
     "ProjectileEffectAdderMixin",
     "ServerItemCooldownsMixin"
