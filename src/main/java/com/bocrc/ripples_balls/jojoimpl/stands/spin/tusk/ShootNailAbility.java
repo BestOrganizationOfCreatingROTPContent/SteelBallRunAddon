@@ -21,6 +21,7 @@ public class ShootNailAbility extends TuskAbility {
         @Override
         public void actionPerformStart() {
             NailProjectile nail = getPowerUser().getData(AddonDataAttachmentTypes.NAILS.get()).nailToShoot();
+            if (level().isClientSide()) return;
             if (nail != null) {
                 nail.shootFromRotation(getPowerUser(), 1, 0);
                 level().addFreshEntity(nail);
