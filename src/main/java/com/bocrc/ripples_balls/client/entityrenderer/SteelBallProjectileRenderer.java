@@ -20,21 +20,20 @@ import net.minecraft.world.item.ItemDisplayContext;
 public class SteelBallProjectileRenderer extends EntityRenderer<SteelBallProjectile> {
     private final CustomItemRenderer itemRenderer;
 
-    private final TrailRenderer tracerRenderer;
+    private final TrailRenderer trailRenderer;
 
     public SteelBallProjectileRenderer(EntityRendererProvider.Context context, CustomItemRenderer steelBallRenderer) {
         super(context);
         this.itemRenderer = steelBallRenderer;
-        this.tracerRenderer = new TrailRenderer();
+        this.trailRenderer = new TrailRenderer();
     }
-
 
     public void render(SteelBallProjectile entity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
         if (entity.tickCount >= 2 || !(this.entityRenderDispatcher.camera.getEntity().distanceToSqr(entity) < 12.25)) {
             int tracerColor = FastColor.ARGB32.color(248, 212, 86);
             poseStack.pushPose();
             poseStack.translate(0, 0.135f, 0);
-            tracerRenderer.renderTrail(entity, poseStack, ClientUtil.MAX_LIGHT, partialTicks, tracerColor, 0.5F, 0.2F, buffer);
+            trailRenderer.renderTrail(entity, poseStack, ClientUtil.MAX_LIGHT, partialTicks, tracerColor, 0.5F, 0.2F, buffer);
             poseStack.popPose();
             poseStack.translate(0, 0.135f, 0);
             ItemSpinCharge charge = entity.getItem().get(AddonItemComponents.SPIN_CHARGE.get());
