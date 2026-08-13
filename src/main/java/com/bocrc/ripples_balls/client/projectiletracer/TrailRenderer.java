@@ -1,11 +1,11 @@
 package com.bocrc.ripples_balls.client.projectiletracer;
 
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.ProjectileWithTracer;
-import com.github.standobyte.jojo.client.util.functions.ClientUtil;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.VertexFormat;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderStateShard;
 import net.minecraft.client.renderer.RenderType;
@@ -40,14 +40,13 @@ public class TrailRenderer {
         if (!(projectile instanceof ProjectileWithTracer projectileWithTracer)) return;
 
         List<Vec3> points = projectileWithTracer.getTrailPoints();
-        points.addFirst(projectile.getPosition(ClientUtil.partialTick()));
-        while (points.size() > projectileWithTracer.trailLength()) {
+        points.addFirst(projectile.getPosition(partialTicks));
+        while (points.size() > projectileWithTracer.trailLength() && !Minecraft.getInstance().isPaused() && !Minecraft.getInstance().level.tickRateManager().isFrozen()) {
             points.removeLast();
         }
-        Vec3 projectileMovement = projectile.getDeltaMovement().normalize();
-        Vec3 projectilePos = projectile.getPosition(partialTicks);
-
         if (points.size() < 2) return;
+
+        Vec3 projectilePos = points.getFirst();
 
         Vec3[] leftUp = new Vec3[points.size()];
         Vec3[] rightUp = new Vec3[points.size()];
@@ -55,13 +54,22 @@ public class TrailRenderer {
         Vec3[] rightDown = new Vec3[points.size()];
 
         for (int i = 0; i < points.size(); i++) {
+
+            Vec3 projectileMovement;
+
+            if (i < points.size() - 1) projectileMovement = points.get(i).vectorTo(points.get(i + 1)).normalize();
+            else projectileMovement = projectile.getDeltaMovement().normalize();
+
             Vec3 p = points.get(i).subtract(projectilePos);
 
             float t = ((float) i + partialTicks);
             float w = Mth.lerp(t, projectileSize, projectileSize);
 
-            Vec3 offset1 = new Vec3(w * 0.5f, w * 0.5f, 0).yRot((float) Math.acos(projectileMovement.z));
-            Vec3 offset2 = new Vec3(w * 0.5f, -w * 0.5f, 0).yRot((float) Math.acos(projectileMovement.z));
+            float yRotation = (float) Math.atan2(projectileMovement.x, projectileMovement.z);
+            float xRotation = (float) Math.atan(projectileMovement.y);
+
+            Vec3 offset1 = new Vec3(0.5f, 0.5f, 0).xRot(xRotation).yRot(yRotation).scale(w);
+            Vec3 offset2 = new Vec3(0.5f, -0.5f, 0).xRot(xRotation).yRot(yRotation).scale(w);
 
             leftUp[i] = p.add(offset1);
             rightUp[i] = p.add(offset2);
