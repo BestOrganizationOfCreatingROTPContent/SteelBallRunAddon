@@ -3,6 +3,7 @@ package com.bocrc.ripples_balls.client;
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.client.entityrenderer.BlockBallProjectileRenderer;
 import com.bocrc.ripples_balls.client.entityrenderer.CorpseRenderer;
+import com.bocrc.ripples_balls.client.entityrenderer.NailProjectileRenderer;
 import com.bocrc.ripples_balls.client.entityrenderer.SteelBallProjectileRenderer;
 import com.bocrc.ripples_balls.client.renderitem.SteelBallRenderer;
 import com.bocrc.ripples_balls.client.ui.RipplesBallsTabs;
@@ -17,11 +18,12 @@ import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.client.renderer.Dis
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.client.renderer.MeatDeformRender;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.client.renderer.MeatHarmRenderer;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.client.renderer.MeatHealRender;
+import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.client.NailHudElement;
 import com.bocrc.ripples_balls.powersystem.standpower.act.client.ActedCosmeticStandStats;
 import com.bocrc.ripples_balls.powersystem.standpower.act.client.ActedStandRenderer;
 import com.github.standobyte.jojo.client.entityrender.entities.SimpleEntityModel;
-import com.github.standobyte.jojo.client.entityrender.entities.SimpleEntityRenderer;
 import com.github.standobyte.jojo.client.ui.StandStatsRenderer;
+import com.github.standobyte.jojo.client.ui.hud_power.PowerHud;
 import com.github.standobyte.jojo.client.ui.marker.MarkerRenderer;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import net.minecraft.client.Minecraft;
@@ -57,6 +59,7 @@ public class ClientSetUp {
         StandStatsRenderer.overrideCosmeticStats(AddonStands.TUSK.getId(), new ActedCosmeticStandStats());
         Minecraft mc = Minecraft.getInstance();
         registerMarkers(mc);
+        PowerHud.abilityHUDInstance.addElement(new NailHudElement("nail_hud", 81, 36, 32, 32));
     }
 
     @SubscribeEvent
@@ -76,7 +79,7 @@ public class ClientSetUp {
         event.registerEntityRenderer(AddonEntityTypes.MEAT_HEAL.get(), MeatHealRender::new);
         event.registerEntityRenderer(AddonEntityTypes.MEAT_DEFORM.get(), MeatDeformRender::new);
         event.registerEntityRenderer(AddonEntityTypes.BLOCK_BALL.get(), ctx -> new BlockBallProjectileRenderer(ctx).initResourceModel(RipplesAddon.resLoc("block_ball"), SimpleEntityModel::new, true));
-        event.registerEntityRenderer(AddonEntityTypes.NAIL.get(), ctx -> new SimpleEntityRenderer<>(ctx)
+        event.registerEntityRenderer(AddonEntityTypes.NAIL.get(), ctx -> new NailProjectileRenderer(ctx)
                 .initResourceModel(RipplesAddon.resLoc("nail"), SimpleEntityModel::new, true)
                 .initTexture(RipplesAddon.resLoc("textures/entity/nail.png"), true));
     }
