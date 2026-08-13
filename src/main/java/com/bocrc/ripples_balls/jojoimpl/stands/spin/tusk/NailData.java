@@ -91,12 +91,32 @@ public class NailData implements INBTSerializable<CompoundTag>, TickingEntityDat
     public static class Nail {
         private int ticksUntilRegrowth;
         private int spinCharge;
+        private float rotationDegrees;
         private boolean isGoldenRectangle;
 
         public Nail(int ticksUntilRegrowth, int spinCharge, boolean isGoldenRectangle){
             this.ticksUntilRegrowth = ticksUntilRegrowth;
             this.spinCharge = spinCharge;
+            this.rotationDegrees = 0;
             this.isGoldenRectangle = isGoldenRectangle;
+        }
+
+        public void updateRotation(){
+            rotationDegrees += spinCharge;
+            if (rotationDegrees > 360 || rotationDegrees < -360){
+                rotationDegrees = rotationDegrees % 360;
+            }
+            if (!nailIsPresent()) {
+                rotationDegrees = 0;
+            }
+        }
+
+        public boolean nailIsPresent(){
+            return this.getTicksUntilRegrowth() == 0;
+        }
+
+        public float getRotationDegrees(){
+            return rotationDegrees;
         }
 
         public int getSpinCharge() {
