@@ -18,6 +18,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 
+import static com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.NailData.NAIL_MAX_SPIN_CHARGE;
+
 public class NailHudElement extends HudElement {
     public NailHudElement(String name, int x0, int y0, int width, int height) {
         super(name, x0, y0, width, height);
@@ -41,7 +43,7 @@ public class NailHudElement extends HudElement {
             nail.updateRotation();
             guiGraphics.pose().pushPose();
             guiGraphics.pose().rotateAround(Axis.ZP.rotationDegrees(-nail.getRotationDegrees()), x + 10 * i + 4, y + 4, 0);
-            BlitFloat.blit(guiGraphics.pose(), mc, texture, x + 10 * i, y, 8, 8, 0, (!nail.nailIsPresent() ? 5 : 0), 0, 4, 4, 32, 32, ARGB.white(1));
+            BlitFloat.blit(guiGraphics.pose(), mc, texture, x + 10 * i, y, 8, 8, 0, (nail.nailIsPresent() ? nail.getSpinCharge() == NAIL_MAX_SPIN_CHARGE ? 10 : 5 : 0), 0, 4, 4, 32, 32, ARGB.white(1));
             guiGraphics.pose().popPose();
         }
     }

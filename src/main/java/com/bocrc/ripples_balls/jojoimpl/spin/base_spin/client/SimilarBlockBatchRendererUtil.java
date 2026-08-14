@@ -4,6 +4,7 @@ import com.github.standobyte.jojo.client.util.functions.ClientUtil;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import it.unimi.dsi.fastutil.objects.Object2ByteLinkedOpenHashMap;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.ModelBlockRenderer;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.resources.model.BakedModel;
@@ -17,6 +18,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.neoforged.neoforge.client.model.data.ModelData;
 
 import java.util.BitSet;
 import java.util.List;
@@ -61,7 +63,7 @@ public class SimilarBlockBatchRendererUtil {
     }
 
 
-    // TODO multiblock render
+    // TODO multiblock (doors & beds) render
     // TODO transparent block render
     // TODO trapdoor render fix
     public static void tesselateWithBlockTypeO(
@@ -76,8 +78,8 @@ public class SimilarBlockBatchRendererUtil {
             RandomSource random,
             long seed,
             int packedOverlay,
-            net.neoforged.neoforge.client.model.data.ModelData modelData,
-            net.minecraft.client.renderer.RenderType renderType
+            ModelData modelData,
+            RenderType renderType
     ) {
         BitSet bitset = new BitSet(3);
         BlockPos.MutableBlockPos blockpos$mutableblockpos = pos.mutable();

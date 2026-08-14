@@ -12,7 +12,8 @@ import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.PacketDistributor;
-import org.jetbrains.annotations.Nullable;
+
+import javax.annotation.Nullable;
 
 public class BallThrowAbility extends SpinActionAbility {
     public BallThrowAbility(AbilityType<?> abilityType, AbilityId abilityId) {

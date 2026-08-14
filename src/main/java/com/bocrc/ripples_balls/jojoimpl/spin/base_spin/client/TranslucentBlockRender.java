@@ -63,7 +63,7 @@ public class TranslucentBlockRender {
                         RenderSystem.disableDepthTest();
                         RenderSystem.enableBlend();
                         RenderSystem.blendFunc(GlStateManager.SourceFactor.CONSTANT_ALPHA, GlStateManager.DestFactor.ONE_MINUS_CONSTANT_ALPHA);
-                        GL14.glBlendColor(1, 1, 1, 0.2f);
+                        GL14.glBlendColor(1, 1, 1, 0.3f);
                     },
                     () -> {
                         GL14.glBlendColor(1, 1, 1, 1);

@@ -106,10 +106,8 @@ public class TightenSkinAbility extends SpinActionAbility {
                 if (!level.isClientSide()) {
                     int reduceBleeding = MathUtil.fractionRandomInc(4);
                     if (bleedingTimer == null) bleedingTimer = new CrazyDHealAbility.BleedingTimer();
-                    // reduce bleeding by 5~6 ticks
                     StatusEffectUtil.reduceEffect(performer, ModStatusEffects.BLEEDING, reduceBleeding, 0);
                     if (bleedingTimer.tick(20) && bleeding.getAmplifier() > 0) {
-                        // once every 14 ticks, reduce bleeding level by 1, unless it's already at the lowest level
                         StatusEffectUtil.reduceEffect(performer, ModStatusEffects.BLEEDING, 0, 1);
                     }
                 }

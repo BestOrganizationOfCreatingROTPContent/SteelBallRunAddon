@@ -29,7 +29,7 @@ public class ActSelectAbility extends TuskAbility {
         @Override
         public void actionPerformStart() {
             StandPower standPower = StandPower.get(getPowerUser());
-            if (standPower != null && standPower.getPowerType() instanceof ActedStandType){
+            if (standPower != null && standPower.getPowerType() instanceof ActedStandType) {
                 standPower.userStandEffects.getOrCreateEffect(AddonStandEffects.ACT_DATA.get()).setCurrentAct(act);
             }
         }
