@@ -46,7 +46,7 @@ public class RingoLayer<T extends LivingEntity, M extends HumanoidModel<T>> exte
     }
 
     @Override
-    public void renderHandFirstPerson(HumanoidArm humanoidArm, PoseStack poseStack, MultiBufferSource buffer, int packedLight, LivingEntity entity, LivingEntityRenderer<?, ?> livingEntityRenderer) {
+    public void renderHandFirstPerson(HumanoidArm humanoidArm, PoseStack poseStack, MultiBufferSource buffer, int packedLight, LivingEntity entity, LivingEntityRenderer<?, ?> livingEntityRenderer, float partialTick) {
         if (!hasRingoClock(entity, humanoidArm)) {
             return;
         }

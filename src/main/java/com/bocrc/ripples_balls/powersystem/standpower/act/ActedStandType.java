@@ -1,5 +1,6 @@
 package com.bocrc.ripples_balls.powersystem.standpower.act;
 
+import com.github.standobyte.jojo.client.entityrender.stand.StandEntityRenderer;
 import com.github.standobyte.jojo.client.standskin.StandSkin;
 import com.github.standobyte.jojo.client.standskin.StandSkinsScreen;
 import com.github.standobyte.jojo.powersystem.MovesetBuilder;
@@ -62,9 +63,14 @@ public class ActedStandType extends EntityStandType {
                                     float posX, float posY, float scale, float scaleZoom,
                                     float yRot, float xRot, float xOffsetRatio, float yOffsetRatio) {
                 if (standType instanceof ActedStandType actedStandType) {
-                    renderStandModel(gui, posX, posY, scale, scaleZoom,
-                            yRot, xRot, xOffsetRatio, yOffsetRatio,
-                            actedStandType, skin, ticks, 0xFFFFFFFF);
+                    // (GuiGraphics gui, float posX, float posY,
+                    //				float scale, float scaleZoom, float yRot, float xRot, float xOffsetRatio, float yOffsetRatio,
+                    //				StandType standType, StandSkin standSkin,
+                    //				boolean extractRenderState, float ticks, int color, MenuType screen)
+                    renderStandModel(gui, posX, posY,
+                            scale, scaleZoom, yRot, xRot, xOffsetRatio, yOffsetRatio,
+                            actedStandType, skin,
+                            false, ticks, 0xFFFFFFFF, StandEntityRenderer.MenuType.STAND_SKINS);
                 }
             }
         };

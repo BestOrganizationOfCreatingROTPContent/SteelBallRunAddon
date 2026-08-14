@@ -37,7 +37,7 @@ public class DisguiseLayer <T extends LivingEntity, M extends HumanoidModel<T>> 
     }
 
     @Override
-    public void renderHandFirstPerson(HumanoidArm side, PoseStack poseStack, MultiBufferSource buffer, int light, LivingEntity entity, LivingEntityRenderer<?, ?> entityRenderer) {
+    public void renderHandFirstPerson(HumanoidArm side, PoseStack poseStack, MultiBufferSource buffer, int light, LivingEntity entity, LivingEntityRenderer<?, ?> entityRenderer, float partialTick) {
 
     }
 
