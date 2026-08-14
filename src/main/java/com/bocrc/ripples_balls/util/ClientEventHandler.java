@@ -28,7 +28,7 @@ public class ClientEventHandler {
     private static void changeDetonatorDelay(InputEvent.MouseScrollingEvent event) {
         Minecraft mc = Minecraft.getInstance();
 
-        if (mc.options.keySprint.isDown()) {
+        if (mc.options.keySprint.isDown() && !mc.player.isSpectator()) {
             LocalPlayer player = mc.player;
             if (player != null && player.getItemInHand(InteractionHand.MAIN_HAND).is(AddonItems.DETONATOR)) {
                 if (Math.abs(event.getScrollDeltaY()) > 0) {
