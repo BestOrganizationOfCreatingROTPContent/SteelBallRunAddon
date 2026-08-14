@@ -8,6 +8,7 @@
     "LevelMixin",
     "LivingEntityMixin",
     "MobMixin",
+    "ModItemsCreativeTabMixin",
     "ServerItemCooldownsMixin"
   ],
   "client": [
