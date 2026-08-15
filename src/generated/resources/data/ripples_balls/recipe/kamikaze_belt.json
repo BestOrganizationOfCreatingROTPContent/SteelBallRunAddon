@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "I": {
+      "item": "ripples_balls:explosive"
+    }
+  },
+  "pattern": [
+    "IAI",
+    "III",
+    "III"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ripples_balls:kamikaze_belt"
+  }
+}

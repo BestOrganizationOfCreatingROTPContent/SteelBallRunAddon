@@ -24,6 +24,9 @@ public class BNRWKExplosion extends CustomExplosion {
     protected LivingEntity attacker;
     @Nullable protected StandEntity attackerAsStand;
 
+    public BNRWKExplosion(Level pLevel, double pToBlowX, double pToBlowY, double pToBlowZ, float pRadius) {
+        super(pLevel, pToBlowX, pToBlowY, pToBlowZ, pRadius);
+    }
 
     public BNRWKExplosion(Level pLevel, LivingEntity attacker,
                                @Nullable DamageSource pDamageSource,
@@ -59,7 +62,14 @@ public class BNRWKExplosion extends CustomExplosion {
     }
 
     @Override
+    protected void explodeBlocks() {
+        if (level.isClientSide()) return;
+        super.explodeBlocks();
+    }
+
+    public static final ResourceLocation EXPLOSION_TYPE = RipplesAddon.resLoc("bnrwk_bomb");
+    @Override
     public ResourceLocation getExplosionType() {
-        return RipplesAddon.resLoc("bkrwk");
+        return EXPLOSION_TYPE;
     }
 }

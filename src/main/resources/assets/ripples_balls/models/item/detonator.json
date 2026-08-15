@@ -1,0 +1,21 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "ripples_balls:item/detonator"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [ 0, 0, 0 ],
+      "translation": [ 0, 1, 1 ],
+      "scale": [ 0.55, 0.55, 0.55 ]
+    }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "ripples_balls:countdown": 1
+      },
+      "model": "ripples_balls:item/detonator_activated"
+    }
+  ]
+}

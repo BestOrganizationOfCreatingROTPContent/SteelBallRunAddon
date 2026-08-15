@@ -19,6 +19,7 @@ public class StandInitTwentyCenturyBoy {
                         .build(),
 
                 new MovesetBuilder(),
-                id);
+                id)
+                .init(stand -> stand.discStoryPartPriority = 52);
     }
 }

@@ -1,16 +1,5 @@
 package com.bocrc.ripples_balls.init.power;
 
-import com.bocrc.ripples_balls.init.power.stands.StandInitChocolateDisco;
-import com.bocrc.ripples_balls.RipplesAddon;
-import com.bocrc.ripples_balls.init.power.stands.StandInitBNRWK;
-import com.bocrc.ripples_balls.init.power.stands.StandInitCreamStarter;
-import com.bocrc.ripples_balls.init.power.stands.StandInitDebugStand;
-import com.bocrc.ripples_balls.init.power.stands.StandInitTwentyCenturyBoy;
-import com.bocrc.ripples_balls.powersystem.standpower.type.ChocolateDiscoPowerType;
-import com.bocrc.ripples_balls.powersystem.standpower.type.BNRWKPowerType;
-import com.bocrc.ripples_balls.powersystem.standpower.type.CreamStarterType;
-import com.bocrc.ripples_balls.powersystem.standpower.type.DebugPowerType;
-import com.bocrc.ripples_balls.powersystem.standpower.type.TwentyCenturyBoyPowerType;
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.power.stands.*;
 import com.bocrc.ripples_balls.powersystem.standpower.type.*;
@@ -33,6 +22,31 @@ public class AddonStands {
      * "∅" - 0
      */
 
+    /*
+     * Stand story order (with priorities as a debut chapter):
+     * Hey Ya! = 9
+     * Tomb of the Boom = 15
+     * Oh! Lonesome Me = 17
+     * BnRwK = 23
+     * Tusk (Act 1–4) = 0 (as a proto) 26
+     * Wired = 26
+     * Scary Monsters = 28
+     * Cream Starter = 33
+     * Mandom = 34
+     * Catch the Rainbow = 36
+     * In a Silent Way = 43
+     * Sugar Mountain = 45
+     * Tatoo you = 46
+     * Tubular Bells = 48
+     * 20th century boy = 52
+     * Civil War = 56
+     * D4C = 62 & 78 (for love train)
+     * Chocolate Disco = 65
+     * Ticket to Ride = 71
+     * Ball Breaker = 83
+     * THE WORLD = 90
+     */
+
     public static final SimpleTagKey<StandType> PLAYER_CAN_GET_FROM_CORPSE = SimpleTagKey.create(StandType.class, RipplesAddon.resLoc("player_can_get_from_corpse"));
 
 	public static final DeferredHolder<StandType, CreamStarterType> CREAM_STARTER = STANDS.register("cream_starter", StandInitCreamStarter::create);
@@ -48,6 +62,9 @@ public class AddonStands {
     public static final DeferredHolder<StandType, TuskPowerType> TUSK = STANDS.register("tusk", StandInitTusk::create);
 
     public static final DeferredHolder<StandType, ChocolateDiscoPowerType> CHOCOLATE_DISCO = STANDS.register("chocolate_disco", StandInitChocolateDisco::create);
+
+    public static final DeferredHolder<StandType, HeyYaPowerType> HEY_YA = STANDS.register("hey_ya", StandInitHeyYa::create);
+
 
     public static final DeferredHolder<StandType, DebugPowerType> DEBUG_STAND = !FMLEnvironment.production
             ? STANDS.register("debug_stand", StandInitDebugStand::create)

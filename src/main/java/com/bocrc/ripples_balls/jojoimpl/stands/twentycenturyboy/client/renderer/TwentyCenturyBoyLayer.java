@@ -20,9 +20,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
 
-public class TwentyCenturyBoyLayer<T extends LivingEntity, M extends HumanoidModel<T>>
-        extends RenderLayer<T, M> implements FirstPersonModelLayer {
-
+public class TwentyCenturyBoyLayer<T extends LivingEntity, M extends HumanoidModel<T>> extends RenderLayer<T, M> {
     private static final ResourceLocation MODEL = RipplesAddon.resLoc("twenty_century_boy");
     private static final ResourceLocation TEXTURE = RipplesAddon.resLoc("textures/entity/twenty_century_boy.png");
 
@@ -62,10 +60,5 @@ public class TwentyCenturyBoyLayer<T extends LivingEntity, M extends HumanoidMod
         VertexConsumer vertex = buffer.getBuffer(RenderType.entityCutoutNoCull(texture));
         int overlay = LivingEntityRenderer.getOverlayCoords(entity, 0);
         model.renderToBuffer(poseStack, vertex, packedLight, overlay);
-    }
-
-    @Override
-    public void renderHandFirstPerson(HumanoidArm side, PoseStack poseStack, MultiBufferSource buffer, int light,
-                                      LivingEntity entity, LivingEntityRenderer<?, ?> entityRenderer) {
     }
 }

@@ -4,12 +4,28 @@
   "stand.ripples_balls.twenty_century_boy": "20th Century BOY",
   "stand.ripples_balls.twenty_century_boy.desc": "A power-type stand which deflect any kind of damage received in to the ground while the user immobile on his knees",
 
+  "stand.ripples_balls.hey_ya": "Hey Ya!",
+  "stand.ripples_balls.hey_ya.desc": "It has no combat ability and does nothing but cheer its user on - yet absurd luck follows them everywhere",
+  "ripples_balls.hey_ya.save": "You're still standing!",
 
   "itemGroup.ripples_balls_main": "JoJo: Steel Ball Run",
 
   "item.ripples_balls.cream_starter": "Cream Starter",
   "item.ripples_balls.meat_mask": "Meat Mask",
   "item.ripples_balls.meat_mask_used": "Meat Mask of %s",
+
+  "item.ripples_balls.ringos_watch": "Ringo's Watch",
+  "tooltip.ripples_balls.ringos_watch": "Only %s seconds. Not a second more, not a second less. For precisely %s seconds.",
+
+  "item.ripples_balls.explosive": "Explosive",
+  "item.ripples_balls.kamikaze_belt": "Kamikaze Belt",
+  "item.ripples_balls.detonator": "Detonator",
+
+  "tooltip.ripples_balls.detonator_link": "Use it to link with detonative",
+  "tooltip.ripples_balls.detonator_delay": "Current delay is %s ticks",
+  "tooltip.ripples_balls.detonative_is_rigged": "Rigged",
+
+  "tip.ripples_balls.detonator_delay": "Set delay to %s",
 
   "item.ripples_balls.saints_eye": "Saint's Eye",
   "item.ripples_balls.saints_eyes": "Saint's Eyes",
@@ -91,7 +107,7 @@
   "ripples_sbr.msg.cant_control_stand": "You cant control this Stand",
 
   "stand.ripples_balls.debug_stand": "404",
-  "stand.ripples_balls.debug_stand.desc": "secret stand in SBR... be careful...",
+  "stand.ripples_balls.debug_stand.desc": "Debug stand for SBR Team. Appears only in dev environment",
 
   "stand.ripples_balls.chocolate_disco": "Chocolate Disco",
   "stand.ripples_balls.chocolate_disco.desc": "An armlet Stand that projects a coordinate grid on the ground. By pressing buttons on the armlet, the user can instantly teleport any flying projectile or object to the cell, redirecting attacks with absolute precision",
@@ -99,7 +115,6 @@
   "jojo_ripples.ability.cs_select_grid": "Select Cell",
   "jojo_ripples.skill.cs_select_grid": "Select Cell",
   "jojo_ripples.skill.cs_select_grid.desc": "Aim at a grid cell to make it the teleport target: anything flying over the grid gets teleported there. Aim outside the grid to re-project it on the ground in front of you",
-  "stand.ripples_balls.debug_stand.desc": "secret stand in SBR... be careful...",
 
   "ripples_balls.menu.player.corpse": "Saint's Corpse",
 
@@ -120,11 +135,7 @@
 
   "stand.ripples_balls.mandom": "Mandom",
 
-  "item.ripples_balls.ringo_clock": "Ringo Clock",
-  "tooltip.ripples_balls.ringo_clock": "Only %s seconds. Not a second more, not a second less. For precisely %s seconds.",
-
   "ripples_balls.screen.act_selection_wheel": "Select Act",
-  "stand.ripples_balls.debug_stand.desc": "secret stand in SBR... be careful...",
 
   "stand.ripples_balls.bnrwk": "Boku no Rhythm wo Kiitekure",
   "stand.ripples_balls.bnrwk.desc": "A mid-ranged stand which can put bombs into any material he touches"

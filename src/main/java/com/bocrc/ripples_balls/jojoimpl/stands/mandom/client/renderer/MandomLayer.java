@@ -64,7 +64,7 @@ public class MandomLayer<T extends LivingEntity, M extends HumanoidModel<T>> ext
     }
 
     @Override
-    public void renderHandFirstPerson(HumanoidArm humanoidArm, PoseStack poseStack, MultiBufferSource buffer, int packedLight, LivingEntity t, LivingEntityRenderer<?, ?> livingEntityRenderer) {
+    public void renderHandFirstPerson(HumanoidArm humanoidArm, PoseStack poseStack, MultiBufferSource buffer, int packedLight, LivingEntity t, LivingEntityRenderer<?, ?> livingEntityRenderer, float partialTick) {
         if (!ClientGlobals.canSeeStands) return;
         StandPower power = StandPower.get(t);
         if (power != null && power.getPowerType() == AddonStands.MANDOM.get()) {

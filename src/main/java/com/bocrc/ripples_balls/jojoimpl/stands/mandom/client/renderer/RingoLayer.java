@@ -46,7 +46,7 @@ public class RingoLayer<T extends LivingEntity, M extends HumanoidModel<T>> exte
     }
 
     @Override
-    public void renderHandFirstPerson(HumanoidArm humanoidArm, PoseStack poseStack, MultiBufferSource buffer, int packedLight, LivingEntity entity, LivingEntityRenderer<?, ?> livingEntityRenderer) {
+    public void renderHandFirstPerson(HumanoidArm humanoidArm, PoseStack poseStack, MultiBufferSource buffer, int packedLight, LivingEntity entity, LivingEntityRenderer<?, ?> livingEntityRenderer, float partialTick) {
         if (!hasRingoClock(entity, humanoidArm)) {
             return;
         }
@@ -141,6 +141,6 @@ public class RingoLayer<T extends LivingEntity, M extends HumanoidModel<T>> exte
 
     private boolean hasRingoClock(LivingEntity entity, HumanoidArm arm) {
         InteractionHand hand = entity.getMainArm() == arm ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND;
-        return entity.getItemInHand(hand).is(AddonItems.RINGO_CLOCK.get());
+        return entity.getItemInHand(hand).is(AddonItems.RINGOS_WATCH.get());
     }
 }

@@ -1,8 +1,8 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.client;
 
 import com.bocrc.ripples_balls.RipplesAddon;
-import com.bocrc.ripples_balls.init.AddonItems;
 import com.bocrc.ripples_balls.init.AddonItemComponents;
+import com.bocrc.ripples_balls.init.AddonItems;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.component.MeatMaskComponent;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.core.component.DataComponents;
