@@ -1,0 +1,177 @@
+package com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.client;
+
+import java.util.Optional;
+
+import com.bocrc.ripples_balls.RipplesAddon;
+import com.bocrc.ripples_balls.init.power.AddonStandAbilities;
+import com.github.standobyte.jojo.client.entityanim.LivingAnimState;
+import com.github.standobyte.jojo.client.entityanim.RotpAnimDefinition;
+import com.github.standobyte.jojo.client.entityanim.pose.AnimFramePose;
+import com.github.standobyte.jojo.client.entityrender.LoadedModel;
+import com.github.standobyte.jojo.client.entityrender.replace_player_model.ReplacePlayerModel;
+import com.github.standobyte.jojo.client.entityrender.stand.StandEntityRenderer;
+import com.github.standobyte.jojo.client.firstperson.FirstPersonRender;
+import com.github.standobyte.jojo.client.standskin.StandSkin;
+import com.github.standobyte.jojo.client.standskin.StandSkinsLoader;
+import com.github.standobyte.jojo.event.client.ReplacePlayerModelEvent;
+import com.github.standobyte.jojo.event.client.RipplesCameraPostSetupEvent;
+import com.github.standobyte.jojo.event.client.RipplesFirstPersonRenderEarlyEvent;
+import com.github.standobyte.jojo.powersystem.entityaction.ActionAnimIdentifier;
+import com.github.standobyte.jojo.powersystem.standpower.StandPower;
+import com.github.standobyte.jojo.powersystem.standpower.effect.StandEffectInstance;
+import com.github.standobyte.jojo.powersystem.standpower.effect.UserStandEffects;
+import com.github.standobyte.jojo.subsystems.movement_input_sync.PlayerMovementInputData;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.model.PlayerModel;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.entity.layers.ItemInHandLayer;
+import net.minecraft.client.renderer.entity.layers.SpinAttackEffectLayer;
+import net.minecraft.client.renderer.entity.layers.StuckInBodyLayer;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.HumanoidArm;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.MapItem;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.RenderArmEvent;
+import net.neoforged.neoforge.client.event.RenderHandEvent;
+
+@EventBusSubscriber(modid = RipplesAddon.MOD_ID, value = Dist.CLIENT)
+public class ReplacePlayerModelWithDino {
+
+	public static ResourceLocation SM_DIOSAUR_MODEL_PATH = RipplesAddon.resLoc("scary_monsters_full");
+	public static ResourceLocation SM_DIOSAUR_TEXTURE_PATH = RipplesAddon.resLoc("textures/scary_monsters_full.png");
+	public static ResourceLocation SM_DIOSAUR_ANIMS_PATH = SM_DIOSAUR_MODEL_PATH;
+	public static ActionAnimIdentifier IDLE_ANIM = StandEntityRenderer.IDLE_ANIM;
+	public static ActionAnimIdentifier WALK_ANIM = ActionAnimIdentifier.getOrCreate("walk");
+	public static ActionAnimIdentifier SPRINT_ANIM = ActionAnimIdentifier.getOrCreate("run");
+	
+	@SubscribeEvent(priority = EventPriority.LOWEST)
+	public static void replacePlayerModel(ReplacePlayerModelEvent event) {
+		LivingEntity entity = event.getEntity();
+		Optional<? extends StandEffectInstance> targetedByTransformation = UserStandEffects.getEffectsTargetedBy(
+				event.getEntity(), AddonStandAbilities.EFFECT_SM_SELF_FULL_TRANSFORM.get()).findAny();
+		if (targetedByTransformation.isPresent()) {
+			StandPower scaryMonstersUserPower = targetedByTransformation.get().getUserPower();
+			if (scaryMonstersUserPower != null) {
+				StandSkin scaryMonstersSkin = StandSkinsLoader.getInstance().getSkin(scaryMonstersUserPower);
+				if (scaryMonstersSkin != null) {
+					float partialTick = event.getPartialTick();
+					PlayerMovementInputData input = PlayerMovementInputData.get(entity);
+					
+					PlayerModel model = getDioSaurModel(scaryMonstersSkin);
+					ResourceLocation texture = scaryMonstersSkin.getTexture(SM_DIOSAUR_TEXTURE_PATH);
+					
+					ActionAnimIdentifier animToUse = IDLE_ANIM;
+					if (input != null) {
+						if (input.forward != 0 || input.left != 0) {
+							animToUse = input.sprint && !entity.isShiftKeyDown() ? SPRINT_ANIM : WALK_ANIM;
+						}
+					}
+					RotpAnimDefinition anim = scaryMonstersSkin.getAnimation(SM_DIOSAUR_ANIMS_PATH, animToUse);
+					LivingAnimState animVariables = event.getAnimVariablesToEdit();
+					
+					event.setModel(model);
+					event.setTexture(texture);
+					event.setAnimation(anim);
+					animVariables.time = entity.tickCount + partialTick;
+					event.setRendererLayerFilter(layer 
+							-> layer instanceof StuckInBodyLayer
+							|| layer instanceof ItemInHandLayer
+							|| layer.getClass() == SpinAttackEffectLayer.class);
+					event.standSkin = scaryMonstersSkin;
+					event.anchor = SM_DIOSAUR_MODEL_PATH;
+				}
+			}
+		}
+	}
+
+	public static boolean usesDioSaurModel(ReplacePlayerModel replacement) {
+		return replacement != null && replacement.anchor == SM_DIOSAUR_MODEL_PATH;
+	}
+	
+	
+	@SubscribeEvent
+	public static void disableROTP1stPersonCameraOffset(RipplesCameraPostSetupEvent event) {
+		Entity entity = Minecraft.getInstance().cameraEntity;
+		ReplacePlayerModel replacement = ReplacePlayerModel.get(entity);
+		if (usesDioSaurModel(replacement)) {
+			event.setCameraOffset(Vec3.ZERO);
+		}
+	}
+	
+	@SubscribeEvent
+	public static void disableROTP1stPersonAnimRender(RipplesFirstPersonRenderEarlyEvent event) {
+		Entity entity = Minecraft.getInstance().cameraEntity;
+		ReplacePlayerModel replacement = ReplacePlayerModel.get(entity);
+		if (usesDioSaurModel(replacement)) {
+			event.setCancelsROTPRendering(true);
+		}
+	}
+	
+	@SubscribeEvent(priority = EventPriority.LOW)
+	public static void renderBothArmsLikeVanilla(RenderHandEvent event) {
+		Entity entity = Minecraft.getInstance().cameraEntity;
+		if (entity instanceof LivingEntity living) {
+			ReplacePlayerModel replacement = ReplacePlayerModel.get(entity);
+			if (usesDioSaurModel(replacement)) {
+				InteractionHand hand = event.getHand();
+				ItemStack item = event.getItemStack();
+				ItemStack otherItem = living.getItemInHand(hand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND);
+				
+				if (hand == InteractionHand.OFF_HAND && item.isEmpty() && !(otherItem.getItem() instanceof MapItem)) {
+					FirstPersonRender.renderOnEvent(event, living);
+					event.setCanceled(true);
+				}
+			}
+		}
+	}
+	
+	@SubscribeEvent(priority = EventPriority.HIGH)
+	public static void replaceFirstPersonArm(RenderArmEvent event) {
+		Entity entity = event.getPlayer();
+		ReplacePlayerModel replacement = ReplacePlayerModel.get(entity);
+		if (usesDioSaurModel(replacement) && replacement.standSkin != null) {
+			PlayerModel model = ReplacePlayerModel.getModel(entity);
+			ResourceLocation texture = ReplacePlayerModel.getTexture(entity);
+			if (model != null && texture != null) {
+				PoseStack poseStack = event.getPoseStack();
+				MultiBufferSource bufferSource = event.getMultiBufferSource();
+				HumanoidArm arm = event.getArm();
+				ModelPart rendererArm = arm == HumanoidArm.LEFT ? model.leftArm : model.rightArm;
+				int combinedLight = event.getPackedLight();
+
+				RotpAnimDefinition anim = replacement.standSkin.getAnimation(SM_DIOSAUR_ANIMS_PATH, IDLE_ANIM);
+				AnimFramePose pose = anim.calcAnimPose(null, null, 0, 1);
+				RotpAnimDefinition.animate(model, pose);
+				
+				float yRot = (float) Math.PI / 6;
+				if (arm == HumanoidArm.LEFT) yRot *= -1;
+				rendererArm.yRot += yRot;
+				poseStack.translate(0, 0, 0.6);
+				
+				VertexConsumer buffer = bufferSource.getBuffer(RenderType.entityTranslucent(texture));
+				rendererArm.render(poseStack, buffer, combinedLight, OverlayTexture.NO_OVERLAY);
+				event.setCanceled(true);
+			}
+		}
+	}
+	
+	public static PlayerModel getDioSaurModel(StandSkin skin) {
+		LoadedModel loadedModel = skin.getModel(SM_DIOSAUR_MODEL_PATH);
+		return loadedModel != null ? loadedModel.asPlayerModel(false) : null;
+	}
+
+}

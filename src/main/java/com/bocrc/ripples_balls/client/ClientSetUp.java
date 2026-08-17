@@ -12,6 +12,7 @@ import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.init.AddonParticles;
 import com.bocrc.ripples_balls.init.power.AddonStands;
 import com.bocrc.ripples_balls.init.power.stands.StandInitTwentyCenturyBoy;
+import com.bocrc.ripples_balls.init.power.stands.StandInitScaryMonsters;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.client.BNRWKBombEntityRenderer;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.client.BNRWKBombMarker;
 import com.bocrc.ripples_balls.jojoimpl.stands.chocolate_disco.client.CSSelectedEntityMarker;
@@ -23,6 +24,7 @@ import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.client.renderer.Mea
 import com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.client.TwentyCenturyBoyStandSkinView;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.client.renderer.WiredHookRenderer;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.client.renderer.WiredMouthLayer;
+import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.client.ScaryMonstersSkinView;
 import com.bocrc.ripples_balls.powersystem.standpower.act.client.ActedCosmeticStandStats;
 import com.bocrc.ripples_balls.powersystem.standpower.act.client.ActedStandRenderer;
 import com.github.standobyte.jojo.client.entityrender.entities.SimpleEntityModel;
@@ -70,6 +72,7 @@ public class ClientSetUp {
         registerMarkers(mc);
 
         StandSkinsScreen.skinViewTypes.put(StandInitTwentyCenturyBoy.SKIN_UI_TYPE, TwentyCenturyBoyStandSkinView::new);
+		StandSkinsScreen.skinViewTypes.put(StandInitScaryMonsters.SKIN_VIEW_TYPE, ScaryMonstersSkinView::new);
     }
 
     @SubscribeEvent

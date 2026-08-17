@@ -1,5 +1,6 @@
 package com.bocrc.ripples_balls.init.power;
 
+import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.abilities.BNRWKPlaceBombAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.abilities.BNRWKPlaceBombOnItemAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.chocolate_disco.ability.CSSelectEntity;
@@ -8,19 +9,25 @@ import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.*;
 import com.bocrc.ripples_balls.jojoimpl.stands.mandom.abilities.TimeRewindAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.ability.WiredAmbushAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.ability.WiredHookAbility;
+import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ScaryMonstersFullSelfTransformEffect;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.ActSelectAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.ShootNailAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.MagnifyParticlesAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.TwentyCenturyBoyDefensivePoseAction;
 import com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.test.GiveSpinAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.ability.WiredSendAwayAbility;
+import com.github.standobyte.jojo.core.JojoRegistries;
+import com.github.standobyte.jojo.entityattachment.custom_effect.EntityCustomEffectType;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
 import static com.github.standobyte.jojo.core.JojoRegistries.ABILITY_TYPES;
 
 public final class AddonStandAbilities {
+	public static final DeferredRegister<EntityCustomEffectType<?>> STAND_EFFECTS = DeferredRegister.create(JojoRegistries.STAND_EFFECTS_REG, RipplesAddon.MOD_ID);
+
 	public static void load() {}
 
 	// <================================== Cream Starter ==================================>
@@ -100,6 +107,12 @@ public final class AddonStandAbilities {
 
 	public static final DeferredHolder<AbilityType<?>, AbilityType<WiredSendAwayAbility>> WIRED_SEND_AWAY = ABILITY_TYPES.register(
 			"wired_send_away", key -> new AbilityType<>(key, WiredSendAwayAbility::new));
+
+
+    // <================================== Scary Monsters ==================================>
+
+	public static final DeferredHolder<EntityCustomEffectType<?>, EntityCustomEffectType<ScaryMonstersFullSelfTransformEffect>> EFFECT_SM_SELF_FULL_TRANSFORM = STAND_EFFECTS.register(
+			"sm_self_full_transform", key -> new EntityCustomEffectType<>(key, ScaryMonstersFullSelfTransformEffect::new));
 
 
     // <================================== Other ==================================>
