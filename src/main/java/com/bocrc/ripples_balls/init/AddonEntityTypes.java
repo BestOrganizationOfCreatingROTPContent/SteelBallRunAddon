@@ -12,6 +12,7 @@ import com.bocrc.ripples_balls.powersystem.standpower.act.ActedStandEntity;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntity;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.BNRWKBombEntity;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile.*;
+import com.bocrc.ripples_balls.jojoimpl.stands.wired.entity.WiredHookEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
@@ -97,6 +98,15 @@ public final class AddonEntityTypes {
                     .sized(0.25F, 0.25F)
                     .clientTrackingRange(4)
                     .updateInterval(10)
+                    .build(createIDFor(key)));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<WiredHookEntity>> WIRED_HOOK = ENTITY_TYPES.register("wired_hook", key ->
+            EntityType.Builder.<WiredHookEntity>of((type, level) -> new WiredHookEntity(type, level), MobCategory.MISC)
+                    .noSave()
+                    .noSummon()
+                    .sized(0.25F, 0.25F)
+                    .clientTrackingRange(32)
+                    .updateInterval(1)
                     .build(createIDFor(key)));
 
 
