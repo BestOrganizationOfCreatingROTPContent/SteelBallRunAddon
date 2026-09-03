@@ -1,13 +1,21 @@
 package com.bocrc.ripples_balls.util;
 
 import com.bocrc.ripples_balls.RipplesAddon;
+import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.jojoimpl.corpse.CorpseData;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.damagesource.DamageSources;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.Equipable;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameRules;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 
 @EventBusSubscriber(modid = RipplesAddon.MOD_ID)
@@ -30,6 +38,34 @@ public class GameplayEventHandler {
                                 item));
                         CorpseData.get(player).getInventory().clearPart(slot);
                     });
+                }
+            }
+        }
+    }
+
+    @SubscribeEvent(priority = EventPriority.NORMAL)
+    public static void onLivingDeath(LivingDeathEvent event) {
+        triggerKamikaze(event.getEntity());
+    }
+
+
+    @SubscribeEvent(priority = EventPriority.NORMAL)
+    public static void onLivingRemove(EntityLeaveLevelEvent event) {
+        if (event.getEntity() instanceof LivingEntity livingEntity) {
+            triggerKamikaze(livingEntity);
+        }
+    }
+
+    private static void triggerKamikaze(LivingEntity livingEntity) {
+        if (!livingEntity.level().isClientSide()) {
+            for (ItemStack itemStack : livingEntity.getAllSlots()) {
+                if (itemStack.getItem() instanceof Equipable equipable) {
+                    if (itemStack.get(AddonItemComponents.DETONATIVE) != null) {
+                        EquipmentSlot slot = equipable.getEquipmentSlot();
+                        if (livingEntity.getItemBySlot(slot).equals(itemStack) && !livingEntity.isInWater()) {
+                            itemStack.get(AddonItemComponents.DETONATIVE).explodeAndShrink(livingEntity, itemStack);
+                        }
+                    }
                 }
             }
         }

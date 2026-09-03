@@ -1,21 +1,17 @@
 package com.bocrc.ripples_balls.init;
 
 import com.bocrc.ripples_balls.RipplesAddon;
-import com.bocrc.ripples_balls.item.CorpsePartItem;
-import com.bocrc.ripples_balls.item.RingoClockItem;
+import com.bocrc.ripples_balls.item.*;
+import com.bocrc.ripples_balls.item.component.DetonativeItemComponent;
+import com.bocrc.ripples_balls.item.component.DetonatorItemComponent;
 import com.bocrc.ripples_balls.jojoimpl.corpse.CorpseInventory;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.CreamStarterItem;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.MeatMaskItem;
-import com.github.standobyte.jojo.core.JojoRegistries;
 import com.github.standobyte.jojo.mechanics.clothes.ClothesItem;
 import com.github.standobyte.jojo.mechanics.clothes.itemdata.ClothesDataComponent;
-import com.github.standobyte.jojo.mechanics.clothes.itemdata.ClothesPiece;
-import com.github.standobyte.jojo.mechanics.clothes.itemdata.ClothesSlotType;
 import com.github.standobyte.jojo.mechanics.standdisc.StandDiscItem;
-import com.github.standobyte.jojo.powersystem.standpower.StandInstance;
-import com.github.standobyte.jojo.powersystem.standpower.type.StandType;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -45,31 +41,17 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.stream.Stream;
+import java.util.Optional;
 
-import static com.github.standobyte.jojo.init.ModItems.*;
+import static com.github.standobyte.jojo.init.ModItems.MAIN_TAB;
 
 @EventBusSubscriber(modid = RipplesAddon.MOD_ID)
 public final class AddonItems {
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, RipplesAddon.MOD_ID);
 	public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(RipplesAddon.MOD_ID);
-
-	public static final DeferredItem<Item> CREAM_STARTER = ITEMS.registerItem("cream_starter", CreamStarterItem::new, new Item.Properties().stacksTo(1));
-    public static final DeferredItem<Item> MEAT_MASK = ITEMS.registerItem("meat_mask", MeatMaskItem::new, new Item.Properties().stacksTo(1));
-
-	public static final DeferredItem<Item> STEEL_BALL = ITEMS.register("steel_ball", () -> new SteelBallItem(new SteelBallItem.Properties()
-            .component(AddonItemComponents.SPIN_CHARGE, new ItemSpinCharge())
-            .component(DataComponents.DYED_COLOR, new DyedItemColor(0xFFFFFF, true))
-            .stacksTo(1)));
-
-    public static final DeferredItem<Item> RINGO_CLOCK = ITEMS.registerItem("ringo_clock", RingoClockItem::new, new RingoClockItem.Properties()
-            .stacksTo(1));
-
-
     public static final DeferredRegister<Attribute> ATTRIBUTES = DeferredRegister.create(BuiltInRegistries.ATTRIBUTE, RipplesAddon.MOD_ID);
 
+    // <====== Attributes ======>
     public static final Holder<Attribute> BASE_ABILITY_COOLDOWN = ATTRIBUTES.register("generic.base_ability_cooldown",
             () -> new PercentageAttribute("attributes." + RipplesAddon.MOD_ID + ".generic.base_ability_cooldown", 1, 0, 1024).setSyncable(true).setSentiment(Attribute.Sentiment.NEGATIVE));
     public static final Holder<Attribute> BASE_ITEM_COOLDOWN = ATTRIBUTES.register("generic.base_item_cooldown",
@@ -117,7 +99,32 @@ public final class AddonItems {
         }
     }
 
+    // <====== Items ======>
+	public static final DeferredItem<Item> CREAM_STARTER = ITEMS.registerItem("cream_starter", CreamStarterItem::new, new Item.Properties().stacksTo(1));
+    public static final DeferredItem<Item> MEAT_MASK = ITEMS.registerItem("meat_mask", MeatMaskItem::new, new Item.Properties().stacksTo(1));
 
+	public static final DeferredItem<Item> STEEL_BALL = ITEMS.register("steel_ball", () -> new SteelBallItem(new SteelBallItem.Properties()
+            .component(AddonItemComponents.SPIN_CHARGE, new ItemSpinCharge())
+            .component(DataComponents.DYED_COLOR, new DyedItemColor(0xFFFFFF, true))
+            .stacksTo(1)));
+
+    public static final DeferredItem<Item> RINGOS_WATCH = ITEMS.registerItem("ringos_watch", RingosWatchItem::new, new RingosWatchItem.Properties()
+            .stacksTo(1));
+
+    public static final DeferredItem<Item> EXPLOSIVE = ITEMS.registerItem("explosive",
+            ThrowableExplosiveItem::new, new Item.Properties()
+                    .stacksTo(16));
+    public static final DeferredItem<Item> KAMIKAZE_BELT = ITEMS.register("kamikaze_belt",
+            () -> new KamikazeBeltItem(new Item.Properties()
+                    .component(AddonItemComponents.DETONATIVE, new DetonativeItemComponent(Optional.empty(), 3f))
+                    .stacksTo(1)));
+    public static final DeferredItem<Item> DETONATOR = ITEMS.register("detonator",
+            () -> new DetonatorItem(new Item.Properties()
+                    .component(AddonItemComponents.DETONATOR, new DetonatorItemComponent(DetonatorItem.DEFAULT_DELAY, -1))
+                    .stacksTo(1)));
+
+
+    // <====== Saint's corpse ======>
     public static final DeferredItem<CorpsePartItem> SAINTS_EYE = ITEMS.registerItem("saints_eye",
             p -> new CorpsePartItem(p, CorpseInventory.CorpseParts.EYES), new Item.Properties()
                     .stacksTo(2)
@@ -206,7 +213,7 @@ public final class AddonItems {
             .stacksTo(1)
             .rarity(Rarity.EPIC));
 
-    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> ADDON_TAB = CREATIVE_MODE_TABS.register(RipplesAddon.MOD_ID + "_main", () -> CreativeModeTab.builder()
+    public static final DeferredHolder<CreativeModeTab, AddonItemsCreativeTab> ADDON_TAB = CREATIVE_MODE_TABS.register(RipplesAddon.MOD_ID + "_main", () -> (AddonItemsCreativeTab) CreativeModeTab.builder()
             .title(Component.translatable("itemGroup." + RipplesAddon.MOD_ID + "_main"))
             .icon(() -> SAINTS_BONE.value().getDefaultInstance())
             .displayItems((CreativeModeTab.ItemDisplayParameters parameters, CreativeModeTab.Output output) -> {
@@ -221,49 +228,18 @@ public final class AddonItems {
                 output.accept(SAINTS_LEFT_LEG);
 
                 output.accept(SteelBallItem.withSpinCharge(0));
-                output.accept(RINGO_CLOCK);
-            }).build());
+                output.accept(RINGOS_WATCH);
+                output.accept(EXPLOSIVE);
+                output.accept(KAMIKAZE_BELT);
+                output.accept(DETONATOR);
+            })
+            .withTabFactory(AddonItemsCreativeTab::new).build());
 
-    @SubscribeEvent(priority = EventPriority.LOWEST)
-    public static void addToModCreativeTabLast(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTabKey() == MAIN_TAB.getKey()) {
-            event.getParentEntries().stream()
-                    .filter(item -> item != null
-                            && ((item.getItem() instanceof StandDiscItem disc
-                            && RipplesAddon.MOD_ID.equals(disc.getCreatorModId(item)))
-                            || isAddonClothes(item)))
-                    .forEach(item -> event.remove(item, CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS));
-        } else if (event.getTabKey() == ADDON_TAB.getKey()) {
-            Stream<ItemStack> sbrDiscs = StandType.getAllEnabledStands()
-                    .map(StandInstance::new)
-                    .filter(stand -> stand.getStandType().getId().getNamespace().equals(RipplesAddon.MOD_ID))
-                    .sorted(discsOrder(event.getParameters().holders()))
-                    .map(StandDiscItem::withStand);
-            sbrDiscs.forEach(item -> event.accept(item, CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS));
-
-            ClothesItem clothesFactory = CLOTHES_BASE_ITEM.get();
-
-            event.getParameters().holders()
-                    .lookup(JojoRegistries.CLOTHES_SETS_REG_KEY)
-                    .ifPresent(
-                clothesSets -> clothesSets.listElements()
-                        .filter(setHolder -> setHolder.key().location().getNamespace().equals(RipplesAddon.MOD_ID))
-                        .flatMap(setHolder -> {
-                            List<ClothesDataComponent> components = new ArrayList<>(ClothesSlotType.values().length);
-                            for (ClothesSlotType slot : ClothesSlotType.values()) {
-                                ClothesDataComponent component = ClothesItem.makeItemComponent(setHolder, slot);
-                                if (component != null) {
-                                    components.add(new ClothesDataComponent(setHolder, slot, ClothesPiece.SubClothingPiece.FULL));
-                                }
-                            }
-                            return components.stream();
-                        })
-                        .map(clothesFactory::makeClothesPieceStack)
-                        .forEach(item -> event.accept(item, CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS)));
-        }
+    public static boolean isSBRAddonDisc(ItemStack stack) {
+        return stack.getItem() instanceof StandDiscItem disc && RipplesAddon.MOD_ID.equals(disc.getCreatorModId(stack));
     }
 
-    private static boolean isAddonClothes(ItemStack stack) {
+    public static boolean isSBRAddonClothes(ItemStack stack) {
         if (!(stack.getItem() instanceof ClothesItem clothesItem)) return false;
         ClothesDataComponent data = clothesItem.getPiece(stack);
         if (data == null) return false;

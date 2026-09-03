@@ -4,6 +4,7 @@ import com.bocrc.ripples_balls.client.particle.AddonParticleUtil;
 import com.bocrc.ripples_balls.init.AddonDamageType;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.network.BombSyncPacket;
+import com.github.standobyte.jojo.customobjects.explosion.CustomExplosion;
 import com.github.standobyte.jojo.subsystems.entity_playerwrapper.EntityAsPlayerWrapper;
 import com.github.standobyte.jojo.util.functions.DamageUtil;
 import net.minecraft.core.BlockPos;
@@ -109,11 +110,12 @@ public class BNRWKBombEntity extends Entity implements IEntityWithComplexSpawn {
     }
 
     protected void explode() {
+        if (this.level().isClientSide) return;
+
         ResourceKey<DamageType> damageTypeKey = AddonDamageType.STAND_EXPLOSION;
         DamageSource damageSource = new DamageSource(DamageUtil.type(level(), damageTypeKey), this, getOwner(), this.position());
-        BNRWKExplosion explosion = new BNRWKExplosion(this.level(), getOwner(), damageSource, this.position(), 4, false, Explosion.BlockInteraction.DESTROY_WITH_DECAY);
-        explosion.explode();
-        explosion.finalizeExplosion(true);
+        BNRWKExplosion explosion = new BNRWKExplosion(this.level(), getOwner(), damageSource, this.position().add(0, getBbHeight() * 0.5, 0), 4, false, Explosion.BlockInteraction.DESTROY_WITH_DECAY);
+        CustomExplosion.explode(explosion);
         this.remove(RemovalReason.DISCARDED);
 
     }
@@ -159,6 +161,14 @@ public class BNRWKBombEntity extends Entity implements IEntityWithComplexSpawn {
         this.setDeltaMovement(this.getDeltaMovement().multiply((double)f, 0.98, (double)f));
 
         this.move(MoverType.SELF, this.getDeltaMovement());
+
+        /* the countdown is the server's business. the client used to run it too, and it only takes one tick of disagreement
+         * about the fluid check (the bomb bobs right at the water surface, and its client side position is half lerped from
+         * the server anyway) for the client to call explode(), bail out on the isClientSide check and leave the counter stuck
+         * at 0 - which kills the bomb particle for good while the server keeps happily jumping the entity around
+         */
+        if (level().isClientSide()) return;
+
         setTicksBeforeExplosion(Math.max(0, getTicksBeforeExplosion() - 1));
         if (getTicksBeforeExplosion() == 0){
             if (isInWall() || isInPowderSnow || this.getFluidTypeHeight(fluidType) > 0.1F) {

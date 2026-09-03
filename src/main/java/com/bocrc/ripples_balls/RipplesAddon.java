@@ -5,6 +5,8 @@ import com.bocrc.ripples_balls.init.power.AddonPlayerPowers;
 import com.bocrc.ripples_balls.init.power.AddonStandAbilities;
 import com.bocrc.ripples_balls.init.power.AddonStandEffects;
 import com.bocrc.ripples_balls.init.power.AddonStands;
+import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.BNRWKExplosion;
+import com.github.standobyte.jojo.init.ModCustomExplosions;
 import com.mojang.logging.LogUtils;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
@@ -44,6 +46,7 @@ public class RipplesAddon {
 
     @SubscribeEvent
     private void commonSetup(FMLCommonSetupEvent event) {
+        event.enqueueWork(() -> ModCustomExplosions.REGISTER.put(BNRWKExplosion.EXPLOSION_TYPE, BNRWKExplosion::new));
     }
 
     @SubscribeEvent

@@ -52,19 +52,19 @@ public class BracerLayer<T extends LivingEntity, M extends HumanoidModel<T>> ext
     }
 
     @Override
-    public void renderHandFirstPerson(HumanoidArm humanoidArm, PoseStack poseStack, MultiBufferSource buffer, int packedLight, LivingEntity t, LivingEntityRenderer<?, ?> livingEntityRenderer) {
+    public void renderHandFirstPerson(HumanoidArm humanoidArm, PoseStack poseStack, MultiBufferSource buffer, int packedLight, LivingEntity entity, LivingEntityRenderer<?, ?> entityRenderer, float partialTick) {
         if (!ClientGlobals.canSeeStands) return;
-        StandPower power = StandPower.get(t);
+        StandPower power = StandPower.get(entity);
         if (power != null && power.getPowerType() == AddonStands.CHOCOLATE_DISCO.get()) {
             float partialTicks = Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(true);
-            float ageInTicks = t.tickCount + partialTicks;
+            float ageInTicks = entity.tickCount + partialTicks;
             poseStack.pushPose();
             if (humanoidArm == HumanoidArm.RIGHT) {
                 poseStack.translate(0.3D, -0.4D, -0.6D);
             } else {
                 poseStack.translate(-0.3D, -0.4D, -0.6D);
             }
-            renderChocolateDisco(poseStack, buffer, packedLight, power, t, partialTicks, ageInTicks, 0, 0, true, 1);
+            renderChocolateDisco(poseStack, buffer, packedLight, power, entity, partialTicks, ageInTicks, 0, 0, true, 1);
             poseStack.popPose();
         }
     }
