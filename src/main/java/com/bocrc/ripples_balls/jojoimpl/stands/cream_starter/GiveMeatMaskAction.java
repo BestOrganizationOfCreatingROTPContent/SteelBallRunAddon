@@ -12,6 +12,7 @@ import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 import com.github.standobyte.jojo.powersystem.ability.AbilityUsageGroup;
 import com.github.standobyte.jojo.powersystem.ability.condition.ConditionCheck;
 import com.github.standobyte.jojo.powersystem.ability.controls.InputMethod;
+import com.github.standobyte.jojo.powersystem.ability.input.ActionInputBuffer;
 import com.github.standobyte.jojo.powersystem.entityaction.HeldInput;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import net.minecraft.network.FriendlyByteBuf;
@@ -40,7 +41,7 @@ public class GiveMeatMaskAction extends CreamStarterAbility{
     }
 
     @Override
-    public HeldInput onKeyPress(Level level, LivingEntity user, FriendlyByteBuf extraClientInput, InputMethod inputMethod, float clickHoldResolveTime) {
+    public HeldInput onKeyPress(Level level, LivingEntity user, FriendlyByteBuf extraClientInput, InputMethod inputMethod, float clickHoldResolveTime, ActionInputBuffer.BufferingState bufferingState) {
         if(CreamStarterUtil.whichHand(user) != null){
             InteractionHand hand = CreamStarterUtil.whichHand(user) == InteractionHand.MAIN_HAND?InteractionHand.OFF_HAND:InteractionHand.MAIN_HAND;
             ItemStack stack = AddonItems.MEAT_MASK.toStack();
@@ -66,8 +67,10 @@ public class GiveMeatMaskAction extends CreamStarterAbility{
                         ClientsideSoundsHelper.withStandSkin(AddonSoundEvents.SPRAY.get(), StandPower.get(user)),user.getSoundSource(),1,1);
             }
         }
-        return super.onKeyPress(level, user, extraClientInput, inputMethod, clickHoldResolveTime);
+        return super.onKeyPress(level, user, extraClientInput, inputMethod, clickHoldResolveTime, bufferingState);
     }
+
+
 
     @Override
     public int meatNeeded() {

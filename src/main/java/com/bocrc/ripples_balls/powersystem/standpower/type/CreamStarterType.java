@@ -43,7 +43,11 @@ public class CreamStarterType extends StandType {
     }
 
 
-
+    @Override
+    public boolean summon(LivingEntity user, StandPower standPower) {
+        CreamStarterUtil.giveCreamStarter(user,standPower);
+        return super.summon(user, standPower);
+    }
 
     @Override
     public StandSkinsScreen.SkinView makeSkinUIElement(StandSkin skin, StandSkinsScreen screen, int x, int y, int standY, int row, int column, boolean isBottomRow) {

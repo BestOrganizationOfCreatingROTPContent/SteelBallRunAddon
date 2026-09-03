@@ -40,6 +40,10 @@
 
   "item.ripples_balls.saints_bone": "Saint's Bone",
 
+  "item.ripples_balls.hot_pants_head": "Hot Pants's hat",
+  "item.ripples_balls.hot_pants_chest": "Hot Pant's long blouse",
+  "item.ripples_balls.hot_pants_legs": "Hot Pant's baggy striped leggings",
+  "item.ripples_balls.hot_pants_feet": "Hot Pants't boots",
 
   "attributes.ripples_balls.generic.base_ability_cooldown": "Ability Cooldown",
   "attributes.ripples_balls.generic.base_item_cooldown": "Item Cooldown",
@@ -138,5 +142,10 @@
   "ripples_balls.screen.act_selection_wheel": "Select Act",
 
   "stand.ripples_balls.bnrwk": "Boku no Rhythm wo Kiitekure",
-  "stand.ripples_balls.bnrwk.desc": "A mid-ranged stand which can put bombs into any material he touches"
+  "stand.ripples_balls.bnrwk.desc": "A mid-ranged stand which can put bombs into any material he touches",
+
+  "character.ripples_balls.hot_pants": "Hot Pants",
+  "character.ripples_balls.hot_pants.short": "Hot Pants",
+
+  "clothes.ripples_balls.hot_pants_race": "Hot Pants's race clothes"
 }

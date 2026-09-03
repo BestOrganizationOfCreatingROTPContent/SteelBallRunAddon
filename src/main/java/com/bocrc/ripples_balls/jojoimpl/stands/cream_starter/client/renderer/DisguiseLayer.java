@@ -58,7 +58,6 @@ public class DisguiseLayer <T extends LivingEntity, M extends HumanoidModel<T>> 
             boolean slim = isSlimSkin(profile.gameProfile());
             EntityModelSet modelSet = mc.getEntityModels();
             PlayerModel<LivingEntity> model =  new PlayerModel<>(modelSet.bakeLayer(slim? ModelLayers.PLAYER_SLIM:ModelLayers.PLAYER),slim);
-
             model.prepareMobModel(t,limbSwing,limbSwingAmount,packedLight);
             model.setupAnim(t,limbSwing,limbSwingAmount,ageInTicks,netHeadYaw,headPitch);
             EntityRenderState.resetPose(model);
@@ -70,6 +69,11 @@ public class DisguiseLayer <T extends LivingEntity, M extends HumanoidModel<T>> 
             model.leftSleeve.copyFrom(parentModel.leftArm);
             model.jacket.copyFrom(parentModel.body);
             model.hat.copyFrom(parentModel.head);
+
+            model.rightArm.copyFrom(parentModel.rightArm);
+            model.leftArm.copyFrom(parentModel.leftArm);
+
+            RipplesAddon.getLogger().debug("sex {} {}",model.rightArm.xRot,parentModel.rightArm.xRot);
 
             VertexConsumer ivertexbuilder = buffer.getBuffer(RenderType.entityCutoutNoCull(mc.getSkinManager().getInsecureSkin(profile.gameProfile()).texture()));
             model.renderToBuffer(poseStack,ivertexbuilder,packedLight, OverlayTexture.NO_OVERLAY);
