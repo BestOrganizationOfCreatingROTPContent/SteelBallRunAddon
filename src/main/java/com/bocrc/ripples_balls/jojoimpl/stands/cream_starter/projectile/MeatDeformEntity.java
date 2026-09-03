@@ -85,7 +85,6 @@ public class MeatDeformEntity extends ModdedProjectileEntity {
         Vec3 targetPos = target.position();
         Vec3 toProjectile = projectilePos.subtract(targetPos).normalize();
         Vec3 targetView = target.getViewVector(1);
-        RipplesAddon.getLogger().debug("Watching? {}", toProjectile.dot(targetView));
         return toProjectile.dot(targetView) > 0.3;
     }
 

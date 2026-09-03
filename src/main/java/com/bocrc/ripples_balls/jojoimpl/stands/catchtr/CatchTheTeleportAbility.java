@@ -37,9 +37,9 @@ public class CatchTheTeleportAbility extends CatchTheAbility{
         }
         @Override
         public void onActionSet(@Nullable EntityActionInstance prevAction) {
-            float lifespan = phasesLength.getFloat(ActionPhase.PERFORM)+ phasesLength.getFloat(ActionPhase.RECOVERY);
+            float lifespan = phasesLength.getFloat(ActionPhase.PERFORM)+ phasesLength.getFloat(ActionPhase.BUTTON_CHARGE)+phasesLength.getFloat(ActionPhase.RECOVERY);
             OrientedBoundingBox obb = new OrientedBoundingBox(new Vec3(0, 1.35, 0), 0.25d, 0.25d, 1d, getPerformer().getYRot(), getPerformer().getXRot());
-            this.box = new ExtendableOBB(obb, .92F, (int) lifespan, 0, new Vec3(0, 1.35, 0));
+            this.box = new ExtendableOBB(obb, .92F, (int) lifespan, (int) phasesLength.getFloat(ActionPhase.BUTTON_CHARGE), new Vec3(0, 1.35, 0));
         }
 
         @Override

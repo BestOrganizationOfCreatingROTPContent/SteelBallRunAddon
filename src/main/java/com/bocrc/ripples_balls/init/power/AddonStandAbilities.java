@@ -88,7 +88,8 @@ public final class AddonStandAbilities {
 	// <================================== CTR ==================================>
 	public static final DeferredHolder<AbilityType<?>, AbilityType<CatchTheBladeAbility>> RAIN_BLADE = ABILITY_TYPES.register(
 			"ctr_rain_blade", key -> new AbilityType<>(key, CatchTheBladeAbility::new));
-
+	public static final DeferredHolder<AbilityType<?>, AbilityType<CatchThePunchAbility>> RAIN_PUNCH = ABILITY_TYPES.register(
+			"ctr_rain_punch", key -> new AbilityType<>(key, CatchThePunchAbility::new));
 	public static final DeferredHolder<AbilityType<?>, AbilityType<RainWalkAbility>> RAIN_WALK = ABILITY_TYPES.register(
 			"ctr_rain_walk", key -> new AbilityType<>(key, RainWalkAbility::new));
 	public static final DeferredHolder<AbilityType<?>, AbilityType<CatchTheTeleportAbility>> RAIN_TP = ABILITY_TYPES.register(

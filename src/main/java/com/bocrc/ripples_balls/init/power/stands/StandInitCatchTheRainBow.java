@@ -27,6 +27,7 @@ public class StandInitCatchTheRainBow {
 
                         .addAbility("ctr_rain_blade",AddonStandAbilities.RAIN_BLADE)
                         .addAbility("ctr_rain_blade2",AddonStandAbilities.RAIN_BLADE, blade -> blade.isSubAbility = true)
+                        .addAbility("ctr_rain_punch",AddonStandAbilities.RAIN_PUNCH)
                         .addAbility("ctr_rain_walk", AddonStandAbilities.RAIN_WALK)
                         .addAbility("ctr_tp", AddonStandAbilities.RAIN_TP)
                         .addAbility("ctr_shield", AddonStandAbilities.RAIN_SHIELD)
@@ -34,6 +35,7 @@ public class StandInitCatchTheRainBow {
 
                         .makeControlScheme("hotbar")
                         .bind("ctr_rain_blade", InputMethod.CLICK, InputKey.LMB)
+                        .bind("ctr_rain_punch", InputMethod.HOLD,InputKey.LMB)
                         .makeHotbar(0, ModStands.USE_SPECIAL, ModStands.SWITCH_SPECIAL)
                         .addToHotbar("ctr_shield",0,InputMethod.HOLD)
                         .addToHotbar("ctr_over_shield",0,InputMethod.HOLD)
@@ -48,6 +50,7 @@ public class StandInitCatchTheRainBow {
                         .addSkill(StandUnlockableSkill.unlockableAbility("ctr_shield",250)/*.prerequisiteSkill("ctr_over_shield")*/)
                         .addSkill(StandUnlockableSkill.unlockableAbility("ctr_rain_walk",300))
                         .addSkill(StandUnlockableSkill.unlockableAbility("ctr_tp",300))
+                        .addSkill(StandUnlockableSkill.unlockableAbility("ctr_rain_punch",100).prerequisiteSkill("ctr_tp"))
 
                 ,id
                 ).init(stand -> stand.discStoryPartPriority = 36);

@@ -55,7 +55,6 @@ public class DeformTargetAbility extends CreamStarterAbility{
                     if (!level().isClientSide) {
                         double speed = performer.position().multiply(1, 0, 1).distanceTo(prevPos) * 1.2;
                         MeatDeformEntity meatHarm = new MeatDeformEntity(performer, level());
-                        RipplesAddon.getLogger().debug("effect {}", data.getEffect());
                         if (data.getEffect().getItem() instanceof PotionItem) {
                             ItemStack itemStack = new ItemStack(Items.POTION);
                             PotionContents meatPotion = itemStack.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY);

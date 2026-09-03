@@ -28,11 +28,10 @@ public class RainWalkingEffect extends StandEffectInstance {
 
                 userPower.consumeStamina(1,true);
 
-                RipplesAddon.getLogger().debug("why?!!? {} {} {} {}",level.isClientSide, userPower.getStamina() < 2,!level.isRainingAt(player.blockPosition()), !userPower.isSummoned() );
                 if(userPower.getStamina() < 2 || !level.isRainingAt(player.blockPosition()) || !userPower.isSummoned()){
                     userPower.userStandEffects.getEffectsOfType(AddonStandAbilities.RAIN_WALKING.get()).forEach(RainWalkingEffect::remove);
                     player.getAbilities().flying = false;
-                    player.getAbilities().mayfly = false;
+                    if(!player.isCreative() && !player.isSpectator()) player.getAbilities().mayfly = false;
                     this.remove();
                 }
 
@@ -47,7 +46,7 @@ public class RainWalkingEffect extends StandEffectInstance {
     protected void stop() {
         if(getStandUser() instanceof Player player){
             player.getAbilities().flying = false;
-            player.getAbilities().mayfly = false;
+            if(!player.isCreative() && !player.isSpectator()) player.getAbilities().mayfly = false;
         }
     }
 
@@ -55,7 +54,7 @@ public class RainWalkingEffect extends StandEffectInstance {
     public void remove() {
         if(getStandUser() instanceof Player player){
             player.getAbilities().flying = false;
-            player.getAbilities().mayfly = false;
+            if(!player.isCreative() && !player.isSpectator()) player.getAbilities().mayfly = false;
         }
         super.remove();
 

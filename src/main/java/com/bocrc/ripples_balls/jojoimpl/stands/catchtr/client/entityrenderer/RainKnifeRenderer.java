@@ -26,10 +26,10 @@ public class RainKnifeRenderer extends EntityRenderer<RainBladeEntity> {
     }
 
     @Override
-    public void render(RainBladeEntity entity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {        poseStack.pushPose();
-        RipplesAddon.getLogger().debug("Shaww {}", entityYaw);
+    public void render(RainBladeEntity entity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
+        poseStack.pushPose();
         poseStack.mulPose(Axis.YN.rotationDegrees(entityYaw-90));
-        poseStack.mulPose(Axis.ZP.rotationDegrees(90));
+        poseStack.mulPose(Axis.ZP.rotationDegrees(-45+entity.getViewXRot(partialTicks)));
         ItemStack blade = entity.getItem();
         BakedModel bakedmodel = this.itemRenderer.getModel(blade, entity.level(), null, entity.getId());
         itemRenderer.render(blade, ItemDisplayContext.GROUND,false,poseStack,buffer,packedLight, OverlayTexture.NO_OVERLAY,bakedmodel);
