@@ -27,6 +27,7 @@
 
   "tip.ripples_balls.detonator_delay": "Set delay to %s",
 
+  "item.ripples_balls.rain_knife": "Rain blade",
   "item.ripples_balls.saints_eye": "Saint's Eye",
   "item.ripples_balls.saints_eyes": "Saint's Eyes",
   "item.ripples_balls.saints_skull": "Saint's Skull",
@@ -138,5 +139,25 @@
   "ripples_balls.screen.act_selection_wheel": "Select Act",
 
   "stand.ripples_balls.bnrwk": "Boku no Rhythm wo Kiitekure",
-  "stand.ripples_balls.bnrwk.desc": "A mid-ranged stand which can put bombs into any material he touches"
+  "stand.ripples_balls.bnrwk.desc": "A mid-ranged stand which can put bombs into any material he touches",
+
+
+  "stand.ripples_balls.catch_tr": "Catch the Rainbow",
+  "stand.ripples_balls.catch_tr.desc": "A power-type mask Stand that allows its user to manipulate the raindrops to its own purposes being able even of meld with the rain",
+  "jojo_ripples.ability.ctr_rain_blade": "Catch the Blade",
+  "jojo_ripples.skill.ctr_rain_blade": "Catch the Blade",
+  "jojo_ripples.skill.ctr_rain_blade.desc": "Gather rain drops to make a knife and throw it",
+  "jojo_ripples.skill.ctr_rain_blade.controls": "\uEAFE",
+  "jojo_ripples.ability.ctr_shield": "Deflecting Rain",
+  "jojo_ripples.skill.ctr_shield": "Deflecting Rain",
+  "jojo_ripples.skill.ctr_shield.desc": "Make a water shield that deflect any projectile unless is a steel ball with a high amount of spin charge",
+  "jojo_ripples.skill.ctr_shield.controls": "Hold Special",
+  "jojo_ripples.ability.ctr_rain_walk": "Rain Walk",
+  "jojo_ripples.skill.ctr_rain_walk": "Rain Walk",
+  "jojo_ripples.skill.ctr_rain_walk.desc": "Use the rain drops as support to walk in the rain",
+  "jojo_ripples.skill.ctr_rain_walk.controls": "Hold Special",
+  "jojo_ripples.ability.ctr_tp": "Melt through rain",
+  "jojo_ripples.skill.ctr_tp": "Melt through rain",
+  "jojo_ripples.skill.ctr_tp.desc": "Melt through rain to move up to 20 blocks in an instant",
+  "jojo_ripples.skill.ctr_tp.controls": "Hold Special"
 }

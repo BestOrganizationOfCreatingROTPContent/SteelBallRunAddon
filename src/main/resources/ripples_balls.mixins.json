@@ -16,6 +16,7 @@
     "ItemInHandLayerMixin",
     "client.StandSkinActAnimMixin",
     "client.firstperson.ItemInHandRendererMixin",
-    "client.item_rotation.ItemRendererMixin"
+    "client.item_rotation.ItemRendererMixin",
+
   ]
 }

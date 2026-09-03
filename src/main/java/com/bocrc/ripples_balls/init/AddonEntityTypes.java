@@ -6,6 +6,7 @@ import com.bocrc.ripples_balls.entity.projectile.ExplosiveProjectile;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.BlockBallProjectile;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.SteelBallProjectile;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.BNRWKBombEntity;
+import com.bocrc.ripples_balls.jojoimpl.stands.catchtr.core.RainBladeEntity;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile.MeatDeformEntity;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile.MeatHarmEntity;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile.MeatHealEntity;
@@ -106,6 +107,14 @@ public final class AddonEntityTypes {
 					.updateInterval(10)
 					.build(createIDFor(key)));
 
+
+	public static final DeferredHolder<EntityType<?>, EntityType<RainBladeEntity>> RAIN_KNIFE = ENTITY_TYPES.register("rain_knife", key ->
+			EntityType.Builder.<RainBladeEntity>of(RainBladeEntity::new, MobCategory.MISC)
+//			.noLootTable()
+					.sized(0.25F, 0.25F)
+					.clientTrackingRange(24)
+					.updateInterval(10)
+					.build(createIDFor(key)));
 
 	@SubscribeEvent
 	public static void registerAttributes(EntityAttributeCreationEvent event) {
