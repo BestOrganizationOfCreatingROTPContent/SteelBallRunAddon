@@ -5,12 +5,16 @@ import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.attachments.BlockTransparencyTracker;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.effects.AttackRedirectCustomEffect;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
 import com.bocrc.ripples_balls.network.toClient.BlockTransparencySyncPacket;
 import com.bocrc.ripples_balls.network.toClient.SteelBallSyncPacket;
 import com.github.standobyte.jojo.customobjects.DamageSourceModified;
 import com.github.standobyte.jojo.customobjects.entity_projectile.ModdedProjectileEntity;
+import com.github.standobyte.jojo.entityattachment.custom_effect.EntityCustomEffect;
+import com.github.standobyte.jojo.entityattachment.custom_effect.EntityCustomEffectsClass;
+import com.github.standobyte.jojo.entityattachment.custom_effect.EntityCustomEffectsMap;
 import com.github.standobyte.jojo.subsystems.target.ActionTarget;
 import com.github.standobyte.jojo.util.functions.DamageUtil;
 import com.github.standobyte.jojo.util.functions.JojoModUtil;
@@ -40,6 +44,8 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import java.util.ArrayList;
 import java.util.List;
 
+import static com.bocrc.ripples_balls.jojoimpl.spin.base_spin.effects.AttackRedirectCustomEffect.getActualAttackRedirectEffect;
+
 public class SteelBallProjectile extends ModdedProjectileEntity implements ItemSupplier, ProjectileWithTracer {
 
     private boolean isReturning;
@@ -48,7 +54,8 @@ public class SteelBallProjectile extends ModdedProjectileEntity implements ItemS
     public enum BallThrow {
         BASE_THROW(1, 1),
         DISARMING_THROW(0.5F, 2),
-        VIBRATION_SENSING_THROW(0, 2);
+        VIBRATION_SENSING_THROW(0, 2),
+        REDIRECTING_THROW(1, 2);
 
         public final float damageMultiplier;
 
@@ -184,6 +191,13 @@ public class SteelBallProjectile extends ModdedProjectileEntity implements ItemS
                         ItemStack stack = itemStack.copyAndClear();
                         hitLivingEntity.spawnAtLocation(stack, 0.1F);
                     });
+                }
+                return;
+            case REDIRECTING_THROW:
+                if (hitEntity instanceof LivingEntity hitLivingEntity){
+                    AttackRedirectCustomEffect attackRedirect = getActualAttackRedirectEffect(hitLivingEntity, true);
+                    attackRedirect.setEntity(getOwner());
+                    attackRedirect.tickCount = 0;
                 }
                 return;
             default:
