@@ -4,6 +4,11 @@ import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.component.MeatMaskComponent;
 import com.github.standobyte.jojo.client.firstperson.FirstPersonModelLayer;
+import com.github.standobyte.jojo.config.internal.packets.RemoteCommonConfigPacket;
+import com.github.standobyte.jojo.powersystem.entityaction.ActionComboStringTracker;
+import com.github.standobyte.jojo.powersystem.entityaction.LivingComponentAction;
+import com.github.standobyte.jojo.powersystem.entityaction.netcode.SyncType;
+import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.v1_21_4_stuff.renderstate.EntityRenderState;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -12,6 +17,7 @@ import com.mojang.authlib.properties.Property;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.model.AnimationUtils;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.EntityModelSet;
@@ -27,6 +33,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ResolvableProfile;
+import net.neoforged.neoforge.network.PacketDistributor;
 
 import java.util.Base64;
 import java.util.Optional;
@@ -61,7 +68,6 @@ public class DisguiseLayer <T extends LivingEntity, M extends HumanoidModel<T>> 
             model.prepareMobModel(t,limbSwing,limbSwingAmount,packedLight);
             model.setupAnim(t,limbSwing,limbSwingAmount,ageInTicks,netHeadYaw,headPitch);
             EntityRenderState.resetPose(model);
-
             parentModel.copyPropertiesTo((HumanoidModel<T>) model);
             model.rightPants.copyFrom(parentModel.rightLeg);
             model.leftPants.copyFrom(parentModel.leftLeg);
@@ -69,12 +75,8 @@ public class DisguiseLayer <T extends LivingEntity, M extends HumanoidModel<T>> 
             model.leftSleeve.copyFrom(parentModel.leftArm);
             model.jacket.copyFrom(parentModel.body);
             model.hat.copyFrom(parentModel.head);
-
             model.rightArm.copyFrom(parentModel.rightArm);
             model.leftArm.copyFrom(parentModel.leftArm);
-
-            RipplesAddon.getLogger().debug("sex {} {}",model.rightArm.xRot,parentModel.rightArm.xRot);
-
             VertexConsumer ivertexbuilder = buffer.getBuffer(RenderType.entityCutoutNoCull(mc.getSkinManager().getInsecureSkin(profile.gameProfile()).texture()));
             model.renderToBuffer(poseStack,ivertexbuilder,packedLight, OverlayTexture.NO_OVERLAY);
         }
@@ -83,24 +85,26 @@ public class DisguiseLayer <T extends LivingEntity, M extends HumanoidModel<T>> 
                     .replace(".",":"));
             if(entityOp.isPresent()){
                 Entity newEntity = entityOp.get().create(mc.level);
+                if(newEntity != null){
+                    EntityRenderer<Entity> renderer = (EntityRenderer<Entity>) entityRendererManager.getRenderer(newEntity);
+                    if(renderer instanceof HumanoidMobRenderer<?,?> humanoidMobRenderer){
+                        LivingEntity livingEntity = (LivingEntity) newEntity;
+                        AnimationUtils.animateZombieArms(parentModel.leftArm,parentModel.rightArm,true,livingEntity.attackAnim,ageInTicks);
+                        M humanModel = (M) humanoidMobRenderer.getModel();
+                        humanModel.young = false;
+                        humanModel.setupAnim((T) newEntity,limbSwing,limbSwingAmount,ageInTicks,netHeadYaw,headPitch);
 
-                EntityRenderer<Entity> renderer = (EntityRenderer<Entity>) entityRendererManager.getRenderer(newEntity);
-                if(renderer instanceof HumanoidMobRenderer<?,?> humanoidMobRenderer){
-                    LivingEntity livingEntity = (LivingEntity) newEntity;
-                    livingEntity.setItemSlot(EquipmentSlot.CHEST, t.getItemBySlot(EquipmentSlot.CHEST));
-                    livingEntity.setItemSlot(EquipmentSlot.LEGS,t.getItemBySlot(EquipmentSlot.LEGS));
-                    livingEntity.setItemSlot(EquipmentSlot.FEET ,t.getItemBySlot(EquipmentSlot.FEET));
-                    livingEntity.setItemSlot(EquipmentSlot.MAINHAND ,t.getItemBySlot(EquipmentSlot.MAINHAND));
-                    livingEntity.setItemSlot(EquipmentSlot.OFFHAND ,t.getItemBySlot(EquipmentSlot.OFFHAND));
+                        LivingComponentAction action = LivingComponentAction.getComponent(t);
+                        LivingComponentAction action1 = LivingComponentAction.getComponent(livingEntity);
 
-                    M humanModel = (M) humanoidMobRenderer.getModel();
-                    humanModel.young = false;
-                    humanModel.setupAnim((T) newEntity,limbSwing,limbSwingAmount,ageInTicks,netHeadYaw,headPitch);
+                        action1.setAction(action.getAction(),SyncType.TRACKING_AND_SELF);
 
-                    ResourceLocation texture =renderer.getTextureLocation(newEntity);
-                    VertexConsumer vertex = buffer.getBuffer(RenderType.entityTranslucent(texture));
-                    humanModel.renderToBuffer(poseStack,vertex,packedLight,OverlayTexture.NO_OVERLAY);
+                        ResourceLocation texture =renderer.getTextureLocation(newEntity);
+                        VertexConsumer vertex = buffer.getBuffer(RenderType.entityTranslucent(texture));
+                        humanModel.renderToBuffer(poseStack,vertex,packedLight,OverlayTexture.NO_OVERLAY);
+                    }
                 }
+
             }
 
         }

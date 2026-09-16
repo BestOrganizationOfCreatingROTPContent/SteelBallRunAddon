@@ -36,6 +36,9 @@ public class CreamStarterAbility extends EntityActionAbility {
             ItemStack cream = CreamStarterUtil.hasCreamStarterOnHand(user);
             if (!cream.isEmpty()) {
                 CreamStarterData data = cream.get(AddonItemComponents.CREAM_STARTER);
+                if(meatNeeded() <= 0){
+                    return ConditionCheck.POSITIVE;
+                }
                 return data.getMeat() >= meatNeeded() ? ConditionCheck.POSITIVE : ConditionCheck.NEGATIVE;
             }
         }
