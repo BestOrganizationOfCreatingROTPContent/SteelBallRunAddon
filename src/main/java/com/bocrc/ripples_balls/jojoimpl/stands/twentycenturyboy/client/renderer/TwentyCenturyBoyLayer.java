@@ -2,12 +2,17 @@ package com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.client.renderer
 
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.power.AddonStands;
+import com.github.standobyte.jojo.client.ClientGlobals;
+import com.github.standobyte.jojo.client.entityrender.entities.HumanoidLikeModel;
 import com.github.standobyte.jojo.client.entityrender.parsemodel.loader.ResourceModelEntry;
 import com.github.standobyte.jojo.client.entityrender.parsemodel.loader.RotpGeckoModelLoader;
 import com.github.standobyte.jojo.client.firstperson.FirstPersonModelLayer;
+import com.github.standobyte.jojo.client.firstperson.FirstPersonRender;
 import com.github.standobyte.jojo.client.standskin.StandSkin;
 import com.github.standobyte.jojo.client.standskin.StandSkinsLoader;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
+import com.github.standobyte.jojo.powersystem.standpower.type.SummonedStand.SyncableSummonedStand;
+import com.github.standobyte.v1_21_4_stuff.missingmethods.ARGB;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.HumanoidModel;
@@ -20,11 +25,11 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
 
-public class TwentyCenturyBoyLayer<T extends LivingEntity, M extends HumanoidModel<T>> extends RenderLayer<T, M> {
-    private static final ResourceLocation MODEL = RipplesAddon.resLoc("twenty_century_boy");
-    private static final ResourceLocation TEXTURE = RipplesAddon.resLoc("textures/entity/twenty_century_boy.png");
+public class TwentyCenturyBoyLayer<T extends LivingEntity, M extends HumanoidModel<T>> extends RenderLayer<T, M> implements FirstPersonModelLayer {
+    public static final ResourceLocation MODEL = RipplesAddon.resLoc("twenty_century_boy");
+    public static final ResourceLocation TEXTURE = RipplesAddon.resLoc("textures/entity/twenty_century_boy.png");
 
-    private final ResourceModelEntry modelEntry;
+    public final ResourceModelEntry modelEntry;
 
     public TwentyCenturyBoyLayer(RenderLayerParent<T, M> renderer) {
         super(renderer);
@@ -42,9 +47,9 @@ public class TwentyCenturyBoyLayer<T extends LivingEntity, M extends HumanoidMod
     public void render(PoseStack poseStack, MultiBufferSource buffer, int packedLight, T entity,
                        float limbSwing, float limbSwingAmount, float partialTick, float ageInTicks,
                        float netHeadYaw, float headPitch) {
-        if (entity.isInvisible()) return;
+        if (!ClientGlobals.canSeeStands || entity.isInvisible()) return;
         StandPower power = StandPower.get(entity);
-        if (!isDefenseActive(power)) return;
+        if (!isDefenseActive(power) || !(power.getSummonedStand() instanceof SyncableSummonedStand stand)) return;
 
         StandSkinsLoader skinsLoader = StandSkinsLoader.getInstance();
         StandSkin skin = skinsLoader != null ? skinsLoader.getSkin(power) : null;
@@ -54,11 +59,40 @@ public class TwentyCenturyBoyLayer<T extends LivingEntity, M extends HumanoidMod
 
         M parentModel = getParentModel();
         parentModel.copyPropertiesTo((M) model);
-        model.poseFromPlayer(parentModel);
+        HumanoidLikeModel.fixLayerModelPartsAfterCopyProperties(model);
+
+        float alpha = stand.unsummonAlpha(partialTick);
+        int color = ARGB.white(alpha);
+
+        model.setAllVisible(true);
+        if (FirstPersonRender.isRenderingFirstPersonAnim) {
+        	FirstPersonRender.disableHumanoidHeadOn1stPersonAnim(model);
+        }
 
         ResourceLocation texture = skin != null ? skin.getStandTexture(TEXTURE) : TEXTURE;
-        VertexConsumer vertex = buffer.getBuffer(RenderType.entityCutoutNoCull(texture));
+        VertexConsumer vertex = buffer.getBuffer(RenderType.entityTranslucent(texture));
         int overlay = LivingEntityRenderer.getOverlayCoords(entity, 0);
-        model.renderToBuffer(poseStack, vertex, packedLight, overlay);
+        model.renderToBuffer(poseStack, vertex, packedLight, overlay, color);
     }
+
+	@Override
+	public void renderHandFirstPerson(HumanoidArm side, PoseStack poseStack, MultiBufferSource buffer, int light,
+			LivingEntity entity, LivingEntityRenderer<?, ?> entityRenderer, float partialTick) {
+        if (!ClientGlobals.canSeeStands || entity.isInvisible()) return;
+        StandPower power = StandPower.get(entity);
+        if (!isDefenseActive(power) || !(power.getSummonedStand() instanceof SyncableSummonedStand stand)) return;
+
+		StandSkin standSkin = StandSkinsLoader.getInstance().getSkin(power);
+		HumanoidLikeModel<T> model = this.modelEntry.getModel(standSkin);
+		ResourceLocation texture = standSkin.getTexture(TEXTURE);
+
+        float alpha = stand.unsummonAlpha(partialTick);
+        int color = ARGB.white(alpha);
+
+		FirstPersonModelLayer.defaultRender(side, poseStack, 
+				buffer, light, entity, 
+				entityRenderer, 
+				model, texture, 
+				color);
+	}
 }

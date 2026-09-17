@@ -2,8 +2,11 @@
   "stand.ripples_balls.cream_starter": "Cream Starter",
   "stand.ripples_balls.cream_starter.desc": "A power-type item Stand, this spray can can turn meat into a type of cream that allows its user to use it in the most convenient way. Unlike other stands it can be seen and used by no-Stand Users",
   "stand.ripples_balls.twenty_century_boy": "20th Century BOY",
-  "stand.ripples_balls.twenty_century_boy.desc": "A power-type stand which deflect any kind of damage received in to the ground while the user immobile on his knees",
-
+  "stand.ripples_balls.twenty_century_boy.desc": "A Stand which deflects any kind of incoming damage to the ground, as long as the user is staying immobile on their knees.",
+  "jojo_ripples.skill.20thcb_defense": "Absolute Defense",
+  "jojo_ripples.skill.20thcb_defense.desc": "You become invulnerable to all kinds of damage, however, in this state you can't move or use items.",
+  "jojo_ripples.skill.20thcb_defense.controls": "Summon Stand",
+  
   "stand.ripples_balls.hey_ya": "Hey Ya!",
   "stand.ripples_balls.hey_ya.desc": "It has no combat ability and does nothing but cheer its user on - yet absurd luck follows them everywhere",
   "ripples_balls.hey_ya.save": "You're still standing!",

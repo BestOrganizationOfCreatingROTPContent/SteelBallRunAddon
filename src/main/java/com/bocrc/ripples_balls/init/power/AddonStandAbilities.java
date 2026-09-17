@@ -8,6 +8,7 @@ import com.bocrc.ripples_balls.jojoimpl.stands.mandom.abilities.TimeRewindAbilit
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.ActSelectAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.ShootNailAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.MagnifyParticlesAbility;
+import com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.TwentyCenturyBoyDefensivePoseAction;
 import com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.test.GiveSpinAbility;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
@@ -82,6 +83,9 @@ public final class AddonStandAbilities {
     public static final DeferredHolder<AbilityType<?>, AbilityType<BNRWKPlaceBombOnItemAbility>> BNRWK_ITEM_BOMB = ABILITY_TYPES.register(
             "bnrwk_item_bomb", key -> new AbilityType<>(key, BNRWKPlaceBombOnItemAbility::new));
 
+    // <================================== 20th Century Boy ==================================>
+	public static final DeferredHolder<AbilityType<?>, AbilityType<TwentyCenturyBoyDefensivePoseAction>> TWENTIETH_CB_DEFENSE = ABILITY_TYPES.register(
+			"20thcb_defense", key -> new AbilityType<>(key, TwentyCenturyBoyDefensivePoseAction::new));
 
     // <================================== Other ==================================>
 
