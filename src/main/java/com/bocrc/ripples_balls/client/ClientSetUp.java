@@ -1,11 +1,7 @@
 package com.bocrc.ripples_balls.client;
 
 import com.bocrc.ripples_balls.RipplesAddon;
-import com.bocrc.ripples_balls.client.entityrenderer.BlockBallProjectileRenderer;
-import com.bocrc.ripples_balls.client.entityrenderer.CorpseRenderer;
-import com.bocrc.ripples_balls.client.entityrenderer.KamikazeBeltLayer;
-import com.bocrc.ripples_balls.client.entityrenderer.NailProjectileRenderer;
-import com.bocrc.ripples_balls.client.entityrenderer.SteelBallProjectileRenderer;
+import com.bocrc.ripples_balls.client.entityrenderer.*;
 import com.bocrc.ripples_balls.client.renderitem.SteelBallRenderer;
 import com.bocrc.ripples_balls.client.ui.RipplesBallsTabs;
 import com.bocrc.ripples_balls.client.ui.screen_jojomenu.SBRMenuTabs;
@@ -23,6 +19,7 @@ import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.client.NailHudElement;
 import com.bocrc.ripples_balls.powersystem.standpower.act.client.ActedCosmeticStandStats;
 import com.bocrc.ripples_balls.powersystem.standpower.act.client.ActedStandRenderer;
 import com.github.standobyte.jojo.client.entityrender.entities.SimpleEntityModel;
+import com.github.standobyte.jojo.client.entityrender.entities.SimpleEntityRenderer;
 import com.github.standobyte.jojo.client.ui.StandStatsRenderer;
 import com.github.standobyte.jojo.client.ui.hud_power.PowerHud;
 import com.github.standobyte.jojo.client.ui.marker.MarkerRenderer;
@@ -79,6 +76,7 @@ public class ClientSetUp {
         event.registerEntityRenderer(AddonEntityTypes.ACTED_STAND.get(), ActedStandRenderer::new);
         event.registerEntityRenderer(AddonEntityTypes.BNRWK_BOMB.get(), BNRWKBombEntityRenderer::new);
         event.registerEntityRenderer(AddonEntityTypes.STEEL_BALL.get(), ctx -> new SteelBallProjectileRenderer(ctx, new SteelBallRenderer(mc)));
+        event.registerEntityRenderer(AddonEntityTypes.STEEL_BALL_BLOCK_SHARD_SHOOTER.get(), ctx -> new SteelBallShardShooterRenderer(ctx, new SteelBallRenderer(mc)));
         event.registerEntityRenderer(AddonEntityTypes.CORPSE.get(), CorpseRenderer::new);
         event.registerEntityRenderer(AddonEntityTypes.MEAT_HARM.get(), MeatHarmRenderer::new);
         event.registerEntityRenderer(AddonEntityTypes.MEAT_HEAL.get(), MeatHealRender::new);

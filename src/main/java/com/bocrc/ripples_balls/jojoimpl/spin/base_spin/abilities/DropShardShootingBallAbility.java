@@ -1,0 +1,55 @@
+package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.abilities;
+
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.SteelBallBlockShardShooter;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
+import com.github.standobyte.jojo.powersystem.ability.AbilityId;
+import com.github.standobyte.jojo.powersystem.ability.AbilityType;
+import com.github.standobyte.jojo.powersystem.ability.AbilityUsageGroup;
+import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
+import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
+import net.minecraft.world.item.ItemStack;
+
+public class DropShardShootingBallAbility extends SpinActionAbility {
+    public DropShardShootingBallAbility(AbilityType<?> abilityType, AbilityId abilityId) {
+        super(abilityType, abilityId, DropShardShootingBallAbility.DropShardShootingBall::new);
+        usageGroup = AbilityUsageGroup.COMBAT;
+    }
+
+    @Override
+    protected boolean requireSteelBall(){
+        return true;
+    }
+
+    public static class DropShardShootingBall extends EntityActionInstance {
+        public DropShardShootingBall(EntityActionType ability) {
+            super(ability);
+        }
+
+        @Override
+        public void actionPerformStart() {
+            ItemStack mainHandItem = performer.getMainHandItem();
+            ItemStack offHandItem = performer.getOffhandItem();
+            SteelBallBlockShardShooter projectile = null;
+            if (mainHandItem.getItem() instanceof SteelBallItem){
+                ItemStack copyOfMainHandBall = mainHandItem.copy();
+                projectile = getProjectile(copyOfMainHandBall);
+                mainHandItem.shrink(1);
+
+            }
+            else if (offHandItem.getItem() instanceof SteelBallItem) {
+                ItemStack copyOfOffHandBall = offHandItem.copy();
+                projectile = getProjectile(copyOfOffHandBall);
+                offHandItem.shrink(1);
+            }
+            if (projectile != null){
+                projectile.moveTo(performer.blockPosition().getBottomCenter().add(0, 0.5, 0));
+                projectile.absRotateTo(performer.getYHeadRot(), performer.getXRot());
+                level().addFreshEntity(projectile);
+            }
+        }
+
+        public SteelBallBlockShardShooter getProjectile(ItemStack ballStack) {
+            return new SteelBallBlockShardShooter(performer, level(), ballStack);
+        }
+    }
+}
