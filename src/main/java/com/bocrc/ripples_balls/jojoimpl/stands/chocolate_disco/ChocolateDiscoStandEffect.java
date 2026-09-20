@@ -25,12 +25,13 @@ import java.util.Optional;
 public class ChocolateDiscoStandEffect extends StandEffectInstance implements SyncedDataHolderExtended {
     // some statics for grid
     public static final int maxGridSize = 11;
-    public static final int maxSurfaceScanUp = 8;
+    public static final int maxStepUp = 1;
     public static final int maxSurfaceScanDown = 16;
     private static final int maxGroundSnapRange = 64;
     private static final int maxCatchHeightAbove = 10;
     private static final int maxCatchDepthBelow = 2;
     private static final double dropHeight = 3.0;
+    private static final String redirectTag = "ripples_balls_cd_redirected";
 
     public static final EntityDataAccessor<Integer> SELECTED_LETTER = SynchedEntityData.defineId(ChocolateDiscoStandEffect.class, EntityDataSerializers.INT);
     public static final EntityDataAccessor<Integer> SELECTED_NUMBER = SynchedEntityData.defineId(ChocolateDiscoStandEffect.class, EntityDataSerializers.INT);
@@ -79,14 +80,12 @@ public class ChocolateDiscoStandEffect extends StandEffectInstance implements Sy
     }
 
     public BlockPos cellPos(BlockPos origin, int letter, int number) {
-        Direction facing = getGridFacing();
-        return origin.relative(facing.getClockWise(), letter).relative(facing, number);
+        return cellPos(origin, getGridFacing(), letter, number);
     }
 
     public boolean selectCellAt(double x, double z) {
-        Optional<BlockPos> originOpt = getGridOrigin();
-        if (originOpt.isEmpty()) return false;
-        BlockPos origin = originOpt.get();
+        BlockPos origin = getGridOrigin().orElse(null);
+        if (origin == null) return false;
 
         int dx = Mth.floor(x) - origin.getX();
         int dz = Mth.floor(z) - origin.getZ();
@@ -129,41 +128,36 @@ public class ChocolateDiscoStandEffect extends StandEffectInstance implements Sy
 
     @Override
     protected void tick() {
-        if (level.isClientSide()) return;
-        Optional<BlockPos> originOpt = getGridOrigin();
-        if (originOpt.isEmpty() || getEntity() == null) return;
-        BlockPos origin = originOpt.get();
+        if (level.isClientSide() || userPower == null || getEntity() == null) return;
+        BlockPos origin = getGridOrigin().orElse(null);
+        if (origin == null) return;
         BlockPos farCorner = cellPos(origin, maxGridSize - 1, maxGridSize - 1);
 
         AABB catchBox = new AABB(
                 Math.min(origin.getX(), farCorner.getX()), origin.getY() - maxCatchDepthBelow, Math.min(origin.getZ(), farCorner.getZ()),
                 Math.max(origin.getX(), farCorner.getX()) + 1, origin.getY() + maxCatchHeightAbove, Math.max(origin.getZ(), farCorner.getZ()) + 1
         );
+        List<Projectile> projectiles = level.getEntitiesOfClass(Projectile.class, catchBox, p -> !p.getPersistentData().getBoolean(redirectTag));
+        if (projectiles.isEmpty()) return;
 
-        for (Projectile projectile : level.getEntitiesOfClass(Projectile.class, catchBox)) {
-            if (projectile.getPersistentData().getBoolean("ripples_balls_cd_redirected")) continue;
-            if (userPower == null || userPower.getStamina() < 40f) continue;
+        BlockPos cell = cellPos(origin, getSelectedLetter(), getSelectedNumber());
+        double surface = scanGridHeights(level, origin, getGridFacing())[getSelectedLetter()][getSelectedNumber()];
+        Vec3 dropPos = new Vec3(cell.getX() + 0.5, surface + dropHeight, cell.getZ() + 0.5);
+        AABB cellColumn = new AABB(cell.getX(), surface, cell.getZ(), cell.getX() + 1, surface + dropHeight, cell.getZ() + 1);
+        LivingEntity target = level.getEntitiesOfClass(LivingEntity.class, cellColumn, e -> e != getEntity() && e.isAlive())
+                .stream().findFirst().orElse(null);
+        Vec3 aim = target != null ? target.getBoundingBox().getCenter().subtract(dropPos) : null;
 
-            BlockPos cell = cellPos(origin, getSelectedLetter(), getSelectedNumber());
-            double surface = getSurfaceY(level, cell.getX(), cell.getZ(), origin.getY());
-            Vec3 dropPos = new Vec3(cell.getX() + 0.5, surface + dropHeight, cell.getZ() + 0.5);
+        for (Projectile projectile : projectiles) {
+            if (userPower.getStamina() < 40f) break;
+
             double speed = Math.max(1.2, projectile.getDeltaMovement().length());
-
-            Vec3 velocity = new Vec3(0, -speed, 0);
-            AABB cellColumn = new AABB(cell.getX(), surface, cell.getZ(), cell.getX() + 1, surface + dropHeight, cell.getZ() + 1);
-            List<LivingEntity> targets = level.getEntitiesOfClass(LivingEntity.class, cellColumn,
-                    e -> e != getEntity() && e.isAlive());
-            if (!targets.isEmpty()) {
-                Vec3 aim = targets.get(0).getBoundingBox().getCenter().subtract(dropPos);
-                if (aim.lengthSqr() > 1.0E-4) {
-                    velocity = aim.normalize().scale(speed);
-                }
-            }
+            Vec3 velocity = aim != null && aim.lengthSqr() > 1.0E-4 ? aim.normalize().scale(speed) : new Vec3(0, -speed, 0);
 
             projectile.setPos(dropPos.x, dropPos.y, dropPos.z);
             projectile.setDeltaMovement(velocity);
             projectile.hurtMarked = true;
-            projectile.getPersistentData().putBoolean("ripples_balls_cd_redirected", true);
+            projectile.getPersistentData().putBoolean(redirectTag, true);
 
             userPower.consumeStamina(40f);
             userPower.addExp(0.05f); // maybe remove/decrease/increase it
@@ -173,16 +167,47 @@ public class ChocolateDiscoStandEffect extends StandEffectInstance implements Sy
     @Override
     protected void stop() {}
 
-    public static double getSurfaceY(BlockGetter level, int x, int z, int anchorY) {
-        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
-        for (int y = anchorY + maxSurfaceScanUp; y >= anchorY - maxSurfaceScanDown; y--) {
-            pos.set(x, y, z);
-            VoxelShape shape = level.getBlockState(pos).getCollisionShape(level, pos);
-            if (!shape.isEmpty()) {
-                return y + shape.max(Direction.Axis.Y);
+    public static double[][] scanGridHeights(BlockGetter level, BlockPos origin, Direction facing) {
+        double[][] heights = new double[maxGridSize][maxGridSize];
+
+        for (int letter = 0; letter < maxGridSize; letter++) {
+            int fromY = origin.getY();
+            for (int number = 0; number < maxGridSize; number++) {
+                BlockPos pos = cellPos(origin, facing, letter, number);
+                int floorY = findFloorY(level, pos.getX(), pos.getZ(), fromY);
+                heights[letter][number] = floorY == NO_FLOOR ? fromY + 1.0 : surfaceY(level, pos.getX(), floorY, pos.getZ());
+                fromY = (int) Math.ceil(heights[letter][number]) - 1;
             }
         }
-        return anchorY;
+
+        return heights;
+    }
+
+    private static final int NO_FLOOR = Integer.MIN_VALUE;
+
+    private static int findFloorY(BlockGetter level, int x, int z, int fromY) {
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        boolean freeAbove = isFree(level, pos.set(x, fromY + maxStepUp + 1, z));
+        for (int y = fromY + maxStepUp; y >= fromY - maxSurfaceScanDown; y--) {
+            boolean free = isFree(level, pos.set(x, y, z));
+            if (!free && freeAbove) return y;
+            freeAbove = free;
+        }
+        return NO_FLOOR;
+    }
+
+    private static boolean isFree(BlockGetter level, BlockPos pos) {
+        return level.getBlockState(pos).getCollisionShape(level, pos).isEmpty();
+    }
+
+    private static double surfaceY(BlockGetter level, int x, int y, int z) {
+        BlockPos pos = new BlockPos(x, y, z);
+        VoxelShape shape = level.getBlockState(pos).getCollisionShape(level, pos);
+        return y + shape.max(Direction.Axis.Y);
+    }
+
+    public static BlockPos cellPos(BlockPos origin, Direction facing, int letter, int number) {
+        return origin.relative(facing.getClockWise(), letter).relative(facing, number);
     }
 
     @Override

@@ -33,7 +33,7 @@ public class ChocolateDiscoGridRenderer {
     private static Direction cachedFacing;
     private static long cachedGameTime = Long.MIN_VALUE;
     // indexed [letter][number]
-    private static final double[][] heights = new double[GRID_SIZE][GRID_SIZE];
+    private static double[][] heights = new double[GRID_SIZE][GRID_SIZE];
 
     @SubscribeEvent
     public static void onRenderLevelStage(RenderLevelStageEvent event) {
@@ -80,9 +80,7 @@ public class ChocolateDiscoGridRenderer {
         poseStack.popPose();
     }
 
-    private static BlockPos cellPos(BlockPos origin, Direction facing, int letter, int number) {
-        return origin.relative(facing.getClockWise(), letter).relative(facing, number);
-    }
+    private static BlockPos cellPos(BlockPos origin, Direction facing, int letter, int number) { return ChocolateDiscoStandEffect.cellPos(origin, facing, letter, number); }
 
     private static void updateHeights(Level level, BlockPos origin, Direction facing) {
         long gameTime = level.getGameTime();
@@ -90,13 +88,7 @@ public class ChocolateDiscoGridRenderer {
         cachedOrigin = origin.immutable();
         cachedFacing = facing;
         cachedGameTime = gameTime;
-
-        for (int l = 0; l < GRID_SIZE; l++) {
-            for (int n = 0; n < GRID_SIZE; n++) {
-                BlockPos cell = cellPos(origin, facing, l, n);
-                heights[l][n] = ChocolateDiscoStandEffect.getSurfaceY(level, cell.getX(), cell.getZ(), origin.getY());
-            }
-        }
+        heights = ChocolateDiscoStandEffect.scanGridHeights(level, origin, facing);
     }
 
     private static void renderGrid(PoseStack.Pose pose, MultiBufferSource.BufferSource buffers, BlockPos origin,
