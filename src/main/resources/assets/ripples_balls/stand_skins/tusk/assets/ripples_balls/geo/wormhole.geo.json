@@ -1,0 +1,103 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.unknown",
+				"texture_width": 64,
+				"texture_height": 64,
+				"visible_bounds_width": 3,
+				"visible_bounds_height": 3.5,
+				"visible_bounds_offset": [0, 1.25, 0]
+			},
+			"bones": [
+				{
+					"name": "wormhole",
+					"pivot": [0, 24, 0]
+				},
+				{
+					"name": "outer",
+					"parent": "wormhole",
+					"pivot": [0, 30, 0],
+					"cubes": [
+						{
+							"origin": [-10, 24.1, -10],
+							"size": [20, 0, 20],
+							"uv": {
+								"north": {"uv": [23.5, 54], "uv_size": [10, 0]},
+								"east": {"uv": [13.5, 54], "uv_size": [10, 0]},
+								"south": {"uv": [43.5, 54], "uv_size": [10, 0]},
+								"west": {"uv": [33.5, 54], "uv_size": [10, 0]},
+								"up": {"uv": [24, 44], "uv_size": [20, 20]},
+								"down": {"uv": [44, 64], "uv_size": [20, -20]}
+							}
+						}
+					]
+				},
+				{
+					"name": "base",
+					"parent": "wormhole",
+					"pivot": [0, 24.2, 0],
+					"cubes": [
+						{
+							"origin": [-7, 24.3, -7],
+							"size": [14, 0, 14],
+							"pivot": [0, 24.3, 0],
+							"rotation": [0, -45, 0],
+							"uv": {
+								"north": {"uv": [0, 7], "uv_size": [7, 0]},
+								"east": {"uv": [-7, 7], "uv_size": [7, 0]},
+								"south": {"uv": [14, 7], "uv_size": [7, 0]},
+								"west": {"uv": [7, 7], "uv_size": [7, 0]},
+								"up": {"uv": [0, 0], "uv_size": [14, 14]},
+								"down": {"uv": [14, 14], "uv_size": [14, -14]}
+							}
+						}
+					]
+				},
+				{
+					"name": "ring_lower",
+					"parent": "wormhole",
+					"pivot": [0, 25.6, 0],
+					"cubes": [
+						{
+							"origin": [-7.70711, 25.6, -5.29289],
+							"size": [14, 0, 14],
+							"pivot": [-0.70711, 25.6, 0.70711],
+							"rotation": [0, 135, 0],
+							"uv": {
+								"north": {"uv": [0, 21.5], "uv_size": [7, 0]},
+								"east": {"uv": [-7, 21.5], "uv_size": [7, 0]},
+								"south": {"uv": [14, 21.5], "uv_size": [7, 0]},
+								"west": {"uv": [7, 21.5], "uv_size": [7, 0]},
+								"up": {"uv": [0, 14.5], "uv_size": [14, 14]},
+								"down": {"uv": [14, 28.5], "uv_size": [14, -14]}
+							}
+						}
+					]
+				},
+				{
+					"name": "ring_upper",
+					"parent": "wormhole",
+					"pivot": [0, 26.6, 0],
+					"cubes": [
+						{
+							"origin": [-8, 26.6, -8],
+							"size": [16, 0, 16],
+							"pivot": [0, 26.6, 0],
+							"rotation": [0, -90, 0],
+							"uv": {
+								"north": {"uv": [35.5, 15], "uv_size": [8, 0]},
+								"east": {"uv": [27.5, 15], "uv_size": [8, 0]},
+								"south": {"uv": [51.5, 15], "uv_size": [8, 0]},
+								"west": {"uv": [43.5, 15], "uv_size": [8, 0]},
+								"up": {"uv": [32, 0], "uv_size": [16, 16]},
+								"down": {"uv": [48, 16], "uv_size": [16, -16]}
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}

@@ -11,6 +11,7 @@ import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile.MeatDefo
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile.MeatHarmEntity;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile.MeatHealEntity;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.NailProjectile;
+import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.entity.WormholeEntity;
 import com.bocrc.ripples_balls.powersystem.standpower.act.ActedStandEntity;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntity;
 import net.minecraft.core.registries.Registries;
@@ -91,6 +92,13 @@ public final class AddonEntityTypes {
                     .clientTrackingRange(4)
                     .updateInterval(10)
                     .build(createIDFor(key)));
+
+	public static final DeferredHolder<EntityType<?>, EntityType<WormholeEntity>> WORMHOLE = ENTITY_TYPES.register("wormhole", key ->
+			EntityType.Builder.of(WormholeEntity::new, MobCategory.MISC)
+					.sized(0.8f, 0.1f)
+					.clientTrackingRange(4)
+					.updateInterval(5)
+					.build(createIDFor(key)));
 
     public static final DeferredHolder<EntityType<?>, EntityType<BlockBallProjectile>> BLOCK_BALL = ENTITY_TYPES.register("block_ball", key ->
             EntityType.Builder.<BlockBallProjectile>of(BlockBallProjectile::new, MobCategory.MISC)
