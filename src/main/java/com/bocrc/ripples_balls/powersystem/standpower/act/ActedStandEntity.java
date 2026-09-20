@@ -1,6 +1,5 @@
 package com.bocrc.ripples_balls.powersystem.standpower.act;
 
-import com.bocrc.ripples_balls.init.power.AddonStandEffects;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntity;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
@@ -12,12 +11,13 @@ public class ActedStandEntity extends StandEntity {
     }
 
     public int getAct(){
-        return this.getUserPower().userStandEffects.getOrCreateEffect(AddonStandEffects.ACT_DATA.get()).getCurrentAct();
+        return ActDataStandEffect.currentAct(this.getUserPower());
     }
 
     public void setAct(int act){
-        if (this.getUserPower() != null){
-            this.getUserPower().userStandEffects.getOrCreateEffect(AddonStandEffects.ACT_DATA.get()).setCurrentAct(act);
+        ActDataStandEffect actData = ActDataStandEffect.get(this.getUserPower());
+        if (actData != null){
+            actData.setCurrentAct(act);
             if (this.getUserPower().getPowerType() instanceof ActedStandType actedStandType){
                 initStandStatsValues(actedStandType.getActStats(act));
             }

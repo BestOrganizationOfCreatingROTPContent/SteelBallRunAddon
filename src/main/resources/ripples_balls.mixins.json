@@ -16,7 +16,6 @@
     "HumanoidArmorLayerMixin",
     "ItemInHandLayerMixin",
     "client.ActedStandSelectActMixin",
-    "client.KeyMappingMixin",
     "client.StandSkinActAnimMixin",
     "client.firstperson.ItemInHandRendererMixin",
     "client.item_rotation.ItemRendererMixin"
