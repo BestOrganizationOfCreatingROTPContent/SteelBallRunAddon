@@ -28,8 +28,9 @@ public class SteelBallProjectileRenderer extends EntityRenderer<SteelBallProject
         this.trailRenderer = new TrailRenderer();
     }
 
+    // TODO fix ball noclip
     public void render(SteelBallProjectile entity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
-        if (entity.tickCount >= 2 || !(this.entityRenderDispatcher.camera.getEntity().distanceToSqr(entity) < 12.25)) {
+        if (entity.tickCount >= 2) {
             int tracerColor = FastColor.ARGB32.color(248, 212, 86);
             poseStack.pushPose();
             poseStack.translate(0, 0.135f, 0);

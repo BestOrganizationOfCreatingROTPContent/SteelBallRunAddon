@@ -1,5 +1,6 @@
 package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity;
 
+import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonDamageType;
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
@@ -154,7 +155,7 @@ public class SteelBallProjectile extends ModdedProjectileEntity implements ItemS
         if (goldenRectangle()){
             setGoldenRectangle(false);
         }
-        if (!isReturning() && getOwner() != null){
+        if (!level().isClientSide && !isReturning() && getOwner() != null){
             setReturning(true);
         }
         if (getSpinCharge() <= 0){
@@ -293,12 +294,14 @@ public class SteelBallProjectile extends ModdedProjectileEntity implements ItemS
     public void writeSpawnData(RegistryFriendlyByteBuf buffer) {
         super.writeSpawnData(buffer);
         ItemStack.STREAM_CODEC.encode(buffer, steelBall);
+        buffer.writeBoolean(isReturning());
     }
 
     @Override
     public void readSpawnData(RegistryFriendlyByteBuf additionalData) {
         super.readSpawnData(additionalData);
         steelBall = ItemStack.STREAM_CODEC.decode(additionalData);
+        setReturning(additionalData.readBoolean());
     }
     public boolean isReturning() {
         return isReturning;
@@ -306,7 +309,7 @@ public class SteelBallProjectile extends ModdedProjectileEntity implements ItemS
 
     public void setReturning(boolean returning) {
         isReturning = returning;
-        if (this.level() instanceof ServerLevel serverLevel) PacketDistributor.sendToPlayersInDimension(serverLevel, new SteelBallSyncPacket(this.getId(), returning));
+        if (!this.level().isClientSide()) PacketDistributor.sendToPlayersTrackingEntityAndSelf(this, new SteelBallSyncPacket(this.getId(), returning));
         this.setDeltaMovement(new Vec3(0, 0, 0));
     }
 
