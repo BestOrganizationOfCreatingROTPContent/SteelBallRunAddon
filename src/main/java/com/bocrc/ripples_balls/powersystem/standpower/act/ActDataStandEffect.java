@@ -1,14 +1,48 @@
 package com.bocrc.ripples_balls.powersystem.standpower.act;
 
+import com.bocrc.ripples_balls.init.power.AddonStandEffects;
 import com.github.standobyte.jojo.entityattachment.custom_effect.EntityCustomEffectType;
+import com.github.standobyte.jojo.entityattachment.custom_effect.EntityCustomEffectsClass;
+import com.github.standobyte.jojo.entityattachment.custom_effect.TrEntityCustomEffectsPacket;
+import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.powersystem.standpower.effect.StandEffectInstance;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.neoforged.neoforge.network.PacketDistributor;
+
+import javax.annotation.Nullable;
 
 public class ActDataStandEffect extends StandEffectInstance {
-
     private int currentAct = 0;
     private int maxUnlockedAct = 0;
     private int maxAct;
+
+    @Nullable
+    public static ActDataStandEffect get(StandPower standPower) {
+        if (standPower == null || !(standPower.getPowerType() instanceof ActedStandType)) return null;
+
+        LivingEntity user = standPower.getUser();
+        if (user == null) return null;
+
+        if (user.level().isClientSide()) {
+            return standPower.userStandEffects.getEffectOfType(AddonStandEffects.ACT_DATA.get()).orElse(null);
+        }
+        return standPower.userStandEffects.getOrCreateEffect(AddonStandEffects.ACT_DATA.get());
+    }
+
+    public static int currentAct(StandPower standPower) {
+        ActDataStandEffect actData = get(standPower);
+        return actData != null ? actData.getCurrentAct() : 0;
+    }
+
+    public static int maxUnlockedAct(StandPower standPower) {
+        ActDataStandEffect actData = get(standPower);
+        return actData != null ? actData.getMaxUnlockedAct() : 0;
+    }
 
 
     public int getCurrentAct(){
@@ -50,6 +84,18 @@ public class ActDataStandEffect extends StandEffectInstance {
     protected void stop() {
     }
 
+    public void resync() {
+        Entity entity = getEntity();
+        if (entity == null || level == null || level.isClientSide()) return;
+
+        PacketDistributor.sendToPlayersTrackingEntity(entity,
+                TrEntityCustomEffectsPacket.add(EntityCustomEffectsClass.STAND_EFFECT, this, false));
+        if (entity instanceof ServerPlayer player) {
+            PacketDistributor.sendToPlayer(player,
+                    TrEntityCustomEffectsPacket.add(EntityCustomEffectsClass.STAND_EFFECT, this, true));
+        }
+    }
+
     @Override
     public void writeAdditionalPacketData(FriendlyByteBuf buf, boolean sendingToUser) {
         super.writeAdditionalPacketData(buf, sendingToUser);
@@ -68,5 +114,19 @@ public class ActDataStandEffect extends StandEffectInstance {
         this.setMaxUnlockedAct(maxUnlockedAct);
         this.maxAct = maxAct;
         this.updateTarget(entity.level());
+    }
+
+    @Override
+    protected void writeAdditionalSaveData(CompoundTag nbt, HolderLookup.Provider registries) {
+        super.writeAdditionalSaveData(nbt, registries);
+        nbt.putInt("CurrentAct", currentAct);
+        nbt.putInt("MaxUnlockedAct", maxUnlockedAct);
+    }
+
+    @Override
+    protected void readAdditionalSaveData(CompoundTag nbt, HolderLookup.Provider registries) {
+        super.readAdditionalSaveData(nbt, registries);
+        this.currentAct = nbt.getInt("CurrentAct");
+        this.maxUnlockedAct = nbt.getInt("MaxUnlockedAct");
     }
 }

@@ -1,13 +1,10 @@
 package com.bocrc.ripples_balls.powersystem.standpower.act.client;
 
-import com.bocrc.ripples_balls.init.power.AddonStandEffects;
 import com.bocrc.ripples_balls.powersystem.standpower.act.ActedStandEntity;
 import com.github.standobyte.jojo.client.entityrender.stand.StandEntityModel;
 import com.github.standobyte.jojo.client.entityrender.stand.StandEntityRenderState;
 import com.github.standobyte.jojo.client.entityrender.stand.StandEntityRenderer;
 import com.github.standobyte.jojo.client.standskin.StandSkin;
-import com.github.standobyte.jojo.powersystem.standpower.StandPower;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
 
@@ -19,15 +16,9 @@ public class ActedStandRenderer<
         super(context);
     }
 
-    private int currentAct = 1;
-    private float actSwapTimestamp = 0;
-
     @Override
     public M getEntityModel(StandSkin standSkin) {
-        int act = 1;
-        Minecraft mc = Minecraft.getInstance();
-        StandPower standPower = StandPower.get(mc.player);
-        if (standPower != null) act = standPower.userStandEffects.getOrCreateEffect(AddonStandEffects.ACT_DATA.get()).getCurrentAct() + 1;
+        int act = Math.max(ClientActCache.clientAct(), 0) + 1;
         M model = standSkin != null ?  this.createStandModel(standSkin.getModelDef(standSkin.standTypeId.withSuffix("_act" + act)))  : null;
         if (model == null) {
             model = missingSkinModel.get();
@@ -38,10 +29,7 @@ public class ActedStandRenderer<
     @Override
     public ResourceLocation getTextureLocation(S renderState) {
         StandSkin standSkin = renderState.skin;
-        int act = 1;
-        Minecraft mc = Minecraft.getInstance();
-        StandPower standPower = StandPower.get(mc.player);
-        if (standPower != null) act = standPower.userStandEffects.getOrCreateEffect(AddonStandEffects.ACT_DATA.get()).getCurrentAct() + 1;
+        int act = Math.max(ClientActCache.clientAct(), 0) + 1;
 
         ResourceLocation texture = standSkin != null ? standSkin.remapAssetPath(ResourceLocation.fromNamespaceAndPath(
                 standSkin.standTypeId.getNamespace(),
