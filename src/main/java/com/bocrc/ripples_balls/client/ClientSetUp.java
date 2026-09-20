@@ -19,6 +19,7 @@ import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.client.NailHudElement;
 import com.bocrc.ripples_balls.powersystem.standpower.act.client.ActedCosmeticStandStats;
 import com.bocrc.ripples_balls.powersystem.standpower.act.client.ActedStandRenderer;
 import com.github.standobyte.jojo.client.entityrender.entities.SimpleEntityModel;
+import com.github.standobyte.jojo.client.entityrender.entities.SimpleEntityRenderer;
 import com.github.standobyte.jojo.client.ui.StandStatsRenderer;
 import com.github.standobyte.jojo.client.ui.hud_power.PowerHud;
 import com.github.standobyte.jojo.client.ui.marker.MarkerRenderer;
@@ -84,7 +85,12 @@ public class ClientSetUp {
         event.registerEntityRenderer(AddonEntityTypes.NAIL.get(), ctx -> new NailProjectileRenderer(ctx)
                 .initResourceModel(RipplesAddon.resLoc("nail"), SimpleEntityModel::new, true)
                 .initTexture(RipplesAddon.resLoc("textures/entity/nail.png"), true));
-        event.registerEntityRenderer(AddonEntityTypes.WORMHOLE.get(), ctx -> new WormholeEntityRenderer(ctx)
+        event.registerEntityRenderer(AddonEntityTypes.WORMHOLE.get(), ctx -> new WormholeEntityRenderer<>(ctx)
+                .initResourceModel(RipplesAddon.resLoc("wormhole"), SimpleEntityModel::new, true)
+                .initTexture(RipplesAddon.resLoc("textures/entity/wormhole.png"), true)
+                .setDefaultSkinId(AddonStands.TUSK.getId()));
+        // todo separate model for the void
+        event.registerEntityRenderer(AddonEntityTypes.VOID.get(), ctx -> new SimpleEntityRenderer<>(ctx)
                 .initResourceModel(RipplesAddon.resLoc("wormhole"), SimpleEntityModel::new, true)
                 .initTexture(RipplesAddon.resLoc("textures/entity/wormhole.png"), true)
                 .setDefaultSkinId(AddonStands.TUSK.getId()));
