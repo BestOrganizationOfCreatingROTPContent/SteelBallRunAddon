@@ -3,7 +3,6 @@ package com.bocrc.ripples_balls.client;
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.client.entityrenderer.*;
 import com.bocrc.ripples_balls.client.renderitem.SteelBallRenderer;
-import com.bocrc.ripples_balls.client.ui.RipplesBallsTabs;
 import com.bocrc.ripples_balls.client.ui.screen_jojomenu.SBRMenuTabs;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.init.AddonParticles;
@@ -47,7 +46,7 @@ public class ClientSetUp {
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onClientSetup(FMLClientSetupEvent event) {
         SBRMenuTabs.initDefaults();
-        RipplesBallsTabs.initDefaults();
+
         StandStatsRenderer.overrideCosmeticStats(AddonStands.TWENTY_CENTURY_BOY.getId(), new StandStatsRenderer.CosmeticStandStats() {
             @Override
             public String statRankLetter(StandStatsRenderer.HexagonStandStat stat, StandPower standData, double statConvertedValue) {
