@@ -26,9 +26,9 @@ public class ItemSpinCharge {
         this.isThrowerOnHorse = isThrowerOnHorse;
     }
 
-    public ItemSpinCharge(){
+    public ItemSpinCharge() {
         this.id = UUID.randomUUID();
-        this.maxSpinCharge = 50;
+        this.maxSpinCharge = 10;
         this.spinCharge = 0;
         this.rotationDegrees = 0;
         this.goldenRectangle = false;
@@ -57,7 +57,7 @@ public class ItemSpinCharge {
         return getSpinCharge() < getMaxSpinCharge();
     }
 
-    public void updateRotation(){
+    public void updateRotation() {
         rotationDegrees += spinCharge;
         if (rotationDegrees > 360 || rotationDegrees < -360){
             rotationDegrees = rotationDegrees % 360;
@@ -107,7 +107,7 @@ public class ItemSpinCharge {
     public static final Codec<ItemSpinCharge> CODEC = RecordCodecBuilder.create(instance ->
             instance.group(
                     UUIDUtil.CODEC.optionalFieldOf("id", UUID.randomUUID()).forGetter(ItemSpinCharge::getId),
-                    Codec.FLOAT.optionalFieldOf("maxSpinCharge", 50.0F).forGetter(ItemSpinCharge::getMaxSpinCharge),
+                    Codec.FLOAT.optionalFieldOf("maxSpinCharge", 10.0F).forGetter(ItemSpinCharge::getMaxSpinCharge),
                     Codec.FLOAT.optionalFieldOf("spinCharge", 0.0F).forGetter(ItemSpinCharge::getSpinCharge),
                     Codec.FLOAT.optionalFieldOf("rotationDegrees", 0.0F).forGetter(ItemSpinCharge::getRotationDegrees),
                     Codec.BOOL.optionalFieldOf("goldenRectangle", false).forGetter(ItemSpinCharge::isGoldenRectangle),

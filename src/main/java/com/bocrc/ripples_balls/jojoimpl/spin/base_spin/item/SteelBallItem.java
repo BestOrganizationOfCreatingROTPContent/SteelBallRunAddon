@@ -22,15 +22,9 @@ public class SteelBallItem extends Item implements ProjectileItem, IClientItemEx
         super(properties);
     }
 
-    public static float getMaxSpinCharge(){
-        return 50;
-    }
-
     @Override
     public ItemStack getDefaultInstance() {
-        ItemStack ball = new ItemStack(AddonItems.STEEL_BALL.get());
-        ball.set(AddonItemComponents.SPIN_CHARGE, new ItemSpinCharge(UUID.randomUUID(), 50, 0, 0, false, false));
-        return ball;
+        return SteelBallItem.withSpinCharge(0);
     }
 
     @Override

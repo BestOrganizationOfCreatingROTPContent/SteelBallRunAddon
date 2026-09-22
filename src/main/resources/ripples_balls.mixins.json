@@ -9,6 +9,7 @@
     "LivingEntityMixin",
     "MobMixin",
     "ModItemsCreativeTabMixin",
+    "ProjectileMixin",
     "ProjectileOnEntityHitAccessor",
     "ServerItemCooldownsMixin"
   ],
