@@ -20,7 +20,6 @@ import java.util.Optional;
 public class ActDataStandEffect extends StandEffectInstance {
     private int currentAct = 0;
     private int maxUnlockedAct = 0;
-    private int maxAct;
 
     @Nullable
     public static ActDataStandEffect get(StandPower standPower) {
@@ -65,17 +64,11 @@ public class ActDataStandEffect extends StandEffectInstance {
     }
 
     public int getMaxAct(){
-        return maxAct;
+        return userPower != null && userPower.getPowerType() instanceof ActedStandType actedStandType ? actedStandType.getMaxAct() : 0;
     }
 
     public ActDataStandEffect(EntityCustomEffectType<?> effectType) {
         super(effectType);
-        if (userPower != null && userPower.getPowerType() instanceof ActedStandType actedStandType) {
-            maxAct = actedStandType.getMaxAct();
-        }
-        else {
-            maxAct = 0;
-        }
     }
     @Override
     protected void start() {
@@ -104,7 +97,6 @@ public class ActDataStandEffect extends StandEffectInstance {
         super.writeAdditionalPacketData(buf, sendingToUser);
         buf.writeInt(getCurrentAct());
         buf.writeInt(getMaxUnlockedAct());
-        buf.writeInt(getMaxAct());
     }
 
     @Override
@@ -112,10 +104,8 @@ public class ActDataStandEffect extends StandEffectInstance {
         super.readAdditionalPacketData(buf, clientIsUser);
         int act = buf.readInt();
         int maxUnlockedAct = buf.readInt();
-        int maxAct = buf.readInt();
         this.setCurrentAct(act);
         this.setMaxUnlockedAct(maxUnlockedAct);
-        this.maxAct = maxAct;
         this.updateTarget(entity.level());
     }
 

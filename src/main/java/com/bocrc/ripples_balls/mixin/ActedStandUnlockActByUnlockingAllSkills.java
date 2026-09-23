@@ -21,7 +21,7 @@ public abstract class ActedStandUnlockActByUnlockingAllSkills {
         if (power.getPowerType() instanceof ActedStandType && power instanceof StandPower standPower) {
             ActDataStandEffect actData = ActDataStandEffect.get(standPower);
             if (actData != null)
-                actData.setMaxUnlockedAct(actData.getMaxAct()); // ts doesn't work cus userPower is null
+                actData.setMaxUnlockedAct(actData.getMaxAct());
         }
     }
 }
