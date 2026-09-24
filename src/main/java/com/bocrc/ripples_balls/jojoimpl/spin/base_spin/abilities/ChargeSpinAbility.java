@@ -44,15 +44,15 @@ public class ChargeSpinAbility extends SpinActionAbility {
                 ItemStack offHandBall = performer.getItemInHand(InteractionHand.OFF_HAND);
                 ItemSpinCharge mainHandBallSpinCharge = getOrCreateStackSpinCharge(mainHandBall);
                 ItemSpinCharge offHandBallSpinCharge = getOrCreateStackSpinCharge(offHandBall);
-                if(!level().isClientSide){
-                    if((mainHandBallSpinCharge != null && mainHandBallSpinCharge.canCharge()) && (offHandBallSpinCharge != null &&offHandBallSpinCharge.canCharge())){
-                        PacketDistributor.sendToPlayersTrackingEntityAndSelf(performer,new AnimIDPacket(performer.getId(),3));
+                if (!level().isClientSide) {
+                    if ((mainHandBallSpinCharge != null && mainHandBallSpinCharge.canCharge()) && (offHandBallSpinCharge != null &&offHandBallSpinCharge.canCharge())) {
+                        PacketDistributor.sendToPlayersTrackingEntityAndSelf(performer, new AnimIDPacket(performer.getId(), 3));
                     } else if (mainHandBallSpinCharge != null && mainHandBallSpinCharge.canCharge()) {
-                        int animID = rightHanded? 1:2;
-                        PacketDistributor.sendToPlayersTrackingEntityAndSelf(performer,new AnimIDPacket(performer.getId(),animID));
+                        int animID = rightHanded ? 1 : 2;
+                        PacketDistributor.sendToPlayersTrackingEntityAndSelf(performer, new AnimIDPacket(performer.getId(), animID));
                     } else if (offHandBallSpinCharge != null && offHandBallSpinCharge.canCharge()) {
-                        int animID = rightHanded? 2:1;
-                        PacketDistributor.sendToPlayersTrackingEntityAndSelf(performer,new AnimIDPacket(performer.getId(),animID));
+                        int animID = rightHanded ? 2 : 1;
+                        PacketDistributor.sendToPlayersTrackingEntityAndSelf(performer, new AnimIDPacket(performer.getId(), animID));
                     }
                 }
 
@@ -64,14 +64,14 @@ public class ChargeSpinAbility extends SpinActionAbility {
                 }
                 if (!(mainHandBallSpinCharge != null && mainHandBallSpinCharge.canCharge()) || !(offHandBallSpinCharge != null && offHandBallSpinCharge.canCharge())) spin.consumeBodySpin(-0.5F);
             }
-            if(getActionTicksLeft() == 0){
-                if(!level().isClientSide){
-                    PacketDistributor.sendToPlayersTrackingEntityAndSelf(performer,new AnimIDPacket(performer.getId(),0));
+            if (getActionTicksLeft() == 0) {
+                if (!level().isClientSide) {
+                    PacketDistributor.sendToPlayersTrackingEntityAndSelf(performer, new AnimIDPacket(performer.getId(),0));
                 }
             }
         }
 
-        private ItemSpinCharge getOrCreateStackSpinCharge(ItemStack stack){
+        private ItemSpinCharge getOrCreateStackSpinCharge(ItemStack stack) {
             ItemSpinCharge stackSpinCharge = stack.get(AddonItemComponents.SPIN_CHARGE.get());
             if (stackSpinCharge == null && stack.getCount() == 1) {
                 stack.set(AddonItemComponents.SPIN_CHARGE.get(), new ItemSpinCharge());

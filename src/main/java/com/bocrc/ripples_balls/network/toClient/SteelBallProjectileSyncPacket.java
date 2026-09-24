@@ -11,33 +11,33 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
-public record SteelBallSyncPacket(int entityId, boolean isReturning) implements CustomPacketPayload {
-    private static CustomPacketPayload.Type<SteelBallSyncPacket> type;
+public record SteelBallProjectileSyncPacket(int entityId, boolean isReturning) implements CustomPacketPayload {
+    private static CustomPacketPayload.Type<SteelBallProjectileSyncPacket> type;
     @Override
     public Type<? extends CustomPacketPayload> type() {
         return type;
     }
 
-    public static class Handler implements PacketsAddonRegister.PacketCodecHandler<SteelBallSyncPacket> {
+    public static class Handler implements PacketsAddonRegister.PacketCodecHandler<SteelBallProjectileSyncPacket> {
 
         public Handler(ResourceLocation packetId) { type = new CustomPacketPayload.Type<>(packetId); }
 
         @Override
-        public StreamCodec<? super RegistryFriendlyByteBuf, SteelBallSyncPacket> reader() {
+        public StreamCodec<? super RegistryFriendlyByteBuf, SteelBallProjectileSyncPacket> reader() {
             return STREAM_CODEC;
         }
         @Override
-        public Type<SteelBallSyncPacket> type() {
+        public Type<SteelBallProjectileSyncPacket> type() {
             return type;
         }
 
-        public static final StreamCodec<RegistryFriendlyByteBuf, SteelBallSyncPacket> STREAM_CODEC = StreamCodec.composite(
-                ByteBufCodecs.INT, SteelBallSyncPacket::entityId,
-                ByteBufCodecs.BOOL, SteelBallSyncPacket::isReturning,
-                SteelBallSyncPacket::new);
+        public static final StreamCodec<RegistryFriendlyByteBuf, SteelBallProjectileSyncPacket> STREAM_CODEC = StreamCodec.composite(
+                ByteBufCodecs.INT, SteelBallProjectileSyncPacket::entityId,
+                ByteBufCodecs.BOOL, SteelBallProjectileSyncPacket::isReturning,
+                SteelBallProjectileSyncPacket::new);
 
         @Override
-        public void handle(SteelBallSyncPacket payload, IPayloadContext context) {
+        public void handle(SteelBallProjectileSyncPacket payload, IPayloadContext context) {
             Entity entity = ClientProxy.getEntityById(payload.entityId());
             if (entity instanceof SteelBallProjectile steelBallProjectile) {
                 steelBallProjectile.setReturning(payload.isReturning);

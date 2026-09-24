@@ -309,7 +309,7 @@ public class SteelBallProjectile extends ModdedProjectileEntity implements ItemS
 
     public void setReturning(boolean returning) {
         isReturning = returning;
-        if (!this.level().isClientSide()) PacketDistributor.sendToPlayersTrackingEntityAndSelf(this, new SteelBallSyncPacket(this.getId(), returning));
+        if (!this.level().isClientSide()) PacketDistributor.sendToPlayersTrackingEntityAndSelf(this, new SteelBallProjectileSyncPacket(this.getId(), returning));
         this.setDeltaMovement(new Vec3(0, 0, 0));
     }
 
