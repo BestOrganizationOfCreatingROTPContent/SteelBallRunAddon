@@ -15,11 +15,11 @@ import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 import javax.annotation.Nullable;
+import java.util.Optional;
 
 public class ActDataStandEffect extends StandEffectInstance {
     private int currentAct = 0;
     private int maxUnlockedAct = 0;
-    private int maxAct;
 
     @Nullable
     public static ActDataStandEffect get(StandPower standPower) {
@@ -29,9 +29,10 @@ public class ActDataStandEffect extends StandEffectInstance {
         if (user == null) return null;
 
         if (user.level().isClientSide()) {
-            return standPower.userStandEffects.getEffectOfType(AddonStandEffects.ACT_DATA.get()).orElse(null);
+            Optional<ActDataStandEffect> data = standPower.userStandEffects.getEffectOfType(AddonStandEffects.ACT_DATA.get());
+            return data.map(d -> (ActDataStandEffect) d.withStand(standPower)).orElse(null);
         }
-        return standPower.userStandEffects.getOrCreateEffect(AddonStandEffects.ACT_DATA.get());
+        return (ActDataStandEffect) standPower.userStandEffects.getOrCreateEffect(AddonStandEffects.ACT_DATA.get()).withStand(standPower);
     }
 
     public static int currentAct(StandPower standPower) {
@@ -55,6 +56,7 @@ public class ActDataStandEffect extends StandEffectInstance {
 
     public void setMaxUnlockedAct(int act){
         this.maxUnlockedAct = act;
+        resync(); // should be as intended there, I suppose
     }
 
     public int getMaxUnlockedAct(){
@@ -62,17 +64,11 @@ public class ActDataStandEffect extends StandEffectInstance {
     }
 
     public int getMaxAct(){
-        return maxAct;
+        return userPower != null && userPower.getPowerType() instanceof ActedStandType actedStandType ? actedStandType.getMaxAct() : 0;
     }
 
     public ActDataStandEffect(EntityCustomEffectType<?> effectType) {
         super(effectType);
-        if (userPower != null && userPower.getPowerType() instanceof ActedStandType actedStandType) {
-            maxAct = actedStandType.getMaxAct();
-        }
-        else {
-            maxAct = 0;
-        }
     }
     @Override
     protected void start() {
@@ -101,7 +97,6 @@ public class ActDataStandEffect extends StandEffectInstance {
         super.writeAdditionalPacketData(buf, sendingToUser);
         buf.writeInt(getCurrentAct());
         buf.writeInt(getMaxUnlockedAct());
-        buf.writeInt(getMaxAct());
     }
 
     @Override
@@ -109,10 +104,8 @@ public class ActDataStandEffect extends StandEffectInstance {
         super.readAdditionalPacketData(buf, clientIsUser);
         int act = buf.readInt();
         int maxUnlockedAct = buf.readInt();
-        int maxAct = buf.readInt();
         this.setCurrentAct(act);
         this.setMaxUnlockedAct(maxUnlockedAct);
-        this.maxAct = maxAct;
         this.updateTarget(entity.level());
     }
 

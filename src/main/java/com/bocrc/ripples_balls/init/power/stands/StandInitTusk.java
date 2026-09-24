@@ -7,6 +7,7 @@ import com.github.standobyte.jojo.powersystem.MovesetBuilder;
 import com.github.standobyte.jojo.powersystem.ability.controls.InputKey;
 import com.github.standobyte.jojo.powersystem.ability.controls.InputMethod;
 import com.github.standobyte.jojo.powersystem.standpower.StandStats;
+import com.github.standobyte.jojo.powersystem.standpower.StandUnlockableSkill;
 import net.minecraft.resources.ResourceLocation;
 
 public class StandInitTusk {
@@ -52,14 +53,17 @@ public class StandInitTusk {
                 .makeControlScheme("hotbar")
                 .bind("shoot_nail", InputMethod.CLICK, InputKey.LMB)
                 .bind("charge_nail_spin", InputMethod.HOLD, InputKey.RMB)
-                .makeHotbar(0, InputKey.MMB, InputKey.Z)
-                .addToHotbar("select_act_1", 0, InputMethod.CLICK)
-                .addToHotbar("select_act_2", 0, InputMethod.CLICK)
-                .addToHotbar("select_act_3", 0, InputMethod.CLICK)
-                .addToHotbar("select_act_4", 0, InputMethod.CLICK)
+                //.makeHotbar(0, ModStands.USE_SPECIAL, ModStands.SWITCH_SPECIAL)
                 .finalizeControlScheme()
-                ,
-                AddonEntityTypes.ACTED_STAND.get(),
+                .addSkill(StandUnlockableSkill.startingAbility("act_1"))
+                // Act 1 unlocks ...
+                .addSkill(StandUnlockableSkill.unlockableAbility("act_2", 75).prerequisiteSkill("act_1"))
+                // Act 2 unlocks ...
+                .addSkill(StandUnlockableSkill.unlockableAbility("act_3", 100).prerequisiteSkill("act_1","act_2"))
+                // Act 3 unlocks ...
+                .addSkill(StandUnlockableSkill.unlockableAbility("act_4", 125).prerequisiteSkill("act_1","act_2", "act_3"))
+                // Act 4 unlocks ...
+                , AddonEntityTypes.ACTED_STAND.get(),
                 id)
                 .discTooltipExperimental()
                 .init(stand -> stand.discStoryPartPriority = 0 /* 26 */);

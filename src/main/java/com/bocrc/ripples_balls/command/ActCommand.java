@@ -55,7 +55,7 @@ public class ActCommand {
                                                                 ctx -> unlockAct(
                                                                         ctx.getSource(),
                                                                         EntityArgument.getEntities(ctx, "targets"),
-                                                                        Integer.MAX_VALUE
+                                                                        1337
                                                                 )
                                                         )
                                         ))
@@ -93,11 +93,11 @@ public class ActCommand {
             StandPower power = actedStandPower(entity);
             if (power == null) continue;
 
-            int maxAct = ((ActedStandType) power.getPowerType()).getMaxAct();
             ActDataStandEffect actData = ActDataStandEffect.get(power);
             if (actData == null) continue;
 
-            int unlocked = Mth.clamp(act - 1, 0, maxAct);
+            int maxAct = actData.getMaxAct();
+            int unlocked = act != 1337 ? Mth.clamp(act - 1, 0, maxAct) : maxAct;
             actData.setMaxUnlockedAct(unlocked);
             if (actData.getCurrentAct() > unlocked) {
                 actData.setCurrentAct(unlocked);
@@ -129,7 +129,7 @@ public class ActCommand {
             i++;
         }
 
-        return SET_MSG.trySend(source, true, targets, lastSet);
+        return SET_MSG.trySend(source, true, targets, i, lastSet);
     }
 
     private static int queryAct(CommandSourceStack source, Collection<? extends Entity> targets) {
@@ -141,10 +141,9 @@ public class ActCommand {
             ActDataStandEffect actData = ActDataStandEffect.get(power);
             if (actData == null) continue;
 
-            int maxAct = ((ActedStandType) power.getPowerType()).getMaxAct();
             source.sendSuccess(() -> Component.translatable("ripples_balls.commands.act.query",
                     entity.getDisplayName(), actData.getCurrentAct() + 1,
-                    actData.getMaxUnlockedAct() + 1, maxAct + 1), false);
+                    actData.getMaxUnlockedAct() + 1, actData.getMaxAct() + 1), false);
             i++;
         }
 
