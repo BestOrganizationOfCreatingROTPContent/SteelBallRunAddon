@@ -1,6 +1,7 @@
 package com.bocrc.ripples_balls.jojoimpl.spin.base_spin;
 
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.abilities.*;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.skilltree.SpinUnlockableSkill;
 import com.github.standobyte.jojo.powersystem.MovesetBuilder;
 import com.github.standobyte.jojo.powersystem.ability.Ability;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
@@ -50,6 +51,18 @@ public class SpinPowerType extends PlayerPowerType<SpinData> {
 
     public static final DeferredHolder<PlayerPowerType<?>, SpinPowerType> SPIN = PLAYER_POWERS.register(
             "spin", key -> new SpinPowerType(key, new MovesetBuilder()
+                    .addSkill(new SpinUnlockableSkill("charge_spin").setIsStartingSkill())
+                    .addSkill(new SpinUnlockableSkill("spin_push").setIsStartingSkill())
+                    .addSkill(new SpinUnlockableSkill("projectile_spin").withAbility("throw_ball"))
+                    .addSkill(new SpinUnlockableSkill("throw_disarming_ball").prerequisiteSkill("projectile_spin").withAbility("throw_disarming_ball"))
+                    .addSkill(new SpinUnlockableSkill("throw_redirecting_ball").prerequisiteSkill("projectile_spin").withAbility("throw_redirecting_ball"))
+                    .addSkill(new SpinUnlockableSkill("throw_scanning_ball").prerequisiteSkill("projectile_spin").withAbility("throw_scanning_ball"))
+                    .addSkill(new SpinUnlockableSkill("ball_creation").prerequisiteSkill("projectile_spin").withAbility("ball_barrage", "drop_shard_shooting_ball"))
+                    .addSkill(new SpinUnlockableSkill("tighten_skin").withAbility("tighten_skin"))
+                    .addSkill(new SpinUnlockableSkill("mount_dash").prerequisiteSkill("tighten_skin").withAbility("mount_dash"))
+                    .addSkill(new SpinUnlockableSkill("golden_rectangle").prerequisiteSkill("projectile_spin", "ball_creation", "tighten_skin"))
+                    .addSkill(new SpinUnlockableSkill("unexpected_usages"))
+                    .addSkill(new SpinUnlockableSkill("spin_leap").prerequisiteSkill("mount_dash").setNotYetImplemented())
                     .addAbility("charge_spin", CHARGE_SPIN)
                     .addAbility("golden_rectangle", GOLDEN_RECTANGLE)
                     .addAbility("spin_push", SPIN_PUSH)
