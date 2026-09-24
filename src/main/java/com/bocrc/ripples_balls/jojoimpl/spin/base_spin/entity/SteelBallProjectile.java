@@ -1,6 +1,5 @@
 package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity;
 
-import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonDamageType;
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
@@ -10,12 +9,9 @@ import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.effects.AttackRedirectCus
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
 import com.bocrc.ripples_balls.network.toClient.BlockTransparencySyncPacket;
-import com.bocrc.ripples_balls.network.toClient.SteelBallSyncPacket;
+import com.bocrc.ripples_balls.network.toClient.SteelBallProjectileSyncPacket;
 import com.github.standobyte.jojo.customobjects.DamageSourceModified;
 import com.github.standobyte.jojo.customobjects.entity_projectile.ModdedProjectileEntity;
-import com.github.standobyte.jojo.entityattachment.custom_effect.EntityCustomEffect;
-import com.github.standobyte.jojo.entityattachment.custom_effect.EntityCustomEffectsClass;
-import com.github.standobyte.jojo.entityattachment.custom_effect.EntityCustomEffectsMap;
 import com.github.standobyte.jojo.subsystems.target.ActionTarget;
 import com.github.standobyte.jojo.util.functions.DamageUtil;
 import com.github.standobyte.jojo.util.functions.JojoModUtil;
