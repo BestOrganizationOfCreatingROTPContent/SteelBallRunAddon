@@ -9,6 +9,7 @@ import net.minecraft.network.codec.StreamCodec;
 import java.util.Objects;
 import java.util.UUID;
 
+// TODO перепись системы для нормальной синхронизации с клиентом через системы моджангов
 public class ItemSpinCharge {
     private UUID id;
     private final float maxSpinCharge;
