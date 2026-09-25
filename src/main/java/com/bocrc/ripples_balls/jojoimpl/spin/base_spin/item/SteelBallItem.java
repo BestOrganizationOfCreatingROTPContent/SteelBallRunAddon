@@ -63,7 +63,8 @@ public class SteelBallItem extends Item implements ProjectileItem, IClientItemEx
                 spinCharge,
                 0,
                 false,
-                false));
+                false,
+                100));
         ball.set(DataComponents.DYED_COLOR, new DyedItemColor(0x26C050, true));
         return ball;
     }
@@ -201,7 +202,8 @@ public class SteelBallItem extends Item implements ProjectileItem, IClientItemEx
                         0,
                         0,
                         false,
-                        false));
+                        false,
+                        100));
         return stackSpinCharge.getSpinCharge() > 1f && net.neoforged.neoforge.common.ItemAbilities.DEFAULT_AXE_ACTIONS.contains(itemAbility);
     }
 
@@ -214,7 +216,8 @@ public class SteelBallItem extends Item implements ProjectileItem, IClientItemEx
                 0,
                 0,
                 false,
-                false));
+                false,
+                100));
         if (stackSpinCharge.getSpinCharge() > 1f) {
             stackSpinCharge.consumeSpinCharge(1f);
             return true;

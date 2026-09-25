@@ -1,15 +1,16 @@
 package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item;
 
+import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.world.item.ItemStack;
 
 import java.util.Objects;
 import java.util.UUID;
 
-// TODO перепись системы для нормальной синхронизации с клиентом через системы моджангов
 public class ItemSpinCharge {
     private UUID id;
     private final float maxSpinCharge;
@@ -18,13 +19,16 @@ public class ItemSpinCharge {
     private boolean goldenRectangle;
     private boolean isThrowerOnHorse;
 
-    public ItemSpinCharge(UUID id, float maxSpinCharge, float spinCharge, float rotationDegrees, boolean goldenRectangle, boolean isThrowerOnHorse){
+    private int ticksUntilSlowdown;
+
+    public ItemSpinCharge(UUID id, float maxSpinCharge, float spinCharge, float rotationDegrees, boolean goldenRectangle, boolean isThrowerOnHorse, int ticksUntilSlowdown){
         this.id = id;
         this.maxSpinCharge = maxSpinCharge;
         this.spinCharge = spinCharge;
         this.rotationDegrees = rotationDegrees;
         this.goldenRectangle = goldenRectangle;
         this.isThrowerOnHorse = isThrowerOnHorse;
+        this.ticksUntilSlowdown = ticksUntilSlowdown;
     }
 
     public ItemSpinCharge() {
@@ -34,6 +38,7 @@ public class ItemSpinCharge {
         this.rotationDegrees = 0;
         this.goldenRectangle = false;
         this.isThrowerOnHorse = false;
+        this.ticksUntilSlowdown = 100;
     }
 
     public float getSpinCharge() {
@@ -47,23 +52,39 @@ public class ItemSpinCharge {
     }
 
     public void setSpinCharge(float charge){
-        this.spinCharge = charge;
+        this.spinCharge = Math.min(getMaxSpinCharge(), charge);
     }
 
-    public void consumeSpinCharge(float charge){
+    public void consumeSpinCharge(float charge) {
+        if (charge < 0) {
+            if (!canCharge()) return;
+            ticksUntilSlowdown = 100;
+        }
         setSpinCharge(Math.max(0, spinCharge - charge));
     }
 
-    public boolean canCharge(){
+    public boolean canCharge() {
         return getSpinCharge() < getMaxSpinCharge();
     }
 
     public void updateRotation() {
         rotationDegrees += spinCharge;
-        if (rotationDegrees > 360 || rotationDegrees < -360){
+        if (rotationDegrees > 360 || rotationDegrees < -360) {
             rotationDegrees = rotationDegrees % 360;
         }
     }
+
+    public static void tick(ItemStack stack) {
+        ItemSpinCharge spinCharge = stack.get(AddonItemComponents.SPIN_CHARGE.get());
+        if (spinCharge != null) {
+            spinCharge.ticksUntilSlowdown = Math.max(0, spinCharge.ticksUntilSlowdown - 1);
+            if (spinCharge.ticksUntilSlowdown == 0) {
+                spinCharge.consumeSpinCharge(0.5f);
+                if (spinCharge.getSpinCharge() == 0 && !(stack.getItem() instanceof SteelBallItem)) stack.remove(AddonItemComponents.SPIN_CHARGE.get());
+            }
+        }
+    }
+
 
     public void setId(UUID id){
         this.id = id;
@@ -79,6 +100,7 @@ public class ItemSpinCharge {
         buf.writeFloat(data.rotationDegrees);
         buf.writeBoolean(data.goldenRectangle);
         buf.writeBoolean(data.isThrowerOnHorse);
+        buf.writeInt(data.ticksUntilSlowdown);
     }
 
     private static ItemSpinCharge decode(FriendlyByteBuf buf) {
@@ -88,7 +110,8 @@ public class ItemSpinCharge {
         float rotationDegrees = buf.readFloat();
         boolean goldenRectangle = buf.readBoolean();
         boolean isThrowerOnHorse = buf.readBoolean();
-        return new ItemSpinCharge(id, maxSpinCharge, spinCharge, rotationDegrees, goldenRectangle, isThrowerOnHorse);
+        int ticksUntilSlowdown = buf.readInt();
+        return new ItemSpinCharge(id, maxSpinCharge, spinCharge, rotationDegrees, goldenRectangle, isThrowerOnHorse, ticksUntilSlowdown);
     }
 
     @Override
@@ -112,7 +135,8 @@ public class ItemSpinCharge {
                     Codec.FLOAT.optionalFieldOf("spinCharge", 0.0F).forGetter(ItemSpinCharge::getSpinCharge),
                     Codec.FLOAT.optionalFieldOf("rotationDegrees", 0.0F).forGetter(ItemSpinCharge::getRotationDegrees),
                     Codec.BOOL.optionalFieldOf("goldenRectangle", false).forGetter(ItemSpinCharge::isGoldenRectangle),
-                    Codec.BOOL.optionalFieldOf("isThrowerOnHorse", false).forGetter(ItemSpinCharge::isThrowerOnHorse)
+                    Codec.BOOL.optionalFieldOf("isThrowerOnHorse", false).forGetter(ItemSpinCharge::isThrowerOnHorse),
+                    Codec.INT.optionalFieldOf("ticksUntilSlowdown", 100).forGetter(ItemSpinCharge::getTicksUntilSlowdown)
             ).apply(instance, ItemSpinCharge::new)
     );
 
@@ -133,4 +157,5 @@ public class ItemSpinCharge {
     public void setThrowerOnHorse(boolean throwerOnHorse) {
         isThrowerOnHorse = throwerOnHorse;
     }
+    public int getTicksUntilSlowdown() {return ticksUntilSlowdown;}
 }
