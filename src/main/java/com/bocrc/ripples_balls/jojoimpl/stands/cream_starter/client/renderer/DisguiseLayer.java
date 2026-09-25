@@ -3,6 +3,7 @@ package com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.client.renderer;
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.component.MeatMaskComponent;
+import com.github.standobyte.jojo.client.entityanim.IHumanoidAnimModel;
 import com.github.standobyte.jojo.client.firstperson.FirstPersonModelLayer;
 import com.github.standobyte.jojo.config.internal.packets.RemoteCommonConfigPacket;
 import com.github.standobyte.jojo.powersystem.entityaction.ActionComboStringTracker;
@@ -10,6 +11,8 @@ import com.github.standobyte.jojo.powersystem.entityaction.LivingComponentAction
 import com.github.standobyte.jojo.powersystem.entityaction.netcode.SyncType;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.v1_21_4_stuff.renderstate.EntityRenderState;
+import com.github.standobyte.v1_21_4_stuff.renderstate.HumanoidRenderState;
+import com.github.standobyte.v1_21_4_stuff.renderstate.RenderStateCrutches;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.mojang.authlib.GameProfile;
@@ -39,6 +42,7 @@ import java.util.Base64;
 import java.util.Optional;
 
 public class DisguiseLayer <T extends LivingEntity, M extends HumanoidModel<T>> extends RenderLayer<T, M> implements FirstPersonModelLayer {
+    private static HumanoidRenderState reusedState = new HumanoidRenderState();
     public DisguiseLayer(RenderLayerParent<T, M> renderer) {
         super(renderer);
     }
@@ -89,15 +93,21 @@ public class DisguiseLayer <T extends LivingEntity, M extends HumanoidModel<T>> 
                     EntityRenderer<Entity> renderer = (EntityRenderer<Entity>) entityRendererManager.getRenderer(newEntity);
                     if(renderer instanceof HumanoidMobRenderer<?,?> humanoidMobRenderer){
                         LivingEntity livingEntity = (LivingEntity) newEntity;
-                        AnimationUtils.animateZombieArms(parentModel.leftArm,parentModel.rightArm,true,livingEntity.attackAnim,ageInTicks);
                         M humanModel = (M) humanoidMobRenderer.getModel();
+
+                        RenderStateCrutches.beforeLivingRender(t, reusedState, humanoidMobRenderer, 
+                                Minecraft.getInstance().getEntityRenderDispatcher(), partialTicks);
+                        if (humanModel instanceof IHumanoidAnimModel && RenderStateCrutches.currentEntityRenderState instanceof HumanoidRenderState) {
+                            EntityRenderState.resetPose(humanModel);
+                        }
+
+                        AnimationUtils.animateZombieArms(parentModel.leftArm,parentModel.rightArm,true,livingEntity.attackAnim,ageInTicks);
                         humanModel.young = false;
                         humanModel.setupAnim((T) newEntity,limbSwing,limbSwingAmount,ageInTicks,netHeadYaw,headPitch);
 
-                        LivingComponentAction action = LivingComponentAction.getComponent(t);
-                        LivingComponentAction action1 = LivingComponentAction.getComponent(livingEntity);
-
-                        action1.setAction(action.getAction(),SyncType.TRACKING_AND_SELF);
+                        if (humanModel instanceof IHumanoidAnimModel humanoidModel && RenderStateCrutches.currentEntityRenderState instanceof HumanoidRenderState humanoidRS) {
+                            humanoidModel.jojo_ripples$setupHumanoidAnim(humanoidRS);
+                        }
 
                         ResourceLocation texture =renderer.getTextureLocation(newEntity);
                         VertexConsumer vertex = buffer.getBuffer(RenderType.entityTranslucent(texture));
