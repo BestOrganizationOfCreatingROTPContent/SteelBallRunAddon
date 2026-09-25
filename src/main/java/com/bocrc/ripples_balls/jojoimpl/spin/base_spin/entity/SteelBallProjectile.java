@@ -4,6 +4,7 @@ import com.bocrc.ripples_balls.init.AddonDamageType;
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.init.AddonItemComponents;
+import com.bocrc.ripples_balls.init.power.AddonPlayerPowers;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.attachments.BlockTransparencyTracker;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.effects.AttackRedirectCustomEffect;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
@@ -12,6 +13,7 @@ import com.bocrc.ripples_balls.network.toClient.BlockTransparencySyncPacket;
 import com.bocrc.ripples_balls.network.toClient.SteelBallProjectileSyncPacket;
 import com.github.standobyte.jojo.customobjects.DamageSourceModified;
 import com.github.standobyte.jojo.customobjects.entity_projectile.ModdedProjectileEntity;
+import com.github.standobyte.jojo.powersystem.playerpower.PlayerPower;
 import com.github.standobyte.jojo.subsystems.target.ActionTarget;
 import com.github.standobyte.jojo.util.functions.DamageUtil;
 import com.github.standobyte.jojo.util.functions.JojoModUtil;
@@ -40,6 +42,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import static com.bocrc.ripples_balls.jojoimpl.spin.base_spin.effects.AttackRedirectCustomEffect.getActualAttackRedirectEffect;
 
@@ -151,7 +154,13 @@ public class SteelBallProjectile extends ModdedProjectileEntity implements ItemS
         if (goldenRectangle()){
             setGoldenRectangle(false);
         }
-        if (!level().isClientSide && !isReturning() && getOwner() != null){
+        if (!level().isClientSide && !isReturning() && getOwner() != null) {
+            Optional<PlayerPower> power = PlayerPower.getOptional(getOwner());
+            if (power.isEmpty() || power.get().getPowerType() != AddonPlayerPowers.SPIN.get()) {
+                this.discard();
+                dropTheBall();
+                return;
+            }
             setReturning(true);
         }
         if (getSpinCharge() <= 0){
