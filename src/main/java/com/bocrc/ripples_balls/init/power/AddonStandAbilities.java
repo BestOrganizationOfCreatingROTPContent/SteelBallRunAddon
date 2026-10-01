@@ -2,6 +2,7 @@ package com.bocrc.ripples_balls.init.power;
 
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.abilities.BNRWKPlaceBombAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.abilities.BNRWKPlaceBombOnItemAbility;
+import com.bocrc.ripples_balls.jojoimpl.stands.chocolate_disco.ability.CSSelectEntity;
 import com.bocrc.ripples_balls.jojoimpl.stands.chocolate_disco.ability.CSSelectGrid;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.*;
 import com.bocrc.ripples_balls.jojoimpl.stands.mandom.abilities.TimeRewindAbility;
@@ -61,6 +62,7 @@ public final class AddonStandAbilities {
 
     // <================================== Chocolate Disco ==================================>
 	public static final DeferredHolder<AbilityType<?>, AbilityType<CSSelectGrid>> CS_SELECT_GRID = ABILITY_TYPES.register("cs_select_grid", key -> new AbilityType<>(key, CSSelectGrid::new));
+	public static final DeferredHolder<AbilityType<?>, AbilityType<CSSelectEntity>> CS_SELECT_ENTITY = ABILITY_TYPES.register("cs_select_entity", key -> new AbilityType<>(key, CSSelectEntity::new));
 
     // <================================== Tusk ==================================>
 

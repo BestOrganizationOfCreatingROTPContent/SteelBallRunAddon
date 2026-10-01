@@ -11,6 +11,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.level.BlockGetter;
@@ -18,6 +19,8 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
+
+import javax.annotation.Nullable;
 
 import java.util.List;
 import java.util.Optional;
@@ -37,6 +40,7 @@ public class ChocolateDiscoStandEffect extends StandEffectInstance implements Sy
     public static final EntityDataAccessor<Integer> SELECTED_NUMBER = SynchedEntityData.defineId(ChocolateDiscoStandEffect.class, EntityDataSerializers.INT);
     public static final EntityDataAccessor<Optional<BlockPos>> GRID_ORIGIN = SynchedEntityData.defineId(ChocolateDiscoStandEffect.class, EntityDataSerializers.OPTIONAL_BLOCK_POS);
     public static final EntityDataAccessor<Integer> GRID_FACING = SynchedEntityData.defineId(ChocolateDiscoStandEffect.class, EntityDataSerializers.INT);
+    public static final EntityDataAccessor<Integer> TRACKED_ENTITY = SynchedEntityData.defineId(ChocolateDiscoStandEffect.class, EntityDataSerializers.INT);
 
     public ChocolateDiscoStandEffect(@NotNull EntityCustomEffectType<?> effectType) {
         super(effectType);
@@ -50,6 +54,7 @@ public class ChocolateDiscoStandEffect extends StandEffectInstance implements Sy
         builder.define(SELECTED_NUMBER, 0);
         builder.define(GRID_ORIGIN, Optional.empty());
         builder.define(GRID_FACING, Direction.SOUTH.get2DDataValue());
+        builder.define(TRACKED_ENTITY, -1);
     }
 
     @Override
@@ -77,6 +82,22 @@ public class ChocolateDiscoStandEffect extends StandEffectInstance implements Sy
 
     public Direction getGridFacing() {
         return Direction.from2DDataValue(synchedData.get(GRID_FACING));
+    }
+
+    public int getTrackedEntityId() {
+        return synchedData.get(TRACKED_ENTITY);
+    }
+
+    public void setTrackedEntity(@Nullable Entity entity) {
+        synchedData.set(TRACKED_ENTITY, entity != null ? entity.getId() : -1);
+    }
+
+    @Nullable
+    public Entity getTrackedEntity() {
+        int id = getTrackedEntityId();
+        if (id < 0) return null;
+        Entity entity = level.getEntity(id);
+        return entity != null && entity.isAlive() ? entity : null;
     }
 
     public BlockPos cellPos(BlockPos origin, int letter, int number) {
@@ -129,6 +150,11 @@ public class ChocolateDiscoStandEffect extends StandEffectInstance implements Sy
     @Override
     protected void tick() {
         if (level.isClientSide() || userPower == null || getEntity() == null) return;
+        if (getTrackedEntityId() >= 0) {
+            Entity tracked = getTrackedEntity();
+            if (tracked == null) setTrackedEntity(null);
+            else selectCellAt(tracked.getX(), tracked.getZ());
+        }
         BlockPos origin = getGridOrigin().orElse(null);
         if (origin == null) return;
         BlockPos farCorner = cellPos(origin, maxGridSize - 1, maxGridSize - 1);
@@ -219,6 +245,7 @@ public class ChocolateDiscoStandEffect extends StandEffectInstance implements Sy
         buf.writeVarInt(synchedData.get(GRID_FACING));
         buf.writeVarInt(getSelectedLetter());
         buf.writeVarInt(getSelectedNumber());
+        buf.writeInt(getTrackedEntityId());
     }
 
     @Override
@@ -229,6 +256,7 @@ public class ChocolateDiscoStandEffect extends StandEffectInstance implements Sy
         synchedData.set(GRID_FACING, buf.readVarInt());
         setSelectedLetter(buf.readVarInt());
         setSelectedNumber(buf.readVarInt());
+        synchedData.set(TRACKED_ENTITY, buf.readInt());
     }
 
     @Override

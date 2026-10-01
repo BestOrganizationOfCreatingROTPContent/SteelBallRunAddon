@@ -14,6 +14,7 @@ import com.bocrc.ripples_balls.init.power.AddonStands;
 import com.bocrc.ripples_balls.init.power.stands.StandInitTwentyCenturyBoy;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.client.BNRWKBombEntityRenderer;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.client.BNRWKBombMarker;
+import com.bocrc.ripples_balls.jojoimpl.stands.chocolate_disco.client.CSSelectedEntityMarker;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.client.BNRWKBombParticle;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.client.renderer.DisguiseLayer;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.client.renderer.MeatDeformRender;
@@ -94,6 +95,7 @@ public class ClientSetUp {
 
     public static void registerMarkers(Minecraft mc) {
         MarkerRenderer.registerMarkerRenderer(new BNRWKBombMarker(mc));
+        MarkerRenderer.registerMarkerRenderer(new CSSelectedEntityMarker(mc));
     }
 
     @SubscribeEvent
