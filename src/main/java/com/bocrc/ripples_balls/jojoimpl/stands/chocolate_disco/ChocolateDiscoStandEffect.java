@@ -2,10 +2,10 @@ package com.bocrc.ripples_balls.jojoimpl.stands.chocolate_disco;
 
 import com.github.standobyte.jojo.entityattachment.custom_effect.EntityCustomEffectType;
 import com.github.standobyte.jojo.entityattachment.syncheddata.SyncedDataHolderExtended;
+import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.powersystem.standpower.effect.StandEffectInstance;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -46,6 +46,7 @@ public class ChocolateDiscoStandEffect extends StandEffectInstance implements Sy
         super(effectType);
         this.removeOnStandChanged = true;
         this.removeOnUserDeath = true;
+        this.removeOnUserLogout = true;
     }
 
     @Override
@@ -166,7 +167,11 @@ public class ChocolateDiscoStandEffect extends StandEffectInstance implements Sy
 
     @Override
     protected void tick() {
-        if (level.isClientSide() || userPower == null || getEntity() == null) return;
+        if (level.isClientSide()) return;
+        if (userPower == null || getEntity() == null) { // thanks Stando...
+            remove();
+            return;
+        }
         if (getEntity() instanceof LivingEntity user) followUser(user);
         if (getTrackedEntityId() >= 0) {
             Entity tracked = getTrackedEntity();
@@ -275,25 +280,5 @@ public class ChocolateDiscoStandEffect extends StandEffectInstance implements Sy
         setSelectedLetter(buf.readVarInt());
         setSelectedNumber(buf.readVarInt());
         synchedData.set(TRACKED_ENTITY, buf.readInt());
-    }
-
-    @Override
-    protected void writeAdditionalSaveData(CompoundTag nbt) {
-        super.writeAdditionalSaveData(nbt);
-        getGridOrigin().ifPresent(pos -> nbt.putLong("GridOrigin", pos.asLong()));
-        nbt.putInt("GridFacing", synchedData.get(GRID_FACING));
-        nbt.putInt("Letter", getSelectedLetter());
-        nbt.putInt("Number", getSelectedNumber());
-    }
-
-    @Override
-    protected void readAdditionalSaveData(CompoundTag nbt) {
-        super.readAdditionalSaveData(nbt);
-        if (nbt.contains("GridOrigin")) {
-            synchedData.set(GRID_ORIGIN, Optional.of(BlockPos.of(nbt.getLong("GridOrigin"))));
-        }
-        synchedData.set(GRID_FACING, nbt.getInt("GridFacing"));
-        setSelectedLetter(nbt.getInt("Letter"));
-        setSelectedNumber(nbt.getInt("Number"));
     }
 }
