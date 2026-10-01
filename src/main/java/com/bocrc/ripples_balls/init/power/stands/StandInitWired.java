@@ -6,6 +6,7 @@ import com.github.standobyte.jojo.powersystem.MovesetBuilder;
 import com.github.standobyte.jojo.powersystem.ability.controls.InputKey;
 import com.github.standobyte.jojo.powersystem.ability.controls.InputMethod;
 import com.github.standobyte.jojo.powersystem.standpower.StandStats;
+import com.github.standobyte.jojo.powersystem.standpower.StandUnlockableSkill;
 import net.minecraft.resources.ResourceLocation;
 
 public class StandInitWired {
@@ -26,6 +27,9 @@ public class StandInitWired {
                         .withBind(InputMethod.CLICK, InputKey.RMB)
                         .addAbility("wired_send_away", AddonStandAbilities.WIRED_SEND_AWAY)
                         .withBind(InputMethod.CLICK, InputKey.RMB.withModifier(InputKey.Modifier.SHIFT))
+                        .addSkill(StandUnlockableSkill.startingAbility("wired_hook"))
+                        .addSkill(StandUnlockableSkill.unlockableAbility("wired_ambush", 150))
+                        .addSkill(StandUnlockableSkill.unlockableAbility("wired_send_away", 200).prerequisiteSkill("wired_ambush"))
                 , id);
     }
 }
