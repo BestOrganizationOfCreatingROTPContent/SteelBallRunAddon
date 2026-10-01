@@ -1,15 +1,20 @@
-package com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk;
+package com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.entity;
 
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.ProjectileWithTracer;
+import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.NailData;
+import com.bocrc.ripples_balls.powersystem.standpower.act.ActDataStandEffect;
+import com.bocrc.ripples_balls.util.AddonUtil;
 import com.github.standobyte.jojo.customobjects.entity_projectile.ModdedProjectileEntity;
+import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.subsystems.target.ActionTarget;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
@@ -66,6 +71,26 @@ public class NailProjectile extends ModdedProjectileEntity implements Projectile
         if (level().isClientSide()) this.updateRotation();
 
     }
+
+    @Override
+    protected void onHitBlock(BlockHitResult blockRayTraceResult) {
+        if (StandPower.get(getOwner()) != null && ActDataStandEffect.currentAct(StandPower.get(getOwner())) == 1) {
+            if (!level().isClientSide()) {
+                StandPower standPower = StandPower.get(getOwner());
+
+                VoidEntity voidEntity = new VoidEntity(getOwner(), level());
+                voidEntity.moveTo(blockRayTraceResult.getLocation());
+                if (standPower != null)
+                    AddonUtil.applyStandStatsToProjectile(standPower, voidEntity);
+                System.out.println(voidEntity.getDamageFactor());
+
+                level().addFreshEntity(voidEntity);
+            }
+        }
+
+        super.onHitBlock(blockRayTraceResult);
+    }
+
     @Override
     protected void breakProjectile(ActionTarget.TargetType targetType, HitResult hitTarget) {
         if (hits > 0){

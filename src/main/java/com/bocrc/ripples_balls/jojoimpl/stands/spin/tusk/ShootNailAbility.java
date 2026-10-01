@@ -1,6 +1,7 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk;
 
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
+import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.entity.NailProjectile;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;

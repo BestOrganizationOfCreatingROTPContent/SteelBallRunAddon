@@ -1,5 +1,6 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk;
 
+import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.entity.NailProjectile;
 import com.github.standobyte.jojo.entityattachment.SynchronizablePlayerData;
 import com.github.standobyte.jojo.entityattachment.TickingEntityData;
 import net.minecraft.core.HolderLookup;

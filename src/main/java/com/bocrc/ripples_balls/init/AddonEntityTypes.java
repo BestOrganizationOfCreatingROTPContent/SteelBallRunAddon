@@ -10,7 +10,7 @@ import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.BNRWKBombEntity;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile.MeatDeformEntity;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile.MeatHarmEntity;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile.MeatHealEntity;
-import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.NailProjectile;
+import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.entity.NailProjectile;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.entity.VoidEntity;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.entity.WormholeEntity;
 import com.bocrc.ripples_balls.powersystem.standpower.act.ActedStandEntity;
