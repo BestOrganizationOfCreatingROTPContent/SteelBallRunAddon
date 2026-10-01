@@ -40,15 +40,12 @@ public class SBRMenuTabs {
             .withName(Component.translatable("power." + RipplesAddon.MOD_ID + ".spin"))
             .withIcon(PowerHud.getPowerIcon(AddonPlayerPowers.SPIN));
 
-    public static final Tab SPIN_INTRODUCTION = new Tab(CATEGORY_SPIN) {
-
-    }
+    public static final Tab SPIN_INTRODUCTION = new Tab(CATEGORY_SPIN) 
             .withName(Component.translatable(RipplesAddon.MOD_ID + ".spin.introduction"));
 
-    public static final Tab SPIN_SKILLS = new Tab(CATEGORY_SPIN) {
-
-    }
-            .withName(Component.translatable(RipplesAddon.MOD_ID + ".spin.skills"));
+    public static final Tab SPIN_SKILLS = new Tab(CATEGORY_SPIN)
+            .withName(Component.translatable(RipplesAddon.MOD_ID + ".spin.skills"))
+            .withScreen(tab -> new SpinSkillsScreen(Component.empty(), tab.getCategory(), tab));
 
 }
 
