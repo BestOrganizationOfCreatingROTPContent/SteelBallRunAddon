@@ -2,9 +2,13 @@ package com.bocrc.ripples_balls.jojoimpl.stands.chocolate_disco.client;
 
 import com.bocrc.ripples_balls.init.power.AddonStandEffects;
 import com.github.standobyte.jojo.client.ClientPowerCache;
+import com.github.standobyte.jojo.client.standskin.StandSkin;
 import com.github.standobyte.jojo.client.ui.marker.MarkerRenderer;
 import com.github.standobyte.jojo.powersystem.PowerClass;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.Entity;
 
@@ -16,6 +20,14 @@ public class CSSelectedEntityMarker extends MarkerRenderer {
         super("cs_select_entity", mc);
         renderThroughBlocks = true;
         useStandSkinColor = true;
+    }
+
+    @Override
+    protected void render(PoseStack poseStack, Camera camera, float partialTick, StandSkin standSkin) {
+        RenderSystem.enableBlend();
+        RenderSystem.defaultBlendFunc();
+        super.render(poseStack, camera, partialTick, standSkin);
+        RenderSystem.disableBlend();
     }
 
     @Override
