@@ -202,7 +202,7 @@ public class ChocolateDiscoStandEffect extends StandEffectInstance implements Sy
 
     private static double surfaceY(BlockGetter level, int x, int y, int z) {
         BlockPos pos = new BlockPos(x, y, z);
-        VoxelShape shape = level.getBlockState(pos).getCollisionShape(level, pos);
+        VoxelShape shape = level.getBlockState(pos).getShape(level, pos); // outline shape, collision one is 1.5 high on fences/walls
         return y + shape.max(Direction.Axis.Y);
     }
 

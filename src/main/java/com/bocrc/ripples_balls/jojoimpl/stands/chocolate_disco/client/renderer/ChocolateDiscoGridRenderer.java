@@ -15,7 +15,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -73,7 +75,7 @@ public class ChocolateDiscoGridRenderer {
 
         MultiBufferSource.BufferSource buffers = mc.renderBuffers().bufferSource();
 
-        renderGrid(pose, buffers, origin, facing, selL, selN, time);
+        renderGrid(pose, buffers, mc.level, cam, origin, facing, selL, selN, time);
         renderLabels(poseStack, buffers, mc.font, origin, facing, selL, selN);
         buffers.endBatch();
 
@@ -91,7 +93,7 @@ public class ChocolateDiscoGridRenderer {
         heights = ChocolateDiscoStandEffect.scanGridHeights(level, origin, facing);
     }
 
-    private static void renderGrid(PoseStack.Pose pose, MultiBufferSource.BufferSource buffers, BlockPos origin,
+    private static void renderGrid(PoseStack.Pose pose, MultiBufferSource.BufferSource buffers, Level level, Vec3 cam, BlockPos origin,
                                    Direction facing, int selL, int selN, float time) {
         float pulse = 0.75f + 0.25f * Mth.sin(time * 0.35f);
 
@@ -104,28 +106,22 @@ public class ChocolateDiscoGridRenderer {
                 double z = cell.getZ();
 
                 float[] color;
-                if (l == selL && n == selN) color = new float[]{1.0f, 0.3f, 0.55f, 0.5f * pulse};
+                if (l == selL && n == selN)      color = new float[]{1.0f, 0.3f, 0.55f, 0.5f * pulse};
                 else if (l == selL || n == selN) color = new float[]{1.0f, 0.78f, 0.25f, 0.22f};
-                else color = new float[]{0.55f, 0.35f, 0.18f, 0.13f};
+                else                             color = new float[]{0.55f, 0.35f, 0.18f, 0.13f};
 
-                quad(pose, quads, x, h, z, x + 1, h, z, x + 1, h, z + 1, x, h, z + 1, color);
-
-                if (l + 1 < GRID_SIZE) {
-                    skirtQuad(pose, quads, cell, cellPos(origin, facing, l + 1, n), h, heights[l + 1][n] + 0.02);
-                }
-                if (n + 1 < GRID_SIZE) {
-                    skirtQuad(pose, quads, cell, cellPos(origin, facing, l, n + 1), h, heights[l][n + 1] + 0.02);
+                BlockPos floor = new BlockPos(cell.getX(), (int) Math.ceil(heights[l][n]) - 1, cell.getZ());
+                VoxelShape shape = level.getBlockState(floor).getShape(level, floor);
+                if (shape.isEmpty())
+                    quad(pose, quads, x, h, z, x + 1, h, z, x + 1, h, z + 1, x, h, z + 1, color);
+                else for (AABB box : shape.toAabbs()) {
+                    double y = floor.getY() + box.maxY + 0.02;
+                    quad(pose, quads, x + box.minX, y, z + box.minZ, x + box.maxX, y, z + box.minZ,
+                            x + box.maxX, y, z + box.maxZ, x + box.minX, y, z + box.maxZ, color);
                 }
             }
         }
 
-        BlockPos sel = cellPos(origin, facing, selL, selN);
-        double bx = sel.getX();
-        double bz = sel.getZ();
-        double bh = heights[selL][selN] + 0.02;
-        double top = bh + 2.5;
-        float[] beam = new float[]{1.0f, 0.35f, 0.6f, 0.18f * pulse};
-        quad(pose, quads, bx, bh, bz + 0.5, bx + 1, bh, bz + 0.5, bx + 1, top, bz + 0.5, bx, top, bz + 0.5, beam);
         buffers.endBatch(RenderType.debugQuads());
 
         VertexConsumer lines = buffers.getBuffer(RenderType.lines());
@@ -137,44 +133,40 @@ public class ChocolateDiscoGridRenderer {
                 double z = cell.getZ();
                 float[] c = l == selL && n == selN ? new float[]{1.0f, 0.4f, 0.65f, 1.0f} : new float[]{1.0f, 0.84f, 0.45f, 0.85f};
 
-                drawLine(pose, lines, x, h, z, x + 1, h, z, c);
-                drawLine(pose, lines, x, h, z + 1, x + 1, h, z + 1, c);
-                drawLine(pose, lines, x, h, z, x, h, z + 1, c);
-                drawLine(pose, lines, x + 1, h, z, x + 1, h, z + 1, c);
-
-                if (l + 1 < GRID_SIZE) {
-                    skirtLines(pose, lines, cell, cellPos(origin, facing, l + 1, n), h, heights[l + 1][n] + 0.04);
+                BlockPos floor = new BlockPos(cell.getX(), (int) Math.ceil(heights[l][n]) - 1, cell.getZ());
+                VoxelShape shape = level.getBlockState(floor).getShape(level, floor);
+                if (shape.isEmpty()) {
+                    drawLine(pose, lines, x, h, z, x + 1, h, z, c);
+                    drawLine(pose, lines, x, h, z + 1, x + 1, h, z + 1, c);
+                    drawLine(pose, lines, x, h, z, x, h, z + 1, c);
+                    drawLine(pose, lines, x + 1, h, z, x + 1, h, z + 1, c);
                 }
-                if (n + 1 < GRID_SIZE) {
-                    skirtLines(pose, lines, cell, cellPos(origin, facing, l, n + 1), h, heights[l][n + 1] + 0.04);
+                else {
+                    Vec3 mid = shape.bounds().getCenter();
+                    shape.forAllEdges((x1, y1, z1, x2, y2, z2) -> drawLine(pose, lines,
+                            x + x1 + Math.signum(x1 - mid.x) * 0.01, floor.getY() + y1 + Math.signum(y1 - mid.y) * 0.03, z + z1 + Math.signum(z1 - mid.z) * 0.01,
+                            x + x2 + Math.signum(x2 - mid.x) * 0.01, floor.getY() + y2 + Math.signum(y2 - mid.y) * 0.03, z + z2 + Math.signum(z2 - mid.z) * 0.01, c));
                 }
             }
         }
+
         buffers.endBatch(RenderType.lines());
-    }
 
-    private static void skirtQuad(PoseStack.Pose pose, VertexConsumer quads, BlockPos a, BlockPos b, double h1, double h2) {
-        if (Math.abs(h1 - h2) <= 0.005) return;
-        if (a.getX() != b.getX()) {
-            double x = Math.max(a.getX(), b.getX());
-            quad(pose, quads, x, h1, a.getZ(), x, h1, a.getZ() + 1, x, h2, a.getZ() + 1, x, h2, a.getZ(), new float[]{0.75f, 0.5f, 0.22f, 0.18f});
-        } else {
-            double z = Math.max(a.getZ(), b.getZ());
-            quad(pose, quads, a.getX(), h1, z, a.getX() + 1, h1, z, a.getX() + 1, h2, z, a.getX(), h2, z, new float[]{0.75f, 0.5f, 0.22f, 0.18f});
-        }
-    }
-
-    private static void skirtLines(PoseStack.Pose pose, VertexConsumer lines, BlockPos a, BlockPos b, double h1, double h2) {
-        if (Math.abs(h1 - h2) <= 0.005) return;
-        if (a.getX() != b.getX()) {
-            double x = Math.max(a.getX(), b.getX());
-            drawLine(pose, lines, x, h1, a.getZ(), x, h2, a.getZ(), new float[]{1.0f, 0.84f, 0.45f, 0.85f});
-            drawLine(pose, lines, x, h1, a.getZ() + 1, x, h2, a.getZ() + 1, new float[]{1.0f, 0.84f, 0.45f, 0.85f});
-        } else {
-            double z = Math.max(a.getZ(), b.getZ());
-            drawLine(pose, lines, a.getX(), h1, z, a.getX(), h2, z, new float[]{1.0f, 0.84f, 0.45f, 0.85f});
-            drawLine(pose, lines, a.getX() + 1, h1, z, a.getX() + 1, h2, z, new float[]{1.0f, 0.84f, 0.45f, 0.85f});
-        }
+        VertexConsumer beamQuads = buffers.getBuffer(RenderType.debugQuads());
+        BlockPos sel = cellPos(origin, facing, selL, selN);
+        double selX = sel.getX();
+        double selZ = sel.getZ();
+        double baseY = heights[selL][selN] + 0.02;
+        double topY = baseY + 1.5;
+        double centerX = selX + 0.5;
+        double centerZ = selZ + 0.5;
+        double dx = cam.x - centerX;
+        double dz = cam.z - centerZ;
+        double len = Math.max(Math.sqrt(dx * dx + dz * dz), 0.0001);
+        double rx = -dz / len * 0.3;
+        double rz = dx / len * 0.3;
+        quad(pose, beamQuads, centerX - rx, baseY, centerZ - rz, centerX + rx, baseY, centerZ + rz, centerX + rx, topY, centerZ + rz, centerX - rx, topY, centerZ - rz, new float[]{1.0f, 0.35f, 0.6f, 0.18f * pulse});
+        buffers.endBatch(RenderType.debugQuads());
     }
 
     private static void renderLabels(PoseStack poseStack, MultiBufferSource buffers, Font font,
