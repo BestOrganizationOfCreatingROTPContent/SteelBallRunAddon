@@ -61,6 +61,8 @@ public class AddonStands {
 
     public static final DeferredHolder<StandType, TuskPowerType> TUSK = STANDS.register("tusk", StandInitTusk::create);
 
+    public static final DeferredHolder<StandType, BallBreakerPowerType> BALL_BREAKER = STANDS.register("ball_breaker", StandInitBallBreaker::create);
+
     public static final DeferredHolder<StandType, ChocolateDiscoPowerType> CHOCOLATE_DISCO = STANDS.register("chocolate_disco", StandInitChocolateDisco::create);
 
     public static final DeferredHolder<StandType, HeyYaPowerType> HEY_YA = STANDS.register("hey_ya", StandInitHeyYa::create);
