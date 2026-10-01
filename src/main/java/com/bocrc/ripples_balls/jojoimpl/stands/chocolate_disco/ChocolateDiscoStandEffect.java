@@ -11,6 +11,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.level.BlockGetter;
@@ -19,23 +20,27 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
 
+import javax.annotation.Nullable;
+
 import java.util.List;
 import java.util.Optional;
 
 public class ChocolateDiscoStandEffect extends StandEffectInstance implements SyncedDataHolderExtended {
     // some statics for grid
     public static final int maxGridSize = 11;
-    public static final int maxSurfaceScanUp = 8;
+    public static final int maxStepUp = 1;
     public static final int maxSurfaceScanDown = 16;
     private static final int maxGroundSnapRange = 64;
     private static final int maxCatchHeightAbove = 10;
     private static final int maxCatchDepthBelow = 2;
     private static final double dropHeight = 3.0;
+    private static final String redirectTag = "ripples_balls_cd_redirected";
 
     public static final EntityDataAccessor<Integer> SELECTED_LETTER = SynchedEntityData.defineId(ChocolateDiscoStandEffect.class, EntityDataSerializers.INT);
     public static final EntityDataAccessor<Integer> SELECTED_NUMBER = SynchedEntityData.defineId(ChocolateDiscoStandEffect.class, EntityDataSerializers.INT);
     public static final EntityDataAccessor<Optional<BlockPos>> GRID_ORIGIN = SynchedEntityData.defineId(ChocolateDiscoStandEffect.class, EntityDataSerializers.OPTIONAL_BLOCK_POS);
     public static final EntityDataAccessor<Integer> GRID_FACING = SynchedEntityData.defineId(ChocolateDiscoStandEffect.class, EntityDataSerializers.INT);
+    public static final EntityDataAccessor<Integer> TRACKED_ENTITY = SynchedEntityData.defineId(ChocolateDiscoStandEffect.class, EntityDataSerializers.INT);
 
     public ChocolateDiscoStandEffect(@NotNull EntityCustomEffectType<?> effectType) {
         super(effectType);
@@ -49,6 +54,7 @@ public class ChocolateDiscoStandEffect extends StandEffectInstance implements Sy
         builder.define(SELECTED_NUMBER, 0);
         builder.define(GRID_ORIGIN, Optional.empty());
         builder.define(GRID_FACING, Direction.SOUTH.get2DDataValue());
+        builder.define(TRACKED_ENTITY, -1);
     }
 
     @Override
@@ -78,15 +84,29 @@ public class ChocolateDiscoStandEffect extends StandEffectInstance implements Sy
         return Direction.from2DDataValue(synchedData.get(GRID_FACING));
     }
 
+    public int getTrackedEntityId() {
+        return synchedData.get(TRACKED_ENTITY);
+    }
+
+    public void setTrackedEntity(@Nullable Entity entity) {
+        synchedData.set(TRACKED_ENTITY, entity != null ? entity.getId() : -1);
+    }
+
+    @Nullable
+    public Entity getTrackedEntity() {
+        int id = getTrackedEntityId();
+        if (id < 0) return null;
+        Entity entity = level.getEntity(id);
+        return entity != null && entity.isAlive() ? entity : null;
+    }
+
     public BlockPos cellPos(BlockPos origin, int letter, int number) {
-        Direction facing = getGridFacing();
-        return origin.relative(facing.getClockWise(), letter).relative(facing, number);
+        return cellPos(origin, getGridFacing(), letter, number);
     }
 
     public boolean selectCellAt(double x, double z) {
-        Optional<BlockPos> originOpt = getGridOrigin();
-        if (originOpt.isEmpty()) return false;
-        BlockPos origin = originOpt.get();
+        BlockPos origin = getGridOrigin().orElse(null);
+        if (origin == null) return false;
 
         int dx = Mth.floor(x) - origin.getX();
         int dz = Mth.floor(z) - origin.getZ();
@@ -103,10 +123,27 @@ public class ChocolateDiscoStandEffect extends StandEffectInstance implements Sy
 
     public void placeGridInFront(LivingEntity user) {
         Direction facing = user.getDirection();
-        BlockPos anchor = snapToGround(level, user.blockPosition());
-        BlockPos originA1 = anchor.relative(facing, 1).relative(facing.getClockWise(), -(maxGridSize / 2));
-        synchedData.set(GRID_ORIGIN, Optional.of(originA1));
+        synchedData.set(GRID_ORIGIN, Optional.of(originInFront(user, facing)));
         synchedData.set(GRID_FACING, facing.get2DDataValue());
+    }
+
+    private BlockPos originInFront(LivingEntity user, Direction facing) {
+        BlockPos anchor = snapToGround(level, user.blockPosition());
+        return anchor.relative(facing, 1).relative(facing.getClockWise(), -(maxGridSize / 2));
+    }
+
+    private void followUser(LivingEntity user) {
+        BlockPos oldOrigin = getGridOrigin().orElse(null);
+        if (oldOrigin == null) return;
+
+        Direction facing = user.getDirection();
+        BlockPos newOrigin = originInFront(user, facing);
+        if (newOrigin.equals(oldOrigin) && facing == getGridFacing()) return;
+
+        BlockPos selected = cellPos(oldOrigin, getSelectedLetter(), getSelectedNumber());
+        synchedData.set(GRID_ORIGIN, Optional.of(newOrigin));
+        synchedData.set(GRID_FACING, facing.get2DDataValue());
+        selectCellAt(selected.getX(), selected.getZ());
     }
 
     private static BlockPos snapToGround(BlockGetter level, BlockPos pos) {
@@ -129,41 +166,42 @@ public class ChocolateDiscoStandEffect extends StandEffectInstance implements Sy
 
     @Override
     protected void tick() {
-        if (level.isClientSide()) return;
-        Optional<BlockPos> originOpt = getGridOrigin();
-        if (originOpt.isEmpty() || getEntity() == null) return;
-        BlockPos origin = originOpt.get();
+        if (level.isClientSide() || userPower == null || getEntity() == null) return;
+        if (getEntity() instanceof LivingEntity user) followUser(user);
+        if (getTrackedEntityId() >= 0) {
+            Entity tracked = getTrackedEntity();
+            if (tracked == null) setTrackedEntity(null);
+            else selectCellAt(tracked.getX(), tracked.getZ());
+        }
+        BlockPos origin = getGridOrigin().orElse(null);
+        if (origin == null) return;
         BlockPos farCorner = cellPos(origin, maxGridSize - 1, maxGridSize - 1);
 
         AABB catchBox = new AABB(
                 Math.min(origin.getX(), farCorner.getX()), origin.getY() - maxCatchDepthBelow, Math.min(origin.getZ(), farCorner.getZ()),
                 Math.max(origin.getX(), farCorner.getX()) + 1, origin.getY() + maxCatchHeightAbove, Math.max(origin.getZ(), farCorner.getZ()) + 1
         );
+        List<Projectile> projectiles = level.getEntitiesOfClass(Projectile.class, catchBox, p -> !p.getPersistentData().getBoolean(redirectTag));
+        if (projectiles.isEmpty()) return;
 
-        for (Projectile projectile : level.getEntitiesOfClass(Projectile.class, catchBox)) {
-            if (projectile.getPersistentData().getBoolean("ripples_balls_cd_redirected")) continue;
-            if (userPower == null || userPower.getStamina() < 40f) continue;
+        BlockPos cell = cellPos(origin, getSelectedLetter(), getSelectedNumber());
+        double surface = scanGridHeights(level, origin, getGridFacing())[getSelectedLetter()][getSelectedNumber()];
+        Vec3 dropPos = new Vec3(cell.getX() + 0.5, surface + dropHeight, cell.getZ() + 0.5);
+        AABB cellColumn = new AABB(cell.getX(), surface, cell.getZ(), cell.getX() + 1, surface + dropHeight, cell.getZ() + 1);
+        LivingEntity target = level.getEntitiesOfClass(LivingEntity.class, cellColumn, e -> e != getEntity() && e.isAlive())
+                .stream().findFirst().orElse(null);
+        Vec3 aim = target != null ? target.getBoundingBox().getCenter().subtract(dropPos) : null;
 
-            BlockPos cell = cellPos(origin, getSelectedLetter(), getSelectedNumber());
-            double surface = getSurfaceY(level, cell.getX(), cell.getZ(), origin.getY());
-            Vec3 dropPos = new Vec3(cell.getX() + 0.5, surface + dropHeight, cell.getZ() + 0.5);
+        for (Projectile projectile : projectiles) {
+            if (userPower.getStamina() < 40f) break;
+
             double speed = Math.max(1.2, projectile.getDeltaMovement().length());
-
-            Vec3 velocity = new Vec3(0, -speed, 0);
-            AABB cellColumn = new AABB(cell.getX(), surface, cell.getZ(), cell.getX() + 1, surface + dropHeight, cell.getZ() + 1);
-            List<LivingEntity> targets = level.getEntitiesOfClass(LivingEntity.class, cellColumn,
-                    e -> e != getEntity() && e.isAlive());
-            if (!targets.isEmpty()) {
-                Vec3 aim = targets.get(0).getBoundingBox().getCenter().subtract(dropPos);
-                if (aim.lengthSqr() > 1.0E-4) {
-                    velocity = aim.normalize().scale(speed);
-                }
-            }
+            Vec3 velocity = aim != null && aim.lengthSqr() > 1.0E-4 ? aim.normalize().scale(speed) : new Vec3(0, -speed, 0);
 
             projectile.setPos(dropPos.x, dropPos.y, dropPos.z);
             projectile.setDeltaMovement(velocity);
             projectile.hurtMarked = true;
-            projectile.getPersistentData().putBoolean("ripples_balls_cd_redirected", true);
+            projectile.getPersistentData().putBoolean(redirectTag, true);
 
             userPower.consumeStamina(40f);
             userPower.addExp(0.05f); // maybe remove/decrease/increase it
@@ -173,16 +211,47 @@ public class ChocolateDiscoStandEffect extends StandEffectInstance implements Sy
     @Override
     protected void stop() {}
 
-    public static double getSurfaceY(BlockGetter level, int x, int z, int anchorY) {
-        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
-        for (int y = anchorY + maxSurfaceScanUp; y >= anchorY - maxSurfaceScanDown; y--) {
-            pos.set(x, y, z);
-            VoxelShape shape = level.getBlockState(pos).getCollisionShape(level, pos);
-            if (!shape.isEmpty()) {
-                return y + shape.max(Direction.Axis.Y);
+    public static double[][] scanGridHeights(BlockGetter level, BlockPos origin, Direction facing) {
+        double[][] heights = new double[maxGridSize][maxGridSize];
+
+        for (int letter = 0; letter < maxGridSize; letter++) {
+            int fromY = origin.getY();
+            for (int number = 0; number < maxGridSize; number++) {
+                BlockPos pos = cellPos(origin, facing, letter, number);
+                int floorY = findFloorY(level, pos.getX(), pos.getZ(), fromY);
+                heights[letter][number] = floorY == NO_FLOOR ? fromY + 1.0 : surfaceY(level, pos.getX(), floorY, pos.getZ());
+                fromY = (int) Math.ceil(heights[letter][number]) - 1;
             }
         }
-        return anchorY;
+
+        return heights;
+    }
+
+    private static final int NO_FLOOR = Integer.MIN_VALUE;
+
+    private static int findFloorY(BlockGetter level, int x, int z, int fromY) {
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        boolean freeAbove = isFree(level, pos.set(x, fromY + maxStepUp + 1, z));
+        for (int y = fromY + maxStepUp; y >= fromY - maxSurfaceScanDown; y--) {
+            boolean free = isFree(level, pos.set(x, y, z));
+            if (!free && freeAbove) return y;
+            freeAbove = free;
+        }
+        return NO_FLOOR;
+    }
+
+    private static boolean isFree(BlockGetter level, BlockPos pos) {
+        return level.getBlockState(pos).getCollisionShape(level, pos).isEmpty();
+    }
+
+    private static double surfaceY(BlockGetter level, int x, int y, int z) {
+        BlockPos pos = new BlockPos(x, y, z);
+        VoxelShape shape = level.getBlockState(pos).getShape(level, pos); // outline shape, collision one is 1.5 high on fences/walls
+        return y + shape.max(Direction.Axis.Y);
+    }
+
+    public static BlockPos cellPos(BlockPos origin, Direction facing, int letter, int number) {
+        return origin.relative(facing.getClockWise(), letter).relative(facing, number);
     }
 
     @Override
@@ -194,6 +263,7 @@ public class ChocolateDiscoStandEffect extends StandEffectInstance implements Sy
         buf.writeVarInt(synchedData.get(GRID_FACING));
         buf.writeVarInt(getSelectedLetter());
         buf.writeVarInt(getSelectedNumber());
+        buf.writeInt(getTrackedEntityId());
     }
 
     @Override
@@ -204,6 +274,7 @@ public class ChocolateDiscoStandEffect extends StandEffectInstance implements Sy
         synchedData.set(GRID_FACING, buf.readVarInt());
         setSelectedLetter(buf.readVarInt());
         setSelectedNumber(buf.readVarInt());
+        synchedData.set(TRACKED_ENTITY, buf.readInt());
     }
 
     @Override
