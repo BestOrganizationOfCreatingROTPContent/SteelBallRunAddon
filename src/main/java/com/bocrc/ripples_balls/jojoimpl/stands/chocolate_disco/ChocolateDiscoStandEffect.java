@@ -123,10 +123,27 @@ public class ChocolateDiscoStandEffect extends StandEffectInstance implements Sy
 
     public void placeGridInFront(LivingEntity user) {
         Direction facing = user.getDirection();
-        BlockPos anchor = snapToGround(level, user.blockPosition());
-        BlockPos originA1 = anchor.relative(facing, 1).relative(facing.getClockWise(), -(maxGridSize / 2));
-        synchedData.set(GRID_ORIGIN, Optional.of(originA1));
+        synchedData.set(GRID_ORIGIN, Optional.of(originInFront(user, facing)));
         synchedData.set(GRID_FACING, facing.get2DDataValue());
+    }
+
+    private BlockPos originInFront(LivingEntity user, Direction facing) {
+        BlockPos anchor = snapToGround(level, user.blockPosition());
+        return anchor.relative(facing, 1).relative(facing.getClockWise(), -(maxGridSize / 2));
+    }
+
+    private void followUser(LivingEntity user) {
+        BlockPos oldOrigin = getGridOrigin().orElse(null);
+        if (oldOrigin == null) return;
+
+        Direction facing = user.getDirection();
+        BlockPos newOrigin = originInFront(user, facing);
+        if (newOrigin.equals(oldOrigin) && facing == getGridFacing()) return;
+
+        BlockPos selected = cellPos(oldOrigin, getSelectedLetter(), getSelectedNumber());
+        synchedData.set(GRID_ORIGIN, Optional.of(newOrigin));
+        synchedData.set(GRID_FACING, facing.get2DDataValue());
+        selectCellAt(selected.getX(), selected.getZ());
     }
 
     private static BlockPos snapToGround(BlockGetter level, BlockPos pos) {
@@ -150,6 +167,7 @@ public class ChocolateDiscoStandEffect extends StandEffectInstance implements Sy
     @Override
     protected void tick() {
         if (level.isClientSide() || userPower == null || getEntity() == null) return;
+        if (getEntity() instanceof LivingEntity user) followUser(user);
         if (getTrackedEntityId() >= 0) {
             Entity tracked = getTrackedEntity();
             if (tracked == null) setTrackedEntity(null);
