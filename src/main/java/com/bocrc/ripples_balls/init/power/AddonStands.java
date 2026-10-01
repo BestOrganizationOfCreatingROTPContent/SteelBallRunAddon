@@ -65,6 +65,7 @@ public class AddonStands {
 
     public static final DeferredHolder<StandType, HeyYaPowerType> HEY_YA = STANDS.register("hey_ya", StandInitHeyYa::create);
 
+    public static final DeferredHolder<StandType, WiredPowerType> WIRED = STANDS.register("wired", StandInitWired::create);
 
     public static final DeferredHolder<StandType, DebugPowerType> DEBUG_STAND = !FMLEnvironment.production
             ? STANDS.register("debug_stand", StandInitDebugStand::create)
