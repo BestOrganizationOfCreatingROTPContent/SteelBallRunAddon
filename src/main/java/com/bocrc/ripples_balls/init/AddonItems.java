@@ -228,7 +228,7 @@ public final class AddonItems {
                 output.accept(SAINTS_LEFT_LEG);
 
                 output.accept(SteelBallItem.withSpinCharge(0));
-                output.accept(RINGOS_WATCH);
+//                output.accept(RINGOS_WATCH);
                 output.accept(EXPLOSIVE);
                 output.accept(KAMIKAZE_BELT);
                 output.accept(DETONATOR);

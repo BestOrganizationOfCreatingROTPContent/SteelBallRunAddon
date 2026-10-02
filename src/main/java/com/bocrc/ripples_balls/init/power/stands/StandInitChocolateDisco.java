@@ -27,7 +27,6 @@ public class StandInitChocolateDisco {
                         .addAbility("cs_select_entity", AddonStandAbilities.CS_SELECT_ENTITY)
                         .withBind(InputMethod.CLICK, InputKey.LMB)
                 , id)
-                .discTooltipWIP()
                 .init(stand -> stand.discStoryPartPriority = 65);
     }
 }
