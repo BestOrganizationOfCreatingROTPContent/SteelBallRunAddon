@@ -3,6 +3,7 @@ package com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.client;
 import java.util.Optional;
 
 import com.bocrc.ripples_balls.RipplesAddon;
+import com.bocrc.ripples_balls.client.entityanim.SmoothAnimTransition;
 import com.bocrc.ripples_balls.init.power.AddonStandAbilities;
 import com.github.standobyte.jojo.client.entityanim.LivingAnimState;
 import com.github.standobyte.jojo.client.entityanim.RotpAnimDefinition;
@@ -82,11 +83,14 @@ public class ReplacePlayerModelWithDino {
 					}
 					RotpAnimDefinition anim = scaryMonstersSkin.getAnimation(SM_DIOSAUR_ANIMS_PATH, animToUse);
 					LivingAnimState animVariables = event.getAnimVariablesToEdit();
+					float time = entity.tickCount + partialTick;
+					// sorry Stando, but you don't have smooth animations =(
+					SmoothAnimTransition smoothAnim = SmoothAnimTransition.fromLastFrame(entity).setAnim(entity, animToUse, anim, time);
 					
 					event.setModel(model);
 					event.setTexture(texture);
-					event.setAnimation(anim);
-					animVariables.time = entity.tickCount + partialTick;
+					event.setAnimation(anim != null ? smoothAnim : null);
+					animVariables.time = time;
 					event.setRendererLayerFilter(layer 
 							-> layer instanceof StuckInBodyLayer
 							|| layer instanceof ItemInHandLayer
