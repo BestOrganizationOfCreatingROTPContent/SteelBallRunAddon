@@ -10,6 +10,9 @@
   "stand.ripples_balls.hey_ya": "Hey Ya!",
   "stand.ripples_balls.hey_ya.desc": "It has no combat ability and does nothing but cheer its user on - yet absurd luck follows them everywhere",
   "ripples_balls.hey_ya.save": "You're still standing!",
+  "jojo_ripples.skill.hey_ya_luck": "Lucky-luck",
+  "jojo_ripples.skill.hey_ya_luck.desc": "Luck is always on your side, whatever you do.",
+  "jojo_ripples.skill.hey_ya_luck.controls": "Summon stand",
 
   "itemGroup.ripples_balls_main": "JoJo: Steel Ball Run",
 
