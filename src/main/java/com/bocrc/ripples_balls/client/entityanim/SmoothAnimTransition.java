@@ -10,6 +10,8 @@ import com.github.standobyte.jojo.client.entityanim.pose.AnimatedEntity;
 import com.github.standobyte.jojo.client.entityrender.replace_player_model.ReplacePlayerModel;
 import com.github.standobyte.jojo.powersystem.entityaction.ActionAnimIdentifier;
 import com.github.standobyte.jojo.util.objects_java.OptionalFloat;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
 
 import javax.annotation.Nullable;
@@ -23,6 +25,8 @@ public class SmoothAnimTransition extends RotpAnimDefinition {
     @Nullable
     public ActionAnimIdentifier animId;
     public float time;
+    public float swingProgress;
+    public boolean swingRightArm = true;
     public float transitionStart = -1;
     public final AnimFramePose transitionFrom = new AnimFramePose();
 
@@ -30,7 +34,7 @@ public class SmoothAnimTransition extends RotpAnimDefinition {
         super(0, OptionalFloat.empty(), Map.of(), new AnimInstructionTimelines(), null);
     }
 
-    public SmoothAnimTransition setAnim(LivingEntity entity, ActionAnimIdentifier animId, @Nullable RotpAnimDefinition anim, float time) {
+    public SmoothAnimTransition setAnim(LivingEntity entity, ActionAnimIdentifier animId, @Nullable RotpAnimDefinition anim, float time, float partialTick) {
         if (this.animId != null && animId != this.animId) {
             AnimFramePose lastPose = ((AnimatedEntity) entity).jojo_ripples$getModelPose(AnimatedEntity.PoseType.FINAL);
             if (lastPose != null) {
@@ -42,6 +46,8 @@ public class SmoothAnimTransition extends RotpAnimDefinition {
         this.animId = animId;
         this.anim = anim;
         this.time = time;
+        this.swingProgress = entity.getAttackAnim(partialTick);
+        this.swingRightArm = (entity.swingingArm == InteractionHand.MAIN_HAND) == (entity.getMainArm() == HumanoidArm.RIGHT);
         return this;
     }
 
@@ -55,6 +61,23 @@ public class SmoothAnimTransition extends RotpAnimDefinition {
         if (anim == null) return;
 
         anim.calcAnimPose(dest, anim.getAnimTime(time), animSpeed, animVariables, prevPunchPose);
+        applyTransition(dest);
+        applySwing(dest);
+    }
+
+    //HumanoidModel#setupAttackAnimation
+    protected void applySwing(AnimFramePose dest) {
+        if (swingProgress <= 0) return;
+
+        float f = 1 - swingProgress;
+        f = 1 - f * f * f * f;
+        ModelPartFrame arm = dest.getForModelPart(swingRightArm ? "right_arm" : "left_arm");
+        arm.rotationOffset.x -= (float) (Math.sin(f * Math.PI) * 1.2 + Math.sin(swingProgress * Math.PI) * 0.75);
+        float yRot = (float) (Math.sin(Math.sqrt(swingProgress) * Math.PI * 2) * 0.4);
+        arm.rotationOffset.y += swingRightArm ? yRot : -yRot;
+    }
+
+    protected void applyTransition(AnimFramePose dest) {
         if (transitionStart < 0) return;
 
         float t = (time - transitionStart) / transitionTicks;

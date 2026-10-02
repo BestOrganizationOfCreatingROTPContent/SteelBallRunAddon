@@ -85,7 +85,7 @@ public class ReplacePlayerModelWithDino {
 					LivingAnimState animVariables = event.getAnimVariablesToEdit();
 					float time = entity.tickCount + partialTick;
 					// sorry Stando, but you don't have smooth animations =(
-					SmoothAnimTransition smoothAnim = SmoothAnimTransition.fromLastFrame(entity).setAnim(entity, animToUse, anim, time);
+					SmoothAnimTransition smoothAnim = SmoothAnimTransition.fromLastFrame(entity).setAnim(entity, animToUse, anim, time, partialTick);
 					
 					event.setModel(model);
 					event.setTexture(texture);
