@@ -46,13 +46,13 @@ public class SpinData extends PlayerPowerData {
         return maxSpinCharge;
     }
 
-    public void tick(Power<?> userPower) {
-        ItemStack mainHandBall = userPower.getUser().getItemInHand(InteractionHand.MAIN_HAND);
-        ItemStack offHandBall = userPower.getUser().getItemInHand(InteractionHand.OFF_HAND);
-        ItemSpinCharge mainHandBallSpinCharge = mainHandBall.get(AddonItemComponents.SPIN_CHARGE.get());
-        ItemSpinCharge offHandBallSpinCharge = offHandBall.get(AddonItemComponents.SPIN_CHARGE.get());
-        RipplesAddon.getLogger().info("{}", getSpinCharge(mainHandBallSpinCharge, offHandBallSpinCharge));
-    }
+//    public void tick(Power<?> userPower) {
+//        ItemStack mainHandBall = userPower.getUser().getItemInHand(InteractionHand.MAIN_HAND);
+//        ItemStack offHandBall = userPower.getUser().getItemInHand(InteractionHand.OFF_HAND);
+//        ItemSpinCharge mainHandBallSpinCharge = mainHandBall.get(AddonItemComponents.SPIN_CHARGE.get());
+//        ItemSpinCharge offHandBallSpinCharge = offHandBall.get(AddonItemComponents.SPIN_CHARGE.get());
+////        RipplesAddon.getLogger().info("{}", getSpinCharge(mainHandBallSpinCharge, offHandBallSpinCharge));
+//    }
 
     @Override
     public CompoundTag serializeNBT(HolderLookup.Provider provider) {
