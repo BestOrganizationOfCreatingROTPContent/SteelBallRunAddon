@@ -1,5 +1,6 @@
 package com.bocrc.ripples_balls.client.ui.screen_jojomenu;
 
+import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.power.AddonPlayerPowers;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.skilltree.SpinUnlockableSkill;
 import com.github.standobyte.jojo.client.ui.screen_jojomenu.IJojoMenuScreen;
@@ -20,7 +21,7 @@ import net.minecraft.world.entity.player.Player;
 // see <AdvancementsTab>
 
 public class SpinSkillsScreen extends Screen implements IJojoMenuScreen {
-    public static final ResourceLocation WINDOW = JojoMod.resLoc("textures/gui/paper_style/empty3.png");
+    public static final ResourceLocation WINDOW = RipplesAddon.resLoc("textures/gui/paper_style/spin_scroll.png");
     protected ResourceLocation texture;
     protected TabCategory category;
     protected Tab tab;
@@ -57,8 +58,8 @@ public class SpinSkillsScreen extends Screen implements IJojoMenuScreen {
         int width = getWindowWidth();
         int height = getWindowHeight();
         if (!this.centered) {
-            this.scrollX = (double)(117 - (width + x) / 2);
-            this.scrollY = (double)(56 - (height + y) / 2);
+            this.scrollX = (double)((width + x) / 2);
+            this.scrollY = (double)((height + y) / 2);
             this.centered = true;
         }
         renderTabs(guiGraphics, this);

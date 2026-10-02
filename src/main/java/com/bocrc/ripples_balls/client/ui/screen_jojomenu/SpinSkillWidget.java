@@ -11,8 +11,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 
 public class SpinSkillWidget {
-    private final ResourceLocation frameTextureLocked = RipplesAddon.resLoc("textures/gui/paper_style/frame_texture_locked.png");
-    private final ResourceLocation frameTextureUnlocked = RipplesAddon.resLoc("textures/gui/paper_style/frame_texture_unlocked.png");
+    private final ResourceLocation frameTextureLocked = RipplesAddon.resLoc("textures/gui/paper_style/widget/frame_texture_locked.png");
+    private final ResourceLocation frameTextureUnlocked = RipplesAddon.resLoc("textures/gui/paper_style/widget/frame_texture_unlocked.png");
     private final int x;
     private final int y;
     private final SpinUnlockableSkill unlockableSkill;
@@ -40,8 +40,8 @@ public class SpinSkillWidget {
             frameTexture = frameTextureLocked;
         }
 
-        guiGraphics.blitSprite(frameTexture, x + this.x + 3, y + this.y, 26, 26);
-        guiGraphics.blitSprite(getIconTexture(), x + this.x + 8, y + this.y + 5, 16, 16);
+        guiGraphics.blitSprite(frameTexture, x + this.x, y + this.y, 16, 16);
+//        guiGraphics.blitSprite(getIconTexture(), x + this.x + 8, y + this.y + 5, 16, 16);
 
 
         for (String unlockingSkills : unlockableSkill.unlocksAbilities) {
