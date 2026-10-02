@@ -56,6 +56,10 @@ public class SteelBallItem extends Item implements ProjectileItem, IClientItemEx
     }
 
     public static ItemStack withSpinCharge(float spinCharge) {
+        return SteelBallItem.withSpinChargeAndColor(spinCharge, 0x26C050);
+    }
+
+    public static ItemStack withSpinChargeAndColor(float spinCharge, int color) {
         ItemStack ball = new ItemStack(AddonItems.STEEL_BALL.get());
         ball.set(AddonItemComponents.SPIN_CHARGE, new ItemSpinCharge(
                 UUID.randomUUID(),
@@ -65,7 +69,7 @@ public class SteelBallItem extends Item implements ProjectileItem, IClientItemEx
                 false,
                 false,
                 100));
-        ball.set(DataComponents.DYED_COLOR, new DyedItemColor(0x26C050, true));
+        ball.set(DataComponents.DYED_COLOR, new DyedItemColor(color, true));
         return ball;
     }
 
