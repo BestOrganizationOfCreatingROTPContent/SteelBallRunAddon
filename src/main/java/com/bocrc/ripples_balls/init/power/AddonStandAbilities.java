@@ -98,13 +98,19 @@ public final class AddonStandAbilities {
 			"ctr_over", key -> new AbilityType<>(key, CatchTheHealthAbility::new));
 	public static final DeferredHolder<AbilityType<?>, AbilityType<CatchTheProjectilesAbility>> RAIN_SHIELD = ABILITY_TYPES.register(
 			"ctr_shielding", key -> new AbilityType<>(key, CatchTheProjectilesAbility::new));
+	public static final DeferredHolder<AbilityType<?>, AbilityType<RainJailAbility>> RAIN_JAIL = ABILITY_TYPES.register(
+			"ctr_jail", key -> new AbilityType<>(key, RainJailAbility::new));
+
+	public static final DeferredHolder<AbilityType<?>, AbilityType<UnJailTheAbility>> RAIN_UNJAIL = ABILITY_TYPES.register(
+			"ctr_unjail", key -> new AbilityType<>(key, UnJailTheAbility::new));
 	public static final DeferredHolder<EntityCustomEffectType<?>, EntityCustomEffectType<RainWalkingEffect>> RAIN_WALKING = STAND_EFFECT_TYPES.register(
 			"ctr_rain_walking", key -> new EntityCustomEffectType<>(key, RainWalkingEffect::new));
 	public static final DeferredHolder<EntityCustomEffectType<?>, EntityCustomEffectType<RainShieldEffect>> RAIN_SHIELDING = STAND_EFFECT_TYPES.register(
 			"ctr_rain_shield", key -> new EntityCustomEffectType<>(key, RainShieldEffect::new));
-
 	public static final DeferredHolder<EntityCustomEffectType<?>, EntityCustomEffectType<RainHealthEffect>> RAIN_OVER_HEALING = STAND_EFFECT_TYPES.register(
 			"ctr_rain_health", key -> new EntityCustomEffectType<>(key, RainHealthEffect::new));
+	public static final DeferredHolder<EntityCustomEffectType<?>, EntityCustomEffectType<RainJailEffect>> RAIN_JAILING = STAND_EFFECT_TYPES.register(
+			"ctr_rain_jail", key -> new EntityCustomEffectType<>(key, RainJailEffect::new));
     // <================================== Other ==================================>
 
     public static final DeferredHolder<AbilityType<?>, AbilityType<GiveSpinAbility>> _PLACEHOLDER = ABILITY_TYPES.register(

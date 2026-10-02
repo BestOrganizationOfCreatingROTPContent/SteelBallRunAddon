@@ -9,6 +9,7 @@ import com.github.standobyte.jojo.powersystem.entityaction.ActionOBB;
 import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
+import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.subsystems.hitboxes.ExtendableOBB;
 import com.github.standobyte.jojo.subsystems.hitboxes.OBBCollisionUtil;
 import com.github.standobyte.jojo.subsystems.hitboxes.OrientedBoundingBox;
@@ -78,6 +79,18 @@ public class CatchThePunchAbility extends CatchTheAbility{
                                 entity -> entity != getPerformer() && entity != getPowerUser() && entity.distanceToSqr(endPos)<4
                         ).forEach(entity -> {
                             target = entity;
+                            ItemStack stack = performer.getItemInHand(InteractionHand.MAIN_HAND);
+                            if(!level().isClientSide){
+                                float f = (float)performer.getAttributeValue(Attributes.ATTACK_DAMAGE);
+                                DamageSource damagesource = performer.damageSources().generic();
+                                f = EnchantmentHelper.modifyDamage((ServerLevel) level(), stack, target, damagesource, f);
+                                target.hurt(damagesource,f);
+                                target = null;
+                                StandPower standPower = StandPower.get(performer);
+                                if(standPower != null){
+                                    standPower.addExp(.1F);
+                                }
+                            }
                             setPhaseStart(ActionPhase.PERFORM);
                             syncPhaseChanges();
                             this.extendableOBB().forceRetract(level(),performer,id);
@@ -109,14 +122,7 @@ public class CatchThePunchAbility extends CatchTheAbility{
                     this.extendableOBB().forceRetract(level(),performer,this.id);
                 }
             }else {
-                ItemStack stack = performer.getItemInHand(InteractionHand.MAIN_HAND);
-                if(!level().isClientSide){
-                    float f = (float)performer.getAttributeValue(Attributes.ATTACK_DAMAGE);
-                    DamageSource damagesource = performer.damageSources().generic();
-                    f = EnchantmentHelper.modifyDamage((ServerLevel) level(), stack, target, damagesource, f);
-                    target.hurt(damagesource,f);
-                    target = null;
-                }
+
 
             }
 

@@ -32,6 +32,8 @@ public class StandInitCatchTheRainBow {
                         .addAbility("ctr_tp", AddonStandAbilities.RAIN_TP)
                         .addAbility("ctr_shield", AddonStandAbilities.RAIN_SHIELD)
                         .addAbility("ctr_over_shield", AddonStandAbilities.RAIN_OVER_HEAL)
+                        .addAbility("ctr_rain_jail", AddonStandAbilities.RAIN_JAIL)
+                        .addAbility("ctr_unjail",AddonStandAbilities.RAIN_UNJAIL)
 
                         .makeControlScheme("hotbar")
                         .bind("ctr_rain_blade", InputMethod.CLICK, InputKey.LMB)
@@ -41,16 +43,19 @@ public class StandInitCatchTheRainBow {
                         .addToHotbar("ctr_over_shield",0,InputMethod.HOLD)
                         .addToHotbar("ctr_rain_walk",0, InputMethod.HOLD)
                         .addToHotbar("ctr_tp",0, InputMethod.HOLD)
+                        .addToHotbar("ctr_rain_jail",0, InputMethod.HOLD)
+                        .addHotbarSlotVariation("ctr_unjail","ctr_rain_jail", InputKey.Modifier.CONTROL,InputMethod.CLICK)
 
 
                         .finalizeControlScheme()
 
                         .addSkill(StandUnlockableSkill.startingAbility("ctr_rain_blade"))
-                        .addSkill(StandUnlockableSkill.unlockableAbility("ctr_over_shield",100))
-                        .addSkill(StandUnlockableSkill.unlockableAbility("ctr_shield",250)/*.prerequisiteSkill("ctr_over_shield")*/)
-                        .addSkill(StandUnlockableSkill.unlockableAbility("ctr_rain_walk",300))
-                        .addSkill(StandUnlockableSkill.unlockableAbility("ctr_tp",300))
-                        .addSkill(StandUnlockableSkill.unlockableAbility("ctr_rain_punch",100).prerequisiteSkill("ctr_tp"))
+                        .addSkill(StandUnlockableSkill.unlockableAbility("ctr_over_shield",50))
+                        .addSkill(StandUnlockableSkill.unlockableAbility("ctr_shield",125).prerequisiteSkill("ctr_over_shield"))
+                        .addSkill(StandUnlockableSkill.unlockableAbility("ctr_rain_walk",150))
+                        .addSkill(StandUnlockableSkill.unlockableAbility("ctr_tp",150))
+                        .addSkill(StandUnlockableSkill.unlockableAbility("ctr_rain_punch",50).prerequisiteSkill("ctr_tp"))
+                        .addSkill(StandUnlockableSkill.unlockableAbility("ctr_rain_jail",150))
 
                 ,id
                 ).init(stand -> stand.discStoryPartPriority = 36);

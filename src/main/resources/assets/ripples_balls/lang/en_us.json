@@ -103,6 +103,11 @@
   "death.attack.ripplez_rotten.entity": "%s's meat has been rotted by %s",
   "death.attack.ripplez_rotten.entity.item": "%s's meat has been rotted by %s using %s",
 
+  "death.attack.ripplez_rain": "%s's been rained to death",
+  "death.attack.ripplez_rain.player": "%s was rained to death by %s",
+  "death.attack.ripplez_rain.entity": "%s was rained to death by %s",
+  "death.attack.ripplez_rain.entity.item": "%s was rained by %s using %s",
+
   "item.jojo_ripples.stand_disc.stand_author": "Stand created by: %s",
 
   "ripples_sbr.msg.cant_control_stand": "You cant control this Stand",
@@ -163,5 +168,14 @@
   "jojo_ripples.ability.ctr_tp": "Melt through rain",
   "jojo_ripples.skill.ctr_tp": "Melt through rain",
   "jojo_ripples.skill.ctr_tp.desc": "Melt through rain to move up to 20 blocks in an instant",
-  "jojo_ripples.skill.ctr_tp.controls": "Hold Special"
+  "jojo_ripples.skill.ctr_tp.controls": "Hold Special",
+  "jojo_ripples.ability.ctr_over_shield": "Plug Wounds",
+  "jojo_ripples.skill.ctr_over_shield": "Plug Wounds",
+  "jojo_ripples.skill.ctr_over_shield.desc": "Use the rain to plug your wounds and gain a extra little absorption health, but be carefull, after that you will be no longer able to regenerate health and you will die once you are not in the rain",
+  "jojo_ripples.skill.ctr_over_shield.controls": "Hold Special",
+  "jojo_ripples.ability.ctr_rain_jail": "Rain Jail",
+  "jojo_ripples.skill.ctr_rain_jail": "Rain Jail",
+  "jojo_ripples.skill.ctr_rain_jail.desc": "",
+  "jojo_ripples.skill.ctr_rain_jail.controls": "Hold Special",
+  "jojo_ripples.ability.ctr_unjail": "Rain Unjail"
 }

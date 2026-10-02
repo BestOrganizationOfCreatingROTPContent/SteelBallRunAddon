@@ -62,12 +62,14 @@ public class RainShieldEffect extends StandEffectInstance {
                     if(projectile instanceof ModdedProjectileEntity projectileEntity){
                         if(projectileEntity.canBeDeflected(projectile) || (projectile instanceof SteelBallProjectile steelBallProjectile && steelBallProjectile.getSpinCharge()<20)){
                             projectileEntity.deflect(projectile.deflection(projectile),performer,projectile.getOwner(),(performer instanceof Player));
+                            standPower.addExp(.2F);
                             standPower.consumeStamina(10,true);
                             event.setCanceled(true);
                         }
                     }else {
                         projectile.deflect(ProjectileDeflection.REVERSE, performer, projectile.getOwner(), (performer instanceof Player));
                         event.setCanceled(true);
+                        standPower.addExp(.2F);
                         standPower.consumeStamina(10,true);
                     }
                 }

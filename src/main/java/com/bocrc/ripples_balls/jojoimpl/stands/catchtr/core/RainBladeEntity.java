@@ -3,12 +3,14 @@ package com.bocrc.ripples_balls.jojoimpl.stands.catchtr.core;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.init.AddonItems;
 import com.github.standobyte.jojo.customobjects.entity_projectile.ModdedProjectileEntity;
+import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.ItemSupplier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.EntityHitResult;
 
 public class RainBladeEntity extends ModdedProjectileEntity implements ItemSupplier {
     protected ItemStack rainBlade;
@@ -22,6 +24,17 @@ public class RainBladeEntity extends ModdedProjectileEntity implements ItemSuppl
     public RainBladeEntity(LivingEntity shooter, Level level, ItemStack stack){
         super(AddonEntityTypes.RAIN_KNIFE.get(),shooter,level);
         rainBlade = stack;
+    }
+
+    @Override
+    protected void afterEntityHit(EntityHitResult entityRayTraceResult, boolean entityHurt) {
+        super.afterEntityHit(entityRayTraceResult, entityHurt);
+        if(powerUser != null){
+            StandPower standPower = StandPower.get(powerUser);
+            if(standPower != null){
+                standPower.addExp(.2F);
+            }
+        }
     }
 
     @Override

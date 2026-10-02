@@ -7,6 +7,7 @@ import com.github.standobyte.jojo.powersystem.entityaction.ActionOBB;
 import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
+import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.subsystems.hitboxes.ExtendableOBB;
 import com.github.standobyte.jojo.subsystems.hitboxes.OBBCollisionUtil;
 import com.github.standobyte.jojo.subsystems.hitboxes.OrientedBoundingBox;
@@ -87,6 +88,10 @@ public class CatchTheTeleportAbility extends CatchTheAbility{
                 if(!level().isClientSide){
                     performer.teleportTo(retainPos.x,retainPos.y,retainPos.z);
                     retainPos = null;
+                    StandPower power = StandPower.get(performer);
+                    if(power != null){
+                        power.addExp(.05F);
+                    }
                 }
             }
         }

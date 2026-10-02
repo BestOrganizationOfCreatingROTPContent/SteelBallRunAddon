@@ -21,13 +21,11 @@ public class RainWalkingEffect extends StandEffectInstance {
 
     @Override
     protected void tick() {
-        //RipplesAddon.getLogger().debug("?? {}",getStandUser().serializeNBT(level.registryAccess()));
-
         if(userPower != null){
             if(getStandUser() instanceof Player player){
 
                 userPower.consumeStamina(1,true);
-
+                userPower.addExp(.0001F);
                 if(userPower.getStamina() < 2 || !level.isRainingAt(player.blockPosition()) || !userPower.isSummoned()){
                     userPower.userStandEffects.getEffectsOfType(AddonStandAbilities.RAIN_WALKING.get()).forEach(RainWalkingEffect::remove);
                     player.getAbilities().flying = false;
