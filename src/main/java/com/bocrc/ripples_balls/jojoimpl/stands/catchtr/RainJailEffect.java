@@ -40,7 +40,7 @@ public class RainJailEffect extends StandEffectInstance {
                     DamageSource damageSource = new DamageSource(DamageUtil.type(level, damageTypeKey), user, user, damagePosition);
                     DamageSourceModified knockback = (DamageSourceModified) damageSource;
                     knockback.jojo_ripples$modifyKnockback(0, .35F);
-                    target.hurt(damageSource,2);
+                    target.hurt(damageSource,0.5f);
                 }
 
             } else {

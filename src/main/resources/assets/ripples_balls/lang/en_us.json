@@ -175,7 +175,7 @@
   "jojo_ripples.skill.ctr_over_shield.controls": "Hold Special",
   "jojo_ripples.ability.ctr_rain_jail": "Rain Jail",
   "jojo_ripples.skill.ctr_rain_jail": "Rain Jail",
-  "jojo_ripples.skill.ctr_rain_jail.desc": "",
+  "jojo_ripples.skill.ctr_rain_jail.desc": "Use the raindrops to trap every living entity on your sight into a rain jail where the raindrops hurts them if they move",
   "jojo_ripples.skill.ctr_rain_jail.controls": "Hold Special",
   "jojo_ripples.ability.ctr_unjail": "Rain Unjail"
 }

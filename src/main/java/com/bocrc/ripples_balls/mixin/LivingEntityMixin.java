@@ -68,10 +68,8 @@ public abstract class LivingEntityMixin extends Entity{
 
     @ModifyVariable(method = "Lnet/minecraft/world/entity/LivingEntity;heal(F)V",at = @At(value = "HEAD"),argsOnly = true,index = 1)
     protected float antiHeal(float healing){
-        RipplesAddon.getLogger().debug("shit {}", healing);
         LivingEntity entity = (LivingEntity) ((Object)this);
         if(entity != null){
-            RipplesAddon.getLogger().debug("testing {} {}", entity, healing);
             StandPower standPower = StandPower.get(entity);
             if(standPower != null && standPower.userStandEffects.getEffectOfType(AddonStandAbilities.RAIN_OVER_HEALING.get()).isPresent()){
                 healing*=0;
