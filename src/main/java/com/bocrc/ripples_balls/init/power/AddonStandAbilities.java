@@ -3,14 +3,19 @@ package com.bocrc.ripples_balls.init.power;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.abilities.BNRWKPlaceBombAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.abilities.BNRWKPlaceBombOnItemAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.catchtr.*;
+import com.bocrc.ripples_balls.jojoimpl.stands.chocolate_disco.ability.CSSelectEntity;
 import com.bocrc.ripples_balls.jojoimpl.stands.chocolate_disco.ability.CSSelectGrid;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.*;
 import com.bocrc.ripples_balls.jojoimpl.stands.mandom.abilities.TimeRewindAbility;
+import com.bocrc.ripples_balls.jojoimpl.stands.wired.ability.WiredAmbushAbility;
+import com.bocrc.ripples_balls.jojoimpl.stands.wired.ability.WiredHookAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.ActSelectAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.ShootNailAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.MagnifyParticlesAbility;
+import com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.TwentyCenturyBoyDefensivePoseAction;
 import com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.test.GiveSpinAbility;
 import com.github.standobyte.jojo.entityattachment.custom_effect.EntityCustomEffectType;
+import com.bocrc.ripples_balls.jojoimpl.stands.wired.ability.WiredSendAwayAbility;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -63,6 +68,7 @@ public final class AddonStandAbilities {
 
     // <================================== Chocolate Disco ==================================>
 	public static final DeferredHolder<AbilityType<?>, AbilityType<CSSelectGrid>> CS_SELECT_GRID = ABILITY_TYPES.register("cs_select_grid", key -> new AbilityType<>(key, CSSelectGrid::new));
+	public static final DeferredHolder<AbilityType<?>, AbilityType<CSSelectEntity>> CS_SELECT_ENTITY = ABILITY_TYPES.register("cs_select_entity", key -> new AbilityType<>(key, CSSelectEntity::new));
 
     // <================================== Tusk ==================================>
 
@@ -111,6 +117,20 @@ public final class AddonStandAbilities {
 			"ctr_rain_health", key -> new EntityCustomEffectType<>(key, RainHealthEffect::new));
 	public static final DeferredHolder<EntityCustomEffectType<?>, EntityCustomEffectType<RainJailEffect>> RAIN_JAILING = STAND_EFFECT_TYPES.register(
 			"ctr_rain_jail", key -> new EntityCustomEffectType<>(key, RainJailEffect::new));
+    // <================================== 20th Century Boy ==================================>
+	public static final DeferredHolder<AbilityType<?>, AbilityType<TwentyCenturyBoyDefensivePoseAction>> TWENTIETH_CB_DEFENSE = ABILITY_TYPES.register(
+			"20thcb_defense", key -> new AbilityType<>(key, TwentyCenturyBoyDefensivePoseAction::new));
+    // <================================== Wired ==================================>
+	public static final DeferredHolder<AbilityType<?>, AbilityType<WiredHookAbility>> WIRED_HOOK = ABILITY_TYPES.register(
+			"wired_hook", key -> new AbilityType<>(key, WiredHookAbility::new));
+
+	public static final DeferredHolder<AbilityType<?>, AbilityType<WiredAmbushAbility>> WIRED_AMBUSH = ABILITY_TYPES.register(
+			"wired_ambush", key -> new AbilityType<>(key, WiredAmbushAbility::new));
+
+	public static final DeferredHolder<AbilityType<?>, AbilityType<WiredSendAwayAbility>> WIRED_SEND_AWAY = ABILITY_TYPES.register(
+			"wired_send_away", key -> new AbilityType<>(key, WiredSendAwayAbility::new));
+
+
     // <================================== Other ==================================>
 
     public static final DeferredHolder<AbilityType<?>, AbilityType<GiveSpinAbility>> _PLACEHOLDER = ABILITY_TYPES.register(
