@@ -2,12 +2,8 @@ package com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.client;
 
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.power.AddonStands;
-import com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.client.renderer.TwentyCenturyBoyPoses;
-import com.github.standobyte.jojo.client.entityanim.LivingAnimState;
-import com.github.standobyte.jojo.client.entityanim.RotpAnimDefinition;
 import com.github.standobyte.jojo.client.input.InputHandler;
 import com.github.standobyte.jojo.event.client.PreKeyInputEvent;
-import com.github.standobyte.jojo.event.client.ReplacePlayerModelEvent;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
@@ -27,9 +23,7 @@ public class TwentyClientEvents {
         if (mc.player == null) return;
 
         StandPower standPower = StandPower.get(mc.player);
-        if (standPower != null
-                && standPower.getPowerType() == AddonStands.TWENTY_CENTURY_BOY.get()
-                && standPower.isSummoned()) {
+        if (isImmobile(standPower)) {
             InputConstants.Key inputKey = InputConstants.getKey(event.getKey(), event.getScanCode());
 
             if (InputHandler.getInstance().vanillaKeybinds.summonStand.isActiveAndMatches(inputKey)) {
@@ -54,9 +48,7 @@ public class TwentyClientEvents {
     public static void onMovementInputUpdate(MovementInputUpdateEvent event) {
         StandPower standPower = StandPower.get(event.getEntity());
 
-        if (standPower != null
-                && standPower.getPowerType() == AddonStands.TWENTY_CENTURY_BOY.get()
-                && standPower.isSummoned()) {
+        if (isImmobile(standPower)) {
             Input input = event.getInput();
 
             input.up = false;
@@ -72,35 +64,20 @@ public class TwentyClientEvents {
     }
 
     @SubscribeEvent
-    public static void onReplacePlayerModel(ReplacePlayerModelEvent event) {
-        StandPower standPower = StandPower.get(event.getEntity());
-        if (standPower == null
-                || !standPower.hasPower()
-                || standPower.getPowerType() != AddonStands.TWENTY_CENTURY_BOY.get()
-                || !standPower.isSummoned()) {
-            return;
-        }
-
-        RotpAnimDefinition armorAnim = TwentyCenturyBoyPoses.armorAnim();
-        if (armorAnim != null) {
-            event.setAnimation(armorAnim);
-            LivingAnimState animVars = event.getAnimVariablesToEdit();
-            animVars.actionPhase = null;
-            animVars.time = 0;
-        }
-    }
-
-    @SubscribeEvent
     public static void onMouseInput(InputEvent.MouseButton.Pre event) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null) return;
 
         StandPower standPower = StandPower.get(mc.player);
-        if (standPower != null
-                && standPower.getPowerType() == AddonStands.TWENTY_CENTURY_BOY.get()
-                && standPower.isSummoned()) {
+        if (isImmobile(standPower)) {
             boolean isPress = event.getAction() != InputConstants.RELEASE;
             event.setCanceled(mc.screen == null && isPress);
         }
+    }
+
+    public static boolean isImmobile(StandPower userPower) {
+    	return userPower != null
+    			&& userPower.getPowerType() == AddonStands.TWENTY_CENTURY_BOY.get()
+    			&& userPower.isSummoned();
     }
 }

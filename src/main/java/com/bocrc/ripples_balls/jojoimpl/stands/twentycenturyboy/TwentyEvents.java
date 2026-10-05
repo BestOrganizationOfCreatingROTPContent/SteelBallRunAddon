@@ -25,22 +25,17 @@ public class TwentyEvents {
         float damageAmount = event.getAmount();
 
         StandPower standPower = StandPower.get(target);
-        if (standPower != null
-                && standPower.hasPower()
-                && standPower.getPowerType() == AddonStands.TWENTY_CENTURY_BOY.get()) {
-
-            if (standPower.isSummoned()) {
-                if (source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return;
-                float staminaCost = damageAmount/* * 20.0f*/;
-                if (standPower.consumeStamina(staminaCost)) {
-                    event.setCanceled(true);
-                    target.level().playSound(null, target.getX(), target.getY(), target.getZ(),
-                            AddonSoundEvents.TWENTY_REDIRECT.get(), target.getSoundSource(), 0.8f, 0.95f + target.getRandom().nextFloat() * 0.1f);
-                } else {
-                    standPower.getPowerType().forceUnsummon(target, standPower);
-                    target.level().playSound(null, target.getX(), target.getY(), target.getZ(),
-                            SoundEvents.SHIELD_BREAK, target.getSoundSource(), 1.0f, 0.8f);
-                }
+        if (isDefenseActive(standPower)) {
+            if (source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return;
+            float staminaCost = damageAmount/* * 20.0f*/;
+            if (standPower.consumeStamina(staminaCost)) {
+                event.setCanceled(true);
+                target.level().playSound(null, target.getX(), target.getY(), target.getZ(),
+                        AddonSoundEvents.TWENTY_REDIRECT.get(), target.getSoundSource(), 0.8f, 0.95f + target.getRandom().nextFloat() * 0.1f);
+            } else {
+                standPower.getPowerType().forceUnsummon(target, standPower);
+                target.level().playSound(null, target.getX(), target.getY(), target.getZ(),
+                        SoundEvents.SHIELD_BREAK, target.getSoundSource(), 1.0f, 0.8f);
             }
         }
     }
@@ -51,10 +46,7 @@ public class TwentyEvents {
         if (!(entityHit.getEntity() instanceof LivingEntity target)) return;
 
         StandPower standPower = StandPower.get(target);
-        if (standPower == null
-                || !standPower.hasPower()
-                || standPower.getPowerType() != AddonStands.TWENTY_CENTURY_BOY.get()
-                || !standPower.isSummoned()) {
+        if (!isDefenseActive(standPower)) {
             return;
         }
 
@@ -74,4 +66,11 @@ public class TwentyEvents {
                     AddonSoundEvents.TWENTY_REDIRECT_PROJECTILE.get(), target.getSoundSource(), 0.8f, 1.0f + target.getRandom().nextFloat() * 0.1f);
         }
     }
+
+    public static boolean isDefenseActive(StandPower userPower) {
+    	return userPower != null
+    			&& userPower.getPowerType() == AddonStands.TWENTY_CENTURY_BOY.get()
+    			&& userPower.isSummoned();
+    }
+    
 }

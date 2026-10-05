@@ -7,6 +7,8 @@ import com.bocrc.ripples_balls.item.component.DetonatorItemComponent;
 import com.bocrc.ripples_balls.jojoimpl.corpse.CorpseInventory;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
+import com.bocrc.ripples_balls.jojoimpl.stands.catchtr.core.RainBladeEntity;
+import com.bocrc.ripples_balls.jojoimpl.stands.catchtr.core.RainBladeItem;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.CreamStarterItem;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.MeatMaskItem;
 import com.github.standobyte.jojo.mechanics.clothes.ClothesItem;
@@ -49,6 +51,20 @@ import static com.github.standobyte.jojo.init.ModItems.MAIN_TAB;
 public final class AddonItems {
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, RipplesAddon.MOD_ID);
 	public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(RipplesAddon.MOD_ID);
+
+	public static final DeferredItem<Item> CREAM_STARTER = ITEMS.registerItem("cream_starter", CreamStarterItem::new, new Item.Properties().stacksTo(1));
+  public static final DeferredItem<Item> MEAT_MASK = ITEMS.registerItem("meat_mask", MeatMaskItem::new, new Item.Properties().stacksTo(1));
+
+	public static final DeferredItem<Item> STEEL_BALL = ITEMS.register("steel_ball", () -> new SteelBallItem(new SteelBallItem.Properties()
+            .component(AddonItemComponents.SPIN_CHARGE, new ItemSpinCharge())
+            .component(DataComponents.DYED_COLOR, new DyedItemColor(0xFFFFFF, true))
+            .stacksTo(1)));
+
+    public static final DeferredItem<Item> RINGO_CLOCK = ITEMS.registerItem("ringo_clock", RingosWatchItem::new, new RingosWatchItem.Properties()
+            .stacksTo(1));
+
+    public static final DeferredItem<Item> RAIN_BLADE = ITEMS.registerItem("rain_knife", RainBladeItem::new,new RainBladeItem.Properties().attributes(RainBladeItem.createAttributes(4,-2.4F)));
+
     public static final DeferredRegister<Attribute> ATTRIBUTES = DeferredRegister.create(BuiltInRegistries.ATTRIBUTE, RipplesAddon.MOD_ID);
 
     // <====== Attributes ======>
@@ -99,15 +115,8 @@ public final class AddonItems {
         }
     }
 
+
     // <====== Items ======>
-	public static final DeferredItem<Item> CREAM_STARTER = ITEMS.registerItem("cream_starter", CreamStarterItem::new, new Item.Properties().stacksTo(1));
-    public static final DeferredItem<Item> MEAT_MASK = ITEMS.registerItem("meat_mask", MeatMaskItem::new, new Item.Properties().stacksTo(1));
-
-	public static final DeferredItem<Item> STEEL_BALL = ITEMS.register("steel_ball", () -> new SteelBallItem(new SteelBallItem.Properties()
-            .component(AddonItemComponents.SPIN_CHARGE, new ItemSpinCharge())
-            .component(DataComponents.DYED_COLOR, new DyedItemColor(0xFFFFFF, true))
-            .stacksTo(1)));
-
     public static final DeferredItem<Item> RINGOS_WATCH = ITEMS.registerItem("ringos_watch", RingosWatchItem::new, new RingosWatchItem.Properties()
             .stacksTo(1));
 
@@ -228,7 +237,7 @@ public final class AddonItems {
                 output.accept(SAINTS_LEFT_LEG);
 
                 output.accept(SteelBallItem.withSpinCharge(0));
-                output.accept(RINGOS_WATCH);
+//                output.accept(RINGOS_WATCH);
                 output.accept(EXPLOSIVE);
                 output.accept(KAMIKAZE_BELT);
                 output.accept(DETONATOR);

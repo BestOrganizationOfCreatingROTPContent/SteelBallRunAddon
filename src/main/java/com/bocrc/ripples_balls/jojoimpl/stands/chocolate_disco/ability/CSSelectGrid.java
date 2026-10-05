@@ -40,6 +40,7 @@ public class CSSelectGrid extends Ability {
                     : maxSelectRange * maxSelectRange;
 
             boolean selected = false;
+            effect.setTrackedEntity(null);
 
             EntityHitResult entityHit = ProjectileUtil.getEntityHitResult(user, eyePos, endPos,
                     user.getBoundingBox().expandTowards(view.scale(maxSelectRange)).inflate(1.0),
