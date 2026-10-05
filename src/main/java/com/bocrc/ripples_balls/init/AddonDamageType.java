@@ -40,4 +40,10 @@ public class AddonDamageType {
     public static final ResourceKey<DamageType> SPIN = ResourceKey.create(Registries.DAMAGE_TYPE, RipplesAddon.resLoc("spin"));
 
     public static final ResourceKey<DamageType> GOLDEN_SPIN = ResourceKey.create(Registries.DAMAGE_TYPE, RipplesAddon.resLoc("golden_spin"));
+
+    public static final ResourceKey<DamageType> RAIN = DAMAGE_TYPES.withTags(RipplesAddon.resLoc("rain"),
+            DamageTypeTags.ALWAYS_HURTS_ENDER_DRAGONS,
+            DamageTypeTags.BYPASSES_ENCHANTMENTS,
+            DamageTypeTags.PANIC_CAUSES,
+            Tags.DamageTypes.IS_ENVIRONMENT);
 }

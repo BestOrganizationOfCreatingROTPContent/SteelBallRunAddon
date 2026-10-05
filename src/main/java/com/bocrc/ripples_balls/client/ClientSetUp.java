@@ -16,6 +16,8 @@ import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.client.BNRWKBombEntityRende
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.client.BNRWKBombMarker;
 import com.bocrc.ripples_balls.jojoimpl.stands.chocolate_disco.client.CSSelectedEntityMarker;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.client.BNRWKBombParticle;
+import com.bocrc.ripples_balls.jojoimpl.stands.catchtr.client.CTRLayer;
+import com.bocrc.ripples_balls.jojoimpl.stands.catchtr.client.entityrenderer.RainKnifeRenderer;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.client.renderer.DisguiseLayer;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.client.renderer.MeatDeformRender;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.client.renderer.MeatHarmRenderer;
@@ -93,7 +95,8 @@ public class ClientSetUp {
                 .initResourceModel(RipplesAddon.resLoc("nail"), SimpleEntityModel::new, true)
                 .initTexture(RipplesAddon.resLoc("textures/entity/nail.png"), true));
         event.registerEntityRenderer(AddonEntityTypes.EXPLOSIVE.get(), ctx -> new ThrownItemRenderer<>(ctx, 1f, false));
-        event.registerEntityRenderer(AddonEntityTypes.WIRED_HOOK.get(), WiredHookRenderer::new);
+      event.registerEntityRenderer(AddonEntityTypes.RAIN_KNIFE.get(), RainKnifeRenderer::new);
+      event.registerEntityRenderer(AddonEntityTypes.WIRED_HOOK.get(), WiredHookRenderer::new);
     }
 
     public static void registerMarkers(Minecraft mc) {
@@ -118,6 +121,7 @@ public class ClientSetUp {
         renderer.addLayer(new DisguiseLayer<>(renderer));
         renderer.addLayer(new KamikazeBeltLayer<>(renderer,
                 new HumanoidArmorModel<>(context.bakeLayer(ModelLayers.PLAYER_OUTER_ARMOR))));
+        renderer.addLayer(new CTRLayer<>(renderer));
         renderer.addLayer(new WiredMouthLayer<>(renderer));
     }
 }
