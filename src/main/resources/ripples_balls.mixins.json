@@ -12,8 +12,7 @@
     "ServerItemCooldownsMixin"
   ],
   "client": [
-    "HumanoidArmorLayerMixin",
-    "ItemInHandLayerMixin",
+    "client.HumanoidModelMixin",
     "client.StandSkinActAnimMixin",
     "client.firstperson.ItemInHandRendererMixin",
     "client.item_rotation.ItemRendererMixin",

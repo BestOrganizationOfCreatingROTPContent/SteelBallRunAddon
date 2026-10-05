@@ -40,6 +40,7 @@ public class CreamStarterUtil {
         ItemStack creamStarter = new ItemStack(AddonItems.CREAM_STARTER.asItem());
         CreamStarterData data = new CreamStarterData(Optional.of(user.getUUID()),user.getData(AddonDataAttachmentTypes.MEAT),false,new ItemStack( Items.STRUCTURE_VOID),0,0);
         creamStarter.set(AddonItemComponents.CREAM_STARTER,data);
+        RipplesAddon.getLogger().debug("STack {} {} {}",creamStarter,data,user.level().isClientSide);
         if(!user.getItemInHand(InteractionHand.MAIN_HAND).isEmpty()){
             if(user.getItemInHand(InteractionHand.OFF_HAND).isEmpty()){
                 user.setItemInHand(InteractionHand.OFF_HAND,creamStarter);
