@@ -2,7 +2,6 @@ package com.bocrc.ripples_balls.powersystem.standpower.type;
 
 import com.bocrc.ripples_balls.init.power.AddonStands;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.CreamStarterUtil;
-import com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.client.renderer.TwentyCenturyBoyPoses;
 import com.github.standobyte.jojo.client.entityanim.pose.AnimFramePose;
 import com.github.standobyte.jojo.client.entityrender.ModelUtil;
 import com.github.standobyte.jojo.client.standskin.StandSkin;
