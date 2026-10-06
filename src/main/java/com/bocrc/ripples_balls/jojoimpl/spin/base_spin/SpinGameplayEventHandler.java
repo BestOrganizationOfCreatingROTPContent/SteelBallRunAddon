@@ -45,8 +45,8 @@ public class SpinGameplayEventHandler {
         if (knowsSteelBallCreationTechnique(power) && event instanceof ICancellableEvent cancellableEvent) {
             ItemStack mainHandStack = player.getItemInHand(InteractionHand.MAIN_HAND);
             ItemStack offHandStack = player.getItemInHand(InteractionHand.OFF_HAND);
-            cancellableEvent.setCanceled(true);
             if (itemsCanBeCraftedToSteelBall(mainHandStack, offHandStack)) {
+                cancellableEvent.setCanceled(true);
                 int color = mainHandStack.getItem() instanceof DyeItem dye ? dye.getDyeColor().getTextureDiffuseColor()
                         : offHandStack.getItem() instanceof DyeItem dyeItem ? dyeItem.getDyeColor().getTextureDiffuseColor()
                         : 0xFFFFFF;
