@@ -5,6 +5,7 @@ import com.bocrc.ripples_balls.network.toClient.MandomResetDeathTimePacket;
 import com.bocrc.ripples_balls.network.toClient.MandomRewindEffectPacket;
 import com.bocrc.ripples_balls.network.toClient.SyncHadCorpsePacket;
 import com.bocrc.ripples_balls.network.toServer.CorpseScreenOpenPacket;
+import com.bocrc.ripples_balls.network.toServer.ScaryMonstersMenuPacket;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -26,6 +27,7 @@ public class PacketsAddonRegister {
         PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToClient, new MandomRewindEffectPacket.Handler(RipplesAddon.resLoc("mandom_rewind_effect")));
 
         PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToServer, new CorpseScreenOpenPacket.Handler(RipplesAddon.resLoc("corpse_menu")));
+        PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToServer, new ScaryMonstersMenuPacket.Handler(RipplesAddon.resLoc("scary_monsters_menu")));
 
         PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToClient, new BombSyncPacket.Handler(RipplesAddon.resLoc("bomb_ticks")));
     }

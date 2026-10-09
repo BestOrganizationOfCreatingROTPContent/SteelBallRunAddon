@@ -10,6 +10,7 @@ import com.bocrc.ripples_balls.jojoimpl.stands.mandom.abilities.TimeRewindAbilit
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.ability.WiredAmbushAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.ability.WiredHookAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ScaryMonstersFullSelfTransformEffect;
+import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ScaryMonstersPlaceholderAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.ActSelectAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.ShootNailAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.MagnifyParticlesAbility;
@@ -113,6 +114,12 @@ public final class AddonStandAbilities {
 
 	public static final DeferredHolder<EntityCustomEffectType<?>, EntityCustomEffectType<ScaryMonstersFullSelfTransformEffect>> EFFECT_SM_SELF_FULL_TRANSFORM = STAND_EFFECTS.register(
 			"sm_self_full_transform", key -> new EntityCustomEffectType<>(key, ScaryMonstersFullSelfTransformEffect::new));
+
+	public static final DeferredHolder<AbilityType<?>, AbilityType<ScaryMonstersPlaceholderAbility>> SM_PARTIAL_PLACEHOLDER = ABILITY_TYPES.register(
+			"sm_partial_placeholder", key -> new AbilityType<>(key, (AbilityType<ScaryMonstersPlaceholderAbility> abilityType, AbilityId abilityId) -> new ScaryMonstersPlaceholderAbility(abilityType, abilityId, false)));
+
+	public static final DeferredHolder<AbilityType<?>, AbilityType<ScaryMonstersPlaceholderAbility>> SM_FULL_PLACEHOLDER = ABILITY_TYPES.register(
+			"sm_full_placeholder", key -> new AbilityType<>(key, (AbilityType<ScaryMonstersPlaceholderAbility> abilityType, AbilityId abilityId) -> new ScaryMonstersPlaceholderAbility(abilityType, abilityId, true)));
 
 
     // <================================== Other ==================================>

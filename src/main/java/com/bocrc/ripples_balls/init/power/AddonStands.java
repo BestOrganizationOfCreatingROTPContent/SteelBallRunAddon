@@ -61,7 +61,7 @@ public class AddonStands {
 
     public static final DeferredHolder<StandType, TuskPowerType> TUSK = STANDS.register("tusk", StandInitTusk::create);
 
-    public static final DeferredHolder<StandType, StandType> SCARY_MONSTERS = STANDS.register("scary_monsters", StandInitScaryMonsters::create);
+    public static final DeferredHolder<StandType, ScaryMonstersPowerType> SCARY_MONSTERS = STANDS.register("scary_monsters", StandInitScaryMonsters::create);
 
     public static final DeferredHolder<StandType, ChocolateDiscoPowerType> CHOCOLATE_DISCO = STANDS.register("chocolate_disco", StandInitChocolateDisco::create);
 

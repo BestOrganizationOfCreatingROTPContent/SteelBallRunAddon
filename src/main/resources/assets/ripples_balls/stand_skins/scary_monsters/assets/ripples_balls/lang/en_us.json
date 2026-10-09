@@ -2,6 +2,11 @@
   "stand.ripples_balls.scary_monsters": "Scary Monsters",
   "stand.ripples_balls.scary_monsters.desc": "An integrated Stand which can transform its user and others into dinosaurs.",
   "jojo_ripples.skill.dinosaur_form": "Dinosaur Form",
-  "jojo_ripples.skill.dinosaur_form.desc": "You are able to fully transform yourself into a dinosaur. <...>.",
-  "jojo_ripples.skill.dinosaur_form.controls": "Summon Stand"
+  "jojo_ripples.skill.dinosaur_form.desc": "Opening the Stand HUD turns you into a raptor hybrid.",
+  "jojo_ripples.skill.dinosaur_form.controls": "Stand HUD",
+  "jojo_ripples.skill.full_form": "Full Form",
+  "jojo_ripples.skill.full_form.desc": "You are able to fully transform yourself into a dinosaur.",
+  "jojo_ripples.skill.full_form.controls": "Summon Stand",
+  "jojo_ripples.ability.sm_claw_slash": "Claw Slash",
+  "ripples_balls.scary_monsters.no_full_form": "Full Form is not unlocked yet"
 }

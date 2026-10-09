@@ -169,5 +169,7 @@
   "ripples_balls.screen.act_selection_wheel": "Select Act",
 
   "stand.ripples_balls.bnrwk": "Boku no Rhythm wo Kiitekure",
-  "stand.ripples_balls.bnrwk.desc": "A mid-ranged stand which can put bombs into any material he touches"
+  "stand.ripples_balls.bnrwk.desc": "A mid-ranged stand which can put bombs into any material he touches",
+
+  "ripples_balls.wip": "%s is not implemented yet"
 }

@@ -3,16 +3,17 @@ package com.bocrc.ripples_balls.init.power.stands;
 import static com.github.standobyte.jojo.init.power.ModStands.SWITCH_SPECIAL;
 import static com.github.standobyte.jojo.init.power.ModStands.USE_SPECIAL;
 
+import com.github.standobyte.jojo.powersystem.ability.controls.InputKey;
 import org.jetbrains.annotations.ApiStatus;
 
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.power.AddonStandAbilities;
 import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ScaryMonstersStandSummon;
+import com.bocrc.ripples_balls.powersystem.standpower.type.ScaryMonstersPowerType;
 import com.github.standobyte.jojo.powersystem.MovesetBuilder;
 import com.github.standobyte.jojo.powersystem.ability.controls.InputMethod;
 import com.github.standobyte.jojo.powersystem.standpower.StandStats;
 import com.github.standobyte.jojo.powersystem.standpower.StandUnlockableSkill;
-import com.github.standobyte.jojo.powersystem.standpower.type.StandType;
 
 import net.minecraft.Util;
 import net.minecraft.resources.ResourceLocation;
@@ -21,8 +22,8 @@ public class StandInitScaryMonsters {
 	public static final String SKIN_VIEW_TYPE = RipplesAddon.MOD_ID + ":scary_monsters";
 
 	@ApiStatus.Internal
-	public static StandType create(ResourceLocation id) {
-		return Util.make(new StandType(
+	public static ScaryMonstersPowerType create(ResourceLocation id) {
+		return Util.make(new ScaryMonstersPowerType(
 				new StandStats.Builder()
 				.power(12)
 				.speed(12)
@@ -32,17 +33,32 @@ public class StandInitScaryMonsters {
 				.build(),
 
 				new MovesetBuilder()
+						.addAbility("cm_test", AddonStandAbilities.SM_PARTIAL_PLACEHOLDER)
+						// hybrid
+						.addAbility("sm_claw_slash", AddonStandAbilities.SM_PARTIAL_PLACEHOLDER)
+						.addAbility("sm_claw_barrage", AddonStandAbilities.SM_PARTIAL_PLACEHOLDER)
 
 
-//				.makeControlScheme("hotbar")
-//					.makeHotbar(0, USE_SPECIAL, SWITCH_SPECIAL)
-//				.finalizeControlScheme()
+						// full form
+						.addAbility("sm_punch", AddonStandAbilities.SM_FULL_PLACEHOLDER)
+						.addAbility("sm_barrage", AddonStandAbilities.SM_FULL_PLACEHOLDER)
+
+						.makeControlScheme("hotbar")
+							.bind("sm_claw_slash", InputMethod.CLICK, InputKey.LMB)
+							.bind("sm_claw_barrage", InputMethod.HOLD, InputKey.LMB)
 
 
-				.addSkill(new StandUnlockableSkill("dinosaur_form").setIsStartingSkill())
+							.bind("sm_punch", InputMethod.CLICK, InputKey.LMB)
+							.bind("sm_barrage", InputMethod.HOLD, InputKey.LMB)
+							.makeHotbar(0, USE_SPECIAL, SWITCH_SPECIAL)
+							.addToHotbar("cm_test", 0, InputMethod.CLICK)
+						.finalizeControlScheme()
+
+						.addSkill(new StandUnlockableSkill("dinosaur_form").setIsStartingSkill().withAbility("sm_claw_slash", "sm_claw_barrage"))
+						.addSkill(new StandUnlockableSkill("full_form").setExpToUnlock(150).withAbility("sm_punch", "sm_barrage").prerequisiteSkill("dinosaur_form"))
 
 				, id)
-			.discTooltipExperimental(), 
+			.discTooltipWIP(false),
 			stand -> {
 				stand.makeSummonedStandObj = ScaryMonstersStandSummon::new;
 				stand.skinUIType = SKIN_VIEW_TYPE;
