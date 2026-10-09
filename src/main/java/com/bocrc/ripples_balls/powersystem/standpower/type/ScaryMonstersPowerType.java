@@ -44,14 +44,14 @@ public class ScaryMonstersPowerType extends StandType {
 		}
 	}
 
-	public void onMenuToggled(LivingEntity user, StandPower standPower, boolean menuOpen) {
+	public void onMenuToggled(LivingEntity user, StandPower standPower, boolean menuOpen, boolean closeFullForm) {
 		if (menuOpen) {
 			if (standPower.userStandAwakeningState.stage != AwakeningStage.FULL_CONTROL) return;
 			playSummonSound = false;
 			summon(user, standPower);
 			playSummonSound = true; // oh...
 		}
-		else if (standPower.getSummonedStand() instanceof ScaryMonstersStandSummon stand && !stand.isFullForm()) {
+		else if (standPower.getSummonedStand() instanceof ScaryMonstersStandSummon stand && (closeFullForm || !stand.isFullForm())) {
 			forceUnsummon(user, standPower);
 		}
 	}
