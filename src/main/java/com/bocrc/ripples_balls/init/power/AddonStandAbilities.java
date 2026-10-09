@@ -9,6 +9,7 @@ import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.*;
 import com.bocrc.ripples_balls.jojoimpl.stands.mandom.abilities.TimeRewindAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.ability.WiredAmbushAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.ability.WiredHookAbility;
+import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ScaryMonstersCarryAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ScaryMonstersFullSelfTransformEffect;
 import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ScaryMonstersPlaceholderAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.ActSelectAbility;
@@ -120,6 +121,8 @@ public final class AddonStandAbilities {
 
 	public static final DeferredHolder<AbilityType<?>, AbilityType<ScaryMonstersPlaceholderAbility>> SM_FULL_PLACEHOLDER = ABILITY_TYPES.register(
 			"sm_full_placeholder", key -> new AbilityType<>(key, (AbilityType<ScaryMonstersPlaceholderAbility> abilityType, AbilityId abilityId) -> new ScaryMonstersPlaceholderAbility(abilityType, abilityId, true)));
+	public static final DeferredHolder<AbilityType<?>, AbilityType<ScaryMonstersCarryAbility>> SM_CARRY = ABILITY_TYPES.register(
+			"sm_carry", key -> new AbilityType<>(key, ScaryMonstersCarryAbility::new));
 
 
     // <================================== Other ==================================>

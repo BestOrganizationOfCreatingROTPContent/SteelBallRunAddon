@@ -8,5 +8,9 @@
   "jojo_ripples.skill.full_form.desc": "You are able to fully transform yourself into a dinosaur.",
   "jojo_ripples.skill.full_form.controls": "Summon Stand",
   "jojo_ripples.ability.sm_claw_slash": "Claw Slash",
+  "jojo_ripples.ability.sm_bite": "Bite",
+  "jojo_ripples.ability.sm_carry": "Carry",
+  "jojo_ripples.skill.sm_carry": "Carry",
+  "jojo_ripples.skill.sm_carry.desc": "Put the entity you are looking at on your back. Use again to drop it",
   "ripples_balls.scary_monsters.no_full_form": "Full Form is not unlocked yet"
 }

@@ -1,12 +1,16 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters;
 
 import com.bocrc.ripples_balls.RipplesAddon;
+import com.github.standobyte.jojo.powersystem.ability.cooldown.AbilityCooldownTracker;
+import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 
 import net.minecraft.world.entity.EntityDimensions;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.EntityEvent;
+import net.neoforged.neoforge.event.entity.EntityMountEvent;
 
 @EventBusSubscriber(modid = RipplesAddon.MOD_ID)
 public class ScaryMonstersEvents {
@@ -22,6 +26,21 @@ public class ScaryMonstersEvents {
 			case STANDING -> event.setNewSize(FULL_FORM_SIZE);
 			case CROUCHING -> event.setNewSize(FULL_FORM_CROUCH_SIZE);
 			default -> {}
+		}
+	}
+
+	@SubscribeEvent
+	public static void fullFormMount(EntityMountEvent event) {
+		if (event.getLevel().isClientSide()) return;
+
+		if (event.isMounting() && event.getEntityMounting() instanceof LivingEntity rider && ScaryMonstersStandSummon.isInFullForm(rider)) {
+			event.setCanceled(true);
+		}
+		else if (event.isDismounting() && event.getEntityBeingMounted() instanceof LivingEntity dino) {
+			StandPower standPower = StandPower.get(dino);
+			if (standPower != null && standPower.getAbility("sm_carry") instanceof ScaryMonstersCarryAbility carry) {
+				AbilityCooldownTracker.setCooldown(dino, carry.getAbilityId(), 100);
+			}
 		}
 	}
 }

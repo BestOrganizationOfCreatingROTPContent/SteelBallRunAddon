@@ -42,6 +42,8 @@ public class StandInitScaryMonsters {
 						// full form
 						.addAbility("sm_punch", AddonStandAbilities.SM_FULL_PLACEHOLDER)
 						.addAbility("sm_barrage", AddonStandAbilities.SM_FULL_PLACEHOLDER)
+						.addAbility("sm_bite", AddonStandAbilities.SM_FULL_PLACEHOLDER)
+						.addAbility("sm_carry", AddonStandAbilities.SM_CARRY)
 
 						.makeControlScheme("hotbar")
 							.bind("sm_claw_slash", InputMethod.CLICK, InputKey.LMB)
@@ -50,12 +52,15 @@ public class StandInitScaryMonsters {
 
 							.bind("sm_punch", InputMethod.CLICK, InputKey.LMB)
 							.bind("sm_barrage", InputMethod.HOLD, InputKey.LMB)
+							.bind("sm_bite", InputMethod.CLICK, InputKey.LMB.withModifier(InputKey.Modifier.CONTROL))
 							.makeHotbar(0, USE_SPECIAL, SWITCH_SPECIAL)
 							.addToHotbar("cm_test", 0, InputMethod.CLICK)
+							.addToHotbar("sm_carry", 0, InputMethod.CLICK)
 						.finalizeControlScheme()
 
 						.addSkill(new StandUnlockableSkill("dinosaur_form").setIsStartingSkill().withAbility("sm_claw_slash", "sm_claw_barrage"))
-						.addSkill(new StandUnlockableSkill("full_form").setExpToUnlock(150).withAbility("sm_punch", "sm_barrage").prerequisiteSkill("dinosaur_form"))
+						.addSkill(new StandUnlockableSkill("full_form").setExpToUnlock(150).withAbility("sm_punch", "sm_barrage", "sm_bite").prerequisiteSkill("dinosaur_form"))
+						.addSkill(StandUnlockableSkill.unlockableAbility("sm_carry", 50).prerequisiteSkill("full_form"))
 
 				, id)
 			.discTooltipWIP(false),

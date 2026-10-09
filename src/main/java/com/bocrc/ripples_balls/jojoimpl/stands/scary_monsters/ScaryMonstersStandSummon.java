@@ -57,6 +57,7 @@ public class ScaryMonstersStandSummon extends SyncableSummonedStand {
 		var effectType = AddonStandAbilities.EFFECT_SM_SELF_FULL_TRANSFORM.get();
 		Optional<ScaryMonstersFullSelfTransformEffect> curTransformation = power.userStandEffects.getEffectOfType(effectType);
 		if (fullForm) {
+			user.stopRiding();
 			if (curTransformation.isEmpty()) {
 				ScaryMonstersFullSelfTransformEffect transformation = effectType.create(level);
 				transformation.withTarget(user);
@@ -65,6 +66,7 @@ public class ScaryMonstersStandSummon extends SyncableSummonedStand {
 		}
 		else {
 			curTransformation.ifPresent(ScaryMonstersFullSelfTransformEffect::remove);
+			user.ejectPassengers();
 		}
 	}
 
