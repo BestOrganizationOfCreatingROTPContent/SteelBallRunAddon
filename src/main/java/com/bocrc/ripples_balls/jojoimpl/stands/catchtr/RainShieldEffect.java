@@ -32,7 +32,7 @@ public class RainShieldEffect extends StandEffectInstance {
 
     @Override
     protected void tick() {
-        RipplesAddon.getLogger().debug("effect");
+//        RipplesAddon.getLogger().debug("effect");
         if(userPower != null && getStandUser() != null){
             if(!level.isRainingAt(getStandUser().blockPosition())){
                 this.remove();
@@ -51,7 +51,6 @@ public class RainShieldEffect extends StandEffectInstance {
 
     @SubscribeEvent
     public static void onHurt(ProjectileImpactEvent event){
-        RipplesAddon.getLogger().debug("is this happening?");
         HitResult result = event.getRayTraceResult();
         if (result.getType() == HitResult.Type.ENTITY){
             EntityHitResult entityHitResult = (EntityHitResult) result;

@@ -40,7 +40,7 @@ public class CreamStarterUtil {
         ItemStack creamStarter = new ItemStack(AddonItems.CREAM_STARTER.asItem());
         CreamStarterData data = new CreamStarterData(Optional.of(user.getUUID()),user.getData(AddonDataAttachmentTypes.MEAT),false,new ItemStack( Items.STRUCTURE_VOID),0,0);
         creamStarter.set(AddonItemComponents.CREAM_STARTER,data);
-        RipplesAddon.getLogger().debug("STack {} {} {}",creamStarter,data,user.level().isClientSide);
+//        RipplesAddon.getLogger().debug("STack {} {} {}",creamStarter,data,user.level().isClientSide);
         if(!user.getItemInHand(InteractionHand.MAIN_HAND).isEmpty()){
             if(user.getItemInHand(InteractionHand.OFF_HAND).isEmpty()){
                 user.setItemInHand(InteractionHand.OFF_HAND,creamStarter);
@@ -90,7 +90,7 @@ public class CreamStarterUtil {
     public static void applyEffects(@Nullable LivingEntity user,LivingEntity target, ItemStack stack){
         PotionContents potioncontents = stack.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY);
         potioncontents.forEachEffect((effect) -> {
-            RipplesAddon.getLogger().debug("Effect {}", effect.toString());
+//            RipplesAddon.getLogger().debug("Effect {}", effect.toString());
             if ((effect.getEffect().value()).isInstantenous()) {
                 (effect.getEffect().value()).applyInstantenousEffect(user, user, target, effect.getAmplifier(), 1.0);
             } else {
