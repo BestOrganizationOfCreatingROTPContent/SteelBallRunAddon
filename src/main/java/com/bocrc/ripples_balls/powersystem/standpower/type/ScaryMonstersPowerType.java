@@ -62,6 +62,7 @@ public class ScaryMonstersPowerType extends StandType {
 			stand.setFullForm(false);
 		}
 		super.forceUnsummon(user, standPower);
+		if (user != null) user.refreshDimensions();
 	}
 
 	@Override

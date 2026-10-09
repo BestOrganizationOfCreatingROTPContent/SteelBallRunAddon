@@ -16,6 +16,7 @@ import net.minecraft.world.entity.LivingEntity;
 
 import javax.annotation.Nullable;
 import java.util.Map;
+import java.util.function.Consumer;
 
 public class SmoothAnimTransition extends RotpAnimDefinition {
     public float transitionTicks = 5;
@@ -29,6 +30,8 @@ public class SmoothAnimTransition extends RotpAnimDefinition {
     public boolean swingRightArm = true;
     public float transitionStart = -1;
     public final AnimFramePose transitionFrom = new AnimFramePose();
+    @Nullable
+    public Consumer<AnimFramePose> extraPose;
 
     public SmoothAnimTransition() {
         super(0, OptionalFloat.empty(), Map.of(), new AnimInstructionTimelines(), null);
@@ -61,6 +64,7 @@ public class SmoothAnimTransition extends RotpAnimDefinition {
         if (anim == null) return;
 
         anim.calcAnimPose(dest, anim.getAnimTime(time), animSpeed, animVariables, prevPunchPose);
+        if (extraPose != null) extraPose.accept(dest);
         applyTransition(dest);
         applySwing(dest);
     }

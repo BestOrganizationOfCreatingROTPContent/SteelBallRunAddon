@@ -2,18 +2,25 @@ package com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.client;
 
 import java.util.Optional;
 
+import javax.annotation.Nullable;
+
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.client.entityanim.SmoothAnimTransition;
 import com.bocrc.ripples_balls.init.power.AddonStandAbilities;
+import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ScaryMonstersStandSummon;
+import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.entity.ScaryMonstersHitboxPart;
 import com.github.standobyte.jojo.client.entityanim.LivingAnimState;
 import com.github.standobyte.jojo.client.entityanim.RotpAnimDefinition;
 import com.github.standobyte.jojo.client.entityanim.pose.AnimFramePose;
+import com.github.standobyte.jojo.client.entityanim.pose.AnimatedEntity;
 import com.github.standobyte.jojo.client.entityrender.LoadedModel;
+import com.github.standobyte.jojo.client.entityrender.ModelUtil;
 import com.github.standobyte.jojo.client.entityrender.replace_player_model.ReplacePlayerModel;
 import com.github.standobyte.jojo.client.entityrender.stand.StandEntityRenderer;
 import com.github.standobyte.jojo.client.firstperson.FirstPersonRender;
 import com.github.standobyte.jojo.client.standskin.StandSkin;
 import com.github.standobyte.jojo.client.standskin.StandSkinsLoader;
+import com.github.standobyte.jojo.client.util.functions.ClientUtil;
 import com.github.standobyte.jojo.event.client.ReplacePlayerModelEvent;
 import com.github.standobyte.jojo.event.client.RipplesCameraPostSetupEvent;
 import com.github.standobyte.jojo.event.client.RipplesFirstPersonRenderEarlyEvent;
@@ -35,6 +42,7 @@ import net.minecraft.client.renderer.entity.layers.SpinAttackEffectLayer;
 import net.minecraft.client.renderer.entity.layers.StuckInBodyLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.HumanoidArm;
@@ -86,7 +94,9 @@ public class ReplacePlayerModelWithDino {
 					float time = entity.tickCount + partialTick;
 					// sorry Stando, but you don't have smooth animations =(
 					SmoothAnimTransition smoothAnim = SmoothAnimTransition.fromLastFrame(entity).setAnim(entity, animToUse, anim, time, partialTick);
-					
+					smoothAnim.extraPose = scaryMonstersUserPower.getSummonedStand() instanceof ScaryMonstersStandSummon stand
+							? pose -> applyTailYaw(pose, stand.getTailYaw(partialTick)) : null;
+
 					event.setModel(model);
 					event.setTexture(texture);
 					event.setAnimation(anim != null ? smoothAnim : null);
@@ -105,15 +115,63 @@ public class ReplacePlayerModelWithDino {
 	public static boolean usesDioSaurModel(ReplacePlayerModel replacement) {
 		return replacement != null && replacement.anchor == SM_DIOSAUR_MODEL_PATH;
 	}
-	
-	
+
+	public static void applyTailYaw(AnimFramePose pose, float tailYaw) {
+		String[] tailBones = {
+				"hvost",
+				"hvost2",
+				"hvost3",
+				"hvost4",
+				"hvost5",
+				"hvost6"
+		};
+		float yawPerBone = tailYaw / tailBones.length * Mth.DEG_TO_RAD;
+		for (String bone : tailBones) {
+			pose.getForModelPart(bone).rotationOffset.y += yawPerBone;
+		}
+	}
+
+
+	@Nullable
+	public static Vec3[] calcPartOffsets(LivingEntity entity, ScaryMonstersHitboxPart[] parts) {
+		if (!usesDioSaurModel(ReplacePlayerModel.get(entity))) return null;
+		PlayerModel model = ReplacePlayerModel.getModel(entity);
+		AnimFramePose pose = ((AnimatedEntity) entity).jojo_ripples$getModelPose(AnimatedEntity.PoseType.FINAL);
+		if (model == null || pose == null) return null;
+
+		Vec3[] offsets = new Vec3[parts.length];
+		for (int i = 0; i < parts.length; i++) {
+			Vec3 partPos = ModelUtil.getModelPartPos(model, pose, parts[i].bone, parts[i].boneOffset);
+			if (partPos == null) return null;
+			offsets[i] = partPos.yRot(-entity.yBodyRot * Mth.DEG_TO_RAD);
+		}
+		return offsets;
+	}
+
+
+	public static final AnimFramePose REST_POSE = new AnimFramePose();
+	public static final AnimFramePose CAMERA_POSE = new AnimFramePose();
+
 	@SubscribeEvent
-	public static void disableROTP1stPersonCameraOffset(RipplesCameraPostSetupEvent event) {
+	public static void dinoHeadCamera(RipplesCameraPostSetupEvent event) {
 		Entity entity = Minecraft.getInstance().cameraEntity;
 		ReplacePlayerModel replacement = ReplacePlayerModel.get(entity);
-		if (usesDioSaurModel(replacement)) {
-			event.setCameraOffset(Vec3.ZERO);
-		}
+		if (!usesDioSaurModel(replacement)) return;
+
+		event.setCameraOffset(Vec3.ZERO);
+		if (event.thirdPerson || !(entity instanceof LivingEntity living)) return;
+		PlayerModel model = ReplacePlayerModel.getModel(entity);
+		AnimFramePose pose = ((AnimatedEntity) entity).jojo_ripples$getModelPose(AnimatedEntity.PoseType.FINAL);
+		if (model == null || pose == null) return;
+
+		pose.copyTo(CAMERA_POSE);
+		CAMERA_POSE.getForModelPart("head_rot").clear();
+		Vec3 headPos = ModelUtil.getModelPartPos(model, CAMERA_POSE, "bone2", Vec3.ZERO);
+		Vec3 restPos = ModelUtil.getModelPartPos(model, REST_POSE, "bone2", Vec3.ZERO);
+		if (headPos == null || restPos == null) return;
+
+		float bodyYaw = Mth.rotLerp(ClientUtil.partialTick(), living.yBodyRotO, living.yBodyRot);
+		event.setCameraOffset(headPos.subtract(restPos).yRot(-bodyYaw * Mth.DEG_TO_RAD));
 	}
 	
 	@SubscribeEvent
