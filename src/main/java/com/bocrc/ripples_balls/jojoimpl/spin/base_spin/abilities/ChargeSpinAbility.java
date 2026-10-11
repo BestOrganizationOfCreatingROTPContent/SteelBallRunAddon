@@ -5,15 +5,20 @@ import com.bocrc.ripples_balls.init.power.AddonPlayerPowers;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.SpinData;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
 import com.bocrc.ripples_balls.network.toClient.AnimIDPacket;
+import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 import com.github.standobyte.jojo.powersystem.ability.AbilityUsageGroup;
+import com.github.standobyte.jojo.powersystem.ability.condition.ConditionCheck;
 import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
 import com.github.standobyte.jojo.powersystem.playerpower.PlayerPower;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.PacketDistributor;
 
@@ -22,6 +27,23 @@ public class ChargeSpinAbility extends SpinActionAbility {
         super(abilityType, abilityId, ChargeSpin::new);
         usageGroup = AbilityUsageGroup.SPECIAL;
         setButtonHoldPhase(ActionPhase.PERFORM);
+    }
+
+
+    @Override
+    public void renderAbilityIcon(Power<?> context, GuiGraphics guiGraphics, TextureAtlasSprite sprite, float x, float y, int color) {
+        super.renderAbilityIcon(context, guiGraphics, sprite, x, y, color);
+        LivingEntity user = context.getUser();
+        if(checkSpecificConditions(context) == ConditionCheck.POSITIVE){
+            for (InteractionHand hand : InteractionHand.values()) {
+                ItemStack itemToThrow = user.getItemInHand(hand);
+                if(!itemToThrow.isEmpty()){
+                    guiGraphics.renderItem(itemToThrow,(int) x,(int) y,0,20);
+                    break;
+                }
+            }
+        }
+
     }
 
     @Override
