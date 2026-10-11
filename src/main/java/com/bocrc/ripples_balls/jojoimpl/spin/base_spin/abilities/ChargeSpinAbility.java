@@ -4,6 +4,7 @@ import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.init.power.AddonPlayerPowers;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.SpinData;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
 import com.bocrc.ripples_balls.network.toClient.AnimIDPacket;
 import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
@@ -46,6 +47,27 @@ public class ChargeSpinAbility extends SpinActionAbility {
         guiGraphics.pose().translate(0, 0, 250);
         super.renderAbilityIcon(context, guiGraphics, sprite, x, y, color);
         guiGraphics.pose().popPose();
+    }
+
+
+
+    @Override
+    public String getSpriteName(Power<?> context) {
+
+        LivingEntity user = context.getUser();
+        if(checkSpecificConditions(context) == ConditionCheck.POSITIVE){
+            for (InteractionHand hand : InteractionHand.values()) {
+                ItemStack itemToThrow = user.getItemInHand(hand);
+                if(!itemToThrow.isEmpty()){
+                    if(itemToThrow.getItem() instanceof SteelBallItem){
+                        return spriteName.concat("_a");
+                    }else {
+                        return spriteName.concat("_b");
+                    }
+                }
+            }
+        }
+        return super.getSpriteName(context);
     }
 
     @Override
