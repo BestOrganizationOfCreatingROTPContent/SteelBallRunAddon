@@ -32,7 +32,6 @@ public class ChargeSpinAbility extends SpinActionAbility {
 
     @Override
     public void renderAbilityIcon(Power<?> context, GuiGraphics guiGraphics, TextureAtlasSprite sprite, float x, float y, int color) {
-        super.renderAbilityIcon(context, guiGraphics, sprite, x, y, color);
         LivingEntity user = context.getUser();
         if(checkSpecificConditions(context) == ConditionCheck.POSITIVE){
             for (InteractionHand hand : InteractionHand.values()) {
@@ -43,7 +42,10 @@ public class ChargeSpinAbility extends SpinActionAbility {
                 }
             }
         }
-
+        guiGraphics.pose().pushPose();
+        guiGraphics.pose().translate(0, 0, 250);
+        super.renderAbilityIcon(context, guiGraphics, sprite, x, y, color);
+        guiGraphics.pose().popPose();
     }
 
     @Override
