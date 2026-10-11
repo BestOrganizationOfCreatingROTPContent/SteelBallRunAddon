@@ -1,18 +1,18 @@
-package com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters;
+package com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ability;
 
+import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ScaryMonstersStandSummon;
 import com.github.standobyte.jojo.powersystem.Power;
-import com.github.standobyte.jojo.powersystem.PowerClass;
 import com.github.standobyte.jojo.powersystem.ability.Ability;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
-import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.util.functions.JojoModUtil;
-
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.ApiStatus;
 
+// TODO: replace this class with "ScaryMonstersAbility"
 public class ScaryMonstersPlaceholderAbility extends Ability {
 	public boolean fullForm;
 
@@ -23,10 +23,16 @@ public class ScaryMonstersPlaceholderAbility extends Ability {
 
 	@Override
 	public boolean isAbilityAvailable(Power<?> context) {
-		StandPower standPower = PowerClass.STAND.cast(context);
-		return super.isAbilityAvailable(context) && standPower != null
-				&& standPower.getSummonedStand() instanceof ScaryMonstersStandSummon stand
-				&& stand.isFullForm() == fullForm;
+		return super.isAbilityAvailable(context) && isInForm(context, fullForm);
+	}
+
+
+	@Deprecated(forRemoval = true)
+	public static boolean isInForm(Power<?> context, boolean fullForm) {
+		var user = context.getUser();
+		return fullForm ?
+				ScaryMonstersStandSummon.isInFullForm(user) :
+				ScaryMonstersStandSummon.isInHybridForm(user);
 	}
 
 	@Override

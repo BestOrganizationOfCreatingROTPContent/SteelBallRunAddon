@@ -1,6 +1,6 @@
 package com.bocrc.ripples_balls.mixin;
 
-import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ScaryMonstersCarryAbility;
+import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ability.ScaryMonstersCarryAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ScaryMonstersStandSummon;
 import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.entity.ScaryMonstersHitboxPart;
 import com.mojang.authlib.GameProfile;

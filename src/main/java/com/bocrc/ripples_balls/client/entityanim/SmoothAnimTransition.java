@@ -31,7 +31,7 @@ public class SmoothAnimTransition extends RotpAnimDefinition {
     public float transitionStart = -1;
     public final AnimFramePose transitionFrom = new AnimFramePose();
     @Nullable
-    public Consumer<AnimFramePose> extraPose;
+    public Consumer<AnimFramePose> extraPose = null;
 
     public SmoothAnimTransition() {
         super(0, OptionalFloat.empty(), Map.of(), new AnimInstructionTimelines(), null);
@@ -72,13 +72,16 @@ public class SmoothAnimTransition extends RotpAnimDefinition {
     //HumanoidModel#setupAttackAnimation
     protected void applySwing(AnimFramePose dest) {
         if (swingProgress <= 0) return;
+        applyArmSwing(dest, swingRightArm, swingProgress);
+    }
 
+    public static void applyArmSwing(AnimFramePose dest, boolean rightArm, float swingProgress) {
         float f = 1 - swingProgress;
         f = 1 - f * f * f * f;
-        ModelPartFrame arm = dest.getForModelPart(swingRightArm ? "right_arm" : "left_arm");
+        ModelPartFrame arm = dest.getForModelPart(rightArm ? "right_arm" : "left_arm");
         arm.rotationOffset.x -= (float) (Math.sin(f * Math.PI) * 1.2 + Math.sin(swingProgress * Math.PI) * 0.75);
         float yRot = (float) (Math.sin(Math.sqrt(swingProgress) * Math.PI * 2) * 0.4);
-        arm.rotationOffset.y += swingRightArm ? yRot : -yRot;
+        arm.rotationOffset.y += rightArm ? yRot : -yRot;
     }
 
     protected void applyTransition(AnimFramePose dest) {

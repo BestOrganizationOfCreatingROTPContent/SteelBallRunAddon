@@ -35,13 +35,13 @@ public class StandInitScaryMonsters {
 				new MovesetBuilder()
 						.addAbility("cm_test", AddonStandAbilities.SM_PARTIAL_PLACEHOLDER)
 						// hybrid
-						.addAbility("sm_claw_slash", AddonStandAbilities.SM_PARTIAL_PLACEHOLDER)
-						.addAbility("sm_claw_barrage", AddonStandAbilities.SM_PARTIAL_PLACEHOLDER)
+						.addAbility("sm_claw_slash", AddonStandAbilities.SM_CLAW_SLASH)
+						.addAbility("sm_claw_barrage", AddonStandAbilities.SM_CLAW_BARRAGE)
 
 
 						// full form
-						.addAbility("sm_punch", AddonStandAbilities.SM_FULL_PLACEHOLDER)
-						.addAbility("sm_barrage", AddonStandAbilities.SM_FULL_PLACEHOLDER)
+						.addAbility("sm_punch", AddonStandAbilities.SM_PUNCH)
+						.addAbility("sm_barrage", AddonStandAbilities.SM_BARRAGE)
 						.addAbility("sm_bite", AddonStandAbilities.SM_FULL_PLACEHOLDER)
 						.addAbility("sm_carry", AddonStandAbilities.SM_CARRY)
 

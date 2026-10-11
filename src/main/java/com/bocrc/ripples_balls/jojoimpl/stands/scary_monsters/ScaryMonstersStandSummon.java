@@ -121,6 +121,11 @@ public class ScaryMonstersStandSummon extends SyncableSummonedStand {
 		}
 	}
 
+	public static boolean isInHybridForm(LivingEntity entity) {
+		StandPower standPower = StandPower.get(entity);
+		return standPower != null && standPower.getSummonedStand() instanceof ScaryMonstersStandSummon stand && !stand.isFullForm();
+	}
+
 	public static boolean isInFullForm(LivingEntity entity) {
 		StandPower standPower = StandPower.get(entity);
 		return standPower != null && standPower.getSummonedStand() instanceof ScaryMonstersStandSummon stand && stand.isFullForm();

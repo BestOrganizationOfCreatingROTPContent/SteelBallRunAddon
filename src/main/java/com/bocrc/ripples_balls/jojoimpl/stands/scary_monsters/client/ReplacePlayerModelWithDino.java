@@ -7,6 +7,7 @@ import javax.annotation.Nullable;
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.client.entityanim.SmoothAnimTransition;
 import com.bocrc.ripples_balls.init.power.AddonStandAbilities;
+import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ability.ScaryMonstersBarrageAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ScaryMonstersStandSummon;
 import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.entity.ScaryMonstersHitboxPart;
 import com.github.standobyte.jojo.client.entityanim.LivingAnimState;
@@ -29,6 +30,7 @@ import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.powersystem.standpower.effect.StandEffectInstance;
 import com.github.standobyte.jojo.powersystem.standpower.effect.UserStandEffects;
 import com.github.standobyte.jojo.subsystems.movement_input_sync.PlayerMovementInputData;
+import com.github.standobyte.jojo.util.functions.UtilFunctions;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
@@ -37,6 +39,7 @@ import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.layers.ItemInHandLayer;
 import net.minecraft.client.renderer.entity.layers.SpinAttackEffectLayer;
 import net.minecraft.client.renderer.entity.layers.StuckInBodyLayer;
@@ -94,8 +97,12 @@ public class ReplacePlayerModelWithDino {
 					float time = entity.tickCount + partialTick;
 					// sorry Stando, but you don't have smooth animations =(
 					SmoothAnimTransition smoothAnim = SmoothAnimTransition.fromLastFrame(entity).setAnim(entity, animToUse, anim, time, partialTick);
-					smoothAnim.extraPose = scaryMonstersUserPower.getSummonedStand() instanceof ScaryMonstersStandSummon stand
-							? pose -> applyTailYaw(pose, stand.getTailYaw(partialTick)) : null;
+					if (scaryMonstersUserPower.getSummonedStand() instanceof ScaryMonstersStandSummon stand) {
+						smoothAnim.extraPose = pose -> {
+							applyTailYaw(pose, stand.getTailYaw(partialTick));
+							applyBarrage(pose, ScaryMonstersBarrageAbility.barrageTime(entity, partialTick));
+						};
+					}
 
 					event.setModel(model);
 					event.setTexture(texture);
@@ -110,6 +117,34 @@ public class ReplacePlayerModelWithDino {
 				}
 			}
 		}
+	}
+
+	@SubscribeEvent(priority = EventPriority.LOWEST)
+	public static void hybridBarrageAnim(ReplacePlayerModelEvent event) {
+		LivingEntity entity = event.getEntity();
+		if (!ScaryMonstersStandSummon.isInHybridForm(entity)) return;
+		float barrageTime = ScaryMonstersBarrageAbility.barrageTime(entity, event.getPartialTick());
+		if (barrageTime >= 0) {
+			event.setAnimation(new ScaryMonstersBarrageAnim(barrageTime));
+		}
+	}
+
+	public static void applyBarrage(AnimFramePose pose, float barrageTime) {
+		if (barrageTime < 0) return;
+		SmoothAnimTransition.applyArmSwing(pose, true, ScaryMonstersBarrageAbility.swingProgress(barrageTime, true));
+		SmoothAnimTransition.applyArmSwing(pose, false, ScaryMonstersBarrageAbility.swingProgress(barrageTime, false));
+	}
+
+	public static void renderBarrageArm(RenderHandEvent event, LivingEntity entity, float barrageTime) {
+		LivingEntityRenderer renderer = FirstPersonRender.getLivingRenderer(entity);
+		if (renderer == null) return;
+		HumanoidArm arm = UtilFunctions.getHandSide(entity, event.getHand());
+		PoseStack poseStack = event.getPoseStack();
+		poseStack.pushPose();
+		FirstPersonRender.renderEntityArm(renderer, entity, poseStack, event.getMultiBufferSource(), event.getPackedLight(),
+				event.getEquipProgress(), ScaryMonstersBarrageAbility.swingProgress(barrageTime, arm == HumanoidArm.RIGHT), arm);
+		poseStack.popPose();
+		event.setCanceled(true);
 	}
 
 	public static boolean usesDioSaurModel(ReplacePlayerModel replacement) {
@@ -192,8 +227,12 @@ public class ReplacePlayerModelWithDino {
 				InteractionHand hand = event.getHand();
 				ItemStack item = event.getItemStack();
 				ItemStack otherItem = living.getItemInHand(hand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND);
+				float barrageTime = ScaryMonstersBarrageAbility.barrageTime(living, event.getPartialTick());
 				
-				if (hand == InteractionHand.OFF_HAND && item.isEmpty() && !(otherItem.getItem() instanceof MapItem)) {
+				if (barrageTime >= 0 && item.isEmpty()) {
+					renderBarrageArm(event, living, barrageTime);
+				}
+				else if (hand == InteractionHand.OFF_HAND && item.isEmpty() && !(otherItem.getItem() instanceof MapItem)) {
 					FirstPersonRender.renderOnEvent(event, living);
 					event.setCanceled(true);
 				}

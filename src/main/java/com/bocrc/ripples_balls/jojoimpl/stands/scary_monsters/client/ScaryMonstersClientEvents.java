@@ -1,21 +1,28 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.client;
 
 import com.bocrc.ripples_balls.RipplesAddon;
+import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ability.ScaryMonstersBarrageAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ScaryMonstersStandSummon;
 import com.bocrc.ripples_balls.network.toServer.ScaryMonstersMenuPacket;
 import com.bocrc.ripples_balls.powersystem.standpower.type.ScaryMonstersPowerType;
 import com.github.standobyte.jojo.client.ClientPowerCache;
+import com.github.standobyte.jojo.client.firstperson.FirstPersonRender;
 import com.github.standobyte.jojo.client.input.InputHandler;
 import com.github.standobyte.jojo.client.input.VanillaKeybinds;
 import com.github.standobyte.jojo.powersystem.PowerClass;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.MapItem;
 import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.InputEvent;
+import net.neoforged.neoforge.client.event.RenderHandEvent;
 import net.neoforged.neoforge.client.settings.KeyConflictContext;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.lwjgl.glfw.GLFW;
@@ -68,5 +75,21 @@ public class ScaryMonstersClientEvents {
 		lastMenuToggle = null;
 		PacketDistributor.sendToServer(new ScaryMonstersMenuPacket(false, true));
 		menuPacketCooldown = 10;
+	}
+
+	@SubscribeEvent(priority = EventPriority.LOW)
+	public static void renderHybridArms(RenderHandEvent event) {
+		if (!event.getItemStack().isEmpty()) return;
+		if (!(Minecraft.getInstance().cameraEntity instanceof LivingEntity living) || !ScaryMonstersStandSummon.isInHybridForm(living)) return;
+
+		float barrageTime = ScaryMonstersBarrageAbility.barrageTime(living, event.getPartialTick());
+		if (barrageTime >= 0) {
+			ReplacePlayerModelWithDino.renderBarrageArm(event, living, barrageTime);
+			return;
+		}
+		if (event.getHand() != InteractionHand.OFF_HAND || living.getMainHandItem().getItem() instanceof MapItem) return;
+
+		FirstPersonRender.renderOnEvent(event, living);
+		event.setCanceled(true);
 	}
 }
