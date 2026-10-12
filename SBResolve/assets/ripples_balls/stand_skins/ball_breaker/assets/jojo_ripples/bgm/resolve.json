@@ -1,0 +1,12 @@
+[
+  {
+    "track": "ripples_balls:dance_balls",
+    "bpm": 240,
+    "weight": 3,
+    "shift": 0,
+    "intro": [ 0,33.485,36.687,51.209],
+    "loopStart": 91.331,
+    "loopBack": 258.205,
+    "outro": 276.066
+  }
+]
