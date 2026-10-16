@@ -38,11 +38,6 @@ public abstract class PlayerMixin extends LivingEntity {
         setId(ENTITY_COUNTER.getAndAdd(ripples_balls$dinoParts.length + 1) + 1);
     }
 
-    @Inject(method = "tick", at = @At("TAIL"))
-    private void ripples_balls$tickDinoParts(CallbackInfo ci) {
-        ScaryMonstersHitboxPart.tickParts((Player) (Object) this, ripples_balls$dinoParts);
-    }
-
     @Unique
     private List<Entity> ripples_balls$passengersSentToSelf = List.of();
 

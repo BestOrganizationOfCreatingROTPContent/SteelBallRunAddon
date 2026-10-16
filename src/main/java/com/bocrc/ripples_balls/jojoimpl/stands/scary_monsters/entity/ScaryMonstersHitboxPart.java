@@ -19,6 +19,7 @@ public class ScaryMonstersHitboxPart extends PartEntity<Player> {
     public EntityDimensions size;
     public String bone;
     public Vec3 boneOffset;
+    public boolean shown;
 
     public ScaryMonstersHitboxPart(Player parent, String bone, Vec3 boneOffset, float width, float height) {
         super(parent);
@@ -66,7 +67,7 @@ public class ScaryMonstersHitboxPart extends PartEntity<Player> {
 
     @Override
     public EntityDimensions getDimensions(Pose pose) {
-        return size;
+        return shown ? size : EntityDimensions.fixed(0, 0);
     }
 
     @Override
@@ -99,7 +100,13 @@ public class ScaryMonstersHitboxPart extends PartEntity<Player> {
 
     public static void tickParts(Player player, ScaryMonstersHitboxPart[] parts) {
         StandPower standPower = StandPower.get(player);
-        if (standPower != null && standPower.getSummonedStand() instanceof ScaryMonstersStandSummon stand && stand.isFullForm()) {
+        boolean fullForm = standPower != null && standPower.getSummonedStand() instanceof ScaryMonstersStandSummon stand && stand.isFullForm();
+        for (ScaryMonstersHitboxPart part : parts) {
+            if (part.shown == fullForm) continue;
+            part.shown = fullForm;
+            part.refreshDimensions();
+        }
+        if (fullForm && standPower.getSummonedStand() instanceof ScaryMonstersStandSummon stand) {
             stand.placeHitboxParts(player, parts);
         }
         else {

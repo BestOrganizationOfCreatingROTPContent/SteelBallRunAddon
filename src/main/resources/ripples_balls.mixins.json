@@ -15,6 +15,9 @@
   "client": [
     "HumanoidArmorLayerMixin",
     "ItemInHandLayerMixin",
+    "client.ElytraLayerMixin",
+    "client.PlayerItemInHandLayerMixin",
+    "client.PlayerRendererMixin",
     "client.PowerHudMixin",
     "client.StandSkinActAnimMixin",
     "client.firstperson.ItemInHandRendererMixin",
