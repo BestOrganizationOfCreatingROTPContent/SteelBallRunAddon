@@ -9,6 +9,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -33,9 +34,11 @@ public class BombUtil {
             power.userStandEffects.addEffect(bombInstance);
         }
     }
-    public static void spawnBomb(Level level, Vec3 position, LivingEntity owner, int ticksBeforeExplosion) {
+    public static void spawnBomb(Level level, Vec3 position, LivingEntity owner, int ticksBeforeExplosion, Entity plantedOn) {
         if (level.isClientSide()) return;
         BNRWKBombEntity bombEntity = new BNRWKBombEntity(level, ticksBeforeExplosion, owner);
+        bombEntity.plantedOn = plantedOn;
+        bombEntity.plantedPos = position;
         if (position != null) bombEntity.moveTo(position);
         bombJump(level, bombEntity);
         level.addFreshEntity(bombEntity);

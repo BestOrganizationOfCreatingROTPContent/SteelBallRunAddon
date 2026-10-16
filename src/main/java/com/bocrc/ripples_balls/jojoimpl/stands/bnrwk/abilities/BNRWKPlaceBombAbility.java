@@ -10,8 +10,10 @@ import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntityAbili
 import com.github.standobyte.jojo.subsystems.target.ActionTarget;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.projectile.ThrownEgg;
 import net.minecraft.world.phys.Vec3;
 
 public class BNRWKPlaceBombAbility extends StandEntityAbility {
@@ -36,6 +38,7 @@ public class BNRWKPlaceBombAbility extends StandEntityAbility {
                     Entity targetEntity = aimTarget.getEntity();
                     if (targetEntity instanceof LivingEntity livingTarget && targetEntity != performer && targetEntity != user){
                         BombUtil.plantBombOn(user, livingTarget);
+                        livingTarget.hurt(user.damageSources().mobAttack(livingTarget), 0.0f);
                     }
                     return;
                 case BLOCK:

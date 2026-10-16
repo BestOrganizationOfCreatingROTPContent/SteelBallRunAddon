@@ -54,7 +54,7 @@ public class BNRWKItemBombComponent {
                             if (bombData.ticksUntilBombSpawn() == 0) {
                                 Vec3 pos = tracker.getPos(level, 1);
                                 bombsToRemove.add(bombData);
-                                BombUtil.spawnBomb(level, pos, level.getPlayerByUUID(bombData.ownerUUID), BombUtil.maxTicksBeforeExplosion);
+                                BombUtil.spawnBomb(level, pos, level.getPlayerByUUID(bombData.ownerUUID), BombUtil.maxTicksBeforeExplosion, null);
                             }
                         }
                         for (BombData bombData : bombsToRemove){
