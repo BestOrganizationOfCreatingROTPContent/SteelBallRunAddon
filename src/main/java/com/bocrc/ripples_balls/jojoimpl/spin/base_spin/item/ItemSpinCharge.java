@@ -1,6 +1,7 @@
 package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item;
 
 import com.bocrc.ripples_balls.init.AddonItemComponents;
+import com.github.standobyte.jojo.util.objects_java.Lerp;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.UUIDUtil;
@@ -15,7 +16,7 @@ public class ItemSpinCharge {
     private UUID id;
     private final float maxSpinCharge;
     private float spinCharge;
-    private float rotationDegrees;
+    private final Lerp.FloatValue rotationDegrees = new Lerp.FloatValue();
     private boolean goldenRectangle;
     private boolean isThrowerOnHorse;
 
@@ -25,7 +26,7 @@ public class ItemSpinCharge {
         this.id = id;
         this.maxSpinCharge = maxSpinCharge;
         this.spinCharge = spinCharge;
-        this.rotationDegrees = rotationDegrees;
+        this.rotationDegrees.set(rotationDegrees, false);
         this.goldenRectangle = goldenRectangle;
         this.isThrowerOnHorse = isThrowerOnHorse;
         this.ticksUntilSlowdown = ticksUntilSlowdown;
@@ -35,7 +36,7 @@ public class ItemSpinCharge {
         this.id = UUID.randomUUID();
         this.maxSpinCharge = 10;
         this.spinCharge = 0;
-        this.rotationDegrees = 0;
+        this.rotationDegrees.set(0, false);
         this.goldenRectangle = false;
         this.isThrowerOnHorse = false;
         this.ticksUntilSlowdown = 100;
@@ -44,9 +45,15 @@ public class ItemSpinCharge {
     public float getSpinCharge() {
         return spinCharge;
     }
-    public float getRotationDegrees(){
-        return rotationDegrees;
+
+    public float getRotationDegrees() {
+        return rotationDegrees.get();
     }
+
+    public float getRotationDegrees(float partialTick) {
+        return rotationDegrees.lerp(partialTick);
+    }
+
     public float getMaxSpinCharge(){
         return maxSpinCharge;
     }
@@ -68,15 +75,16 @@ public class ItemSpinCharge {
     }
 
     public void updateRotation() {
-        rotationDegrees += spinCharge;
-        if (rotationDegrees > 360 || rotationDegrees < -360) {
-            rotationDegrees = rotationDegrees % 360;
+        rotationDegrees.set((rotationDegrees.get() + spinCharge * 2), true);
+        if (spinCharge == 0) {
+            rotationDegrees.set(0, false);
         }
     }
 
     public static void tick(ItemStack stack) {
         ItemSpinCharge spinCharge = stack.get(AddonItemComponents.SPIN_CHARGE.get());
         if (spinCharge != null) {
+            spinCharge.updateRotation();
             spinCharge.ticksUntilSlowdown = Math.max(0, spinCharge.ticksUntilSlowdown - 1);
             if (spinCharge.ticksUntilSlowdown == 0) {
                 spinCharge.consumeSpinCharge(0.5f);
@@ -97,7 +105,7 @@ public class ItemSpinCharge {
         buf.writeUUID(data.id);
         buf.writeFloat(data.maxSpinCharge);
         buf.writeFloat(data.spinCharge);
-        buf.writeFloat(data.rotationDegrees);
+        buf.writeFloat(data.rotationDegrees.get());
         buf.writeBoolean(data.goldenRectangle);
         buf.writeBoolean(data.isThrowerOnHorse);
         buf.writeInt(data.ticksUntilSlowdown);

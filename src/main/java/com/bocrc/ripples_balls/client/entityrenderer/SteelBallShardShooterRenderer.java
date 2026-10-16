@@ -27,7 +27,7 @@ public class SteelBallShardShooterRenderer extends EntityRenderer<SteelBallBlock
     public void render(SteelBallBlockShardShooter entity, float entityYaw, float partialTick, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
         if (entity.tickCount >= 2) {
             ItemSpinCharge charge = entity.getItem().get(AddonItemComponents.SPIN_CHARGE.get());
-            float rotation = charge != null ? charge.getRotationDegrees() : 0;
+            float rotation = charge != null ? charge.getRotationDegrees(partialTick) : 0;
             float spinCharge = charge != null ? charge.getSpinCharge() : 0;
             poseStack.pushPose();
             poseStack.mulPose(this.entityRenderDispatcher.cameraOrientation());

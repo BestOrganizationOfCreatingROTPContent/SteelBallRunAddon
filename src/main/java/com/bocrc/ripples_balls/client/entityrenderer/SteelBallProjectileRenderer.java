@@ -38,7 +38,7 @@ public class SteelBallProjectileRenderer extends EntityRenderer<SteelBallProject
             poseStack.popPose();
             poseStack.translate(0, 0.135f, 0);
             ItemSpinCharge charge = entity.getItem().get(AddonItemComponents.SPIN_CHARGE.get());
-            float rotation = charge != null ? charge.getRotationDegrees() : 0;
+            float rotation = charge != null ? charge.getRotationDegrees(partialTicks) : 0;
             float spinCharge = charge != null ? charge.getSpinCharge() : 0;
             poseStack.pushPose();
             poseStack.mulPose(this.entityRenderDispatcher.cameraOrientation());

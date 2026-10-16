@@ -7,6 +7,7 @@ import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
 import com.github.standobyte.jojo.client.entityrender.parsemodel.loader.ResourceModelEntry;
 import com.github.standobyte.jojo.client.entityrender.parsemodel.loader.RotpGeckoModelLoader;
 import com.github.standobyte.jojo.client.itemrender.custommodel.CustomItemRenderer;
+import com.github.standobyte.jojo.client.util.functions.ClientUtil;
 import com.google.common.base.MoreObjects;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -38,10 +39,8 @@ public class SteelBallRenderer extends CustomItemRenderer {
     public void renderByItem(ItemStack itemStack, ItemDisplayContext displayContext, PoseStack poseStack, MultiBufferSource renderTypeBuffer, int light, int overlay) {
         ItemSpinCharge spinCharge = itemStack.get(AddonItemComponents.SPIN_CHARGE.get());
         DyedItemColor color = itemStack.get(DataComponents.DYED_COLOR);
-        if (spinCharge != null && !Minecraft.getInstance().isPaused() && !Minecraft.getInstance().level.tickRateManager().isFrozen()){
-            spinCharge.updateRotation();
-        }
-        this.rotation = spinCharge != null ? spinCharge.getRotationDegrees() : 0;
+        float partialTick = ClientUtil.partialTick();
+        this.rotation = spinCharge != null && !Minecraft.getInstance().isPaused() && !Minecraft.getInstance().level.tickRateManager().isFrozen() ? spinCharge.getRotationDegrees(partialTick) : 0;
         poseStack.popPose();
         switch (displayContext){
             case FIRST_PERSON_RIGHT_HAND, FIRST_PERSON_LEFT_HAND:
