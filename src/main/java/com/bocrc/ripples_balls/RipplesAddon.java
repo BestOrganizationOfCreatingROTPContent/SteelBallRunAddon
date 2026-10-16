@@ -37,6 +37,7 @@ public class RipplesAddon {
         // Powers
         AddonStandAbilities.load();
         AddonPlayerPowers.PLAYER_POWERS.register(modEventBus);
+        AddonPlayerPowers.ABILITY_TYPES.register(modEventBus);
         AddonStands.STANDS.register(modEventBus);
         AddonStandEffects.STAND_EFFECT_TYPES.register(modEventBus);
         AddonCustomEffects.CUSTOM_EFFECT_TYPES.register(modEventBus);
