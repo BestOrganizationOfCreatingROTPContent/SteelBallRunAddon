@@ -2,9 +2,11 @@ package com.bocrc.ripples_balls.command;
 
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.power.AddonPlayerPowers;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.SpinData;
 import com.github.standobyte.jojo.command.MultipleTargetsCommandResult;
 import com.github.standobyte.jojo.powersystem.PowerData;
 import com.github.standobyte.jojo.powersystem.playerpower.PlayerPower;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -16,6 +18,8 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 import java.util.Collection;
+
+// TODO Remove when Spin Masters will be added
 
 @EventBusSubscriber(modid = RipplesAddon.MOD_ID)
 public class SpinSkillsCommand {
@@ -92,6 +96,24 @@ public class SpinSkillsCommand {
             PowerData spinData = power.getCurTypeData();
             if (spinData == null) continue;
             spinData.getAllSkills().keySet().forEach(skill -> spinData.unlockSkill(power, skill));
+            i++;
+        }
+
+        return UNLOCK_ALL_MSG.trySend(source, true, targets, i);
+    }
+
+    private static int setSpinMastery(CommandSourceStack source, Collection<? extends Entity> targets, int mastery) throws CommandSyntaxException {
+        int i = 0;
+        for (Entity entity : targets) {
+            if (!(entity instanceof LivingEntity livingEntity)) continue;
+
+            PlayerPower power = PlayerPower.get(livingEntity);
+            if (power == null
+                    || power.getPowerType() != AddonPlayerPowers.SPIN.get()) continue;
+
+            SpinData spinData = power.getCurTypeData(AddonPlayerPowers.SPIN).orElse(null);
+            if (spinData == null) continue;
+            spinData.setSpinMastery(mastery);
             i++;
         }
 

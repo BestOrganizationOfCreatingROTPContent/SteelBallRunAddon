@@ -12,7 +12,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
 import static com.bocrc.ripples_balls.init.power.AddonPlayerPowers.PLAYER_POWERS;
-import static com.github.standobyte.jojo.core.JojoRegistries.ABILITY_TYPES;
+import static com.bocrc.ripples_balls.init.power.AddonPlayerPowers.ABILITY_TYPES;
 
 public class SpinPowerType extends PlayerPowerType<SpinData> {
     public static final DeferredHolder<AbilityType<?>, AbilityType<Ability>> CHARGE_SPIN = ABILITY_TYPES.register(
@@ -52,19 +52,19 @@ public class SpinPowerType extends PlayerPowerType<SpinData> {
     public static final DeferredHolder<PlayerPowerType<?>, SpinPowerType> SPIN = PLAYER_POWERS.register(
             "spin", key -> new SpinPowerType(key, new MovesetBuilder()
                     .addSkill(new SpinUnlockableSkill("charge_spin").setIsStartingSkill())
-                    .addSkill(new SpinUnlockableSkill("body_spin_charge").setIsStartingSkill())
-                    .addSkill(new SpinUnlockableSkill("spin_push").prerequisiteSkill("body_spin_charge"))
-                    .addSkill(new SpinUnlockableSkill("projectile_spin").withAbility("throw_ball"))
-                    .addSkill(new SpinUnlockableSkill("throw_disarming_ball").prerequisiteSkill("projectile_spin").withAbility("throw_disarming_ball"))
-                    .addSkill(new SpinUnlockableSkill("throw_redirecting_ball").prerequisiteSkill("projectile_spin").withAbility("throw_redirecting_ball"))
-                    .addSkill(new SpinUnlockableSkill("throw_scanning_ball").prerequisiteSkill("projectile_spin").withAbility("throw_scanning_ball"))
-                    .addSkill(new SpinUnlockableSkill("ball_creation").prerequisiteSkill("projectile_spin").withAbility("ball_barrage", "drop_shard_shooting_ball"))
-                    .addSkill(new SpinUnlockableSkill("tighten_skin").withAbility("tighten_skin"))
-                    .addSkill(new SpinUnlockableSkill("bleeding_removal").prerequisiteSkill("tighten_skin"))
-                    .addSkill(new SpinUnlockableSkill("mount_dash").prerequisiteSkill("tighten_skin").withAbility("mount_dash"))
-                    .addSkill(new SpinUnlockableSkill("golden_rectangle").prerequisiteSkill("projectile_spin", "ball_creation", "tighten_skin"))
-                    .addSkill(new SpinUnlockableSkill("unexpected_usages"))
-                    .addSkill(new SpinUnlockableSkill("spin_leap").prerequisiteSkill("mount_dash").setNotYetImplemented())
+                    .addSkill(new SpinUnlockableSkill("body_spin_charge").setPassive().prerequisiteSkill("charge_spin"))
+                    .addSkill(new SpinUnlockableSkill("projectile_spin").prerequisiteSkill("charge_spin").withAbility("throw_ball"))
+                    .addSkill(new SpinUnlockableSkill("spin_push").setSpinMasteryToUnlock(250).prerequisiteSkill("body_spin_charge"))
+                    .addSkill(new SpinUnlockableSkill("throw_disarming_ball").setSpinMasteryToUnlock(250).prerequisiteSkill("projectile_spin").withAbility("throw_disarming_ball"))
+                    .addSkill(new SpinUnlockableSkill("throw_redirecting_ball").setSpinMasteryToUnlock(250).prerequisiteSkill("throw_disarming_ball").withAbility("throw_redirecting_ball"))
+                    .addSkill(new SpinUnlockableSkill("throw_scanning_ball").setSpinMasteryToUnlock(500).prerequisiteSkill("projectile_spin").withAbility("throw_scanning_ball"))
+                    .addSkill(new SpinUnlockableSkill("ball_creation").setSpinMasteryToUnlock(500).setPassive().prerequisiteSkill("projectile_spin").withAbility("ball_barrage", "drop_shard_shooting_ball"))
+                    .addSkill(new SpinUnlockableSkill("tighten_skin").setSpinMasteryToUnlock(250).prerequisiteSkill("body_spin_charge").withAbility("tighten_skin"))
+                    .addSkill(new SpinUnlockableSkill("bleeding_removal").setSpinMasteryToUnlock(250).setPassive().prerequisiteSkill("tighten_skin"))
+                    .addSkill(new SpinUnlockableSkill("mount_dash").setSpinMasteryToUnlock(500).prerequisiteSkill("spin_push").withAbility("mount_dash"))
+                    .addSkill(new SpinUnlockableSkill("golden_rectangle").setSpinMasteryToUnlock(1500).prerequisiteSkill("projectile_spin", "ball_creation", "bleeding_removal"))
+                    .addSkill(new SpinUnlockableSkill("unexpected_usages").setSpinMasteryToUnlock(250).setPassive().prerequisiteSkill("tighten_skin"))
+                    .addSkill(new SpinUnlockableSkill("spin_leap").setPassive().prerequisiteSkill("mount_dash").setNotYetImplemented())
                     .addAbility("charge_spin", CHARGE_SPIN)
                     .addAbility("golden_rectangle", GOLDEN_RECTANGLE)
                     .addAbility("spin_push", SPIN_PUSH)
@@ -81,10 +81,10 @@ public class SpinPowerType extends PlayerPowerType<SpinData> {
                     .addToHotbar("throw_ball", 1, InputMethod.CLICK)
                     .addToHotbar("spin_push", 1, InputMethod.CLICK)
                     .addToHotbar("throw_disarming_ball", 1, InputMethod.CLICK)
-                    .addToHotbar("throw_redirecting_ball", 1, InputMethod.CLICK)
+                    .addHotbarSlotVariation("throw_redirecting_ball", "throw_disarming_ball", InputKey.Modifier.CONTROL, InputMethod.CLICK)
                     .addToHotbar("throw_scanning_ball", 1, InputMethod.CLICK)
-                    .addToHotbar("ball_barrage", 1, InputMethod.HOLD)
                     .addToHotbar("drop_shard_shooting_ball", 1, InputMethod.CLICK)
+                    .addHotbarSlotVariation("ball_barrage", "drop_shard_shooting_ball", InputKey.Modifier.CONTROL, InputMethod.HOLD)
                     .bind("charge_spin", InputMethod.HOLD, InputKey.MMB)
                     .bind("golden_rectangle", InputMethod.CLICK, InputKey.MMB.withModifier(InputKey.Modifier.CONTROL))
                     .bind("tighten_skin", InputMethod.HOLD, InputKey.RMB)
