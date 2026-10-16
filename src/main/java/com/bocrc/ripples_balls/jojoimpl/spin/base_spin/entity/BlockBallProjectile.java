@@ -92,6 +92,7 @@ public class BlockBallProjectile extends ModdedProjectileEntity {
 //					targetLiving.addEffect(new MobEffectInstance(ModStatusEffects.FREEZE.get(), duration, amplifier, false, false, true));
                 }
             }
+
         }
         return hurt;
     }

@@ -30,6 +30,7 @@ public class SpinPushAbility extends SpinActionAbility {
                 Entity target = aimTarget.getEntity();
                 if (target instanceof LivingEntity livingTarget){
                     livingTarget.knockback(2.0D, performer.getX() - livingTarget.getX(), performer.getZ() - livingTarget.getZ());
+                    ((SpinActionAbility) this.ability).gainSpinMastery(performer, 1f);
                 }
             }
         }

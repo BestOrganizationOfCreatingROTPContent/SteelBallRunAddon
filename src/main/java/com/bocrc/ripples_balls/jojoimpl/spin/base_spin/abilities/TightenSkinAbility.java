@@ -83,9 +83,10 @@ public class TightenSkinAbility extends SpinActionAbility {
         if (result.getType() == HitResult.Type.ENTITY){
             EntityHitResult entityHitResult = (EntityHitResult) result;
             if (entityHitResult.getEntity() instanceof LivingEntity performer){
-                if (LivingComponentAction.getCurEntityAction(performer) instanceof TightenSkin) {
+                if (LivingComponentAction.getCurEntityAction(performer) instanceof TightenSkin tightenSkin) {
                     event.setCanceled(true);
-                    event.getProjectile().deflect(ProjectileDeflection.REVERSE, performer, event.getProjectile().getOwner(), true);;
+                    event.getProjectile().deflect(ProjectileDeflection.REVERSE, performer, event.getProjectile().getOwner(), true);
+                    ((TightenSkinAbility) tightenSkin.ability).gainSpinMastery(performer, 1f);
                 }
             }
         }

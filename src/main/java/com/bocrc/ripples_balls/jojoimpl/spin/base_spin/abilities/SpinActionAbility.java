@@ -2,8 +2,11 @@ package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.abilities;
 
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.AddonItemComponents;
+import com.bocrc.ripples_balls.init.power.AddonPlayerPowers;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.SpinData;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
 import com.github.standobyte.jojo.powersystem.Power;
+import com.github.standobyte.jojo.powersystem.PowerData;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 import com.github.standobyte.jojo.powersystem.ability.EntityActionAbility;
@@ -11,6 +14,7 @@ import com.github.standobyte.jojo.powersystem.ability.condition.ConditionCheck;
 import com.github.standobyte.jojo.powersystem.entityaction.ActionAnimIdentifier;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
+import com.github.standobyte.jojo.powersystem.playerpower.PlayerPower;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
@@ -27,6 +31,12 @@ public class SpinActionAbility extends EntityActionAbility {
 
     protected boolean requireSteelBall(){
         return false;
+    }
+
+    protected void gainSpinMastery(LivingEntity owner, float spinMastery) {
+        SpinData data = PlayerPower.get(owner).getCurTypeData(AddonPlayerPowers.SPIN).orElse(null);
+        if (data == null) return;
+        data.addSpinMastery(spinMastery);
     }
 
     @Override

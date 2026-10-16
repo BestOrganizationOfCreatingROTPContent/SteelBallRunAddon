@@ -41,6 +41,7 @@ public class MountDashAbility extends SpinActionAbility {
             Vec3 horizontalMovement = vehicle.getDeltaMovement().multiply(3, 0, 3);
             vehicle.setDeltaMovement(vehicle.getDeltaMovement().add(horizontalMovement));
             vehicle.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 100, 3, false, false, false));
+            ((SpinActionAbility) this.ability).gainSpinMastery(performer, 1f);
         }
     }
 }

@@ -26,6 +26,7 @@ public class GoldenRectangleAbility extends SpinActionAbility {
 
         @Override
         public void actionPerformStart() {
+
             ItemStack mainHandItem = performer.getMainHandItem();
             ItemStack offHandItem = performer.getOffhandItem();
             if (mainHandItem.getItem() instanceof SteelBallItem){

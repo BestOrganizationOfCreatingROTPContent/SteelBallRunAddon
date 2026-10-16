@@ -1,15 +1,11 @@
 package com.bocrc.ripples_balls.jojoimpl.spin.base_spin;
 
 import com.bocrc.ripples_balls.RipplesAddon;
-import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
-import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.playerpower.PlayerPowerData;
 import com.github.standobyte.jojo.util.objects_java.Lerp;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.item.ItemStack;
 
 public class SpinData extends PlayerPowerData {
 
@@ -17,7 +13,9 @@ public class SpinData extends PlayerPowerData {
         super(SpinPowerType.SPIN.get());
     }
 
-    private Lerp.FloatValue spinCharge = new Lerp.FloatValue();
+    private final Lerp.FloatValue spinCharge = new Lerp.FloatValue();
+
+    private final Lerp.FloatValue spinMastery = new Lerp.FloatValue();
 
     public void setSpinCharge(float spinCharge){
         this.spinCharge.set(spinCharge, true);
@@ -39,31 +37,45 @@ public class SpinData extends PlayerPowerData {
         this.spinCharge.set(this.spinCharge.get() - spinCharge, true);
     }
 
-    public float getMaxSpinCharge(ItemSpinCharge ball1, ItemSpinCharge ball2){
+    public float getMaxSpinCharge(ItemSpinCharge ball1, ItemSpinCharge ball2) {
         float maxSpinCharge = 50;
         if (ball1 != null) maxSpinCharge += ball1.getMaxSpinCharge();
         if (ball2 != null) maxSpinCharge += ball2.getMaxSpinCharge();
         return maxSpinCharge;
     }
 
-//    public void tick(Power<?> userPower) {
-//        ItemStack mainHandBall = userPower.getUser().getItemInHand(InteractionHand.MAIN_HAND);
-//        ItemStack offHandBall = userPower.getUser().getItemInHand(InteractionHand.OFF_HAND);
-//        ItemSpinCharge mainHandBallSpinCharge = mainHandBall.get(AddonItemComponents.SPIN_CHARGE.get());
-//        ItemSpinCharge offHandBallSpinCharge = offHandBall.get(AddonItemComponents.SPIN_CHARGE.get());
-////        RipplesAddon.getLogger().info("{}", getSpinCharge(mainHandBallSpinCharge, offHandBallSpinCharge));
-//    }
+    public void addSpinMastery(float spinMastery){
+        this.spinMastery.set(this.spinMastery.get() + spinMastery, true);
+        RipplesAddon.getLogger().info("{}", this.spinMastery.get());
+    }
+
+    public void setSpinMastery(float spinMastery){
+        this.spinMastery.set(spinMastery, true);
+        RipplesAddon.getLogger().info("{}", this.spinMastery.get());
+    }
+
+    public float getSpinMastery() {
+        return this.spinMastery.get();
+    }
+
+    public float getSpinMastery(float partialTick) {
+        return this.spinMastery.lerp(partialTick);
+    }
+
+    public float getMaxSpinMasteryPossible() {
+        return 5000;
+    }
 
     @Override
     public CompoundTag serializeNBT(HolderLookup.Provider provider) {
         CompoundTag nbt = super.serializeNBT(provider);
-//        nbt.putFloat("SpinCharge", spinCharge.get());
+        nbt.putFloat("SpinMastery", spinMastery.get());
         return nbt;
     }
 
     @Override
     public void deserializeNBT(HolderLookup.Provider provider, CompoundTag nbt) {
         super.deserializeNBT(provider, nbt);
-//        spinCharge.set(nbt.getFloat("SpinCharge"), false);
+        spinMastery.set(nbt.getFloat("SpinMastery"), false);
     }
 }

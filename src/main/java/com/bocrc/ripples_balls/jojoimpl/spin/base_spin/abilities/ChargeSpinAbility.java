@@ -15,8 +15,10 @@ import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
 import com.github.standobyte.jojo.powersystem.playerpower.PlayerPower;
+import com.github.standobyte.v1_21_4_stuff.missingmethods.ARGB;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.util.FastColor;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
@@ -34,11 +36,12 @@ public class ChargeSpinAbility extends SpinActionAbility {
     @Override
     public void renderAbilityIcon(Power<?> context, GuiGraphics guiGraphics, TextureAtlasSprite sprite, float x, float y, int color) {
         LivingEntity user = context.getUser();
-        if(checkSpecificConditions(context) == ConditionCheck.POSITIVE){
+        int alpha = FastColor.ARGB32.alpha(color);
+        if (checkSpecificConditions(context) == ConditionCheck.POSITIVE) {
             for (InteractionHand hand : InteractionHand.values()) {
                 ItemStack itemToThrow = user.getItemInHand(hand);
-                if(!itemToThrow.isEmpty()){
-                    guiGraphics.renderItem(itemToThrow,(int) x,(int) y,0,20);
+                if (!itemToThrow.isEmpty()) {
+                    guiGraphics.renderItem(itemToThrow, (int) x, (int) y, 0, 20);
                     break;
                 }
             }
