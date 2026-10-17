@@ -44,25 +44,28 @@ public class SteelBallRenderer extends CustomItemRenderer {
         poseStack.popPose();
         switch (displayContext){
             case FIRST_PERSON_RIGHT_HAND, FIRST_PERSON_LEFT_HAND:
-                poseStack.translate(0, -1.2F, -0.4F);
+                poseStack.translate(0, -0.8F, -0.4F);
+                poseStack.scale(0.7f, 0.7f, 0.7f);
                 break;
             case GUI:
-                poseStack.translate(0, -2.4F, 0);
+                poseStack.translate(0, -1.65F, 0);
                 poseStack.rotateAround(Axis.XP.rotationDegrees(25), 0, -0.1F, 0);
                 poseStack.rotateAround(Axis.YP.rotationDegrees(-30), 0, -0.1F, 0);
-                poseStack.scale(2, 2, 2);
+                poseStack.scale(1.4f, 1.4f, 1.4f);
                 break;
             case FIXED:
-                poseStack.translate(0F, -2.7F, 0F);
-                poseStack.scale(2, 2, 2);
+                poseStack.translate(0F, -2F, 0F);
+                poseStack.scale(1.4f, 1.4f, 1.4f);
                 break;
             case GROUND:
-                poseStack.translate(0, -1.35F, 0F);
-                poseStack.rotateAround(Axis.XP.rotationDegrees(90), 0, 1.35F, 0);
+                poseStack.translate(0, -1F, 0F);
+                poseStack.rotateAround(Axis.XP.rotationDegrees(90), 0, 1F, 0);
+                poseStack.scale(0.7f, 0.7f, 0.7f);
                 break;
             case THIRD_PERSON_RIGHT_HAND, THIRD_PERSON_LEFT_HAND:
             default:
-                poseStack.translate(0, -1.45F, 0F);
+                poseStack.translate(0, -1.05F, 0F);
+                poseStack.scale(0.7f, 0.7f, 0.7f);
                 break;
         }
         poseStack.rotateAround(Axis.ZP.rotationDegrees(rotation), 0, 1.35F, 0);

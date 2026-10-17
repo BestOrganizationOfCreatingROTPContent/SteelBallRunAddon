@@ -29,14 +29,13 @@ public class SteelBallProjectileRenderer extends EntityRenderer<SteelBallProject
     }
 
     // TODO fix ball noclip
+    // TODO fix ball item desync (golden ratio does not update and spin speed is too high)
     public void render(SteelBallProjectile entity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
         if (entity.tickCount >= 2) {
             int tracerColor = FastColor.ARGB32.color(248, 212, 86);
             poseStack.pushPose();
-            poseStack.translate(0, 0.135f, 0);
             trailRenderer.renderTrail(entity, poseStack, ClientUtil.MAX_LIGHT, partialTicks, tracerColor, 0.5F, 0.2F, buffer);
             poseStack.popPose();
-            poseStack.translate(0, 0.135f, 0);
             ItemSpinCharge charge = entity.getItem().get(AddonItemComponents.SPIN_CHARGE.get());
             float rotation = charge != null ? charge.getRotationDegrees(partialTicks) : 0;
             float spinCharge = charge != null ? charge.getSpinCharge() : 0;

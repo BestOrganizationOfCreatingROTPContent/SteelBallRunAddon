@@ -56,7 +56,7 @@ public class SteelBallItem extends Item implements ProjectileItem, IClientItemEx
     }
 
     public static ItemStack withSpinCharge(float spinCharge) {
-        return SteelBallItem.withSpinChargeAndColor(spinCharge, 0x26C050);
+        return SteelBallItem.withSpinChargeAndColor(spinCharge, 0x74E400);
     }
 
     public static ItemStack withSpinChargeAndColor(float spinCharge, int color) {
