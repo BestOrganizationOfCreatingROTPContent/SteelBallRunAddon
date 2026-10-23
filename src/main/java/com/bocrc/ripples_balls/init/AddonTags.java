@@ -11,15 +11,21 @@ public class AddonTags {
     public static class EntityTypes {
         public static final TagKey<EntityType<?>> NO_MEAT = TagKey.create(Registries.ENTITY_TYPE,
                 ResourceLocation.fromNamespaceAndPath(RipplesAddon.MOD_ID,"no_meat"));
+
+        public static final TagKey<EntityType<?>> GOLDEN_RATIO_REFERENCE = TagKey.create(Registries.ENTITY_TYPE,
+                ResourceLocation.fromNamespaceAndPath(RipplesAddon.MOD_ID,"golden_ratio_reference"));
     }
 
-    public static class Blocks{
+    public static class Blocks {
 
         public static final TagKey<Block> CS_HORIZONTAL = TagKey.create(Registries.BLOCK ,
                 ResourceLocation.fromNamespaceAndPath(RipplesAddon.MOD_ID,"horizontal"));
 
         public static final TagKey<Block> CS_VERTICAL = TagKey.create(Registries.BLOCK ,
                 ResourceLocation.fromNamespaceAndPath(RipplesAddon.MOD_ID,"vertical"));
+
+        public static final TagKey<Block> GOLDEN_RATIO_REFERENCE = TagKey.create(Registries.BLOCK ,
+                ResourceLocation.fromNamespaceAndPath(RipplesAddon.MOD_ID,"golden_ratio_reference"));
 
     }
 }

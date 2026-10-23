@@ -229,5 +229,6 @@
   "jojo_ripples.ability.drop_shard_shooting_ball": "Ground Ball Barrage",
   "jojo_ripples.ability.tighten_skin": "Tighten Skin",
   "jojo_ripples.ability.mount_dash": "Mount Dash",
-  "ripples_balls.spin.menu.show_desc": "Hold ALT to see description"
+  "ripples_balls.spin.menu.show_desc": "Hold ALT to see description",
+  "ripples_balls.warning.no_golden_ratio_reference": "Find a golden ratio reference"
 }

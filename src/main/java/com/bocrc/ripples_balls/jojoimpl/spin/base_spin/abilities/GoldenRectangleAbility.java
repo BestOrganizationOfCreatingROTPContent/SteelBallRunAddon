@@ -1,12 +1,19 @@
 package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.abilities;
 
+import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.util.GoldenRatioUtil;
+import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
+import com.github.standobyte.jojo.powersystem.ability.condition.ConditionCheck;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
+import com.github.standobyte.jojo.powersystem.entityaction.LivingComponentAction;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
+import com.github.standobyte.jojo.subsystems.target.ActionTarget;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 
 public class GoldenRectangleAbility extends SpinActionAbility {
@@ -17,6 +24,17 @@ public class GoldenRectangleAbility extends SpinActionAbility {
     @Override
     protected boolean requireSteelBall() {
         return true;
+    }
+
+
+
+    @Override
+    public ConditionCheck checkSpecificConditions(Power<?> power) {
+        ActionTarget aimTarget = LivingComponentAction.getAim(power.getUser()).getTarget();
+        if ((!GoldenRatioUtil.isBlockGoldenRatioExample(power.getUser().level(), aimTarget.getBlockPos())
+        && !GoldenRatioUtil.isEntityGoldenRatioExample(aimTarget.getEntity()))
+        || aimTarget.getType() == ActionTarget.TargetType.EMPTY) return ConditionCheck.createNegative(Component.translatable(RipplesAddon.MOD_ID + ".warnings.no_golden_ratio_reference"));
+        return super.checkSpecificConditions(power);
     }
 
     public static class GoldenRectangle extends EntityActionInstance {
