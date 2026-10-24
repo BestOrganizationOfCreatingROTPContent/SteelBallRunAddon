@@ -30,6 +30,7 @@ public class GoldenRectangleAbility extends SpinActionAbility {
 
     @Override
     public ConditionCheck checkSpecificConditions(Power<?> power) {
+        if (LivingComponentAction.getAim(power.getUser()) == null || LivingComponentAction.getAim(power.getUser()).getTarget() == null) return ConditionCheck.NEGATIVE;
         ActionTarget aimTarget = LivingComponentAction.getAim(power.getUser()).getTarget();
         if ((!GoldenRatioUtil.isBlockGoldenRatioExample(power.getUser().level(), aimTarget.getBlockPos())
         && !GoldenRatioUtil.isEntityGoldenRatioExample(aimTarget.getEntity()))
