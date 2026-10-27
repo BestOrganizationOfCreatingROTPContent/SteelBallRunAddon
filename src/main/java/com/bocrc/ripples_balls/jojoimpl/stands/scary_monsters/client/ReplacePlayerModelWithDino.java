@@ -2,6 +2,7 @@ package com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.client;
 
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.client.entityanim.SmoothAnimTransition;
+import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.power.AddonStandAbilities;
 import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ScaryMonstersStandSummon;
 import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ability.ScaryMonstersBarrageAbility;
@@ -140,7 +141,7 @@ public class ReplacePlayerModelWithDino {
 					}
 					boolean inAir = !entity.onGround() && !entity.isInWater() && !entity.onClimbable()
 							&& !entity.isPassenger() && !entity.isFallFlying() && !entity.isSleeping()
-							&& !(entity instanceof Player player && player.getAbilities().flying);
+							&& !(entity instanceof Player player && player.getData(AddonDataAttachmentTypes.CREATIVE_FLYING));
 					float vy = (float) (entity.getY() - entity.yo);
 					if (inAir && !smoothAnim.wasInAir) {
 						smoothAnim.jumpFlip = !smoothAnim.jumpFlip;
@@ -172,7 +173,7 @@ public class ReplacePlayerModelWithDino {
 
 					if (entity.isFallFlying())
 						animToUse = GLIDE_ANIM;
-					else if (entity instanceof Player flyer && flyer.getAbilities().flying)
+					else if (entity instanceof Player flyer && flyer.getData(AddonDataAttachmentTypes.CREATIVE_FLYING))
 						animToUse = FLY_ANIM;
 					else if (entity.isSwimming())
 						animToUse = SWIM_ANIM;

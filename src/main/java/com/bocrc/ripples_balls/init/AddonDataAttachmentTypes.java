@@ -4,6 +4,7 @@ import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.jojoimpl.corpse.CorpseData;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.NailData;
 import com.mojang.serialization.Codec;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.attachment.AttachmentType;
@@ -23,6 +24,10 @@ public final class AddonDataAttachmentTypes {
 
 	public static final Supplier<AttachmentType<CorpseData>> CORPSE_HOLDER = ATTACHMENT_TYPES.register("corpse_holder",
 			() -> AttachmentType.serializable(obj -> obj instanceof Player entity? new CorpseData(entity): null).build());
+
+	// don't kill me plz
+	public static final Supplier<AttachmentType<Boolean>> CREATIVE_FLYING = ATTACHMENT_TYPES.register("creative_flying",
+			() -> AttachmentType.builder(() -> false).sync(ByteBufCodecs.BOOL).build());
 
 	public static final Supplier<AttachmentType<Integer>> HEY_YA_INVULN = ATTACHMENT_TYPES.register("hey_ya_invuln",
 			() -> AttachmentType.builder(() -> 0).serialize(Codec.INT).build());

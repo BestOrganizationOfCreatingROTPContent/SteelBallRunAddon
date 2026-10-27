@@ -1,6 +1,7 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters;
 
 import com.bocrc.ripples_balls.RipplesAddon;
+import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ability.ScaryMonstersCarryAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.entity.ScaryMonstersHitboxPart;
 import com.github.standobyte.jojo.powersystem.ability.cooldown.AbilityCooldownTracker;
@@ -15,6 +16,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.EntityEvent;
 import net.neoforged.neoforge.event.entity.EntityMountEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 @EventBusSubscriber(modid = RipplesAddon.MOD_ID)
 public class ScaryMonstersEvents {
@@ -28,6 +30,15 @@ public class ScaryMonstersEvents {
 		if (event.getEntity() instanceof Player player && player.getParts() instanceof ScaryMonstersHitboxPart[] parts) {
 			ScaryMonstersHitboxPart.tickParts(player, parts); // don't move this to PlayerMixin or ticks because of ROTP abilitties
 		}
+	}
+
+	@SubscribeEvent
+	public static void syncCreativeFlying(PlayerTickEvent.Post event) {
+		Player player = event.getEntity();
+		if (player.level().isClientSide()) return;
+		boolean flying = player.getAbilities().flying;
+		if (player.getData(AddonDataAttachmentTypes.CREATIVE_FLYING) != flying)
+			player.setData(AddonDataAttachmentTypes.CREATIVE_FLYING, flying);
 	}
 
 	@SubscribeEvent
