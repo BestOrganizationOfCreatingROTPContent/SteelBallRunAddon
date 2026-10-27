@@ -37,6 +37,7 @@ import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
+import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.api.distmarker.Dist;
@@ -94,6 +95,7 @@ public class ClientSetUp {
                 .initTexture(RipplesAddon.resLoc("textures/entity/nail.png"), true));
         event.registerEntityRenderer(AddonEntityTypes.EXPLOSIVE.get(), ctx -> new ThrownItemRenderer<>(ctx, 1f, false));
         event.registerEntityRenderer(AddonEntityTypes.WIRED_HOOK.get(), WiredHookRenderer::new);
+        AddonEntityTypes.STRUCTURES.forEach(type -> event.registerEntityRenderer(type.get(), NoopRenderer::new));
     }
 
     public static void registerMarkers(Minecraft mc) {

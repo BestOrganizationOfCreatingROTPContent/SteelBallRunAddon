@@ -5,6 +5,8 @@
   "refmap": "mixins.ripples_balls.refmap.json",
   "minVersion": "0.8.5",
   "mixins": [
+    "BlockCollisionsMixin",
+    "EntityMixin",
     "LevelMixin",
     "LivingEntityMixin",
     "MobMixin",
@@ -14,6 +16,7 @@
   "client": [
     "HumanoidArmorLayerMixin",
     "ItemInHandLayerMixin",
+    "client.LevelRendererMixin",
     "client.StandSkinActAnimMixin",
     "client.firstperson.ItemInHandRendererMixin",
     "client.item_rotation.ItemRendererMixin"
