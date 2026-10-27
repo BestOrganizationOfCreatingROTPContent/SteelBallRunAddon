@@ -14,7 +14,9 @@ import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.neoforged.neoforge.client.event.ModelEvent;
+import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import org.slf4j.Logger;
 
@@ -38,6 +40,14 @@ public class AddonCustomItemRenderers {
                 livingEntity != null? ((DetonatorItem)itemStack.getItem()).getCountDown(itemStack): 0));
 
         event.registerItem(new ItemRendererProvider(() -> new RingoClockRenderer(mc)), AddonItems.RINGOS_WATCH);
+        event.registerItem(new IClientItemExtensions() {
+            private final AchievementIconRenderer renderer = new AchievementIconRenderer();
+
+            @Override
+            public BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                return renderer;
+            }
+        }, AddonItems.ACHIEVEMENT_ICON);
     }
 
     @SubscribeEvent

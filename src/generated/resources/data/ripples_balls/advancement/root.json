@@ -1,0 +1,34 @@
+{
+    "criteria": {
+        "done": {
+            "trigger": "minecraft:tick"
+        }
+    },
+    "display": {
+        "announce_to_chat": false,
+        "background": "minecraft:textures/gui/advancements/backgrounds/stone.png",
+        "description": {
+            "translate": "advancements.ripples_balls.root.description"
+        },
+        "icon": {
+            "components": {
+                "ripples_balls:achievement_icon": {
+                    "id": "ripples_balls:gui/addon_icon",
+                    "stand_icon": false
+                }
+            },
+            "count": 1,
+            "id": "ripples_balls:achievement_icon"
+        },
+        "show_toast": false,
+        "title": {
+            "translate": "advancements.ripples_balls.root.title"
+        }
+    },
+    "requirements": [
+        [
+            "done"
+        ]
+    ],
+    "sends_telemetry_event": true
+}

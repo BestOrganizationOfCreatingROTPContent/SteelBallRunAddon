@@ -1,6 +1,7 @@
 package com.bocrc.ripples_balls.init;
 
 import com.bocrc.ripples_balls.RipplesAddon;
+import com.bocrc.ripples_balls.item.component.AchievementIconComponent;
 import com.bocrc.ripples_balls.item.component.DetonativeItemComponent;
 import com.bocrc.ripples_balls.item.component.DetonatorItemComponent;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
@@ -20,6 +21,14 @@ public class AddonItemComponents {
             ()-> DataComponentType.<CreamStarterData>builder()
                     .persistent(CreamStarterData.CODEC)
                     .networkSynchronized(CreamStarterData.STREAM_CODEC)
+                    .cacheEncoding()
+                    .build()
+    );
+
+    public static final Supplier<DataComponentType<AchievementIconComponent>> ACHIEVEMENT_ICON = DATA_COMPONENT_TYPES.register("achievement_icon",
+            () -> DataComponentType.<AchievementIconComponent>builder()
+                    .persistent(AchievementIconComponent.CODEC)
+                    .networkSynchronized(AchievementIconComponent.STREAM_CODEC)
                     .cacheEncoding()
                     .build()
     );

@@ -63,6 +63,8 @@ public final class AddonItems {
     public static final DeferredItem<Item> RINGO_CLOCK = ITEMS.registerItem("ringo_clock", RingosWatchItem::new, new RingosWatchItem.Properties()
             .stacksTo(1));
 
+    public static final DeferredItem<Item> ACHIEVEMENT_ICON = ITEMS.registerSimpleItem("achievement_icon", new Item.Properties().stacksTo(1));
+
     public static final DeferredItem<Item> RAIN_BLADE = ITEMS.registerItem("rain_knife", RainBladeItem::new,new RainBladeItem.Properties().attributes(RainBladeItem.createAttributes(4,-2.4F)));
 
     public static final DeferredRegister<Attribute> ATTRIBUTES = DeferredRegister.create(BuiltInRegistries.ATTRIBUTE, RipplesAddon.MOD_ID);

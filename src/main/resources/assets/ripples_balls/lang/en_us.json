@@ -216,5 +216,13 @@
   "jojo_ripples.skill.ctr_rain_jail": "Rain Jail",
   "jojo_ripples.skill.ctr_rain_jail.desc": "Use the raindrops to trap every living entity on your sight into a rain jail where the raindrops hurts them if they move",
   "jojo_ripples.skill.ctr_rain_jail.controls": "Hold Special",
-  "jojo_ripples.ability.ctr_unjail": "Rain Unjail"
+  "jojo_ripples.ability.ctr_unjail": "Rain Unjail",
+
+  "advancements.ripples_balls.root.title": "Steel Ball Run",
+  "advancements.ripples_balls.root.description": "Achievements of the SBR",
+  "advancements.ripples_balls.first_rewind.title": "Time Rewinder",
+  "advancements.ripples_balls.first_rewind.description": "Rewind time with Mandom for the first time",
+  "item.ripples_balls.achievement_icon": "Achievement Icon",
+  "advancements.ripples_balls.spin.title": "Rotation energy",
+  "advancements.ripples_balls.spin.description": "Obtain the Spin"
 }

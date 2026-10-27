@@ -1,5 +1,6 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.mandom.abilities;
 
+import com.bocrc.ripples_balls.init.AddonAchievements;
 import com.bocrc.ripples_balls.jojoimpl.stands.mandom.data.RewindContext;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
@@ -37,6 +38,7 @@ public class TimeRewindAbility extends EntityActionAbility {
             rewound = true;
             Entity powerUser = getPowerUser();
             RewindContext.get(serverLevel).rewind(serverLevel, powerUser);
+            AddonAchievements.grant(powerUser, "first_rewind");
         }
     }
 }

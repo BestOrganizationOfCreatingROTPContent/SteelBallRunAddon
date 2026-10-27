@@ -1,6 +1,8 @@
 package com.bocrc.ripples_balls.jojoimpl.spin.base_spin;
 
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
+import com.bocrc.ripples_balls.init.AddonAchievements;
+import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.playerpower.PlayerPowerData;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -9,6 +11,11 @@ public class SpinData extends PlayerPowerData {
 
     public SpinData(){
         super(SpinPowerType.SPIN.get());
+    }
+
+    @Override
+    public void onInit(Power<?> userPower) {
+        AddonAchievements.grant(userPower.getUser(), "spin");
     }
 
     private float spinCharge = 0;
