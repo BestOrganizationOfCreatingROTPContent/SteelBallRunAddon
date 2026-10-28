@@ -8,11 +8,13 @@ import com.github.standobyte.jojo.powersystem.PowerClass;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 import com.github.standobyte.jojo.powersystem.ability.AbilityUsageGroup;
+import com.github.standobyte.jojo.powersystem.ability.condition.ConditionCheck;
 import com.github.standobyte.jojo.powersystem.ability.controls.InputMethod;
 import com.github.standobyte.jojo.powersystem.ability.input.ActionInputBuffer;
 import com.github.standobyte.jojo.powersystem.entityaction.HeldInput;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntityAbility;
+import com.github.standobyte.jojo.util.functions.JojoModUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -26,6 +28,19 @@ public class OpenSoundScreenAbility extends StandEntityAbility {
     public OpenSoundScreenAbility(AbilityType<?> abilityType, AbilityId abilityId) {
         super(abilityType, abilityId);
         usageGroup = AbilityUsageGroup.UTILITY;
+    }
+
+    @Override
+    public ConditionCheck checkSpecificConditions(Power<?> context) {
+        StandPower standPower = PowerClass.STAND.cast(context);
+        if(standPower != null){
+            if(standPower.userStandEffects.getEffectOfType(AddonStandEffects.OWN_SOUND.get()).isPresent()){
+                return super.checkSpecificConditions(context);
+            }else {
+                JojoModUtil.sendOverlayMsg(standPower.getUser(),ConditionCheck.message("balls.summon"));
+            }
+        }
+        return ConditionCheck.NEGATIVE;
     }
 
     @Override

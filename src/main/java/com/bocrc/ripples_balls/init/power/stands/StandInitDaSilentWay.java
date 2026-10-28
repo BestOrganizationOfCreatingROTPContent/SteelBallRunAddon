@@ -62,6 +62,7 @@ public class StandInitDaSilentWay {
                         })
 
                         .addAbility("wae_screen", AddonStandAbilities.SOUND_SCREEN)
+                        .addAbility("wae_inventory",AddonStandAbilities.SOUND_INVENTORY)
 
 
 
@@ -74,7 +75,7 @@ public class StandInitDaSilentWay {
                         .bind("heavy_charged", InputMethod.HOLD, InputKey.RMB)
                         .bind("grab", InputMethod.CLICK, InputKey.RMB.withModifier(InputKey.Modifier.CONTROL))
 
-
+                        .bind("wae_inventory",InputMethod.HOLD,InputKey.C)
                         .makeHotbar(0, USE_SPECIAL, SWITCH_SPECIAL)
                         .addToHotbar("wae_screen",0,InputMethod.CLICK)
 
@@ -93,6 +94,7 @@ public class StandInitDaSilentWay {
                         .addSkill(StandUnlockableSkill.startingAbility("manual_control"))
                         .addSkill(StandUnlockableSkill.startingAbility("wae_screen"))
                         .addSkill(new StandUnlockableSkill("item_use").setIsStartingSkill())
+                        .addSkill(new StandUnlockableSkill("wae_inventory").setIsStartingSkill())
 
                 , id)
                 .discTooltipWIP()

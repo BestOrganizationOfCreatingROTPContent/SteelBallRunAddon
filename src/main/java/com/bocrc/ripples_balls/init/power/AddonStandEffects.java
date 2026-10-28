@@ -4,6 +4,7 @@ import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.BNRWKBombEffect;
 import com.bocrc.ripples_balls.jojoimpl.stands.chocolate_disco.ChocolateDiscoStandEffect;
 import com.bocrc.ripples_balls.jojoimpl.stands.silent_way.OwnSoundEffect;
+import com.bocrc.ripples_balls.jojoimpl.stands.silent_way.SoundCloudEffect;
 import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.MagnifyParticlesEffect;
 import com.bocrc.ripples_balls.powersystem.standpower.act.ActDataStandEffect;
 import com.github.standobyte.jojo.core.JojoRegistries;
@@ -28,4 +29,7 @@ public final class AddonStandEffects {
 
 	public static final DeferredHolder<EntityCustomEffectType<?>, EntityCustomEffectType<OwnSoundEffect>> OWN_SOUND = STAND_EFFECT_TYPES.register(
 			"own_sound", key -> new EntityCustomEffectType<>(key, OwnSoundEffect::new));
+
+	public static final DeferredHolder<EntityCustomEffectType<?>, EntityCustomEffectType<SoundCloudEffect>> SILENT_WAY = STAND_EFFECT_TYPES.register(
+			"silent_way", key -> new EntityCustomEffectType<>(key, SoundCloudEffect::new));
 }

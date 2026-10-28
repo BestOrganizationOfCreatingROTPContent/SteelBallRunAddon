@@ -22,6 +22,7 @@ import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.client.renderer.Dis
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.client.renderer.MeatDeformRender;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.client.renderer.MeatHarmRenderer;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.client.renderer.MeatHealRender;
+import com.bocrc.ripples_balls.jojoimpl.stands.silent_way.client.SoundMarker;
 import com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.client.TwentyCenturyBoyStandSkinView;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.client.renderer.WiredHookRenderer;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.client.renderer.WiredMouthLayer;
@@ -102,6 +103,7 @@ public class ClientSetUp {
     public static void registerMarkers(Minecraft mc) {
         MarkerRenderer.registerMarkerRenderer(new BNRWKBombMarker(mc));
         MarkerRenderer.registerMarkerRenderer(new CSSelectedEntityMarker(mc));
+        MarkerRenderer.registerMarkerRenderer(new SoundMarker(mc));
     }
 
     @SubscribeEvent

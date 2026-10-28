@@ -7,6 +7,7 @@ import com.bocrc.ripples_balls.jojoimpl.stands.chocolate_disco.ability.CSSelectE
 import com.bocrc.ripples_balls.jojoimpl.stands.chocolate_disco.ability.CSSelectGrid;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.*;
 import com.bocrc.ripples_balls.jojoimpl.stands.mandom.abilities.TimeRewindAbility;
+import com.bocrc.ripples_balls.jojoimpl.stands.silent_way.InventorySoundStorageAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.silent_way.OpenSoundScreenAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.ability.WiredAmbushAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.ability.WiredHookAbility;
@@ -134,6 +135,8 @@ public final class AddonStandAbilities {
 	public static final DeferredHolder<AbilityType<?>, AbilityType<OpenSoundScreenAbility>> SOUND_SCREEN = ABILITY_TYPES.register(
 			"da_wae_screen", key -> new AbilityType<>(key, OpenSoundScreenAbility::new));
 
+	public static final DeferredHolder<AbilityType<?>, AbilityType<InventorySoundStorageAbility>> SOUND_INVENTORY = ABILITY_TYPES.register(
+			"da_wae_inventory", key -> new AbilityType<>(key, InventorySoundStorageAbility::new));
 
     // <================================== Other ==================================>
 

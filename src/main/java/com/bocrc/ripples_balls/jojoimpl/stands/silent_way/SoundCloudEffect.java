@@ -1,12 +1,29 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.silent_way;
 
+import com.bocrc.ripples_balls.RipplesAddon;
 import com.github.standobyte.jojo.entityattachment.custom_effect.EntityCustomEffectType;
 import com.github.standobyte.jojo.powersystem.standpower.effect.StandEffectInstance;
+import com.github.standobyte.jojo.subsystems.itemtracking.ItemTracker;
+import com.github.standobyte.jojo.subsystems.itemtracking.ItemTracking;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.Optional;
+import java.util.UUID;
 
 public class SoundCloudEffect extends StandEffectInstance {
-
-
+    private TargetType targetType;
+    private BlockPos pos;
+    private UUID itemTracker;
+    private DaSilentUtil.DaSoundsWae soundsWae;
     public SoundCloudEffect(@NotNull EntityCustomEffectType<?> effectType) {
         super(effectType);
     }
@@ -18,11 +35,167 @@ public class SoundCloudEffect extends StandEffectInstance {
 
     @Override
     protected void tick() {
-
+        if(targetType == null){
+            this.remove();
+        }
+        LivingEntity user = getStandUser();
+        if(user != null && userPower != null){
+            switch (targetType){
+                case ITEM -> {
+                    ItemTracking allTrackers = ItemTracking.getItemTracking(level);
+                    for (ItemTracker tracker : allTrackers.values()){
+                        if ("silent_wae".equals(tracker.context) && tracker.trackerId.equals(itemTracker)) {
+                            if(tracker.getItem() == null || tracker.getPos(level,1)==null){
+                                this.remove();
+                            }
+                        }
+                    }
+                }
+                case BLOCK -> {
+                    RipplesAddon.getLogger().debug("position {}", pos);
+                    if(level.getBlockState(pos).isAir()){
+                        this.remove();
+                    }
+                }
+            }
+        }
     }
 
     @Override
     protected void stop() {
+
+    }
+
+    @Override
+    public void remove() {
+        super.remove();
+    }
+
+    public SoundCloudEffect setTarget(TargetType type){
+        this.targetType = type;
+        return this;
+    }
+
+    public SoundCloudEffect withBlock(BlockPos pos){
+        this.pos = pos;
+        return setTarget(TargetType.BLOCK);
+    }
+
+    @Override
+    public StandEffectInstance withTarget(Entity target) {
+        this.targetType = TargetType.ENTITY;
+        return super.withTarget(target);
+    }
+
+    public SoundCloudEffect withTracker(UUID itemTracker){
+        this.itemTracker = itemTracker;
+        return this.setTarget(TargetType.ITEM);
+    }
+
+    public SoundCloudEffect withSound(DaSilentUtil.DaSoundsWae soundsWae){
+        this.soundsWae = soundsWae;
+        return this;
+    }
+
+    public DaSilentUtil.DaSoundsWae getSoundsWae() {
+        return soundsWae;
+    }
+
+    public UUID getItemTracker(){
+        return this.itemTracker;
+    }
+
+    public TargetType getTargetType(){
+        return this.targetType;
+    }
+
+    public BlockPos getBlockPos(){
+        return this.pos;
+    }
+
+    @Nullable
+    public Vec3 getPos(){
+        switch (targetType){
+            case ENTITY -> {
+                return getTarget().position().add(0,getTarget().getBbHeight(),0);
+            }
+            case BLOCK -> {
+                return Vec3.upFromBottomCenterOf(pos, 1.0);
+            }
+        }
+        return null;
+    }
+
+    public enum TargetType {
+        ENTITY,
+        BLOCK,
+        ITEM
+    }
+
+    @Override
+    protected void readAdditionalSaveData(CompoundTag nbt) {
+        super.readAdditionalSaveData(nbt);
+        this.soundsWae = DaSilentUtil.DaSoundsWae.valueOf(nbt.getString("sound"));
+        Optional<UUID> optionalUUID = Optional.of(nbt.getUUID("tracker"));
+        optionalUUID.ifPresent(uuid -> this.itemTracker = uuid);
+
+        Optional<Integer> optionalX = Optional.of(nbt.getInt("x"));
+        Optional<Integer> optionalY = Optional.of(nbt.getInt("y"));
+        Optional<Integer> optionalZ = Optional.of(nbt.getInt("z"));
+
+        if(optionalX.isPresent() && optionalY.isPresent() && optionalZ.isPresent()){
+            this.pos = new BlockPos(optionalX.get(),optionalY.get(),optionalZ.get());
+        }
+
+
+    }
+
+    @Override
+    protected void writeAdditionalSaveData(CompoundTag nbt) {
+        super.writeAdditionalSaveData(nbt);
+        nbt.putString("sound",this.soundsWae.name());
+        if(this.pos != null){
+            nbt.putInt("x",this.pos.getX());
+            nbt.putInt("y",this.pos.getY());
+            nbt.putInt("z",this.pos.getZ());
+        }
+        if(itemTracker != null){
+            nbt.putUUID("tracker",this.itemTracker);
+        }
+
+    }
+
+    @Override
+    public void readAdditionalPacketData(FriendlyByteBuf buf, boolean clientIsUser) {
+        super.readAdditionalPacketData(buf, clientIsUser);
+        this.soundsWae = buf.readEnum(DaSilentUtil.DaSoundsWae.class);
+        this.targetType = buf.readEnum(TargetType.class);
+        switch (targetType){
+            case BLOCK -> {
+                this.pos = buf.readBlockPos();
+            }
+            case ITEM -> {
+                this.itemTracker = buf.readUUID();
+            }
+        }
+
+
+    }
+
+    @Override
+    public void writeAdditionalPacketData(FriendlyByteBuf buf, boolean sendingToUser) {
+        super.writeAdditionalPacketData(buf, sendingToUser);
+        buf.writeEnum(this.soundsWae);
+        if(this.targetType != null){
+            buf.writeEnum(this.targetType);
+            if(this.pos != null){
+                buf.writeBlockPos(this.pos);
+            }
+            if(this.itemTracker != null){
+                buf.writeUUID(this.itemTracker);
+            }
+
+        }
 
     }
 }

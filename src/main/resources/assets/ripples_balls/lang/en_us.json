@@ -123,7 +123,7 @@
   "jojo_ripples.ability.wired.no_water_near": "No water nearby to use as a portal",
 
   "stand.ripples_balls.silent_way": "In a Silent Way",
-  "stand.ripples_balls.silent_way.desc":"An humanoid Stand type with the ability to create sound constructs that can be used as hazards",
+  "stand.ripples_balls.silent_way.desc":"An humanoid Stand type with the ability to store sound and create sound constructs that can be used as hazards",
   "jojo_ripples.ability.wae_screen": "Sound Selection",
   "jojo_ripples.skill.wae_screen": "Sound Selection",
   "jojo_ripples.skill.wae_screen.desc": "Open an menu where you can select the sound you are gonna use",
@@ -237,6 +237,8 @@
   "ripples_balls.wae.sounds.mace": "Mace",
   "ripples_balls.wae.sounds.explosion": "Explosion",
   "ripples_balls.wae.sounds.lightning": "Lightning",
-  "ripples_balls.wae.sounds.grind_stone": "Grind Stone"
+  "ripples_balls.wae.sounds.grind_stone": "Grind Stone",
+
+  "jojo.message.action_condition.balls.summon": "You need to summon at least once your stand"
 
 }
