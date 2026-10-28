@@ -122,6 +122,9 @@
   "jojo_ripples.ability.wired.no_target": "Look at an entity to send away",
   "jojo_ripples.ability.wired.no_water_near": "No water nearby to use as a portal",
 
+  "stand.ripples_balls.silent_way": "In a Silent Way",
+  "stand.ripples_balls.silent_way.desc":"An humanoid Stand type with the ability to create sound constructs that can be used as hazards",
+
   "ripples_balls.subtitle.spay": "Cream Starter Spray",
   "ripples_balls.subtitle.shake": "Cream Starter being shook",
   "ripples_balls.subtitle.absorb": "Absorbing meat",

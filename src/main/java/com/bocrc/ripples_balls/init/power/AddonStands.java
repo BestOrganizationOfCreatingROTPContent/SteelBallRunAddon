@@ -5,6 +5,7 @@ import com.bocrc.ripples_balls.init.power.stands.*;
 import com.bocrc.ripples_balls.powersystem.standpower.type.*;
 import com.github.standobyte.jojo.core.JojoRegistries;
 import com.github.standobyte.jojo.init.SimpleTagKey;
+import com.github.standobyte.jojo.powersystem.standpower.entity.EntityStandType;
 import com.github.standobyte.jojo.powersystem.standpower.type.StandType;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -65,6 +66,7 @@ public class AddonStands {
 
     public static final DeferredHolder<StandType, HeyYaPowerType> HEY_YA = STANDS.register("hey_ya", StandInitHeyYa::create);
     public static final DeferredHolder<StandType, CatchTheRainboType> CTR = STANDS.register("catch_tr",StandInitCatchTheRainBow::create);
+    public static final DeferredHolder<StandType, EntityStandType> SILENT_WAE = STANDS.register("silent_way",StandInitDaSilentWay::create);
 
     public static final DeferredHolder<StandType, WiredPowerType> WIRED = STANDS.register("wired", StandInitWired::create);
 

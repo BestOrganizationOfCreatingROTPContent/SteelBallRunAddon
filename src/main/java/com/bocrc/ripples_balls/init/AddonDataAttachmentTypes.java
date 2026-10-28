@@ -2,6 +2,7 @@ package com.bocrc.ripples_balls.init;
 
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.jojoimpl.corpse.CorpseData;
+import com.bocrc.ripples_balls.jojoimpl.stands.silent_way.core.SoundInfo;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.NailData;
 import com.mojang.serialization.Codec;
 import net.minecraft.world.entity.LivingEntity;
@@ -29,4 +30,8 @@ public final class AddonDataAttachmentTypes {
 
 	public static final Supplier<AttachmentType<Integer>> HEY_YA_SAVE_COOLDOWN = ATTACHMENT_TYPES.register("hey_ya_save_cooldown",
 			() -> AttachmentType.builder(() -> 0).serialize(Codec.INT).build());
+
+	public static final Supplier<AttachmentType<SoundInfo>> SOUNDS_WAE = ATTACHMENT_TYPES.register("sound_wae",()->
+			AttachmentType.builder(SoundInfo::new).serialize(SoundInfo.CODEC).build());
+
 }
