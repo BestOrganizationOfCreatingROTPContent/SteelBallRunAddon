@@ -7,6 +7,7 @@ import com.bocrc.ripples_balls.network.toClient.StandSoundPacket;
 import com.bocrc.ripples_balls.network.toClient.SyncHadCorpsePacket;
 import com.bocrc.ripples_balls.network.toServer.CorpseScreenOpenPacket;
 import com.bocrc.ripples_balls.network.toServer.DeleteNonHumanoidModels;
+import com.bocrc.ripples_balls.network.toServer.SelectOwnSoundScreenPacket;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -31,6 +32,8 @@ public class PacketsAddonRegister {
 
         PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToServer, new CorpseScreenOpenPacket.Handler(RipplesAddon.resLoc("corpse_menu")));
         PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToServer, new DeleteNonHumanoidModels.Handler(RipplesAddon.resLoc("remove_mob_mask")));
+        PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToServer, new SelectOwnSoundScreenPacket.Handler(RipplesAddon.resLoc("sound_screen")));
+
 
         PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToClient, new BombSyncPacket.Handler(RipplesAddon.resLoc("bomb_ticks")));
     }

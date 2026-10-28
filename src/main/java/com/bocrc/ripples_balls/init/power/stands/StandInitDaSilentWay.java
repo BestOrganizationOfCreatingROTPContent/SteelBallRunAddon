@@ -1,5 +1,6 @@
 package com.bocrc.ripples_balls.init.power.stands;
 
+import com.bocrc.ripples_balls.init.power.AddonStandAbilities;
 import com.bocrc.ripples_balls.powersystem.standpower.type.DaWaeEntityStandType;
 import com.github.standobyte.jojo.init.power.ModStandAbilities;
 import com.github.standobyte.jojo.powersystem.MovesetBuilder;
@@ -11,6 +12,9 @@ import com.github.standobyte.jojo.powersystem.standpower.StandUnlockableSkill;
 import com.github.standobyte.jojo.powersystem.standpower.entity.EntityStandType;
 import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.ApiStatus;
+
+import static com.github.standobyte.jojo.init.power.ModStands.SWITCH_SPECIAL;
+import static com.github.standobyte.jojo.init.power.ModStands.USE_SPECIAL;
 
 
 public class StandInitDaSilentWay {
@@ -57,12 +61,9 @@ public class StandInitDaSilentWay {
                             punch.initIsGrabVariation();
                         })
 
-//
+                        .addAbility("wae_screen", AddonStandAbilities.SOUND_SCREEN)
 
-//				.addAbility("enhanced_eyesight", ModStandAbilities.SP_EYESIGHT)
-                        .addAbility("star_finger", ModStandAbilities.SP_STAR_FINGER)
-//				.addAbility("star_finger_swipe", ModStandAbilities.SP_STAR_FINGER_SWIPE)
-                        .addAbility("inhale", ModStandAbilities.SP_INHALE)
+
 
 
 
@@ -74,7 +75,8 @@ public class StandInitDaSilentWay {
                         .bind("grab", InputMethod.CLICK, InputKey.RMB.withModifier(InputKey.Modifier.CONTROL))
 
 
-                        //.makeHotbar(0, USE_SPECIAL, SWITCH_SPECIAL)
+                        .makeHotbar(0, USE_SPECIAL, SWITCH_SPECIAL)
+                        .addToHotbar("wae_screen",0,InputMethod.CLICK)
 
                         .finalizeControlScheme()
 
@@ -82,20 +84,14 @@ public class StandInitDaSilentWay {
                         .addSkill(StandUnlockableSkill.startingAbility("punch"))
                         .addSkill(StandUnlockableSkill.startingAbility("barrage"))
                         .addSkill(StandUnlockableSkill.startingAbility("heavy_punch"))
-
                         .addSkill(StandUnlockableSkill.startingAbility("heavy_charged").prerequisiteSkill("heavy_punch"))
-
                         .addSkill(StandUnlockableSkill.startingAbility("grab"))
                         .addSkill(StandUnlockableSkill.unlockableAbility("grab_throw", 100).prerequisiteSkill("grab").setIncomplete())
-
                         .addSkill(StandUnlockableSkill.startingAbility("guard").setNotYetImplemented())
-
-
-
                         .addSkill(StandUnlockableSkill.unlockableAbility("leap", 250).setNotYetImplemented())
                         .addSkill(StandUnlockableSkill.startingAbility("ledge_grab").setNotYetImplemented())
-
                         .addSkill(StandUnlockableSkill.startingAbility("manual_control"))
+                        .addSkill(StandUnlockableSkill.startingAbility("wae_screen"))
                         .addSkill(new StandUnlockableSkill("item_use").setIsStartingSkill())
 
                 , id)

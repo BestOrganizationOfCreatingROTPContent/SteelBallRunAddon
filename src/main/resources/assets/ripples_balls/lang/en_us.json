@@ -124,6 +124,11 @@
 
   "stand.ripples_balls.silent_way": "In a Silent Way",
   "stand.ripples_balls.silent_way.desc":"An humanoid Stand type with the ability to create sound constructs that can be used as hazards",
+  "jojo_ripples.ability.wae_screen": "Sound Selection",
+  "jojo_ripples.skill.wae_screen": "Sound Selection",
+  "jojo_ripples.skill.wae_screen.desc": "Open an menu where you can select the sound you are gonna use",
+  "jojo_ripples.skill.wae_screen.controls": "Hold Special",
+
 
   "ripples_balls.subtitle.spay": "Cream Starter Spray",
   "ripples_balls.subtitle.shake": "Cream Starter being shook",
@@ -180,6 +185,7 @@
   "stand.ripples_balls.mandom": "Mandom",
 
   "ripples_balls.screen.act_selection_wheel": "Select Act",
+  "ripples_balls.screen.sound_selection_wheel": "Select Sound",
 
   "stand.ripples_balls.bnrwk": "Boku no Rhythm wo Kiitekure",
   "stand.ripples_balls.bnrwk.desc": "A mid-ranged stand which can put bombs into any material he touches",
@@ -219,5 +225,18 @@
   "jojo_ripples.skill.ctr_rain_jail": "Rain Jail",
   "jojo_ripples.skill.ctr_rain_jail.desc": "Use the raindrops to trap every living entity on your sight into a rain jail where the raindrops hurts them if they move",
   "jojo_ripples.skill.ctr_rain_jail.controls": "Hold Special",
-  "jojo_ripples.ability.ctr_unjail": "Rain Unjail"
+  "jojo_ripples.ability.ctr_unjail": "Rain Unjail",
+
+  "ripples_balls.wae.sounds.none": "None",
+  "ripples_balls.wae.sounds.burn": "Burn",
+  "ripples_balls.wae.sounds.cutting": "Cut",
+  "ripples_balls.wae.sounds.elder_guardian": "Elder Guardian",
+  "ripples_balls.wae.sounds.shrieker": "Shrieker",
+  "ripples_balls.wae.sounds.freeze": "Freeze",
+  "ripples_balls.wae.sounds.wind_charge": "Wind Charge",
+  "ripples_balls.wae.sounds.mace": "Mace",
+  "ripples_balls.wae.sounds.explosion": "Explosion",
+  "ripples_balls.wae.sounds.lightning": "Lightning",
+  "ripples_balls.wae.sounds.grind_stone": "Grind Stone"
+
 }
