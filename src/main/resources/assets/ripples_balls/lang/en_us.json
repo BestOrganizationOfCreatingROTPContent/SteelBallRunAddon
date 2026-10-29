@@ -128,6 +128,10 @@
   "jojo_ripples.skill.wae_screen": "Sound Selection",
   "jojo_ripples.skill.wae_screen.desc": "Open an menu where you can select the sound you are gonna use",
   "jojo_ripples.skill.wae_screen.controls": "Hold Special",
+  "jojo_ripples.ability.wae_inventory": "Sound Storage Item",
+  "jojo_ripples.skill.wae_inventory": "Sound Storage Item",
+  "jojo_ripples.skill.wae_inventory.desc": "Store a sound into an item that is in your main hand or your mouse is over in your inventory",
+  "jojo_ripples.skill.wae_inventory.controls": "Special/Inventory",
 
 
   "ripples_balls.subtitle.spay": "Cream Starter Spray",
