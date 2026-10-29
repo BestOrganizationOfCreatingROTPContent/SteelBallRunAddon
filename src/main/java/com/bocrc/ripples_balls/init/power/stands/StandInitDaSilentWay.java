@@ -63,7 +63,7 @@ public class StandInitDaSilentWay {
 
                         .addAbility("wae_screen", AddonStandAbilities.SOUND_SCREEN)
                         .addAbility("wae_inventory",AddonStandAbilities.SOUND_INVENTORY)
-
+                        .addAbility("wae_offhand", AddonStandAbilities.SOUND_OFFHAND)
 
 
 
@@ -78,7 +78,7 @@ public class StandInitDaSilentWay {
                         .bind("wae_inventory",InputMethod.HOLD,InputKey.C)
                         .makeHotbar(0, USE_SPECIAL, SWITCH_SPECIAL)
                         .addToHotbar("wae_screen",0,InputMethod.CLICK)
-
+                        .addToHotbar("wae_offhand",0,InputMethod.CLICK)
                         .finalizeControlScheme()
 
 

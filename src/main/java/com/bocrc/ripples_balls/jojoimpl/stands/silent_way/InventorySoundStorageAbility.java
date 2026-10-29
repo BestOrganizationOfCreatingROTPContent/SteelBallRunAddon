@@ -102,6 +102,7 @@ public class InventorySoundStorageAbility extends StandEntityAbility {
                                 SoundCloudEffect newEffect = AddonStandEffects.SILENT_WAY.get().create(level);
                                 power.userStandEffects.addEffect(newEffect.withTracker(tracker.trackerId).withSound(effect.getInnerSound()));
                             });
+                            power.addExp(0.02f);
                         }
                     }
                 }else {

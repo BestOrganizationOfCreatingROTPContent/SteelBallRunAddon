@@ -1,0 +1,92 @@
+package com.bocrc.ripples_balls.jojoimpl.stands.silent_way;
+
+import com.bocrc.ripples_balls.init.power.AddonStandEffects;
+import com.github.standobyte.jojo.powersystem.Power;
+import com.github.standobyte.jojo.powersystem.ability.AbilityId;
+import com.github.standobyte.jojo.powersystem.ability.AbilityType;
+import com.github.standobyte.jojo.powersystem.ability.AbilityUsageGroup;
+import com.github.standobyte.jojo.powersystem.ability.EntityActionAbility;
+import com.github.standobyte.jojo.powersystem.ability.condition.ConditionCheck;
+import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
+import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
+import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
+import com.github.standobyte.jojo.powersystem.standpower.StandPower;
+import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntity;
+import com.github.standobyte.jojo.subsystems.itemtracking.ItemTracker;
+import com.github.standobyte.jojo.subsystems.itemtracking.ItemTracking;
+import com.github.standobyte.jojo.util.functions.ItemUtil;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+
+public class OffHandSoundStorageAbility extends SilentAbility {
+
+    public OffHandSoundStorageAbility(AbilityType<?> abilityType, AbilityId abilityId) {
+        super(abilityType, abilityId);
+        usageGroup = AbilityUsageGroup.SPECIAL;
+        setDefaultPhaseLength(ActionPhase.RECOVERY,10);
+        createActionObj = OffHanded::new;
+    }
+
+    @Override
+    protected LivingEntity getPerformer(LivingEntity user) {
+        StandPower standPower = StandPower.get(user);
+        if(standPower != null && standPower.getSummonedStandEntity() != null){
+            StandEntity stand = standPower.getSummonedStandEntity();
+            if(!stand.getItemBySlot(EquipmentSlot.MAINHAND).isEmpty()){
+                return stand;
+            }
+        }
+        return user;
+    }
+
+    @Override
+    public ConditionCheck checkSpecificConditions(Power<?> context) {
+        LivingEntity user = context.getUser();;
+        LivingEntity performer = getPerformer(user);
+        if(performer.getItemBySlot(EquipmentSlot.OFFHAND).isEmpty() && !performer.getItemBySlot(EquipmentSlot.MAINHAND).isEmpty()){
+            return super.checkSpecificConditions(context);
+        }
+       return ConditionCheck.NEGATIVE;
+    }
+
+    public static class OffHanded extends EntityActionInstance{
+        public OffHanded(EntityActionType ability) {
+            super(ability);
+        }
+
+        @Override
+        public void actionPerformEnd() {
+            Level level = level();
+            if(!level.isClientSide){
+                ItemStack soundStack = performer.getItemBySlot(EquipmentSlot.MAINHAND);
+                if(!soundStack.isEmpty()){
+                    if(getPowerUser() instanceof Player player){
+                        ServerLevel serverLevel = (ServerLevel) level();
+                        ItemTracking trackingSystem = ItemTracking.getItemTracking(level);
+                        ItemStack newStack = soundStack.copyWithCount(1);
+                        soundStack.shrink(1);
+                        ItemTracker tracker = trackingSystem.startTracking(newStack, serverLevel);
+                        tracker.context = "silent_wae";
+                        tracker.setTrackedByPlayer(player);
+                        performer.setItemSlot(EquipmentSlot.OFFHAND,newStack);
+                        StandPower power = StandPower.get(player);
+                        if(power != null){
+                            power.userStandEffects.getEffectOfType(AddonStandEffects.OWN_SOUND.get()).ifPresent(effect -> {
+                                SoundCloudEffect newEffect = AddonStandEffects.SILENT_WAY.get().create(level);
+                                power.userStandEffects.addEffect(newEffect.withTracker(tracker.trackerId).withSound(effect.getInnerSound()));
+                            });
+                            power.addExp(0.02f);
+                        }
+                    }
+                }else {
+                    setPhase(ActionPhase.RECOVERY, 0);
+                    syncPhaseChanges();
+                }
+            }
+        }
+    }
+}

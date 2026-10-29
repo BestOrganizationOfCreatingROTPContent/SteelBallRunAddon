@@ -8,14 +8,15 @@ import com.github.standobyte.jojo.subsystems.itemtracking.ItemTracking;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -43,7 +44,7 @@ public class SoundCloudEffect extends StandEffectInstance {
             switch (targetType){
                 case ITEM -> {
                     ItemTracking allTrackers = ItemTracking.getItemTracking(level);
-                    for (ItemTracker tracker : allTrackers.values()){
+                    for (ItemTracker tracker : new ArrayList<ItemTracker>(allTrackers.values())){
                         if ("silent_wae".equals(tracker.context) && tracker.trackerId.equals(itemTracker)) {
                             if(tracker.getItem() == null || tracker.getPos(level,1)==null){
                                 this.remove();
@@ -69,6 +70,15 @@ public class SoundCloudEffect extends StandEffectInstance {
     @Override
     public void remove() {
         super.remove();
+        if(targetType != null){
+            switch (targetType){
+                case ITEM -> {
+                    ItemTracking allTrackers = ItemTracking.getItemTracking(level);
+                    allTrackers.stopTracking(itemTracker,level.isClientSide?null:(ServerLevel) level);
+                }
+
+            }
+        }
     }
 
     public SoundCloudEffect setTarget(TargetType type){
