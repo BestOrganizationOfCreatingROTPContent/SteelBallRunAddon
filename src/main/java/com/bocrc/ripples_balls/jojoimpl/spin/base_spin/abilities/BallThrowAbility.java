@@ -9,7 +9,9 @@ import com.github.standobyte.jojo.powersystem.ability.AbilityUsageGroup;
 import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
+import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.world.entity.HumanoidArm;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.PacketDistributor;
 
@@ -19,13 +21,13 @@ public class BallThrowAbility extends SpinActionAbility {
     public BallThrowAbility(AbilityType<?> abilityType, AbilityId abilityId) {
         super(abilityType, abilityId, BallThrow::new);
         usageGroup = AbilityUsageGroup.COMBAT;
-        setDefaultPhaseLength(ActionPhase.WINDUP,5);
-        setDefaultPhaseLength(ActionPhase.PERFORM,1);
-        setDefaultPhaseLength(ActionPhase.RECOVERY,5);
+        setDefaultPhaseLength(ActionPhase.WINDUP, 5);
+        setDefaultPhaseLength(ActionPhase.PERFORM, 1);
+        setDefaultPhaseLength(ActionPhase.RECOVERY, 5);
     }
 
     @Override
-    protected boolean requireSteelBall(){
+    protected boolean requireSteelBall() {
         return true;
     }
 
@@ -39,15 +41,15 @@ public class BallThrowAbility extends SpinActionAbility {
             boolean rightHanded = performer.getMainArm() == HumanoidArm.RIGHT;
             ItemStack mainHandItem = performer.getMainHandItem();
             ItemStack offHandItem = performer.getOffhandItem();
-            if (mainHandItem.getItem() instanceof SteelBallItem){
-                if(!level().isClientSide){
-                    int id = rightHanded? 1:2;
-                    PacketDistributor.sendToPlayersTrackingEntityAndSelf(performer,new AnimIDPacket(performer.getId(),id));
+            if (mainHandItem.getItem() instanceof SteelBallItem) {
+                if (!level().isClientSide) {
+                    int id = rightHanded ? 1 : 2;
+                    PacketDistributor.sendToPlayersTrackingEntityAndSelf(performer, new AnimIDPacket(performer.getId(), id));
                 }
-            }else if (offHandItem.getItem() instanceof SteelBallItem){
-                if(!level().isClientSide){
-                    int id = rightHanded? 2:1;
-                    PacketDistributor.sendToPlayersTrackingEntityAndSelf(performer,new AnimIDPacket(performer.getId(),id));
+            } else if (offHandItem.getItem() instanceof SteelBallItem) {
+                if (!level().isClientSide) {
+                    int id = rightHanded ? 2 : 1;
+                    PacketDistributor.sendToPlayersTrackingEntityAndSelf(performer, new AnimIDPacket(performer.getId(), id));
                 }
             }
         }
@@ -57,20 +59,28 @@ public class BallThrowAbility extends SpinActionAbility {
             ItemStack mainHandItem = performer.getMainHandItem();
             ItemStack offHandItem = performer.getOffhandItem();
             SteelBallProjectile projectile = null;
-            if (mainHandItem.getItem() instanceof SteelBallItem){
+            if (mainHandItem.getItem() instanceof SteelBallItem) {
                 ItemStack copyOfBall = mainHandItem.copy();
                 projectile = getProjectile(copyOfBall);
                 mainHandItem.shrink(1);
 
-            }
-            else if (offHandItem.getItem() instanceof SteelBallItem) {
+            } else if (offHandItem.getItem() instanceof SteelBallItem) {
                 ItemStack copyOfBall = offHandItem.copy();
                 projectile = getProjectile(copyOfBall);
                 offHandItem.shrink(1);
             }
-            if (projectile != null){
+            if (projectile != null) {
                 projectile.moveTo(performer.getEyePosition());
-                projectile.shootFromRotation(performer, 2.0F, 0.0F);
+                if (performer instanceof Mob mob && mob.getTarget() != null) {
+                    double d0 = mob.getTarget().getX() - mob.getX();
+                    double d1 = mob.getTarget().getY(0.125f) - projectile.getY();
+                    double d2 = mob.getTarget().getZ() - mob.getZ();
+                    double d3 = Math.sqrt(d0 * d0 + d2 * d2);
+                    projectile.shoot(d0, d1 + d3 * 0.2, d2, 2.0f, 0.0f);
+                    performer.lookAt(EntityAnchorArgument.Anchor.FEET, mob.getTarget().position());
+                } else {
+                    projectile.shootFromRotation(performer, 2.0F, 0.0F);
+                }
                 level().addFreshEntity(projectile);
             }
         }
@@ -78,10 +88,10 @@ public class BallThrowAbility extends SpinActionAbility {
 
         @Override
         public void actionTick() {
-            if(getActionTicksLeft() == 0 && phase == ActionPhase.RECOVERY){
-                if(getActionTicksLeft() == 0){
-                    if(!level().isClientSide){
-                        PacketDistributor.sendToPlayersTrackingEntityAndSelf(performer,new AnimIDPacket(performer.getId(),0));
+            if (getActionTicksLeft() == 0 && phase == ActionPhase.RECOVERY) {
+                if (getActionTicksLeft() == 0) {
+                    if (!level().isClientSide) {
+                        PacketDistributor.sendToPlayersTrackingEntityAndSelf(performer, new AnimIDPacket(performer.getId(), 0));
                     }
                 }
             }
