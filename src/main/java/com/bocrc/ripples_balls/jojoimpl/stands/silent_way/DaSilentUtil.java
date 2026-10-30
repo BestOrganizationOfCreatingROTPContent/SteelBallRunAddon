@@ -29,6 +29,7 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -227,19 +228,23 @@ public class DaSilentUtil {
     }
 
     public static void renderSprite(GuiGraphics guiGraphics,DaSoundsWae soundsWae, int x, int y){
-        switch (soundsWae){
-            case NONE -> {guiGraphics.renderFakeItem(new ItemStack(Items.BARRIER),x,y);}
-            case BURN -> {guiGraphics.renderFakeItem(new ItemStack(Items.FLINT_AND_STEEL),x,y);}
-            case CUTTING -> {guiGraphics.renderFakeItem(new ItemStack(Items.DIAMOND_SWORD),x,y);}
-            case MACE -> {guiGraphics.renderFakeItem(new ItemStack(Items.MACE),x,y);}
-            case FREEZE -> {guiGraphics.renderFakeItem(new ItemStack(Items.POWDER_SNOW_BUCKET),x,y);}
-            case SHRIEKER -> {guiGraphics.renderFakeItem(new ItemStack(Items.SCULK_SHRIEKER),x,y);}
-            case EXPLOSION -> {guiGraphics.renderFakeItem(new ItemStack(Items.TNT_MINECART),x,y);}
-            case LIGHTNING -> {guiGraphics.renderFakeItem(new ItemStack(Items.LIGHTNING_ROD),x,y);}
-            case GRIND_STONE -> {guiGraphics.renderFakeItem(new ItemStack(Items.GRINDSTONE),x,y);}
-            case WIND_CHARGE -> {guiGraphics.renderFakeItem(new ItemStack(Items.WIND_CHARGE),x,y);}
-            case ELDER_GUARDIAN -> {guiGraphics.renderFakeItem(new ItemStack(Items.ELDER_GUARDIAN_SPAWN_EGG),x,y);}
-        }
+        guiGraphics.renderFakeItem(new ItemStack(getSpriteItem(soundsWae)),x,y);
+    }
+
+    public static Item getSpriteItem(DaSoundsWae soundsWae){
+        return switch (soundsWae){
+            case NONE -> Items.BARRIER;
+            case BURN -> Items.FLINT_AND_STEEL;
+            case CUTTING -> Items.DIAMOND_SWORD;
+            case MACE -> Items.MACE;
+            case FREEZE -> Items.POWDER_SNOW_BUCKET;
+            case SHRIEKER -> Items.SCULK_SHRIEKER;
+            case EXPLOSION -> Items.TNT_MINECART;
+            case LIGHTNING -> Items.LIGHTNING_ROD;
+            case GRIND_STONE -> Items.GRINDSTONE;
+            case WIND_CHARGE -> Items.WIND_CHARGE;
+            case ELDER_GUARDIAN -> Items.ELDER_GUARDIAN_SPAWN_EGG;
+        };
     }
     @SubscribeEvent
     public static void onProjectileHit(ProjectileImpactEvent event){

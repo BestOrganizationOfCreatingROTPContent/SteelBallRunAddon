@@ -15,11 +15,20 @@ import com.github.standobyte.jojo.powersystem.entityaction.HeldInput;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntityAbility;
 import com.github.standobyte.jojo.util.functions.JojoModUtil;
+import com.mojang.blaze3d.platform.Lighting;
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.Sheets;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.util.FastColor;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 import java.util.Optional;
@@ -59,7 +68,37 @@ public class OpenSoundScreenAbility extends StandEntityAbility {
             if(optional.isPresent()){
                 OwnSoundEffect effect = optional.get();
                 if(effect.getInnerSound() != DaSilentUtil.DaSoundsWae.NONE){
-                    DaSilentUtil.renderSprite(guiGraphics,effect.getInnerSound(),Math.round(x),Math.round(y));
+                    ItemStack stack = new ItemStack(DaSilentUtil.getSpriteItem(effect.getInnerSound()));
+                    Minecraft mc = Minecraft.getInstance();
+                    BakedModel model = mc.getItemRenderer().getModel(stack, null, null, 0);
+
+                    PoseStack pose = guiGraphics.pose();
+                    pose.pushPose();
+                    pose.translate(Math.round(x) + 8, Math.round(y) + 8, 150);
+                    pose.scale(16, -16, 16);
+
+                    boolean flatLight = !model.usesBlockLight();
+                    if (flatLight) {
+                        Lighting.setupForFlatItems();
+                    }
+
+                    RenderSystem.setShaderColor(FastColor.ARGB32.red(color) / 255f,
+                            FastColor.ARGB32.green(color) / 255f,
+                            FastColor.ARGB32.blue(color) / 255f,
+                            FastColor.ARGB32.alpha(color) / 255f);
+                    mc.getItemRenderer().render(stack, ItemDisplayContext.GUI, false, pose,
+                            renderType -> guiGraphics.bufferSource().getBuffer(renderType == Sheets.cutoutBlockSheet() ? Sheets.translucentItemSheet() : renderType),
+                            0xF000F0, OverlayTexture.NO_OVERLAY, model);
+                    guiGraphics.flush();
+
+                    RenderSystem.setShaderColor(1, 1, 1, 1);
+                    if (flatLight) {
+                        Lighting.setupFor3DItems();
+                    }
+
+                    pose.popPose();
+                    RenderSystem.enableBlend();
+                    RenderSystem.defaultBlendFunc();
                     return;
                 }
             }
