@@ -18,9 +18,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+import static com.bocrc.ripples_balls.jojoimpl.spin.base_spin.client.SpinClientUtil.spinData;
+
 public class SpinSkillsScreen extends SpinMenuScreen {
 
-    private static final Map<String, Point> POSITIONS = Map.ofEntries(
+    protected static final Map<String, Point> POSITIONS = Map.ofEntries(
             Map.entry("charge_spin", new Point(8, 70)),
 
             Map.entry("body_spin_charge", new Point(8, 104)),
@@ -39,17 +41,13 @@ public class SpinSkillsScreen extends SpinMenuScreen {
 
             Map.entry("golden_rectangle", new Point(168, 70)));
 
-    private record Point(int x, int y) {}
+    protected record Point(int x, int y) {}
 
-    private String selected = "charge_spin";
+    protected String selected = "charge_spin";
 
-    public SpinSkillsScreen(Component title, TabCategory category, Tab tab) { super(tab); }
+    public SpinSkillsScreen(Tab tab) { super(tab); }
 
-    private SpinData spinData() {
-        return minecraft.player == null ? null : PlayerPower.getPowerData(minecraft.player, AddonPlayerPowers.SPIN).orElse(null);
-    }
-
-    private List<SpinSkillWidget> widgets(PlayerPowerData data) {
+    public static List<SpinSkillWidget> widgets(PlayerPowerData data) {
         List<SpinSkillWidget> result = new ArrayList<>();
         if (data == null) return result;
         for (var entry : POSITIONS.entrySet()) {
@@ -63,6 +61,10 @@ public class SpinSkillsScreen extends SpinMenuScreen {
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         super.render(graphics, mouseX, mouseY, partialTick);
         renderTabs(graphics, this);
+        renderScreen(graphics, mouseX, mouseY);
+    }
+
+    protected void renderScreen(GuiGraphics graphics, int mouseX, int mouseY) {
         renderPaper(graphics);
         heading(graphics, "ripples_balls.spin.menu.skills.title", "ripples_balls.spin.menu.skills.subtitle");
         int x = getWindowX(this), y = getWindowY(this);
@@ -113,7 +115,7 @@ public class SpinSkillsScreen extends SpinMenuScreen {
         return super.mouseClicked(mouseX, mouseY, button);
     }
 
-    private boolean inTree(double mouseX, double mouseY) {
+    protected boolean inTree(double mouseX, double mouseY) {
         return mouseX >= getWindowX(this) + 13 && mouseX < getWindowX(this) + 217
                 && mouseY >= getWindowY(this) + 47 && mouseY < getWindowY(this) + 212;
     }

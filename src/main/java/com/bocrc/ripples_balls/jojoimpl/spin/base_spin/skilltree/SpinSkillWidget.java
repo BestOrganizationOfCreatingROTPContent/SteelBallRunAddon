@@ -29,11 +29,8 @@ final class SpinSkillWidget {
     }
 
     void draw(GuiGraphics graphics, int x, int y, boolean learned, boolean available, boolean selected) {
-        boolean future = skill.implemented != UnlockableSkill.DevStatus.IMPLEMENTED;
         BlitFloat.blit(graphics.pose(), Minecraft.getInstance(), learned ? UNLOCKED : LOCKED, x, y, SIZE, SIZE,
                 0, 0, 0, SIZE, SIZE, SIZE, SIZE, BlitFloat.NO_TINT);
-        int color = future ? 0xFF77716A : learned ? GREEN : available ? GOLD : MUTED;
-        graphics.fill(x + 4, y + 4, x + 22, y + 22, color);
         if (selected) {
             graphics.fill(x + 2, y + 2, x + 24, y + 3, SpinMenuScreen.INK);
             graphics.fill(x + 2, y + 23, x + 24, y + 24, SpinMenuScreen.INK);

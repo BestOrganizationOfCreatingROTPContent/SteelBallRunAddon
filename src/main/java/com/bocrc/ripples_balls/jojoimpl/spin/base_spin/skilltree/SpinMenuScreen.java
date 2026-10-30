@@ -19,7 +19,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FormattedCharSequence;
 
 abstract class SpinMenuScreen extends Screen implements IJojoMenuScreen {
-    private static final ResourceLocation PAPER = RipplesAddon.resLoc("textures/gui/paper_style/spin_scroll.png");
+    public static final ResourceLocation PAPER = RipplesAddon.resLoc("textures/gui/paper_style/spin_scroll.png");
     protected static final int INK = 0x6B5338;
     protected static final int MUTED = 0xA88D68;
     protected static final int GREEN = 0xFF26C050;
@@ -58,7 +58,7 @@ abstract class SpinMenuScreen extends Screen implements IJojoMenuScreen {
         guiGraphics.drawString(font, formattedcharsequence, x - font.width(text) / 2, y, color, dropShadow);
     }
 
-    protected void renderSpinMasteryBar(GuiGraphics guiGraphics, int x, int y, SpinData spinData) {
+    public static void renderSpinMasteryBar(GuiGraphics guiGraphics, int x, int y, SpinData spinData) {
         DeltaTracker deltaTracker = Minecraft.getInstance().getTimer();
         float partialTick = ClientUtil.partialTick(deltaTracker, false);
         float value = spinData.getSpinMastery(partialTick);
