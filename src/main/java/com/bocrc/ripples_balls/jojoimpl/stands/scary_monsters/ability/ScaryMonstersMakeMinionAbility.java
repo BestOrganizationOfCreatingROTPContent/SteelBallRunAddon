@@ -40,6 +40,8 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.entity.PartEntity;
 
+import javax.annotation.Nullable;
+
 public class ScaryMonstersMakeMinionAbility extends Ability {
 	private static final byte NO_TARGET = 0;
 	private static final byte FROM_ENTITY = 2;
@@ -131,16 +133,16 @@ public class ScaryMonstersMakeMinionAbility extends Ability {
 		}
 	}
 
-	static ScaryMonstersMinion createMinion(ServerLevel level, LivingEntity user, EntityType<? extends ScaryMonstersMinion> type, Vec3 pos, float yRot) {
+	public static ScaryMonstersMinion createMinion(ServerLevel level, @Nullable LivingEntity user, EntityType<? extends ScaryMonstersMinion> type, Vec3 pos, float yRot) {
 		ScaryMonstersMinion minion = type.create(level);
 		minion.moveTo(pos.x, pos.y, pos.z, yRot, 0);
 		minion.setYHeadRot(yRot);
 		minion.setYBodyRot(yRot);
-		minion.setOwner(user);
+		if (user != null) minion.setOwner(user);
 		return minion;
 	}
 
-	static void scaleToItem(ScaryMonstersMinion minion, ItemStack item) {
+	public static void scaleToItem(ScaryMonstersMinion minion, ItemStack item) {
 		if (item.is(ItemTags.FISHES) || item.getItem() instanceof MobBucketItem) {
 			minion.scaleToSource(0.5F, 0.3F);
 		}
@@ -157,7 +159,7 @@ public class ScaryMonstersMakeMinionAbility extends Ability {
 		return AddonEntityTypes.SCARY_MONSTERS_WALKABLE_MINION.get();
 	}
 
-	static EntityType<? extends ScaryMonstersMinion> minionTypeFor(ItemStack item) {
+	public static EntityType<? extends ScaryMonstersMinion> minionTypeFor(ItemStack item) {
 		if (item.is(ItemTags.FISHES) || item.getItem() instanceof MobBucketItem) return AddonEntityTypes.SCARY_MONSTERS_SWIMMABLE_MINION.get();
 		if (item.is(Items.FEATHER) || item.is(Items.ELYTRA) || item.is(Items.PHANTOM_MEMBRANE)) return AddonEntityTypes.SCARY_MONSTERS_FLYABLE_MINION.get();
 		return AddonEntityTypes.SCARY_MONSTERS_WALKABLE_MINION.get();

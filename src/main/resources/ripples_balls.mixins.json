@@ -15,15 +15,16 @@
   "client": [
     "HumanoidArmorLayerMixin",
     "ItemInHandLayerMixin",
+    "client.DinoItemRendererMixin",
     "client.ElytraLayerMixin",
     "client.EntityRenderDispatcherMixin",
-    "client.accessor.CompositeRenderTypeAccessor",
-    "client.accessor.CompositeStateAccessor",
-    "client.accessor.EmptyTextureStateShardAccessor",
     "client.PlayerItemInHandLayerMixin",
     "client.PlayerRendererMixin",
     "client.PowerHudMixin",
     "client.StandSkinActAnimMixin",
+    "client.accessor.CompositeRenderTypeAccessor",
+    "client.accessor.CompositeStateAccessor",
+    "client.accessor.EmptyTextureStateShardAccessor",
     "client.firstperson.ItemInHandRendererMixin",
     "client.item_rotation.ItemRendererMixin"
   ]

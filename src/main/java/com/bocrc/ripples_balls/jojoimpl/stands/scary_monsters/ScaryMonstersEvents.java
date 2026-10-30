@@ -2,14 +2,24 @@ package com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters;
 
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
+import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ability.ScaryMonstersCarryAbility;
+import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ability.ScaryMonstersMakeItemMinionAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.entity.ScaryMonstersHitboxPart;
 import com.github.standobyte.jojo.powersystem.ability.cooldown.AbilityCooldownTracker;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.entity.projectile.ItemSupplier;
+import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -29,6 +39,32 @@ public class ScaryMonstersEvents {
 	public static void placeHitboxParts(EntityTickEvent.Post event) {
 		if (event.getEntity() instanceof Player player && player.getParts() instanceof ScaryMonstersHitboxPart[] parts) {
 			ScaryMonstersHitboxPart.tickParts(player, parts); // don't move this to PlayerMixin or ticks because of ROTP abilitties
+		}
+	}
+
+	@SubscribeEvent
+	public static void turnDinoItemsIntoMinions(EntityTickEvent.Post event) {
+		if (!(event.getEntity().level() instanceof ServerLevel level)) return;
+		if (event.getEntity() instanceof ItemEntity itemEntity) {
+			if (!itemEntity.getItem().has(AddonItemComponents.DINO_ITEM.get())) return;
+			ScaryMonstersMakeItemMinionAbility.spawnDinoItemMinion(level, itemEntity.getOwner() instanceof LivingEntity thrower ? thrower : null, itemEntity.getItem(), itemEntity.position());
+			itemEntity.discard();
+		}
+		else if (event.getEntity() instanceof Projectile projectile) {
+			ItemStack stack = projectile instanceof AbstractArrow arrow ? arrow.getPickupItemStackOrigin() : projectile instanceof ItemSupplier supplier ? supplier.getItem() : ItemStack.EMPTY;
+			if (!stack.has(AddonItemComponents.DINO_ITEM.get())) return;
+			ScaryMonstersMakeItemMinionAbility.spawnDinoItemMinion(level, projectile.getOwner() instanceof LivingEntity shooter ? shooter : null, stack, projectile.position());
+			projectile.discard();
+		}
+		else if (event.getEntity() instanceof LivingEntity holder) {
+			for (InteractionHand hand : InteractionHand.values()) {
+				ItemStack stack = holder.getItemInHand(hand);
+				if (!stack.has(AddonItemComponents.DINO_ITEM.get())) continue;
+				Vec3 inFront = holder.position().add(Vec3.directionFromRotation(0, holder.getYRot()).scale(1.5));
+				ScaryMonstersMakeItemMinionAbility.spawnDinoItemMinion(level, holder, stack, inFront);
+				stack.shrink(1);
+				holder.swing(hand, true);
+			}
 		}
 	}
 
