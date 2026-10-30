@@ -9,6 +9,8 @@ import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType
 import com.github.standobyte.jojo.subsystems.target.ActionTarget;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.player.Player;
 
 public class SpinPushAbility extends SpinActionAbility {
     public SpinPushAbility(AbilityType<?> abilityType, AbilityId abilityId) {
@@ -25,10 +27,18 @@ public class SpinPushAbility extends SpinActionAbility {
 
         @Override
         public void actionPerformStart() {
-            ActionTarget aimTarget = LivingComponentAction.getAim(performer).getTarget();
-            if (aimTarget.getType() == ActionTarget.TargetType.ENTITY){
+            ActionTarget aimTarget;
+            if (performer instanceof Player) {
+                aimTarget = LivingComponentAction.getAim(performer).getTarget();
+            } else if (performer instanceof Mob mob) {
+                aimTarget = new ActionTarget(mob.getTarget());
+            } else {
+                return;
+            }
+            if (aimTarget.getType() == ActionTarget.TargetType.ENTITY) {
                 Entity target = aimTarget.getEntity();
-                if (target instanceof LivingEntity livingTarget){
+                if (target instanceof LivingEntity livingTarget) {
+                    if (livingTarget.isPassenger()) livingTarget.stopRiding();
                     livingTarget.knockback(2.0D, performer.getX() - livingTarget.getX(), performer.getZ() - livingTarget.getZ());
                     ((SpinActionAbility) this.ability).gainSpinMastery(performer, 1f);
                 }
