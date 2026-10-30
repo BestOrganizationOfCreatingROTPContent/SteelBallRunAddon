@@ -3,6 +3,7 @@ package com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.client;
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonItems;
 import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ScaryMonstersStandSummon;
+import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.entity.minions.ScaryMonstersMinion;
 import com.github.standobyte.jojo.powersystem.entityaction.LivingComponentAction;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
@@ -60,6 +61,10 @@ public class DinoMotionVision {
     }
 
     private static boolean isMoving(LivingEntity entity) {
+        if (entity instanceof ScaryMonstersMinion) {
+            return true;
+        }
+
         if (entity.position().distanceToSqr(entity.xo, entity.yo, entity.zo) > 0.01F * 0.01F) {
 			return true;
 		}

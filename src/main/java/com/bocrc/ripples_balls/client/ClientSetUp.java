@@ -24,6 +24,7 @@ import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.client.renderer.Mea
 import com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.client.TwentyCenturyBoyStandSkinView;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.client.renderer.WiredHookRenderer;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.client.renderer.WiredMouthLayer;
+import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.client.renderer.ScaryMonstersMinionRenderer;
 import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.client.ScaryMonstersSkinView;
 import com.bocrc.ripples_balls.powersystem.standpower.act.client.ActedCosmeticStandStats;
 import com.bocrc.ripples_balls.powersystem.standpower.act.client.ActedStandRenderer;
@@ -97,6 +98,9 @@ public class ClientSetUp {
                 .initTexture(RipplesAddon.resLoc("textures/entity/nail.png"), true));
         event.registerEntityRenderer(AddonEntityTypes.EXPLOSIVE.get(), ctx -> new ThrownItemRenderer<>(ctx, 1f, false));
         event.registerEntityRenderer(AddonEntityTypes.WIRED_HOOK.get(), WiredHookRenderer::new);
+        event.registerEntityRenderer(AddonEntityTypes.SCARY_MONSTERS_WALKABLE_MINION.get(), ctx -> new ScaryMonstersMinionRenderer<>(ctx, "walkable", 0.3F));
+        event.registerEntityRenderer(AddonEntityTypes.SCARY_MONSTERS_FLYABLE_MINION.get(), ctx -> new ScaryMonstersMinionRenderer<>(ctx, "flyable", 0.3F));
+        event.registerEntityRenderer(AddonEntityTypes.SCARY_MONSTERS_SWIMMABLE_MINION.get(), ctx -> new ScaryMonstersMinionRenderer<>(ctx, "swimmable", 0.35F));
     }
 
     public static void registerMarkers(Minecraft mc) {

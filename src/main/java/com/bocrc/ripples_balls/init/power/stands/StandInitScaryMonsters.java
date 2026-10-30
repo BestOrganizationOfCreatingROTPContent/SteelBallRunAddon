@@ -45,6 +45,10 @@ public class StandInitScaryMonsters {
 						.addAbility("sm_bite", AddonStandAbilities.SM_FULL_PLACEHOLDER)
 						.addAbility("sm_carry", AddonStandAbilities.SM_CARRY)
 
+						.addAbility("sm_make_minion", AddonStandAbilities.SM_MAKE_MINION)
+						.addAbility("sm_make_item_minion", AddonStandAbilities.SM_MAKE_ITEM_MINION)
+						.addAbility("sm_revert_minion", AddonStandAbilities.SM_REVERT_MINION)
+
 						.makeControlScheme("hotbar")
 							.bind("sm_claw_slash", InputMethod.CLICK, InputKey.LMB)
 							.bind("sm_claw_barrage", InputMethod.HOLD, InputKey.LMB)
@@ -53,9 +57,12 @@ public class StandInitScaryMonsters {
 							.bind("sm_punch", InputMethod.CLICK, InputKey.LMB)
 							.bind("sm_barrage", InputMethod.HOLD, InputKey.LMB)
 							.bind("sm_bite", InputMethod.CLICK, InputKey.LMB.withModifier(InputKey.Modifier.CONTROL))
+							.bind("sm_make_item_minion", InputMethod.CLICK, InputKey.RMB.withModifier(InputKey.Modifier.CONTROL))
 							.makeHotbar(0, USE_SPECIAL, SWITCH_SPECIAL)
 							.addToHotbar("cm_test", 0, InputMethod.CLICK)
 							.addToHotbar("sm_carry", 0, InputMethod.CLICK)
+							.addToHotbar("sm_make_minion", 0, InputMethod.CLICK)
+							.addToHotbar("sm_revert_minion", 0, InputMethod.CLICK)
 						.finalizeControlScheme()
 
 						.addSkill(new StandUnlockableSkill("dinosaur_form").setIsStartingSkill().withAbility("sm_claw_slash", "sm_claw_barrage"))

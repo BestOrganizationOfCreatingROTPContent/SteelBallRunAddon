@@ -13,6 +13,9 @@
   "jojo_ripples.ability.sm_barrage": "Barrage",
   "jojo_ripples.ability.sm_bite": "Bite",
   "jojo_ripples.ability.sm_carry": "Carry",
+  "jojo_ripples.ability.sm_make_minion": "Make Minion",
+  "jojo_ripples.ability.sm_make_item_minion": "Make Minion From Item",
+  "jojo_ripples.ability.sm_revert_minion": "Revert Minion",
   "jojo_ripples.skill.sm_carry": "Carry",
   "jojo_ripples.skill.sm_carry.desc": "Put the entity you are looking at on your back. Use again to drop it",
   "ripples_balls.scary_monsters.no_full_form": "Full Form is not unlocked yet"

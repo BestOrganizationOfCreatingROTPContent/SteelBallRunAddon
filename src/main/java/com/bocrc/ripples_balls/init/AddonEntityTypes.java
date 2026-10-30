@@ -9,6 +9,10 @@ import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.BNRWKBombEntity;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile.MeatDeformEntity;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile.MeatHarmEntity;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile.MeatHealEntity;
+import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.entity.minions.ScaryMonstersFlyableMinion;
+import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.entity.minions.ScaryMonstersMinion;
+import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.entity.minions.ScaryMonstersSwimmableMinion;
+import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.entity.minions.ScaryMonstersWalkableMinion;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.NailProjectile;
 import com.bocrc.ripples_balls.powersystem.standpower.act.ActedStandEntity;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntity;
@@ -106,6 +110,7 @@ public final class AddonEntityTypes {
 					.clientTrackingRange(4)
 					.updateInterval(10)
 					.build(createIDFor(key)));
+
     public static final DeferredHolder<EntityType<?>, EntityType<WiredHookEntity>> WIRED_HOOK = ENTITY_TYPES.register("wired_hook", key ->
             EntityType.Builder.<WiredHookEntity>of((type, level) -> new WiredHookEntity(type, level), MobCategory.MISC)
                     .noSave()
@@ -115,10 +120,35 @@ public final class AddonEntityTypes {
                     .updateInterval(1)
                     .build(createIDFor(key)));
 
+	public static final DeferredHolder<EntityType<?>, EntityType<ScaryMonstersWalkableMinion>> SCARY_MONSTERS_WALKABLE_MINION = ENTITY_TYPES.register("scary_monsters_walkable_minion", key ->
+			EntityType.Builder.<ScaryMonstersWalkableMinion>of(ScaryMonstersWalkableMinion::new, MobCategory.MISC)
+					.sized(0.5F, 0.75F)
+					.clientTrackingRange(10)
+					.updateInterval(3)
+					.build(createIDFor(key)));
+
+	public static final DeferredHolder<EntityType<?>, EntityType<ScaryMonstersFlyableMinion>> SCARY_MONSTERS_FLYABLE_MINION = ENTITY_TYPES.register("scary_monsters_flyable_minion", key ->
+			EntityType.Builder.<ScaryMonstersFlyableMinion>of(ScaryMonstersFlyableMinion::new, MobCategory.MISC)
+					.sized(0.6F, 0.45F)
+					.clientTrackingRange(10)
+					.updateInterval(3)
+					.build(createIDFor(key)));
+
+	public static final DeferredHolder<EntityType<?>, EntityType<ScaryMonstersSwimmableMinion>> SCARY_MONSTERS_SWIMMABLE_MINION = ENTITY_TYPES.register("scary_monsters_swimmable_minion", key ->
+			EntityType.Builder.<ScaryMonstersSwimmableMinion>of(ScaryMonstersSwimmableMinion::new, MobCategory.MISC)
+					.sized(0.6F, 0.8F)
+					.clientTrackingRange(10)
+					.updateInterval(3)
+					.build(createIDFor(key)));
+
 
 	@SubscribeEvent
 	public static void registerAttributes(EntityAttributeCreationEvent event) {
 		event.put(ACTED_STAND.get(), StandEntity.createAttributes().build());
+
+		event.put(SCARY_MONSTERS_WALKABLE_MINION.get(), ScaryMonstersMinion.createMinionAttributes().build());
+		event.put(SCARY_MONSTERS_FLYABLE_MINION.get(), ScaryMonstersFlyableMinion.createAttributes().build());
+		event.put(SCARY_MONSTERS_SWIMMABLE_MINION.get(), ScaryMonstersSwimmableMinion.createAttributes().build());
 	}
 
 	public static String createIDFor(ResourceLocation key) {
