@@ -31,7 +31,7 @@ public class StandInitCivilWar {
 
                 new MovesetBuilder()
                         .addHumanoidStandStuff()
-                        .addAbility("placeholder", AddonStandAbilities._PLACEHOLDER)
+                        .addAbility("civil_war_get_guilt", AddonStandAbilities.CIVIL_WAR_GET_GUILT)
                         .withBind(InputMethod.CLICK, InputKey.LMB)
                 , id)
                 .discTooltipWIP(true)

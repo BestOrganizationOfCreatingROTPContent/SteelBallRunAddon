@@ -5,6 +5,7 @@ import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.abilities.BNRWKPlaceBombOnI
 import com.bocrc.ripples_balls.jojoimpl.stands.catchtr.*;
 import com.bocrc.ripples_balls.jojoimpl.stands.chocolate_disco.ability.CSSelectEntity;
 import com.bocrc.ripples_balls.jojoimpl.stands.chocolate_disco.ability.CSSelectGrid;
+import com.bocrc.ripples_balls.jojoimpl.stands.civil_war.CivilWarGetGuilt;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.*;
 import com.bocrc.ripples_balls.jojoimpl.stands.mandom.abilities.TimeRewindAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.ability.WiredAmbushAbility;
@@ -130,6 +131,9 @@ public final class AddonStandAbilities {
 	public static final DeferredHolder<AbilityType<?>, AbilityType<WiredSendAwayAbility>> WIRED_SEND_AWAY = ABILITY_TYPES.register(
 			"wired_send_away", key -> new AbilityType<>(key, WiredSendAwayAbility::new));
 
+	// <================================== Civil War ==================================>
+	public static final DeferredHolder<AbilityType<?>, AbilityType<CivilWarGetGuilt>> CIVIL_WAR_GET_GUILT = ABILITY_TYPES.register(
+			"civil_war_get_guilt", key -> new AbilityType<>(key, CivilWarGetGuilt::new));
 
     // <================================== Other ==================================>
 
