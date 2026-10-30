@@ -96,6 +96,12 @@ public class ScaryMonstersMinion extends PathfinderMob implements EntityWithStan
         targetSelector.addGoal(2, new HurtByTargetGoal(this));
     }
 
+    @Override
+    public void tick() {
+        super.tick();
+        this.removeVehicle();
+    }
+
     @Nullable
     public LivingEntity getOwner() {
         if (ownerId == null) return null;

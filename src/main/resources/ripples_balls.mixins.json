@@ -21,6 +21,7 @@
     "client.PlayerItemInHandLayerMixin",
     "client.PlayerRendererMixin",
     "client.PowerHudMixin",
+    "client.RotpAnimDefinitionMixin",
     "client.StandSkinActAnimMixin",
     "client.accessor.CompositeRenderTypeAccessor",
     "client.accessor.CompositeStateAccessor",

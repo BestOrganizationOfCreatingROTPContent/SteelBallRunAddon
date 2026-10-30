@@ -11,6 +11,9 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.event.EventHooks;
+
+import java.util.List;
 
 public class ScaryMonstersCarryAbility extends ScaryMonstersPlaceholderAbility {
 	public static Vec3 RIDER_SEAT = new Vec3(0, 1.45, -0.35);
@@ -29,7 +32,9 @@ public class ScaryMonstersCarryAbility extends ScaryMonstersPlaceholderAbility {
 	public void onClick(Level level, LivingEntity user, FriendlyByteBuf extraClientInput) {
 		if (level.isClientSide()) return;
 		if (!user.getPassengers().isEmpty()) {
-			user.ejectPassengers();
+			for (Entity passenger : List.copyOf(user.getPassengers())) {
+				if (EventHooks.canMountEntity(passenger, user, false)) passenger.stopRiding();
+			}
 			return;
 		}
 

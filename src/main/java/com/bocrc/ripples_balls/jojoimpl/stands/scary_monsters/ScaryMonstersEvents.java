@@ -45,27 +45,34 @@ public class ScaryMonstersEvents {
 	@SubscribeEvent
 	public static void turnDinoItemsIntoMinions(EntityTickEvent.Post event) {
 		if (!(event.getEntity().level() instanceof ServerLevel level)) return;
-		if (event.getEntity() instanceof ItemEntity itemEntity) {
-			if (!itemEntity.getItem().has(AddonItemComponents.DINO_ITEM.get())) return;
-			ScaryMonstersMakeItemMinionAbility.spawnDinoItemMinion(level, itemEntity.getOwner() instanceof LivingEntity thrower ? thrower : null, itemEntity.getItem(), itemEntity.position());
-			itemEntity.discard();
-		}
-		else if (event.getEntity() instanceof Projectile projectile) {
-			ItemStack stack = projectile instanceof AbstractArrow arrow ? arrow.getPickupItemStackOrigin() : projectile instanceof ItemSupplier supplier ? supplier.getItem() : ItemStack.EMPTY;
-			if (!stack.has(AddonItemComponents.DINO_ITEM.get())) return;
-			ScaryMonstersMakeItemMinionAbility.spawnDinoItemMinion(level, projectile.getOwner() instanceof LivingEntity shooter ? shooter : null, stack, projectile.position());
-			projectile.discard();
-		}
-		else if (event.getEntity() instanceof LivingEntity holder) {
-			for (InteractionHand hand : InteractionHand.values()) {
-				ItemStack stack = holder.getItemInHand(hand);
-				if (!stack.has(AddonItemComponents.DINO_ITEM.get())) continue;
-				Vec3 inFront = holder.position().add(Vec3.directionFromRotation(0, holder.getYRot()).scale(1.5));
-				ScaryMonstersMakeItemMinionAbility.spawnDinoItemMinion(level, holder, stack, inFront);
-				stack.shrink(1);
-				holder.swing(hand, true);
-			}
-		}
+        switch (event.getEntity()) {
+            case ItemEntity itemEntity -> {
+                if (!itemEntity.getItem().has(AddonItemComponents.DINO_ITEM.get())) {
+					return;
+				}
+                var minion = ScaryMonstersMakeItemMinionAbility.spawnDinoItemMinion(level, itemEntity.getOwner() instanceof LivingEntity thrower ? thrower : null, itemEntity.getItem(), itemEntity.position());
+                minion.setDeltaMovement(itemEntity.getDeltaMovement());
+                itemEntity.discard();
+            }
+            case Projectile projectile -> {
+                ItemStack stack = projectile instanceof AbstractArrow arrow ? arrow.getPickupItemStackOrigin() : projectile instanceof ItemSupplier supplier ? supplier.getItem() : ItemStack.EMPTY;
+                if (!stack.has(AddonItemComponents.DINO_ITEM.get())) return;
+                var minion = ScaryMonstersMakeItemMinionAbility.spawnDinoItemMinion(level, projectile.getOwner() instanceof LivingEntity shooter ? shooter : null, stack, projectile.position());
+                minion.setDeltaMovement(projectile.getDeltaMovement());
+                projectile.discard();
+            }
+            case LivingEntity holder -> {
+                for (InteractionHand hand : InteractionHand.values()) {
+                    ItemStack stack = holder.getItemInHand(hand);
+                    if (!stack.has(AddonItemComponents.DINO_ITEM.get())) continue;
+                    Vec3 inFront = holder.position().add(Vec3.directionFromRotation(0, holder.getYRot()).scale(1.5));
+                    ScaryMonstersMakeItemMinionAbility.spawnDinoItemMinion(level, holder, stack, inFront);
+                    stack.shrink(1);
+                    holder.swing(hand, true);
+                }
+            }
+            default -> {}
+        }
 	}
 
 	@SubscribeEvent

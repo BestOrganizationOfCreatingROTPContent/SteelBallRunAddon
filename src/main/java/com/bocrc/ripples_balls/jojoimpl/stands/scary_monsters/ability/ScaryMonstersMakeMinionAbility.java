@@ -2,6 +2,7 @@ package com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ability;
 
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.entity.minions.ScaryMonstersMinion;
+import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.entity.minions.ScaryMonstersWalkableMinion;
 import com.github.standobyte.jojo.client.input.ClientsideAim;
 import com.github.standobyte.jojo.powersystem.ability.Ability;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
@@ -20,6 +21,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.FlyingMob;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Saddleable;
 import net.minecraft.world.entity.ambient.Bat;
 import net.minecraft.world.entity.animal.FlyingAnimal;
 import net.minecraft.world.entity.animal.allay.Allay;
@@ -93,6 +95,9 @@ public class ScaryMonstersMakeMinionAbility extends Ability {
 				minion.sourceEntity = entityNbt;
 				if (entity instanceof LivingEntity living) {
 					minion.copyAttributesFrom(living);
+					if (entity instanceof Saddleable && minion instanceof ScaryMonstersWalkableMinion walkable) {
+						walkable.makeRideable(living);
+					}
 				}
 				if (entity instanceof ItemEntity itemEntity) {
 					scaleToItem(minion, itemEntity.getItem());

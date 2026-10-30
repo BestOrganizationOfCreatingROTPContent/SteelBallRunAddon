@@ -71,7 +71,7 @@ public class ScaryMonstersMakeItemMinionAbility extends Ability {
 		slot.setChanged();
 	}
 
-	public static void spawnDinoItemMinion(ServerLevel level, @Nullable LivingEntity owner, ItemStack dinoItem, Vec3 pos) {
+	public static ScaryMonstersMinion spawnDinoItemMinion(ServerLevel level, @Nullable LivingEntity owner, ItemStack dinoItem, Vec3 pos) {
 		ItemStack item = toSourceItem(dinoItem);
 		ScaryMonstersMinion minion = ScaryMonstersMakeMinionAbility.createMinion(level, owner,
 				ScaryMonstersMakeMinionAbility.minionTypeFor(item), pos, owner != null ? owner.getYRot() + 180 : level.random.nextFloat() * 360);
@@ -82,6 +82,7 @@ public class ScaryMonstersMakeItemMinionAbility extends Ability {
 			minion.moveTo(owner.getX(), owner.getY(), owner.getZ());
 		}
 		level.addFreshEntity(minion);
+		return minion;
 	}
 
 	private static ItemStack toSourceItem(ItemStack dinoItem) {
