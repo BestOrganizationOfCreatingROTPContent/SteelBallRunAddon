@@ -68,6 +68,8 @@ public class AddonStands {
 
     public static final DeferredHolder<StandType, WiredPowerType> WIRED = STANDS.register("wired", StandInitWired::create);
 
+    public static final DeferredHolder<StandType, CivilWarPowerType> CIVIL_WAR = STANDS.register("civil_war", StandInitCivilWar::create);
+
     public static final DeferredHolder<StandType, DebugPowerType> DEBUG_STAND = !FMLEnvironment.production
             ? STANDS.register("debug_stand", StandInitDebugStand::create)
             : null;
