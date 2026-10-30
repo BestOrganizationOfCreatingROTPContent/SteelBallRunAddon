@@ -3,27 +3,19 @@ package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.client.ui;
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.power.AddonPlayerPowers;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.SpinPowerType;
-import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.util.GoldenRatioUtil;
-import com.github.standobyte.jojo.client.ClientGlobals;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.util.SpinUtil;
 import com.github.standobyte.jojo.client.ClientPowerCache;
 import com.github.standobyte.jojo.client.input.ClientsideAim;
-import com.github.standobyte.jojo.client.ui.hud_power.Bars;
 import com.github.standobyte.jojo.client.ui.hud_power.HudElement;
 import com.github.standobyte.jojo.client.ui.hud_power.PowerHud;
 import com.github.standobyte.jojo.client.ui.utils.BlitFloat;
-import com.github.standobyte.jojo.client.util.functions.ClientUtil;
-import com.github.standobyte.jojo.core.JojoMod;
 import com.github.standobyte.jojo.powersystem.Power;
-import com.github.standobyte.jojo.powersystem.entityaction.LivingComponentAction;
-import com.github.standobyte.jojo.powersystem.playerpower.PlayerPower;
-import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntity;
 import com.github.standobyte.jojo.subsystems.target.ActionTarget;
 import com.github.standobyte.v1_21_4_stuff.missingmethods.ARGB;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.Mth;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -55,8 +47,8 @@ public class GoldenRatioIndicator extends HudElement {
         Power<?> power = ClientPowerCache.getPower(spin.getPowerClass());
         if (power == null) return false;
         ActionTarget aimTarget = ClientsideAim.cameraEntityAimTarget;
-        return (GoldenRatioUtil.isBlockGoldenRatioExample(power.getUser().level(), aimTarget.getBlockPos())
-                || GoldenRatioUtil.isEntityGoldenRatioExample(aimTarget.getEntity()))
+        return (SpinUtil.isBlockGoldenRatioExample(power.getUser().level(), aimTarget.getBlockPos())
+                || SpinUtil.isEntityGoldenRatioExample(aimTarget.getEntity()))
                 && aimTarget.getType() != ActionTarget.TargetType.EMPTY;
     }
 
