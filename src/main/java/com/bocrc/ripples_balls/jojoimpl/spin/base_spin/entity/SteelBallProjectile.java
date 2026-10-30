@@ -15,9 +15,11 @@ import com.bocrc.ripples_balls.network.toClient.SteelBallProjectileSyncPacket;
 import com.github.standobyte.jojo.customobjects.DamageSourceModified;
 import com.github.standobyte.jojo.customobjects.entity_projectile.ModdedProjectileEntity;
 import com.github.standobyte.jojo.powersystem.playerpower.PlayerPower;
+import com.github.standobyte.jojo.subsystems.entity_playerwrapper.EntityAsPlayerWrapper;
 import com.github.standobyte.jojo.subsystems.target.ActionTarget;
 import com.github.standobyte.jojo.util.functions.DamageUtil;
 import com.github.standobyte.jojo.util.functions.JojoModUtil;
+import com.github.standobyte.jojo.util.functions.UtilFunctions;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.resources.ResourceKey;
@@ -25,12 +27,15 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.projectile.ItemSupplier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -150,7 +155,7 @@ public class SteelBallProjectile extends ModdedProjectileEntity implements ItemS
     @Override
     protected void breakProjectile(ActionTarget.TargetType targetType, HitResult hitTarget) {
         consumeSpin(Math.min(calculateConsumedSpin(hitTarget), getSpinCharge()));
-        if (goldenRectangle()){
+        if (goldenRectangle()) {
             setGoldenRectangle(false);
         }
         if (!level().isClientSide && !isReturning() && getOwner() != null) {
@@ -189,6 +194,7 @@ public class SteelBallProjectile extends ModdedProjectileEntity implements ItemS
         super.onHitEntity(entityRayTraceResult);
         Entity hitEntity = entityRayTraceResult.getEntity();
         if (hitEntity instanceof LivingEntity hitLivingEntity) {
+            if (PlayerPower.get(getOwner()) == null) return;
             SpinData data = PlayerPower.get(getOwner()).getCurTypeData(AddonPlayerPowers.SPIN).orElse(null);
             if (data == null) return;
             data.addSpinMastery(1f);
@@ -273,9 +279,32 @@ public class SteelBallProjectile extends ModdedProjectileEntity implements ItemS
             this.setDeltaMovement(this.getDeltaMovement().scale(0.3F).add(rotationsToOwner.scale(0.7F)));
             if (vectorToOwner.length() <= 0.75F) {
                 this.discard();
-                dropTheBall();
+                if (!catchTheBallWith(InteractionHand.MAIN_HAND) && !catchTheBallWith(InteractionHand.OFF_HAND)) {
+                    dropTheBall();
+                }
             }
         }
+    }
+
+    private boolean catchTheBallWith(InteractionHand hand) {
+        if (hand == null || getOwner() == null) {
+            return false;
+        }
+        EquipmentSlot equipmentSlot = UtilFunctions.getHandSlot(hand);
+        if (!getOwner().hasItemInSlot(equipmentSlot)) {
+            getOwner().setItemInHand(hand, getItem());
+            if (getOwner() instanceof EntityAsPlayerWrapper npc) {
+                Inventory inventory = npc.asPlayer().getInventory();
+                int slot = hand == InteractionHand.MAIN_HAND ? 0 : 40;
+                ItemStack currentItem = inventory.getItem(slot);
+                ItemStack itemToGive = getItem().copy();
+                if (currentItem.isEmpty() || ItemStack.isSameItemSameComponents(currentItem, itemToGive)) {
+                    inventory.add(slot, itemToGive);
+                }
+            }
+            return true;
+        }
+        return false;
     }
 
     @Override

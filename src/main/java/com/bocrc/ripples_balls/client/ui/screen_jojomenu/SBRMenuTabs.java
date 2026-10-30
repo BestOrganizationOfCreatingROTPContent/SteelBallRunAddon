@@ -51,7 +51,7 @@ public class SBRMenuTabs {
     public static final Tab SPIN_SKILLS = new Tab(CATEGORY_SPIN)
             .withName(Component.translatable(RipplesAddon.MOD_ID + ".spin.skills"))
             .withIcon(new GuiIcon(JojoMod.resLoc("textures/gui/stand_skills.png"), 16, 16))
-            .withScreen(tab -> new SpinSkillsScreen(Component.empty(), tab.getCategory(), tab));
+            .withScreen(SpinSkillsScreen::new);
 
 }
 

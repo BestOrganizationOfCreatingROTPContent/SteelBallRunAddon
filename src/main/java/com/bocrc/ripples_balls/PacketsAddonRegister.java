@@ -33,6 +33,8 @@ public class PacketsAddonRegister {
         PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToClient, new SteelBallProjectileSyncPacket.Handler(RipplesAddon.resLoc("steel_ball")));
         PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToClient, new AnimIDPacket.Handler(RipplesAddon.resLoc("anim_id")));
 
+        PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToClient, new SpinMasterInteractionPacket.Handler(RipplesAddon.resLoc("spin_master_interaction")));
+
     }
 
     public static interface PacketHandler<T extends CustomPacketPayload> {

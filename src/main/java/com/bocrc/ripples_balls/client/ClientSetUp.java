@@ -17,6 +17,7 @@ import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.client.renderer.Mea
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.client.NailHudElement;
 import com.bocrc.ripples_balls.powersystem.standpower.act.client.ActedCosmeticStandStats;
 import com.bocrc.ripples_balls.powersystem.standpower.act.client.ActedStandRenderer;
+import com.github.standobyte.jojo.adventure.npc.client.CharacterMobRenderer;
 import com.github.standobyte.jojo.client.entityrender.entities.SimpleEntityModel;
 import com.github.standobyte.jojo.client.entityrender.entities.SimpleEntityRenderer;
 import com.github.standobyte.jojo.client.ui.StandStatsRenderer;
@@ -94,6 +95,7 @@ public class ClientSetUp {
                 .initTexture(RipplesAddon.resLoc("textures/entity/wormhole.png"), true)
                 .setDefaultSkinId(AddonStands.TUSK.getId()));
         event.registerEntityRenderer(AddonEntityTypes.EXPLOSIVE.get(), ctx -> new ThrownItemRenderer<>(ctx, 1f, false));
+        event.registerEntityRenderer(AddonEntityTypes.SPIN_MASTER.get(), CharacterMobRenderer::new);
     }
 
     public static void registerMarkers(Minecraft mc) {

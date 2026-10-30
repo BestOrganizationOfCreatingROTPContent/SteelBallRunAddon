@@ -6,6 +6,7 @@ import com.bocrc.ripples_balls.entity.projectile.ExplosiveProjectile;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.BlockBallProjectile;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.SteelBallBlockShardShooter;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.SteelBallProjectile;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.npc.SpinMaster;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.BNRWKBombEntity;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile.MeatDeformEntity;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile.MeatHarmEntity;
@@ -14,6 +15,7 @@ import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.entity.NailProjectile;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.entity.VoidEntity;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.entity.WormholeEntity;
 import com.bocrc.ripples_balls.powersystem.standpower.act.ActedStandEntity;
+import com.github.standobyte.jojo.adventure.npc.PowerUserMobEntity;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -131,10 +133,20 @@ public final class AddonEntityTypes {
 					.updateInterval(10)
 					.build(createIDFor(key)));
 
+	public static final DeferredHolder<EntityType<?>, EntityType<SpinMaster>> SPIN_MASTER = ENTITY_TYPES.register("spin_master", key ->
+			EntityType.Builder.<SpinMaster>of(SpinMaster::new, MobCategory.MISC)
+					.sized(0.6F, 1.8F)
+					.eyeHeight(1.62F)
+					.vehicleAttachment(Player.DEFAULT_VEHICLE_ATTACHMENT)
+					.clientTrackingRange(32)
+					.updateInterval(2)
+					.build(createIDFor(key)));
+
 
 	@SubscribeEvent
 	public static void registerAttributes(EntityAttributeCreationEvent event) {
 		event.put(ACTED_STAND.get(), StandEntity.createAttributes().build());
+		event.put(SPIN_MASTER.get(), PowerUserMobEntity.createAttributes().build());
 	}
 
 	public static String createIDFor(ResourceLocation key) {
