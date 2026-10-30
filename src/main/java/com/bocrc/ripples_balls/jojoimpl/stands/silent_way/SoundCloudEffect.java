@@ -11,17 +11,16 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Optional;
-import java.util.UUID;
+import java.util.*;
 
 public class SoundCloudEffect extends StandEffectInstance {
-    private TargetType targetType;
+    private TargetType targetType= TargetType.NONE;
     private BlockPos pos;
     private UUID itemTracker;
     private DaSilentUtil.DaSoundsWae soundsWae;
@@ -31,7 +30,21 @@ public class SoundCloudEffect extends StandEffectInstance {
 
     @Override
     protected void start() {
+        if(targetType != null && getStandUser() != null){
+            LivingEntity user = getStandUser();
+            switch (targetType){
+                case ENTITY -> {
+                    if(getTargetLiving() != null){
+                        if(getTargetLiving() instanceof Mob psycho){
+                            if(psycho.getTarget() == user){
+                                RipplesAddon.getLogger().debug("Time Stap {} {}",user.getLastHurtByMobTimestamp(),user.getLastHurtMobTimestamp());
 
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
 
     @Override
@@ -53,10 +66,28 @@ public class SoundCloudEffect extends StandEffectInstance {
                     }
                 }
                 case BLOCK -> {
-                    RipplesAddon.getLogger().debug("position {}", pos);
                     if(level.getBlockState(pos).isAir()){
                         this.remove();
                     }
+                    AABB aabb = new AABB(pos).inflate(.3);
+                    List<Entity> entities = level.getEntities(null,aabb).stream().filter(entity1 -> entity1 instanceof LivingEntity && entity1 != getStandUser() && entity1 != getStandUser().getVehicle()).toList();
+                    for(Entity entity1: entities){
+                        if(!level.isClientSide){
+                            boolean first = entity1.mainSupportingBlockPos.map(pos1 -> {
+                                if(pos1.equals(pos)){
+                                    DaSilentUtil.doDaSound(entity1,soundsWae,user.getUUID(),user,pos.above().getBottomCenter());
+                                }
+                                return pos1.equals(pos);
+                            }).orElse(false);
+                            if(first){
+                                continue;
+                            }
+
+
+                        }
+
+                    }
+
                 }
             }
         }
@@ -139,7 +170,8 @@ public class SoundCloudEffect extends StandEffectInstance {
     public enum TargetType {
         ENTITY,
         BLOCK,
-        ITEM
+        ITEM,
+        NONE
     }
 
     @Override

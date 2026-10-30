@@ -132,7 +132,7 @@
   "jojo_ripples.skill.wae_inventory": "Sound Storage Item",
   "jojo_ripples.skill.wae_inventory.desc": "Store a sound into an item that is in your main hand or your mouse is over in your inventory",
   "jojo_ripples.skill.wae_inventory.controls": "Special/Inventory",
-
+  "jojo_ripples.ability.wae_offhand": "Sound Storage Item",
 
   "ripples_balls.subtitle.spay": "Cream Starter Spray",
   "ripples_balls.subtitle.shake": "Cream Starter being shook",
