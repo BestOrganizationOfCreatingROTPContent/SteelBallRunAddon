@@ -30,6 +30,9 @@ public class SpinPowerType extends PlayerPowerType<SpinData> {
     public static final DeferredHolder<AbilityType<?>, AbilityType<Ability>> THROW_BALL = ABILITY_TYPES.register(
             "throw_ball", key -> new AbilityType<>(key, BallThrowAbility::new));
 
+    public static final DeferredHolder<AbilityType<?>, AbilityType<Ability>> THROW_PROJECTILE = ABILITY_TYPES.register(
+            "throw_projectile", key -> new AbilityType<>(key, SpinningProjectileThrowAbility::new));
+
     public static final DeferredHolder<AbilityType<?>, AbilityType<Ability>> THROW_DISARMING_BALL = ABILITY_TYPES.register(
             "throw_disarming_ball", key -> new AbilityType<>(key, DisarmingThrowAbility::new));
 
@@ -53,7 +56,7 @@ public class SpinPowerType extends PlayerPowerType<SpinData> {
             "spin", key -> new SpinPowerType(key, new MovesetBuilder()
                     .addSkill(new SpinUnlockableSkill("charge_spin").setIsStartingSkill())
                     .addSkill(new SpinUnlockableSkill("body_spin_charge").setPassive().prerequisiteSkill("charge_spin"))
-                    .addSkill(new SpinUnlockableSkill("projectile_spin").prerequisiteSkill("charge_spin").withAbility("throw_ball"))
+                    .addSkill(new SpinUnlockableSkill("projectile_spin").prerequisiteSkill("charge_spin").withAbility("throw_ball").withAbility("throw_projectile"))
                     .addSkill(new SpinUnlockableSkill("spin_push").setSpinMasteryToUnlock(250).prerequisiteSkill("body_spin_charge"))
                     .addSkill(new SpinUnlockableSkill("throw_disarming_ball").setSpinMasteryToUnlock(250).prerequisiteSkill("projectile_spin").withAbility("throw_disarming_ball"))
                     .addSkill(new SpinUnlockableSkill("throw_redirecting_ball").setSpinMasteryToUnlock(250).prerequisiteSkill("throw_disarming_ball").withAbility("throw_redirecting_ball"))
@@ -62,13 +65,14 @@ public class SpinPowerType extends PlayerPowerType<SpinData> {
                     .addSkill(new SpinUnlockableSkill("tighten_skin").setSpinMasteryToUnlock(250).prerequisiteSkill("body_spin_charge").withAbility("tighten_skin"))
                     .addSkill(new SpinUnlockableSkill("bleeding_removal").setSpinMasteryToUnlock(250).setPassive().prerequisiteSkill("tighten_skin"))
                     .addSkill(new SpinUnlockableSkill("mount_dash").setSpinMasteryToUnlock(500).prerequisiteSkill("spin_push").withAbility("mount_dash"))
-                    .addSkill(new SpinUnlockableSkill("golden_rectangle").setSpinMasteryToUnlock(1500).prerequisiteSkill("projectile_spin", "ball_creation", "bleeding_removal"))
+                    .addSkill(new SpinUnlockableSkill("golden_rectangle").setSpinMasteryToUnlock(1500).prerequisiteSkill("projectile_spin", "ball_creation", "bleeding_removal").withAbility("golden_rectangle"))
                     .addSkill(new SpinUnlockableSkill("unexpected_usages").setSpinMasteryToUnlock(250).setPassive().prerequisiteSkill("tighten_skin"))
                     .addSkill(new SpinUnlockableSkill("spin_leap").setPassive().prerequisiteSkill("mount_dash").setNotYetImplemented())
                     .addAbility("charge_spin", CHARGE_SPIN)
                     .addAbility("golden_rectangle", GOLDEN_RECTANGLE)
                     .addAbility("spin_push", SPIN_PUSH)
                     .addAbility("tighten_skin", TIGHTEN_SKIN)
+                    .addAbility("throw_projectile", THROW_PROJECTILE)
                     .addAbility("throw_ball", THROW_BALL)
                     .addAbility("throw_disarming_ball", THROW_DISARMING_BALL)
                     .addAbility("throw_scanning_ball", THROW_SCANNING_BALL)
@@ -78,7 +82,8 @@ public class SpinPowerType extends PlayerPowerType<SpinData> {
                     .addAbility("drop_shard_shooting_ball", DROP_SHARD_SHOOTING_BALL)
                     .makeControlScheme("keybinds")
                     .makeHotbar(1, InputKey.LMB, InputKey.V)
-                    .addToHotbar("throw_ball", 1, InputMethod.CLICK)
+                    .addToHotbar("throw_projectile", 1, InputMethod.CLICK)
+                    .addHotbarSlotVariation("throw_ball", "throw_projectile", InputKey.Modifier.CONTROL, InputMethod.CLICK)
                     .addToHotbar("spin_push", 1, InputMethod.CLICK)
                     .addToHotbar("throw_disarming_ball", 1, InputMethod.CLICK)
                     .addHotbarSlotVariation("throw_redirecting_ball", "throw_disarming_ball", InputKey.Modifier.CONTROL, InputMethod.CLICK)
