@@ -32,6 +32,7 @@ import java.util.stream.Stream;
 public class AddonItemsCreativeTab extends CreativeModeTab implements CustomRenderCreativeTab {
     protected int standsRow = -1;
     protected int clothesRow = -1;
+    protected int horseClothesRow = -1;
 
     public AddonItemsCreativeTab(Builder builder) {
         super(builder);
@@ -63,7 +64,14 @@ public class AddonItemsCreativeTab extends CreativeModeTab implements CustomRend
 
         clothesRow = (tabItems.size() - 1) / ROWLEN + 1;
         rowBreak(tabItems, true);
+        addClothes(parameters, tabItems, searchItems, false);
 
+        horseClothesRow = (tabItems.size() - 1) / ROWLEN + 1;
+        rowBreak(tabItems, true);
+        addClothes(parameters, tabItems, searchItems, true);
+    }
+
+    private void addClothes(CreativeModeTab.ItemDisplayParameters parameters, Collection<ItemStack> tabItems, Collection<ItemStack> searchItems, boolean horseClothes) {
         // add clothes items
         ClothesItem clothesFactory = ModItems.CLOTHES_BASE_ITEM.get();
         parameters.holders()
@@ -76,13 +84,14 @@ public class AddonItemsCreativeTab extends CreativeModeTab implements CustomRend
                                         ClothesDataComponent component = ClothesItem.makeItemComponent(setHolder, slot);
                                         if (component != null) {
                                             ItemStack item = clothesFactory.makeClothesPieceStack(component);
-                                            if (AddonItems.isSBRAddonClothes(item)) {
+                                            if (horseClothes ? AddonItems.isHorseClothes(item) : AddonItems.isHumanSBRClothes(item)) {
                                                 items.add(item);
                                             }
                                         }
                                     }
                                     return items;
                                 })
+                                .filter(setItems -> !setItems.isEmpty())
                                 .forEach(setItems -> {
                                     int setSize = setItems.size();
                                     int rowSpace = ROWLEN - tabItems.size() % ROWLEN;
@@ -91,7 +100,7 @@ public class AddonItemsCreativeTab extends CreativeModeTab implements CustomRend
                                     // if the set doesn't fit on the row, move it to the next row
                                     if (rowSpace < setSize) spacesToAdd = rowSpace;
                                         // if it's not the beginning of the row, add a space between the previous and this sets
-                                    else if (rowSpace < ROWLEN && rowSpace >= setSize + 1) spacesToAdd = 1;
+                                    else if (rowSpace < ROWLEN && rowSpace >= setSize + (horseClothes ? 2 : 1)) spacesToAdd = horseClothes ? 2 : 1;
                                     else spacesToAdd = 0;
                                     for (int i = 0; i < spacesToAdd; i++) {
                                         tabItems.add(ItemStack.EMPTY);
@@ -126,6 +135,7 @@ public class AddonItemsCreativeTab extends CreativeModeTab implements CustomRend
 
     public static final ResourceLocation CATEGORY_STANDS = JojoMod.resLoc("textures/gui/container/creative_stands.png");
     public static final ResourceLocation CATEGORY_CLOTHES = JojoMod.resLoc("textures/gui/container/creative_clothes.png");
+    public static final ResourceLocation CATEGORY_HORSE_CLOTHES = JojoMod.resLoc("textures/gui/container/creative_clothes.png");
 
     @Override
     public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick,
@@ -141,6 +151,13 @@ public class AddonItemsCreativeTab extends CreativeModeTab implements CustomRend
             renderCategoryNameAt(guiGraphics, clothesRow - rowScrolled,
                     CATEGORY_CLOTHES,
                     Component.translatable("jojo_ripples.menu.player.clothes"),
+                    screen);
+        }
+
+        if (horseClothesRow >= 0) {
+            renderCategoryNameAt(guiGraphics, horseClothesRow - rowScrolled,
+                    CATEGORY_HORSE_CLOTHES,
+                    Component.translatable("ripples_balls.menu.horse.clothes"),
                     screen);
         }
     }

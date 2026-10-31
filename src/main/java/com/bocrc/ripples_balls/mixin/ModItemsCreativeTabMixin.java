@@ -23,7 +23,9 @@ public class ModItemsCreativeTabMixin {
     @Inject(method = "buildContents", at = @At(value = "INVOKE", target = "Lcom/github/standobyte/jojo/core/JojoMod;disableDevStuff()Z"))
     private void removeAddonClothes(CreativeModeTab.ItemDisplayParameters parameters, CallbackInfo ci) {
         CreativeModeTab tab = (CreativeModeTab) (Object) this;
-        tab.getDisplayItems().removeIf(AddonItems::isSBRAddonClothes);
-        tab.getSearchTabDisplayItems().removeIf(AddonItems::isSBRAddonClothes);
+        tab.getDisplayItems().removeIf(AddonItems::isHumanSBRClothes);
+        tab.getDisplayItems().removeIf(AddonItems::isHorseClothes);
+        tab.getSearchTabDisplayItems().removeIf(AddonItems::isHumanSBRClothes);
+        tab.getSearchTabDisplayItems().removeIf(AddonItems::isHorseClothes);
     }
 }

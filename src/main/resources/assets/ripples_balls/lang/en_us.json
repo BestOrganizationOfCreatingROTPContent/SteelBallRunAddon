@@ -46,6 +46,19 @@
   "item.ripples_balls.saints_left_leg": "Saint's Left Leg",
 
   "item.ripples_balls.saints_bone": "Saint's Bone",
+  "item.ripples_balls.valkyrie_head": "Valkyrie's Bridle",
+  "item.ripples_balls.valkyrie_chest": "Valkyrie's Blanket",
+  "item.ripples_balls.valkyrie_legs": "Valkyrie's Leg Wraps",
+  "item.ripples_balls.slow_dancer_head": "Slow Dancer's Bridle",
+  "item.ripples_balls.slow_dancer_chest": "Slow Dancer's Blanket",
+  "item.ripples_balls.slow_dancer_legs": "Slow Dancer's Leg Wraps",
+  "item.ripples_balls.silver_bullet_head": "Silver Bullet's Bridle",
+  "item.ripples_balls.silver_bullet_chest": "Silver Bullet's Blanket",
+  "item.ripples_balls.silver_bullet_legs": "Silver Bullet's Leg Wraps",
+  "ripples_balls.menu.horse.clothes": "Horse Clothes",
+  "ripples_balls.menu.horse.clothes.head": "Head",
+  "ripples_balls.menu.horse.clothes.chest": "Body",
+  "ripples_balls.menu.horse.clothes.legs": "Legs",
 
   "item.ripples_balls.hot_pants_head": "Hot Pants's hat",
   "item.ripples_balls.hot_pants_chest": "Hot Pant's long blouse",
@@ -183,8 +196,17 @@
 
   "character.ripples_balls.hot_pants": "Hot Pants",
   "character.ripples_balls.hot_pants.short": "Hot Pants",
+  "character.ripples_balls.valkyrie": "Valkyrie",
+  "character.ripples_balls.valkyrie.short": "Valkyrie",
+  "character.ripples_balls.slow_dancer": "Slow Dancer",
+  "character.ripples_balls.slow_dancer.short": "Slow Dancer",
+  "character.ripples_balls.silver_bullet": "Silver Bullet",
+  "character.ripples_balls.silver_bullet.short": "Silver Bullet",
 
   "clothes.ripples_balls.hot_pants_race": "Hot Pants's race clothes",
+  "clothes.ripples_balls.valkyrie": "Valkyrie's horse clothes",
+  "clothes.ripples_balls.slow_dancer": "Slow Dancer's horse clothes",
+  "clothes.ripples_balls.silver_bullet": "Silver Bullet's horse clothes",
 
   "stand.ripples_balls.catch_tr": "Catch the Rainbow",
   "stand.ripples_balls.catch_tr.desc": "A power-type mask Stand that allows its user to manipulate the raindrops to its own purposes being able even of meld with the rain",

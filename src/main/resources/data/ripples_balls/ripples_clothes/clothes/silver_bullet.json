@@ -1,0 +1,24 @@
+{
+    "character": "ripples_balls:silver_bullet",
+    "story_part": "jojo_ripples:p7",
+    "pieces": {
+        "head": {
+            "item_model": "ripples_balls:clothes/silver_bullet_head",
+            "item_name": {
+                "translate": "item.ripples_balls.silver_bullet_head"
+            }
+        },
+        "chest": {
+            "item_model": "ripples_balls:clothes/silver_bullet_chest",
+            "item_name": {
+                "translate": "item.ripples_balls.silver_bullet_chest"
+            }
+        },
+        "legs": {
+            "item_model": "ripples_balls:clothes/silver_bullet_legs",
+            "item_name": {
+                "translate": "item.ripples_balls.silver_bullet_legs"
+            }
+        }
+    }
+}

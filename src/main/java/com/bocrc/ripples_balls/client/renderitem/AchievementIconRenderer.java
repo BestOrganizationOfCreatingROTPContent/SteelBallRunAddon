@@ -31,6 +31,7 @@ public class AchievementIconRenderer extends BlockEntityWithoutLevelRenderer {
 
         poseStack.pushPose();
         poseStack.translate(0.5, 0.5, 0.5);
+        poseStack.scale(1.2f,1.2f,1.2f);
         Matrix4f pose = poseStack.last().pose();
         VertexConsumer vertices = buffer.getBuffer(RenderType.entityTranslucent(texture));
         vertex(vertices, pose, poseStack, -0.5f, -0.5f, 0, 1);

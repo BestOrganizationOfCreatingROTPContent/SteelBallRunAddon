@@ -2,18 +2,19 @@ package com.bocrc.ripples_balls.init;
 
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.item.*;
+import com.bocrc.ripples_balls.item.component.AchievementIconComponent;
 import com.bocrc.ripples_balls.item.component.DetonativeItemComponent;
 import com.bocrc.ripples_balls.item.component.DetonatorItemComponent;
 import com.bocrc.ripples_balls.jojoimpl.corpse.CorpseInventory;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
-import com.bocrc.ripples_balls.jojoimpl.stands.catchtr.core.RainBladeEntity;
 import com.bocrc.ripples_balls.jojoimpl.stands.catchtr.core.RainBladeItem;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.CreamStarterItem;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.MeatMaskItem;
 import com.github.standobyte.jojo.mechanics.clothes.ClothesItem;
 import com.github.standobyte.jojo.mechanics.clothes.itemdata.ClothesDataComponent;
 import com.github.standobyte.jojo.mechanics.standdisc.StandDiscItem;
+import net.minecraft.Util;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -32,20 +33,16 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.component.DyedItemColor;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
-import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.BooleanAttribute;
 import net.neoforged.neoforge.common.PercentageAttribute;
-import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.entity.EntityAttributeModificationEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.Optional;
-
-import static com.github.standobyte.jojo.init.ModItems.MAIN_TAB;
 
 @EventBusSubscriber(modid = RipplesAddon.MOD_ID)
 public final class AddonItems {
@@ -226,7 +223,7 @@ public final class AddonItems {
 
     public static final DeferredHolder<CreativeModeTab, AddonItemsCreativeTab> ADDON_TAB = CREATIVE_MODE_TABS.register(RipplesAddon.MOD_ID + "_main", () -> (AddonItemsCreativeTab) CreativeModeTab.builder()
             .title(Component.translatable("itemGroup." + RipplesAddon.MOD_ID + "_main"))
-            .icon(() -> SAINTS_BONE.value().getDefaultInstance())
+            .icon(() -> Util.make(ACHIEVEMENT_ICON.toStack(), icon -> icon.set(AddonItemComponents.ACHIEVEMENT_ICON.get(), AchievementIconComponent.texture(RipplesAddon.resLoc("gui/addon_icon")))))
             .displayItems((CreativeModeTab.ItemDisplayParameters parameters, CreativeModeTab.Output output) -> {
                 output.accept(SAINTS_EYE);
                 output.accept(SAINTS_SKULL);
@@ -250,12 +247,19 @@ public final class AddonItems {
         return stack.getItem() instanceof StandDiscItem disc && RipplesAddon.MOD_ID.equals(disc.getCreatorModId(stack));
     }
 
-    public static boolean isSBRAddonClothes(ItemStack stack) {
+    public static boolean isHumanSBRClothes(ItemStack stack) {
         if (!(stack.getItem() instanceof ClothesItem clothesItem)) return false;
         ClothesDataComponent data = clothesItem.getPiece(stack);
         if (data == null) return false;
-        return data.getClothesSet().unwrapKey()
+        return !isHorseClothes(stack) && data.getClothesSet().unwrapKey()
                 .map(key -> key.location().getNamespace().equals(RipplesAddon.MOD_ID))
                 .orElse(false);
+    }
+
+    public static boolean isHorseClothes(ItemStack stack) {
+        if (!(stack.getItem() instanceof ClothesItem clothesItem)) return false;
+        ClothesDataComponent data = clothesItem.getPiece(stack);
+        if (data == null) return false;
+        return data.getClothesSet().is(AddonTags.Clothes.HORSE);
     }
 }

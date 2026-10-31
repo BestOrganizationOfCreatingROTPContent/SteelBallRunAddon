@@ -1,21 +1,25 @@
 {
-  "required": true,
-  "compatibilityLevel": "JAVA_21",
-  "package": "com.bocrc.ripples_balls.mixin",
-  "refmap": "mixins.ripples_balls.refmap.json",
-  "minVersion": "0.8.5",
-  "mixins": [
-    "LevelMixin",
-    "LivingEntityMixin",
-    "MobMixin",
-    "ModItemsCreativeTabMixin",
-    "ServerItemCooldownsMixin"
-  ],
-  "client": [
-    "client.HumanoidModelMixin",
-    "client.StandSkinActAnimMixin",
-    "client.firstperson.ItemInHandRendererMixin",
-    "client.item_rotation.ItemRendererMixin",
-
-  ]
+    "required": true,
+    "compatibilityLevel": "JAVA_21",
+    "package": "com.bocrc.ripples_balls.mixin",
+    "refmap": "mixins.ripples_balls.refmap.json",
+    "minVersion": "0.8.5",
+    "mixins": [
+        "ClothesDispenseMixin",
+        "ClothesItemMixin",
+        "ClothesSlotTypeMixin",
+        "LevelMixin",
+        "LivingEntityMixin",
+        "MannequinEntityMixin",
+        "MobMixin",
+        "ModItemsCreativeTabMixin",
+        "ServerItemCooldownsMixin",
+        "client.HorseInventoryMenuMixin"
+    ],
+    "client": [
+        "client.HumanoidModelMixin",
+        "client.StandSkinActAnimMixin",
+        "client.firstperson.ItemInHandRendererMixin",
+        "client.item_rotation.ItemRendererMixin"
+    ]
 }
