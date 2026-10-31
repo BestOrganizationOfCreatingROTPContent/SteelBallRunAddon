@@ -107,7 +107,7 @@ public class GuiltData implements INBTSerializable<CompoundTag>, TickingEntityDa
 
     @Override
     public void tick() {
-        if (!livingEntity.level().isClientSide && livingEntity.isInWaterOrRain()) {
+        if (!livingEntity.level().isClientSide && livingEntity.isInWaterOrRain() && !guilts.isEmpty()) {
             guilts.clear();
             syncToAll();
         }
