@@ -1,5 +1,6 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.chocolate_disco;
 
+import com.bocrc.ripples_balls.RipplesAddon;
 import com.github.standobyte.jojo.entityattachment.custom_effect.EntityCustomEffectType;
 import com.github.standobyte.jojo.entityattachment.syncheddata.SyncedDataHolderExtended;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
@@ -16,8 +17,12 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
 import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nullable;
@@ -25,6 +30,7 @@ import javax.annotation.Nullable;
 import java.util.List;
 import java.util.Optional;
 
+@EventBusSubscriber(modid = RipplesAddon.MOD_ID)
 public class ChocolateDiscoStandEffect extends StandEffectInstance implements SyncedDataHolderExtended {
     // some statics for grid
     public static final int maxGridSize = 11;
@@ -191,11 +197,13 @@ public class ChocolateDiscoStandEffect extends StandEffectInstance implements Sy
 
         BlockPos cell = cellPos(origin, getSelectedLetter(), getSelectedNumber());
         double surface = scanGridHeights(level, origin, getGridFacing())[getSelectedLetter()][getSelectedNumber()];
-        Vec3 dropPos = new Vec3(cell.getX() + 0.5, surface + dropHeight, cell.getZ() + 0.5);
         AABB cellColumn = new AABB(cell.getX(), surface, cell.getZ(), cell.getX() + 1, surface + dropHeight, cell.getZ() + 1);
         LivingEntity target = level.getEntitiesOfClass(LivingEntity.class, cellColumn, e -> e != getEntity() && e.isAlive())
                 .stream().findFirst().orElse(null);
-        Vec3 aim = target != null ? target.getBoundingBox().getCenter().subtract(dropPos) : null;
+        Vec3 dropPos = target != null
+                ? target.getEyePosition().add(Vec3.directionFromRotation(0, target.getYHeadRot()).scale(target.getBbWidth() * 0.75 + 1))
+                : new Vec3(cell.getX() + 0.5, surface + dropHeight, cell.getZ() + 0.5);
+        Vec3 aim = target != null ? target.getEyePosition().subtract(dropPos) : null;
 
         for (Projectile projectile : projectiles) {
             if (userPower.getStamina() < 40f) break;
@@ -215,6 +223,14 @@ public class ChocolateDiscoStandEffect extends StandEffectInstance implements Sy
 
     @Override
     protected void stop() {}
+
+    @SubscribeEvent
+    public static void resetInvulnerabilityOnRedirectedHit(ProjectileImpactEvent event) {
+        if (event.getProjectile().level().isClientSide() || !event.getProjectile().getPersistentData().getBoolean(redirectTag)) return;
+        if (event.getRayTraceResult() instanceof EntityHitResult hit && hit.getEntity() instanceof LivingEntity target) {
+            target.invulnerableTime = 0;
+        }
+    }
 
     public static double[][] scanGridHeights(BlockGetter level, BlockPos origin, Direction facing) {
         double[][] heights = new double[maxGridSize][maxGridSize];
