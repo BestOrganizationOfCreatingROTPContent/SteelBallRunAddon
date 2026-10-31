@@ -23,7 +23,7 @@ public class StandInitChocolateDisco {
 
                 new MovesetBuilder()
                         .addAbility("cs_select_grid", AddonStandAbilities.CS_SELECT_GRID)
-                        .withBind(InputMethod.CLICK, InputKey.MMB)
+                        .withBind(InputMethod.HOLD, InputKey.MMB)
                         .addAbility("cs_select_entity", AddonStandAbilities.CS_SELECT_ENTITY)
                         .withBind(InputMethod.CLICK, InputKey.LMB)
                 , id)

@@ -3,6 +3,10 @@ package com.bocrc.ripples_balls.jojoimpl.stands.chocolate_disco.client.renderer;
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.power.AddonStands;
 import com.github.standobyte.jojo.client.ClientGlobals;
+import com.github.standobyte.jojo.client.entityanim.IHumanoidAnimModel;
+import com.github.standobyte.jojo.client.entityanim.player.PlayerAnimRigLoad;
+import com.github.standobyte.jojo.client.entityrender.ModelPartWithName;
+import com.github.standobyte.jojo.client.entityrender.ModelWithExtraFeatures;
 import com.github.standobyte.jojo.client.entityrender.entities.SimpleEntityModel;
 import com.github.standobyte.jojo.client.firstperson.FirstPersonModelLayer;
 import com.github.standobyte.jojo.client.standskin.StandSkin;
@@ -15,7 +19,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
-import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -46,26 +49,19 @@ public class BracerLayer<T extends LivingEntity, M extends HumanoidModel<T>> ext
         }
 
         StandPower power = StandPower.get(t);
-        if (power != null && power.getPowerType() == AddonStands.CHOCOLATE_DISCO.get()) {
+        if (power != null && power.getPowerType() == AddonStands.CHOCOLATE_DISCO.get() && power.isSummoned()) {
             renderChocolateDisco(poseStack, buffer, packedLight, power, t, partialTicks, ageInTicks, netHeadYaw, headPitch, false, 1);
         }
     }
 
     @Override
     public void renderHandFirstPerson(HumanoidArm humanoidArm, PoseStack poseStack, MultiBufferSource buffer, int packedLight, LivingEntity entity, LivingEntityRenderer<?, ?> entityRenderer, float partialTick) {
-        if (!ClientGlobals.canSeeStands) return;
+        if (!ClientGlobals.canSeeStands || humanoidArm != entity.getMainArm().getOpposite()) return;
         StandPower power = StandPower.get(entity);
-        if (power != null && power.getPowerType() == AddonStands.CHOCOLATE_DISCO.get()) {
+        if (power != null && power.getPowerType() == AddonStands.CHOCOLATE_DISCO.get() && power.isSummoned()) {
             float partialTicks = Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(true);
             float ageInTicks = entity.tickCount + partialTicks;
-            poseStack.pushPose();
-            if (humanoidArm == HumanoidArm.RIGHT) {
-                poseStack.translate(0.3D, -0.4D, -0.6D);
-            } else {
-                poseStack.translate(-0.3D, -0.4D, -0.6D);
-            }
             renderChocolateDisco(poseStack, buffer, packedLight, power, entity, partialTicks, ageInTicks, 0, 0, true, 1);
-            poseStack.popPose();
         }
     }
 
@@ -83,20 +79,30 @@ public class BracerLayer<T extends LivingEntity, M extends HumanoidModel<T>> ext
             model.root().getChild("Player").visible = false;
         }
 
-        syncArmTransforms(model.root(), getParentModel());
+        if (model.root().hasChild("chocoLeft")) {
+            model.root().getChild("chocoLeft").setPos(0, 0, 0);
+        }
 
+        poseStack.pushPose();
+        translateToArm(poseStack, entity.getMainArm().getOpposite(), firstPerson);
         VertexConsumer vertexConsumer = buffer.getBuffer(RenderType.entityTranslucent(texture));
         int color = ARGB.white(alpha);
         model.renderToBuffer(poseStack, vertexConsumer, packedLight, OverlayTexture.NO_OVERLAY, color);
+        poseStack.popPose();
     }
 
-    private void syncArmTransforms(ModelPart root, HumanoidModel<?> sourceModel) {
-        if (sourceModel == null) {
-            return;
+    private void translateToArm(PoseStack poseStack, HumanoidArm arm, boolean firstPerson) {
+        M parentModel = getParentModel();
+        if (!firstPerson && ((IHumanoidAnimModel) parentModel).jojo_rippes$isPlayingAnimation()) {
+            String armName = arm == HumanoidArm.LEFT ? "left_arm" : "right_arm";
+            for (ModelPartWithName part : ((ModelWithExtraFeatures) PlayerAnimRigLoad.getModel()).jojo_ripples$getPathToModelPart(armName)) {
+                part.part().translateAndRotate(poseStack);
+            }
+        } else {
+            (arm == HumanoidArm.LEFT ? parentModel.leftArm : parentModel.rightArm).translateAndRotate(poseStack);
         }
-
-        if (root.hasChild("leftArm")) {
-            root.getChild("leftArm").copyFrom(sourceModel.leftArm);
+        if (arm == HumanoidArm.RIGHT) {
+            poseStack.scale(-1, 1, 1);
         }
     }
 }
