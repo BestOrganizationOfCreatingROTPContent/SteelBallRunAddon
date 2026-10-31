@@ -5,12 +5,13 @@
   "refmap": "mixins.ripples_balls.refmap.json",
   "minVersion": "0.8.5",
   "mixins": [
+    "HurtByTargetGoalMixin",
     "LevelMixin",
     "LivingEntityMixin",
     "MobMixin",
     "ModItemsCreativeTabMixin",
-    "ServerItemCooldownsMixin",
-    "NearestAttackableTargetGoalMixin"
+    "NearestAttackableTargetGoalMixin",
+    "ServerItemCooldownsMixin"
   ],
   "client": [
     "client.HumanoidModelMixin",
@@ -19,6 +20,5 @@
     "client.item_rotation.ItemRendererMixin"
   ],
   "server": [
-
   ]
 }

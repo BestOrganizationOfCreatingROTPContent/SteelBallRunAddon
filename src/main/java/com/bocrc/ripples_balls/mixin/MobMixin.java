@@ -1,12 +1,16 @@
 package com.bocrc.ripples_balls.mixin;
 
+import com.bocrc.ripples_balls.RipplesAddon;
+import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.AddonItemComponents;
+import com.bocrc.ripples_balls.jojoimpl.stands.silent_way.core.SoundInfo;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Equipable;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.event.EventHooks;
+import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -28,6 +32,8 @@ public abstract class MobMixin extends LivingEntity {
 
     @Shadow
     protected abstract void setItemSlotAndDropWhenKilled(EquipmentSlot slot, ItemStack stack);
+    @Shadow public abstract LivingEntity getTarget();
+    @Shadow public abstract void setTarget(@Nullable LivingEntity target);
 
     protected MobMixin(EntityType<? extends LivingEntity> entityType, Level level) {
         super(entityType, level);
@@ -51,6 +57,20 @@ public abstract class MobMixin extends LivingEntity {
                     item.getItem().shrink(1);
                 }
             }
+        }
+    }
+
+    @Inject(method = "tick",at = @At("HEAD"))
+    private void onTick(CallbackInfo callbackInfo){
+        SoundInfo info = this.getData(AddonDataAttachmentTypes.SOUNDS_WAE.get());
+        if(info.isActive()){
+            info.getOptionalOwnerUuid().ifPresent(uuid1 -> {
+                if(this.getTarget() != null && getTarget().getUUID().equals(uuid1)){
+                    this.setTarget(null);
+                }
+
+
+            });
         }
     }
 }

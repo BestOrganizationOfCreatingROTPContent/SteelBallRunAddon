@@ -41,7 +41,7 @@ public class StandInitDaSilentWay {
                             punch.setDefaultPhaseLength(ActionPhase.WINDUP, 5);
                         })
 
-                        .addAbility("barrage", ModStandAbilities.BARRAGE)
+                        .addAbility("barrage", AddonStandAbilities.SOUND_BARRAGE)
 
                         .addAbility("heavy_punch", ModStandAbilities.HEAVY_PUNCH)
 

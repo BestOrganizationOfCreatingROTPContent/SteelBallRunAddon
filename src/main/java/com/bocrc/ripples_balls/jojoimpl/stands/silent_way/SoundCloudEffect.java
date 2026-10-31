@@ -1,6 +1,8 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.silent_way;
 
 import com.bocrc.ripples_balls.RipplesAddon;
+import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
+import com.bocrc.ripples_balls.jojoimpl.stands.silent_way.core.SoundInfo;
 import com.github.standobyte.jojo.entityattachment.custom_effect.EntityCustomEffectType;
 import com.github.standobyte.jojo.powersystem.standpower.effect.StandEffectInstance;
 import com.github.standobyte.jojo.subsystems.itemtracking.ItemTracker;
@@ -24,6 +26,7 @@ public class SoundCloudEffect extends StandEffectInstance {
     private BlockPos pos;
     private UUID itemTracker;
     private DaSilentUtil.DaSoundsWae soundsWae;
+    int coolDown = 0;
     public SoundCloudEffect(@NotNull EntityCustomEffectType<?> effectType) {
         super(effectType);
     }
@@ -32,16 +35,9 @@ public class SoundCloudEffect extends StandEffectInstance {
     protected void start() {
         if(targetType != null && getStandUser() != null){
             LivingEntity user = getStandUser();
-            switch (targetType){
-                case ENTITY -> {
-                    if(getTargetLiving() != null){
-                        if(getTargetLiving() instanceof Mob psycho){
-                            if(psycho.getTarget() == user){
-                                RipplesAddon.getLogger().debug("Time Stap {} {}",user.getLastHurtByMobTimestamp(),user.getLastHurtMobTimestamp());
-
-                            }
-                        }
-                    }
+            if (Objects.requireNonNull(targetType) == TargetType.ENTITY) {
+                if (getTargetLiving() != null) {
+                    getTargetLiving().setData(AddonDataAttachmentTypes.SOUNDS_WAE,new SoundInfo(true,user.getUUID(),soundsWae));
                 }
             }
         }
@@ -49,6 +45,11 @@ public class SoundCloudEffect extends StandEffectInstance {
 
     @Override
     protected void tick() {
+        if(coolDown > 0){
+            coolDown--;
+        }else {
+            coolDown = 0;
+        }
         if(targetType == null){
             this.remove();
         }
@@ -70,12 +71,16 @@ public class SoundCloudEffect extends StandEffectInstance {
                         this.remove();
                     }
                     AABB aabb = new AABB(pos).inflate(.3);
-                    List<Entity> entities = level.getEntities(null,aabb).stream().filter(entity1 -> entity1 instanceof LivingEntity && entity1 != getStandUser() && entity1 != getStandUser().getVehicle()).toList();
+                    List<Entity> entities = level.getEntities(null,aabb).stream().filter(Entity::isAlive)
+                            .filter(entity1 -> entity1 instanceof LivingEntity && entity1 != getStandUser() && entity1 != getStandUser().getVehicle()).toList();
                     for(Entity entity1: entities){
                         if(!level.isClientSide){
                             boolean first = entity1.mainSupportingBlockPos.map(pos1 -> {
-                                if(pos1.equals(pos)){
+                                if(pos1.equals(pos) && coolDown == 0){
+                                    coolDown = 20;
                                     DaSilentUtil.doDaSound(entity1,soundsWae,user.getUUID(),user,pos.above().getBottomCenter());
+                                    userPower.addExp(.02f);
+                                    DaSilentUtil.consumeStamina(userPower,soundsWae);
                                 }
                                 return pos1.equals(pos);
                             }).orElse(false);
@@ -87,7 +92,13 @@ public class SoundCloudEffect extends StandEffectInstance {
                         }
 
                     }
-
+                }
+                case ENTITY -> {
+                    Entity target = getTarget();
+                    if(target == null || !entity.isAlive()){
+                        this.remove();
+                        return;
+                    }
                 }
             }
         }
@@ -106,6 +117,12 @@ public class SoundCloudEffect extends StandEffectInstance {
                 case ITEM -> {
                     ItemTracking allTrackers = ItemTracking.getItemTracking(level);
                     allTrackers.stopTracking(itemTracker,level.isClientSide?null:(ServerLevel) level);
+                }
+                case ENTITY -> {
+                    Entity target = getTarget();
+                    if(target != null){
+                        target.setData(AddonDataAttachmentTypes.SOUNDS_WAE,new SoundInfo());
+                    }
                 }
 
             }
@@ -158,7 +175,7 @@ public class SoundCloudEffect extends StandEffectInstance {
     public Vec3 getPos(){
         switch (targetType){
             case ENTITY -> {
-                return getTarget().position().add(0,getTarget().getBbHeight(),0);
+                return getTarget() != null? getTarget().position().add(0,getTarget().getBbHeight(),0):null;
             }
             case BLOCK -> {
                 return Vec3.upFromBottomCenterOf(pos, 1.0);
@@ -177,19 +194,15 @@ public class SoundCloudEffect extends StandEffectInstance {
     @Override
     protected void readAdditionalSaveData(CompoundTag nbt) {
         super.readAdditionalSaveData(nbt);
-        this.soundsWae = DaSilentUtil.DaSoundsWae.valueOf(nbt.getString("sound"));
-        Optional<UUID> optionalUUID = Optional.of(nbt.getUUID("tracker"));
-        optionalUUID.ifPresent(uuid -> this.itemTracker = uuid);
-
-        Optional<Integer> optionalX = Optional.of(nbt.getInt("x"));
-        Optional<Integer> optionalY = Optional.of(nbt.getInt("y"));
-        Optional<Integer> optionalZ = Optional.of(nbt.getInt("z"));
-
-        if(optionalX.isPresent() && optionalY.isPresent() && optionalZ.isPresent()){
-            this.pos = new BlockPos(optionalX.get(),optionalY.get(),optionalZ.get());
+        if (nbt.contains("sound")) {
+            this.soundsWae = DaSilentUtil.DaSoundsWae.valueOf(nbt.getString("sound"));
         }
-
-
+        if (nbt.hasUUID("tracker")) {
+            this.itemTracker = nbt.getUUID("tracker");
+        }
+        if (nbt.contains("x") && nbt.contains("y") && nbt.contains("z")) {
+            this.pos = new BlockPos(nbt.getInt("x"), nbt.getInt("y"), nbt.getInt("z"));
+        }
     }
 
     @Override

@@ -1,10 +1,12 @@
 package com.bocrc.ripples_balls.mixin;
 
 import com.bocrc.ripples_balls.RipplesAddon;
+import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.init.AddonItems;
 import com.bocrc.ripples_balls.init.power.AddonStandAbilities;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.component.MeatMaskComponent;
+import com.bocrc.ripples_balls.jojoimpl.stands.silent_way.core.SoundInfo;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import net.minecraft.core.Holder;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -32,7 +34,7 @@ public abstract class LivingEntityMixin extends Entity{
     }
 
     @Inject(method = "getVisibilityPercent", at=@At("RETURN"),cancellable = true)
-    private void onMaskUse(Entity entity, CallbackInfoReturnable<Double> cir){
+    private void onVisibility(Entity entity, CallbackInfoReturnable<Double> cir){
         ItemStack itemStack =  this.getItemBySlot(EquipmentSlot.HEAD);
         double prev = cir.getReturnValue();
         if(itemStack.get(AddonItemComponents.MEAT_MASK) != null ){

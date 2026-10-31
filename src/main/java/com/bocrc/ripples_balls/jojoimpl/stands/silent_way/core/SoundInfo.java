@@ -70,4 +70,13 @@ public class SoundInfo {
             ).apply(instance, SoundInfo::new)
 
     );
+
+    @Override
+    public String toString() {
+        return "SoundInfo{" +
+                "active=" + active +
+                ", ownerUuid=" + ownerUuid +
+                ", soundStored=" + soundStored +
+                '}';
+    }
 }

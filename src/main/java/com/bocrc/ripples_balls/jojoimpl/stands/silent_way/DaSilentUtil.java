@@ -1,7 +1,9 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.silent_way;
 
 import com.bocrc.ripples_balls.RipplesAddon;
+import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.power.AddonStandEffects;
+import com.bocrc.ripples_balls.jojoimpl.stands.silent_way.core.SoundInfo;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.subsystems.itemtracking.ItemTracker;
 import com.github.standobyte.jojo.subsystems.itemtracking.ItemTracking;
@@ -44,7 +46,9 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent;
+import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
 import net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent;
 import net.neoforged.neoforge.event.entity.player.UseItemOnBlockEvent;
 import org.jetbrains.annotations.NotNull;
@@ -134,9 +138,10 @@ public class DaSilentUtil {
                 if(!target.level().isClientSide) {
                     ServerLevel level = (ServerLevel) target.level();
                     LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level);
-                    bolt.copyPosition(target);
-                    level.addFreshEntity(bolt);
-
+                    if(bolt != null){
+                        target.thunderHit(level,bolt);
+                        level.playSound(null,target.getX(),target.getY(),target.getZ(),SoundEvents.LIGHTNING_BOLT_THUNDER,target.getSoundSource(),1f,1f);
+                    }
                 }
             }
             case CUTTING -> {
@@ -327,6 +332,33 @@ public class DaSilentUtil {
         }
     }
 
+    @SubscribeEvent
+    public static void onTargetAttack(LivingDamageEvent.Post event){
+        DamageSource source = event.getSource();
+        if(source.isDirect()){
+            Entity attacker = source.getEntity();
+            if(attacker != null){
+                SoundInfo soundInfo = attacker.getData(AddonDataAttachmentTypes.SOUNDS_WAE);
+                if(soundInfo.isActive()){
+                    UUID uuid = soundInfo.getOptionalOwnerUuid().orElse(null);
+                    doDaSound(event.getEntity(),soundInfo.getSoundStored(),uuid,attacker,null);
+                    if(!attacker.level().isClientSide){
+                        ServerLevel level = (ServerLevel) attacker.level();
+                        if(uuid != null){
+                            Entity entity = level.getEntity(uuid);
+                            if(entity instanceof LivingEntity living){
+                                StandPower power = StandPower.get(living);
+                                if(power != null){
+                                    power.addExp(.1f);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     private static void itemSoundInteraction(ServerLevel level, Entity trackEntity, Entity victim){
         ItemTracking allTrackers = ItemTracking.getItemTracking(level);
         for (ItemTracker tracker : allTrackers.values()){
@@ -340,6 +372,7 @@ public class DaSilentUtil {
                             if(soundCloudEffect.getItemTracker().equals(tracker.trackerId)){
                                 doDaSound(victim,soundCloudEffect.getSoundsWae(),userPlayer.getUUID(),trackEntity,tracker.getPos(level,1));
                                 consumeStamina(power,soundCloudEffect.getSoundsWae());
+                                power.addExp(.02f);
                             }
                         });
                     }
