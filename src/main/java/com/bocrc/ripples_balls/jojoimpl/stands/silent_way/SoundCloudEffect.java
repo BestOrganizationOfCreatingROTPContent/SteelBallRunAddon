@@ -5,6 +5,7 @@ import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.jojoimpl.stands.silent_way.core.SoundInfo;
 import com.github.standobyte.jojo.entityattachment.custom_effect.EntityCustomEffectType;
 import com.github.standobyte.jojo.powersystem.standpower.effect.StandEffectInstance;
+import com.github.standobyte.jojo.subsystems.itemtracking.ItemTrackDebugMarker;
 import com.github.standobyte.jojo.subsystems.itemtracking.ItemTracker;
 import com.github.standobyte.jojo.subsystems.itemtracking.ItemTracking;
 import net.minecraft.core.BlockPos;
@@ -20,6 +21,9 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
+
+import static com.github.standobyte.jojo.client.ui.marker.MarkerRenderer.blockMarkerPos;
+import static com.github.standobyte.jojo.client.ui.marker.MarkerRenderer.entityMarkerPos;
 
 public class SoundCloudEffect extends StandEffectInstance {
     private TargetType targetType= TargetType.NONE;
@@ -98,6 +102,9 @@ public class SoundCloudEffect extends StandEffectInstance {
                     if(target == null || !entity.isAlive()){
                         this.remove();
                         return;
+                    }
+                    if(userPower != null){
+                        userPower.consumeStamina(.1f,false);
                     }
                 }
             }
@@ -179,6 +186,27 @@ public class SoundCloudEffect extends StandEffectInstance {
             }
             case BLOCK -> {
                 return Vec3.upFromBottomCenterOf(pos, 1.0);
+            }
+            case ITEM -> {
+                ItemTracking allTrackers = ItemTracking.getItemTracking(level);
+                for (ItemTracker tracker : allTrackers.values()){
+                    if ("silent_wae".equals(tracker.context) && tracker.trackerId.equals(itemTracker)) {
+                        Vec3 pos = null;
+                        Entity entity = tracker.getAtEntity(level);
+                        if (entity != null) {
+                            pos = entityMarkerPos(entity, 1);
+                        }
+                        if (pos == null) {
+                            BlockPos blockPos = tracker.getAtBlockPos();
+                            if (blockPos != null) {
+                                pos = blockMarkerPos(blockPos);
+                            }
+                        }
+                        if (pos != null) {
+                            return pos;
+                        }
+                    }
+                }
             }
         }
         return null;

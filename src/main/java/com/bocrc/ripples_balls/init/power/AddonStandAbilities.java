@@ -7,10 +7,7 @@ import com.bocrc.ripples_balls.jojoimpl.stands.chocolate_disco.ability.CSSelectE
 import com.bocrc.ripples_balls.jojoimpl.stands.chocolate_disco.ability.CSSelectGrid;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.*;
 import com.bocrc.ripples_balls.jojoimpl.stands.mandom.abilities.TimeRewindAbility;
-import com.bocrc.ripples_balls.jojoimpl.stands.silent_way.InventorySoundStorageAbility;
-import com.bocrc.ripples_balls.jojoimpl.stands.silent_way.OffHandSoundStorageAbility;
-import com.bocrc.ripples_balls.jojoimpl.stands.silent_way.OpenSoundScreenAbility;
-import com.bocrc.ripples_balls.jojoimpl.stands.silent_way.SoundBarrageAbility;
+import com.bocrc.ripples_balls.jojoimpl.stands.silent_way.*;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.ability.WiredAmbushAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.ability.WiredHookAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.ActSelectAbility;
@@ -144,6 +141,9 @@ public final class AddonStandAbilities {
 			"da_wae_inventory", key -> new AbilityType<>(key, InventorySoundStorageAbility::new));
 	public static final DeferredHolder<AbilityType<?>, AbilityType<OffHandSoundStorageAbility>> SOUND_OFFHAND = ABILITY_TYPES.register(
 			"da_wae_offhand", key -> new AbilityType<>(key, OffHandSoundStorageAbility::new));
+
+	public static final DeferredHolder<AbilityType<?>, AbilityType<DeleteSoundsEffects>> SOUND_REMOVE = ABILITY_TYPES.register(
+			"da_wae_remove", key -> new AbilityType<>(key, DeleteSoundsEffects::new));
 
     // <================================== Other ==================================>
 
