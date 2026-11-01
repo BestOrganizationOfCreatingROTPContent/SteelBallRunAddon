@@ -15,6 +15,7 @@
     "client.HumanoidModelMixin",
     "client.ItemInHandLayerMixin",
     "client.StandSkinActAnimMixin",
+    "client.accessor.CameraAccessor",
     "client.accessor.ParticleAccessor",
     "client.accessor.ParticleEngineAccessor",
     "client.firstperson.ItemInHandRendererMixin",

@@ -9,6 +9,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import org.joml.Vector3f;
 
 import java.util.List;
 
@@ -20,6 +21,16 @@ public class RevolverGunItem extends GunItem {
 
     public RevolverGunItem(Properties properties) {
         super(properties);
+    }
+
+    @Override
+    public String getPlayerAnimName() {
+        return "revolver";
+    }
+
+    @Override
+    public Vector3f getFirstPersonView() {
+        return new Vector3f(0.6f, -0.4f, -7);
     }
 
     @Override

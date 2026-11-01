@@ -5,6 +5,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import org.joml.Vector3f;
 
 import java.util.List;
 
@@ -24,6 +25,16 @@ public class ShotgunItem extends GunItem {
     @Override
     public int getReloadTicks() {
         return 64;
+    }
+
+    @Override
+    public String getPlayerAnimName() {
+        return "shotgun";
+    }
+
+    @Override
+    public Vector3f getFirstPersonView() {
+        return new Vector3f(0.8f, 1.4f, -9);
     }
 
     @Override

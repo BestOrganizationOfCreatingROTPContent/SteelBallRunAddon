@@ -1,9 +1,7 @@
 package com.bocrc.ripples_balls.client;
 
 import com.bocrc.ripples_balls.RipplesAddon;
-import com.bocrc.ripples_balls.client.renderitem.ShotgunRenderer;
 import com.bocrc.ripples_balls.item.guns.GunItem;
-import com.bocrc.ripples_balls.item.guns.ShotgunItem;
 import com.bocrc.ripples_balls.network.toServer.GunFirePacket;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
@@ -40,9 +38,6 @@ public class GunInput {
 
         if (gun.fire(stack, player, gun.pickFireMode(stack, player.level(), ctrl))) {
             PacketDistributor.sendToServer(new GunFirePacket(ctrl));
-            if (gun instanceof ShotgunItem) {
-                ShotgunRenderer.shotTick = player.level().getGameTime();
-            }
         }
     }
 

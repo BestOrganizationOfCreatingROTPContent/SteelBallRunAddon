@@ -3,6 +3,7 @@ package com.bocrc.ripples_balls.item.guns;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import org.joml.Vector3f;
 
 import java.util.List;
 
@@ -24,6 +25,16 @@ public class WinchesterRifleItem extends GunItem {
     }
 
     @Override
+    public String getPlayerAnimName() {
+        return "winchester";
+    }
+
+    @Override
+    public Vector3f getFirstPersonView() {
+        return new Vector3f(0.8f, -0.8f, -9);
+    }
+
+    @Override
     public List<ItemStack> getFullReloadCost() {
         return List.of(new ItemStack(Items.IRON_NUGGET, 6), new ItemStack(Items.GUNPOWDER, 1), new ItemStack(Items.PAPER, 2));
     }
@@ -31,10 +42,5 @@ public class WinchesterRifleItem extends GunItem {
     @Override
     protected FireMode getFireMode() {
         return NORMAL_FIRE;
-    }
-
-    @Override
-    public FireMode getCtrlFireMode(ItemStack gun, Level level) {
-        return null;
     }
 }

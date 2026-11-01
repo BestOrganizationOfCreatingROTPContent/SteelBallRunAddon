@@ -19,8 +19,6 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
 public class ShotgunRenderer extends CustomItemRenderer {
-    public static long shotTick = -1000;
-
     public ShotgunRenderer(Minecraft mc) {
         super(mc, RipplesAddon.resLoc("shotgun"), RipplesAddon.resLoc("textures/item/shotgun.png"));
     }
@@ -76,13 +74,10 @@ public class ShotgunRenderer extends CustomItemRenderer {
             return anim.calcAnimPose(progress * anim.lengthInSeconds, 1, null, null);
         }
 
-        Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || itemStack != mc.player.getMainHandItem()) return null;
-
         RotpAnimDefinition anim = anims.getNamedAnim(SHOT_ANIM);
         if (anim == null) return null;
 
-        float seconds = (mc.player.level().getGameTime() - shotTick + ClientUtil.partialTick()) / 20;
+        float seconds = GunItem.secondsSinceShot(itemStack, Minecraft.getInstance().level, ClientUtil.partialTick());
         return seconds < anim.lengthInSeconds ? anim.calcAnimPose(seconds, 1, null, null) : null;
     }
 }

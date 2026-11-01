@@ -22,6 +22,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import org.joml.Vector3f;
 
 import java.util.List;
 
@@ -62,6 +63,14 @@ public abstract class GunItem extends Item {
         return false;
     }
 
+    public String getPlayerAnimName() {
+        return "unknown";
+    }
+
+    public Vector3f getFirstPersonView() {
+        return new Vector3f(1f, -1f, -9);
+    }
+
     protected SoundEvent getShotSound() {
         return ModSoundEvents.BEARING_SHOT.get();
     }
@@ -80,6 +89,14 @@ public abstract class GunItem extends Item {
 
     public static boolean isReloading(ItemStack gun) {
         return gun.getOrDefault(AddonItemComponents.GUN_RELOAD_TICKS, 0) > 0;
+    }
+
+    public static float secondsSinceShot(ItemStack gun, Level level, float partialTick) {
+        Long shotTick = gun.get(AddonItemComponents.GUN_LAST_SHOT_TICK);
+        if (shotTick == null) {
+            return Float.MAX_VALUE;
+        }
+        return Math.max(level.getGameTime() - shotTick + partialTick, 0) / 20;
     }
 
     public boolean canFire(ItemStack gun, Player player) {
@@ -110,6 +127,7 @@ public abstract class GunItem extends Item {
         }
 
         player.getCooldowns().addCooldown(this, mode.cooldownTicks());
+        gun.set(AddonItemComponents.GUN_LAST_SHOT_TICK, level.getGameTime());
         if (level.isClientSide()) {
             kickCameraWhenShooting(player, mode);
             return true;
