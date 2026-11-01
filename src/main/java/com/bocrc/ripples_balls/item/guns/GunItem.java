@@ -13,6 +13,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -127,6 +128,14 @@ public abstract class GunItem extends Item {
             @Override
             public float getBaseDamage() {
                 return mode.damage();
+            }
+
+            @Override
+            protected boolean hurtTarget(Entity target, DamageSource dmgSource, float dmgAmount) {
+                if (mode.bullets() > 1) {
+                    target.invulnerableTime = 0;
+                }
+                return super.hurtTarget(target, dmgSource, dmgAmount);
             }
         };
         Vec3 pos = player.getEyePosition(1).subtract(0, bullet.getBbHeight() / 2, 0).add(player.getLookAngle());

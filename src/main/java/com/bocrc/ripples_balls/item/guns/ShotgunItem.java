@@ -1,5 +1,7 @@
 package com.bocrc.ripples_balls.item.guns;
 
+import com.bocrc.ripples_balls.init.AddonEnchantments;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
@@ -8,7 +10,7 @@ import java.util.List;
 
 public class ShotgunItem extends GunItem {
     public static final int MAX_AMMO = 6;
-    private static final FireMode NORMAL_FIRE = new FireMode(1, 0, 1, 1, 1);
+    private static final FireMode NORMAL_FIRE = new FireMode(1.5f, 5, 15, 6, 8);
 
     public ShotgunItem(Properties properties) {
         super(properties);
@@ -21,7 +23,7 @@ public class ShotgunItem extends GunItem {
 
     @Override
     public int getReloadTicks() {
-        return 1;
+        return 64;
     }
 
     @Override
@@ -37,5 +39,14 @@ public class ShotgunItem extends GunItem {
     @Override
     public FireMode getCtrlFireMode(ItemStack gun, Level level) {
         return null;
+    }
+
+    @Override
+    public void kickCameraWhenShooting(Player player, FireMode mode) {
+        super.kickCameraWhenShooting(player, mode);
+        if (AddonEnchantments.getLevel(player.getMainHandItem(), AddonEnchantments.KICKBACK, player.level()) > 0) {
+            float kickbackPower = 1.1f;
+            player.push(player.getLookAngle().scale(-kickbackPower).add(0, 0.25, 0));
+        }
     }
 }
