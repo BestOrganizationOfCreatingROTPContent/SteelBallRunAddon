@@ -1,9 +1,8 @@
 package com.bocrc.ripples_balls.mixin.client;
 
-import com.bocrc.ripples_balls.RipplesAddon;
+import com.bocrc.ripples_balls.client.CigaretteArmPose;
 import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.component.MeatMaskComponent;
-import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.model.*;
 
 import net.minecraft.client.model.geom.ModelPart;
@@ -23,13 +22,17 @@ import java.util.Optional;
 
 @Mixin(value = HumanoidModel.class)
 public abstract class HumanoidModelMixin<T extends LivingEntity> extends AgeableListModel<T> implements ArmedModel, HeadedModel {
+    @Shadow
+    public ModelPart rightArm;
+    @Shadow
+    public ModelPart leftArm;
 
-
-    protected HumanoidModelMixin() {
-    }
+    protected HumanoidModelMixin() {}
 
     @Inject(method = "Lnet/minecraft/client/model/HumanoidModel;setupAnim(Lnet/minecraft/world/entity/LivingEntity;FFFFF)V",at = @At("TAIL"))
     private void onSetUpAnim(T entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch, CallbackInfo cl){
+        CigaretteArmPose.poseArm((HumanoidModel<?>) (Object) this, entity, ageInTicks);
+
         ItemStack stack = entity.getItemBySlot(EquipmentSlot.HEAD);
         MeatMaskComponent data = stack.get(AddonItemComponents.MEAT_MASK.get());
         if(data != null){
@@ -45,8 +48,4 @@ public abstract class HumanoidModelMixin<T extends LivingEntity> extends Ageable
             }
         }
     }
-    @Shadow public ModelPart rightArm;
-
-    @Shadow public ModelPart leftArm;
-
 }

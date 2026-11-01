@@ -2,6 +2,7 @@ package com.bocrc.ripples_balls.init.power;
 
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.abilities.BNRWKPlaceBombAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.abilities.BNRWKPlaceBombOnItemAbility;
+import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.abilities.BNRWKPlaceParticleBombAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.catchtr.*;
 import com.bocrc.ripples_balls.jojoimpl.stands.chocolate_disco.ability.CSSelectEntity;
 import com.bocrc.ripples_balls.jojoimpl.stands.chocolate_disco.ability.CSSelectGrid;
@@ -90,6 +91,9 @@ public final class AddonStandAbilities {
 
     public static final DeferredHolder<AbilityType<?>, AbilityType<BNRWKPlaceBombOnItemAbility>> BNRWK_ITEM_BOMB = ABILITY_TYPES.register(
             "bnrwk_item_bomb", key -> new AbilityType<>(key, BNRWKPlaceBombOnItemAbility::new));
+
+    public static final DeferredHolder<AbilityType<?>, AbilityType<BNRWKPlaceParticleBombAbility>> BNRWK_PARTICLE_BOMB = ABILITY_TYPES.register(
+            "bnrwk_particle_bomb", key -> new AbilityType<>(key, BNRWKPlaceParticleBombAbility::new));
 
 	// <================================== CTR ==================================>
 	public static final DeferredHolder<AbilityType<?>, AbilityType<CatchTheBladeAbility>> RAIN_BLADE = ABILITY_TYPES.register(

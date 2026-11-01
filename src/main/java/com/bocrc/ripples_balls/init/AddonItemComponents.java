@@ -8,8 +8,10 @@ import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.BNRWKItemBombComponent;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.component.CreamStarterData;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.component.MeatMaskComponent;
+import com.mojang.serialization.Codec;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.function.Supplier;
@@ -53,6 +55,16 @@ public class AddonItemComponents {
                     .persistent(BNRWKItemBombComponent.CODEC)
                     .networkSynchronized(BNRWKItemBombComponent.STREAM_CODEC)
                     .cacheEncoding());
+
+    public static final Supplier<DataComponentType<Integer>> CIGARETTE_BURN = DATA_COMPONENT_TYPES.registerComponentType("cigarette_burn",
+            builder -> builder
+                    .persistent(Codec.INT)
+                    .networkSynchronized(ByteBufCodecs.VAR_INT));
+
+    public static final Supplier<DataComponentType<Integer>> CIGARETTE_COUNT = DATA_COMPONENT_TYPES.registerComponentType("cigarette_count",
+            builder -> builder
+                    .persistent(Codec.INT)
+                    .networkSynchronized(ByteBufCodecs.VAR_INT));
 
     public static final Supplier<DataComponentType<DetonatorItemComponent>> DETONATOR = DATA_COMPONENT_TYPES.registerComponentType("item_detonator",
             builder -> builder

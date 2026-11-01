@@ -14,6 +14,7 @@ import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.MeatMaskItem;
 import com.github.standobyte.jojo.mechanics.clothes.ClothesItem;
 import com.github.standobyte.jojo.mechanics.clothes.itemdata.ClothesDataComponent;
 import com.github.standobyte.jojo.mechanics.standdisc.StandDiscItem;
+import net.minecraft.Util;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -134,6 +135,14 @@ public final class AddonItems {
                     .component(AddonItemComponents.DETONATOR, new DetonatorItemComponent(DetonatorItem.DEFAULT_DELAY, -1))
                     .stacksTo(1)));
 
+    public static final DeferredItem<Item> CIGARETTE = ITEMS.registerItem("cigarette",
+            CigaretteItem::new, new Item.Properties()
+                    .stacksTo(8));
+    public static final DeferredItem<Item> CIGARETTE_PACK = ITEMS.register("cigarette_pack",
+            () -> new CigarettePackItem(new Item.Properties()
+                    .component(AddonItemComponents.CIGARETTE_COUNT, 0)
+                    .stacksTo(1)));
+
 
     // <====== Saint's corpse ======>
     public static final DeferredItem<CorpsePartItem> SAINTS_EYE = ITEMS.registerItem("saints_eye",
@@ -243,6 +252,9 @@ public final class AddonItems {
                 output.accept(EXPLOSIVE);
                 output.accept(KAMIKAZE_BELT);
                 output.accept(DETONATOR);
+                output.accept(CIGARETTE);
+                output.accept(CIGARETTE_PACK);
+                output.accept(Util.make(CIGARETTE_PACK.toStack(), pack -> pack.set(AddonItemComponents.CIGARETTE_COUNT.get(), 16)));
             })
             .withTabFactory(AddonItemsCreativeTab::new).build());
 

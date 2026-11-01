@@ -12,6 +12,8 @@ import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
+import com.bocrc.ripples_balls.client.CigaretteArmPose;
+import com.bocrc.ripples_balls.init.AddonItemComponents;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
@@ -48,6 +50,11 @@ public class AddonCustomItemRenderers {
                 return renderer;
             }
         }, AddonItems.ACHIEVEMENT_ICON);
+
+        ItemProperties.register(AddonItems.CIGARETTE_PACK.get(), RipplesAddon.resLoc("count"), (itemStack, clientLevel, livingEntity, seed) ->
+                itemStack.getOrDefault(AddonItemComponents.CIGARETTE_COUNT.get(), 0));
+        event.registerItem(new CigaretteArmPose(), AddonItems.CIGARETTE);
+        ItemProperties.register(AddonItems.CIGARETTE.get(), RipplesAddon.resLoc("count"), (itemStack, clientLevel, livingEntity, seed) -> itemStack.getCount());
     }
 
     @SubscribeEvent

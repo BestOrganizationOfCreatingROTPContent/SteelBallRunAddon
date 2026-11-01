@@ -5,7 +5,9 @@ import com.bocrc.ripples_balls.init.AddonDamageType;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.network.BombSyncPacket;
 import com.github.standobyte.jojo.config.RotpConfig;
+import com.github.standobyte.jojo.core.JojoMod;
 import com.github.standobyte.jojo.customobjects.explosion.CustomExplosion;
+import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.util.functions.DamageUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -57,11 +59,16 @@ public class BNRWKBombEntity extends Entity implements IEntityWithComplexSpawn {
     @Nullable
     private LivingEntity cachedOwner;
     protected static final EntityDataAccessor<Integer> TICKS_BEFORE_EXPLOSION = SynchedEntityData.defineId(BNRWKBombEntity.class, EntityDataSerializers.INT);
+    protected static final EntityDataAccessor<Boolean> FLOATING = SynchedEntityData.defineId(BNRWKBombEntity.class, EntityDataSerializers.BOOLEAN);
 
     public Entity plantedOn;
     public Vec3 plantedPos;
 
     private Direction jumpDirection = Direction.UP;
+
+    public void setFloating() {
+        entityData.set(FLOATING, true);
+    }
 
     public void setJumpDirection(Direction direction){
         this.jumpDirection = direction;
@@ -116,10 +123,16 @@ public class BNRWKBombEntity extends Entity implements IEntityWithComplexSpawn {
         Vec3 center = plantedPos != null ? plantedPos : this.position().add(0, getBbHeight() * 0.5, 0);
         ResourceKey<DamageType> damageTypeKey = AddonDamageType.STAND_EXPLOSION;
         DamageSource damageSource = new DamageSource(DamageUtil.type(level(), damageTypeKey), this, getOwner(), center);
-        boolean shouldExplosionBreakBlocks = RotpConfig.canStandBreakBlocks(getOwner());
+        boolean shouldExplosionBreakBlocks = RotpConfig.canStandBreakBlocks(getOwner() instanceof Player player && JojoMod.config.getPlayerBroadcast(player) == null ? null : getOwner());
         BNRWKExplosion explosion = new BNRWKExplosion(this.level(), getOwner(), damageSource, center, 4, false, shouldExplosionBreakBlocks ? Explosion.BlockInteraction.DESTROY_WITH_DECAY : Explosion.BlockInteraction.KEEP);
         CustomExplosion.explode(explosion);
         this.remove(RemovalReason.DISCARDED);
+        if (getOwner() != null) {
+            var standPower = StandPower.get(getOwner());
+            if (standPower != null) {
+                standPower.consumeStamina(20f);
+            }
+        }
 
     }
 
@@ -146,7 +159,7 @@ public class BNRWKBombEntity extends Entity implements IEntityWithComplexSpawn {
     public void tick() {
         super.tick();
 
-        this.setNoGravity(isInWall());
+        this.setNoGravity(entityData.get(FLOATING) || isInWall());
 //        this.noPhysics = isInWall();
 
         FluidType fluidType = this.getMaxHeightFluidType();
@@ -191,6 +204,7 @@ public class BNRWKBombEntity extends Entity implements IEntityWithComplexSpawn {
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         builder.define(TICKS_BEFORE_EXPLOSION, 0);
+        builder.define(FLOATING, false);
     }
 
     @Override

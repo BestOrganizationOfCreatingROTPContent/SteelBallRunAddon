@@ -53,6 +53,15 @@ public class BombUtil {
         level.addFreshEntity(bombEntity);
     }
 
+    public static void spawnFloatingBomb(Level level, Vec3 position, Vec3 speed, LivingEntity owner, int ticksBeforeExplosion) {
+        if (level.isClientSide()) return;
+        BNRWKBombEntity bombEntity = new BNRWKBombEntity(level, ticksBeforeExplosion, owner);
+        bombEntity.setFloating();
+        bombEntity.moveTo(position);
+        bombEntity.setDeltaMovement(speed);
+        level.addFreshEntity(bombEntity);
+    }
+
     public static void bombJump(Level level, BNRWKBombEntity bombEntity){
         Vec3 jumpVec = new Vec3(bombEntity.getJumpDirection().step()).scale(0.25).add(level.random.nextDouble() * 0.2 - 0.1, level.random.nextDouble() * 0.2 - 0.1, level.random.nextDouble() * 0.2 - 0.1);
         bombEntity.setDeltaMovement(jumpVec);

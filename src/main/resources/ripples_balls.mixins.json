@@ -13,9 +13,12 @@
   ],
   "client": [
     "client.HumanoidModelMixin",
+    "client.ItemInHandLayerMixin",
     "client.StandSkinActAnimMixin",
+    "client.accessor.ParticleAccessor",
+    "client.accessor.ParticleEngineAccessor",
     "client.firstperson.ItemInHandRendererMixin",
-    "client.item_rotation.ItemRendererMixin",
+    "client.item_rotation.ItemRendererMixin"
 
   ]
 }
