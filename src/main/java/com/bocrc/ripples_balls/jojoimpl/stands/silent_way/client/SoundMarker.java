@@ -1,25 +1,18 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.silent_way.client;
 
 import com.bocrc.ripples_balls.init.power.AddonStandEffects;
-import com.bocrc.ripples_balls.jojoimpl.stands.silent_way.DaSilentUtil;
+import com.bocrc.ripples_balls.jojoimpl.stands.silent_way.core.DaSilentUtil;
 import com.bocrc.ripples_balls.jojoimpl.stands.silent_way.SoundCloudEffect;
-import com.github.standobyte.jojo.client.sound.util.SoundUtil;
 import com.github.standobyte.jojo.client.standskin.StandSkin;
 import com.github.standobyte.jojo.client.ui.marker.MarkerRenderer;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
-import com.github.standobyte.jojo.subsystems.itemtracking.ItemTrackDebugMarker;
-import com.github.standobyte.jojo.subsystems.itemtracking.ItemTracker;
-import com.github.standobyte.jojo.subsystems.itemtracking.ItemTracking;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.core.BlockPos;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
-import java.util.Optional;
 
 public class SoundMarker extends MarkerRenderer {
 
@@ -40,7 +33,6 @@ public class SoundMarker extends MarkerRenderer {
 
     @Override
     protected void updatePositions(List<MarkerInstance> list, float partialTick) {
-        ItemTracking allTrackers = ItemTracking.getItemTracking(mc.level);
         LocalPlayer player = mc.player;
         StandPower power = StandPower.get(player);
         if(power != null && power.hasPower()){
@@ -58,7 +50,6 @@ public class SoundMarker extends MarkerRenderer {
         SoundMarkerInstance markerInstance = (SoundMarkerInstance) marker;
         if(markerInstance.soundsWae != null){
             renderItem(poseStack,new ItemStack(DaSilentUtil.getSpriteItem(markerInstance.soundsWae)),partialTick);
-            
         }
     }
 

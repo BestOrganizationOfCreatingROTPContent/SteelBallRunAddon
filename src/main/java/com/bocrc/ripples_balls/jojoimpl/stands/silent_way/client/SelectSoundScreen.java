@@ -1,8 +1,7 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.silent_way.client;
 
-import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.power.AddonStandEffects;
-import com.bocrc.ripples_balls.jojoimpl.stands.silent_way.DaSilentUtil;
+import com.bocrc.ripples_balls.jojoimpl.stands.silent_way.core.DaSilentUtil;
 import com.bocrc.ripples_balls.jojoimpl.stands.silent_way.OwnSoundEffect;
 import com.bocrc.ripples_balls.network.toServer.SelectOwnSoundScreenPacket;
 import com.bocrc.ripples_balls.powersystem.standpower.type.DaWaeEntityStandType;

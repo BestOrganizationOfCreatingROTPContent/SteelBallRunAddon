@@ -2,7 +2,7 @@ package com.bocrc.ripples_balls.network.toServer;
 
 import com.bocrc.ripples_balls.PacketsAddonRegister;
 import com.bocrc.ripples_balls.init.power.AddonStandEffects;
-import com.bocrc.ripples_balls.jojoimpl.stands.silent_way.DaSilentUtil;
+import com.bocrc.ripples_balls.jojoimpl.stands.silent_way.core.DaSilentUtil;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;

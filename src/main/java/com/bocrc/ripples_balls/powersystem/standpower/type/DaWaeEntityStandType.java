@@ -1,7 +1,7 @@
 package com.bocrc.ripples_balls.powersystem.standpower.type;
 
 import com.bocrc.ripples_balls.init.power.AddonStandEffects;
-import com.bocrc.ripples_balls.jojoimpl.stands.silent_way.DaSilentUtil;
+import com.bocrc.ripples_balls.jojoimpl.stands.silent_way.core.DaSilentUtil;
 import com.bocrc.ripples_balls.jojoimpl.stands.silent_way.OwnSoundEffect;
 import com.github.standobyte.jojo.powersystem.MovesetBuilder;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;

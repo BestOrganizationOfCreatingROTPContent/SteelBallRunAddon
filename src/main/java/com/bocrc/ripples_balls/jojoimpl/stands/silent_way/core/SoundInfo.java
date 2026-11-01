@@ -1,6 +1,5 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.silent_way.core;
 
-import com.bocrc.ripples_balls.jojoimpl.stands.silent_way.DaSilentUtil;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.UUIDUtil;

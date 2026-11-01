@@ -1,8 +1,9 @@
-package com.bocrc.ripples_balls.jojoimpl.stands.silent_way;
+package com.bocrc.ripples_balls.jojoimpl.stands.silent_way.core;
 
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.power.AddonStandEffects;
+import com.bocrc.ripples_balls.jojoimpl.stands.silent_way.SoundCloudEffect;
 import com.bocrc.ripples_balls.jojoimpl.stands.silent_way.core.SoundInfo;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.subsystems.itemtracking.ItemTracker;
