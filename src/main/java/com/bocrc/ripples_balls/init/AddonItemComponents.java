@@ -66,6 +66,11 @@ public class AddonItemComponents {
                     .persistent(Codec.INT)
                     .networkSynchronized(ByteBufCodecs.VAR_INT));
 
+    public static final Supplier<DataComponentType<Integer>> GUN_RELOAD_TICKS = DATA_COMPONENT_TYPES.registerComponentType("gun_reload_ticks",
+            builder -> builder
+                    .persistent(Codec.INT)
+                    .networkSynchronized(ByteBufCodecs.VAR_INT));
+
     public static final Supplier<DataComponentType<DetonatorItemComponent>> DETONATOR = DATA_COMPONENT_TYPES.registerComponentType("item_detonator",
             builder -> builder
                     .persistent(DetonatorItemComponent.CODEC)

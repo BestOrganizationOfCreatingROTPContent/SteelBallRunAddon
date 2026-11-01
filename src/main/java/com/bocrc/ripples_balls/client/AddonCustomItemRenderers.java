@@ -1,18 +1,26 @@
-package com.bocrc.ripples_balls.client.renderitem;
+package com.bocrc.ripples_balls.client;
 
 import com.bocrc.ripples_balls.RipplesAddon;
+import com.bocrc.ripples_balls.client.renderitem.AchievementIconRenderer;
+import com.bocrc.ripples_balls.client.renderitem.RevolverRenderer;
+import com.bocrc.ripples_balls.client.renderitem.RingoClockRenderer;
+import com.bocrc.ripples_balls.client.renderitem.SteelBallRenderer;
 import com.bocrc.ripples_balls.init.AddonItems;
 import com.bocrc.ripples_balls.item.DetonatorItem;
 import com.github.standobyte.jojo.client.itemrender.custommodel.BakedCustomModel;
+import com.github.standobyte.jojo.client.itemrender.custommodel.CustomItemRenderer;
 import com.github.standobyte.jojo.client.itemrender.custommodel.ItemRendererProvider;
 import com.mojang.logging.LogUtils;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
-import com.bocrc.ripples_balls.client.CigaretteArmPose;
 import com.bocrc.ripples_balls.init.AddonItemComponents;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -20,6 +28,7 @@ import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
 
 import java.util.Map;
@@ -55,6 +64,29 @@ public class AddonCustomItemRenderers {
                 itemStack.getOrDefault(AddonItemComponents.CIGARETTE_COUNT.get(), 0));
         event.registerItem(new CigaretteArmPose(), AddonItems.CIGARETTE);
         ItemProperties.register(AddonItems.CIGARETTE.get(), RipplesAddon.resLoc("count"), (itemStack, clientLevel, livingEntity, seed) -> itemStack.getCount());
+
+        event.registerItem(new ItemRendererProvider<>(() -> new RevolverRenderer(mc)) {
+            @Override
+            public HumanoidModel.@Nullable ArmPose getArmPose(LivingEntity entityLiving, InteractionHand hand, ItemStack itemStack) {
+                return !entityLiving.swinging ? HumanoidModel.ArmPose.SPYGLASS : super.getArmPose(entityLiving, hand, itemStack);
+            }
+        }, AddonItems.REVOLVER);
+
+        event.registerItem(new ItemRendererProvider<>(() -> new RevolverRenderer(mc)) {
+            @Override
+            public HumanoidModel.@Nullable ArmPose getArmPose(LivingEntity entityLiving, InteractionHand hand, ItemStack itemStack) {
+                return !entityLiving.swinging ? HumanoidModel.ArmPose.SPYGLASS : super.getArmPose(entityLiving, hand, itemStack);
+            }
+        }, AddonItems.SHOTGUN);
+
+        event.registerItem(new ItemRendererProvider<>(() -> new RevolverRenderer(mc)) {
+            @Override
+            public HumanoidModel.@Nullable ArmPose getArmPose(LivingEntity entityLiving, InteractionHand hand, ItemStack itemStack) {
+                return !entityLiving.swinging ? HumanoidModel.ArmPose.SPYGLASS : super.getArmPose(entityLiving, hand, itemStack);
+            }
+        }, AddonItems.WINCHESTER_RIFLE);
+
+        event.registerItem(new ItemRendererProvider<>(() -> new CustomItemRenderer(mc, RipplesAddon.resLoc("kuma_chan"), RipplesAddon.resLoc("textures/item/kuma_chan.png"))), AddonItems.KUMA_CHAN);
     }
 
     @SubscribeEvent
@@ -62,6 +94,7 @@ public class AddonCustomItemRenderers {
         Map<ModelResourceLocation, BakedModel> registry = event.getModels();
         AddonCustomItemRenderers.registerCustomBakedModel(AddonItems.STEEL_BALL.getId(), registry, BakedCustomModel::new);
         AddonCustomItemRenderers.registerCustomBakedModel(AddonItems.RINGOS_WATCH.getId(), registry, BakedCustomModel::new);
+        AddonCustomItemRenderers.registerCustomBakedModel(AddonItems.REVOLVER.getId(), registry, BakedCustomModel::new);
     }
 
     public static void registerCustomBakedModel(ResourceLocation itemResLoc,
