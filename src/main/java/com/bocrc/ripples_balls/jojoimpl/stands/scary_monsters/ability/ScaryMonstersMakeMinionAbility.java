@@ -36,6 +36,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -129,8 +130,15 @@ public class ScaryMonstersMakeMinionAbility extends Ability {
 				}
 				BlockEntity blockEntity = level.getBlockEntity(pos);
 				if (blockEntity != null) {
+					if (blockEntity instanceof RandomizableContainerBlockEntity lootContainer) {
+						lootContainer.unpackLootTable(user instanceof Player player ? player : null);
+					}
 					minion.sourceBlockEntity = blockEntity.saveWithoutMetadata(level.registryAccess());
 					Clearable.tryClear(blockEntity);
+				}
+				BlockPos otherHalf = ScaryMonstersMinion.otherHalfPos(state, pos);
+				if (otherHalf != null && level.getBlockState(otherHalf).is(state.getBlock())) {
+					level.setBlock(otherHalf, level.getFluidState(otherHalf).createLegacyBlock(), ScaryMonstersMinion.SILENT_BLOCK_UPDATE);
 				}
 				level.setBlock(pos, level.getFluidState(pos).createLegacyBlock(), Block.UPDATE_ALL);
 				level.addFreshEntity(minion);

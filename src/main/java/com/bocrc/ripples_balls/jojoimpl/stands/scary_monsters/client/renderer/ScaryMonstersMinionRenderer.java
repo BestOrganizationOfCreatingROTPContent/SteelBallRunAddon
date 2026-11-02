@@ -40,7 +40,9 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.phys.Vec3;
 
 public class ScaryMonstersMinionRenderer<T extends ScaryMonstersMinion> extends EntityRenderer<T> {
@@ -65,6 +67,12 @@ public class ScaryMonstersMinionRenderer<T extends ScaryMonstersMinion> extends 
 		SimpleEntityModel<T> model = loadedModel.getMainModel(modelDef -> new SimpleEntityModel<>(modelDef.bakeRoot()));
 		float scale = entity.getScale();
 		shadowRadius = baseShadowRadius * scale;
+		int fuse = entity.getFuse();
+		if (fuse >= 0 && fuse - partialTick + 1 < 10) {
+			float swell = Mth.clamp(1 - (fuse - partialTick + 1) / 10F, 0, 1);
+			swell *= swell;
+			scale *= 1 + swell * swell * 0.3F;
+		}
 
 		poseStack.pushPose();
 		poseStack.mulPose(Axis.YP.rotationDegrees(180 - Mth.rotLerp(partialTick, entity.yBodyRotO, entity.yBodyRot)));
@@ -83,14 +91,25 @@ public class ScaryMonstersMinionRenderer<T extends ScaryMonstersMinion> extends 
 
 		model.root().getAllParts().forEach(ModelPart::resetPose);
 		animate(entity, skin, model, partialTick);
+		hideBittenOff(entity, skin, model, partialTick);
 
 		if (entity.paintedTexture == null) {
 			entity.paintedTexture = paintedTexture(entity, getTextureLocation(entity));
 		}
-		model.renderToBuffer(poseStack, buffer.getBuffer(model.renderType(entity.paintedTexture)), packedLight, LivingEntityRenderer.getOverlayCoords(entity, 0), -1);
+		float whiteBlink = fuse >= 0 && fuse / 5 % 2 == 0 ? 1 : 0;
+		model.renderToBuffer(poseStack, buffer.getBuffer(model.renderType(entity.paintedTexture)), packedLight, LivingEntityRenderer.getOverlayCoords(entity, whiteBlink), -1);
 		poseStack.popPose();
 
 		super.render(entity, yRotation, partialTick, poseStack, buffer, packedLight);
+	}
+
+	private void hideBittenOff(T entity, StandSkin skin, SimpleEntityModel<T> model, float partialTick) {
+		if (entity.getBites() == 0) return;
+
+		RotpAnimDefinition anim = skin.getAnimation(modelPath, ActionAnimIdentifier.getOrCreate("bitten_" + entity.getBites()));
+		if (anim != null) {
+			applyAnim(anim, 0, entity, model, partialTick);
+		}
 	}
 
 	private void animate(T entity, StandSkin skin, SimpleEntityModel<T> model, float partialTick) {
@@ -156,7 +175,7 @@ public class ScaryMonstersMinionRenderer<T extends ScaryMonstersMinion> extends 
 			}
 		}
 		else if (entity.sourceBlock != null) {
-			sourceTexture = spriteTexture(mc.getBlockRenderer().getBlockModel(entity.sourceBlock).getParticleIcon());
+			sourceTexture = entity.sourceBlock.getBlock() instanceof BedBlock bed ? getBedTexture(bed) : spriteTexture(mc.getBlockRenderer().getBlockModel(entity.sourceBlock).getParticleIcon());
 			tint = mc.getBlockColors().getColor(entity.sourceBlock, entity.level(), entity.blockPosition(), 0);
 		}
 		else if (!entity.sourceItem.isEmpty()) {
@@ -257,7 +276,13 @@ public class ScaryMonstersMinionRenderer<T extends ScaryMonstersMinion> extends 
 	}
 
 	private static ResourceLocation itemTexture(ItemStack item, Entity minion) {
+		if (item.getItem() instanceof BlockItem blockItem && blockItem.getBlock() instanceof BedBlock bed)
+			return getBedTexture(bed);
 		return spriteTexture(Minecraft.getInstance().getItemRenderer().getModel(item, minion.level(), null, 0).getParticleIcon());
+	}
+
+	private static ResourceLocation getBedTexture(BedBlock bed) {
+		return ResourceLocation.withDefaultNamespace("textures/entity/bed/" + bed.getColor().getName() + ".png");
 	}
 
 	private static ResourceLocation spriteTexture(TextureAtlasSprite sprite) {

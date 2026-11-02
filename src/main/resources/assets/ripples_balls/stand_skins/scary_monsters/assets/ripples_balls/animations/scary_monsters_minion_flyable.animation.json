@@ -3528,6 +3528,99 @@
 					}
 				}
 			}
+		},
+		"bitten_1": {
+			"animation_length": 0.05,
+			"bones": {
+				"tail3": {
+					"scale": {
+						"0.0": {
+							"vector": [0, 0, 0]
+						}
+					}
+				}
+			}
+		},
+		"bitten_2": {
+			"animation_length": 0.05,
+			"bones": {
+				"tail2": {
+					"scale": {
+						"0.0": {
+							"vector": [0, 0, 0]
+						}
+					}
+				}
+			}
+		},
+		"bitten_3": {
+			"animation_length": 0.05,
+			"bones": {
+				"tail1": {
+					"scale": {
+						"0.0": {
+							"vector": [0, 0, 0]
+						}
+					}
+				}
+			}
+		},
+		"bitten_4": {
+			"animation_length": 0.05,
+			"bones": {
+				"tail": {
+					"scale": {
+						"0.0": {
+							"vector": [0, 0, 0]
+						}
+					}
+				}
+			}
+		},
+		"bitten_5": {
+			"animation_length": 0.05,
+			"bones": {
+				"tail": {
+					"scale": {
+						"0.0": {
+							"vector": [0, 0, 0]
+						}
+					}
+				},
+				"left_forewing": {
+					"scale": {
+						"0.0": {
+							"vector": [0, 0, 0]
+						}
+					}
+				}
+			}
+		},
+		"bitten_6": {
+			"animation_length": 0.05,
+			"bones": {
+				"tail": {
+					"scale": {
+						"0.0": {
+							"vector": [0, 0, 0]
+						}
+					}
+				},
+				"left_forewing": {
+					"scale": {
+						"0.0": {
+							"vector": [0, 0, 0]
+						}
+					}
+				},
+				"right_forewing": {
+					"scale": {
+						"0.0": {
+							"vector": [0, 0, 0]
+						}
+					}
+				}
+			}
 		}
 	}
 }

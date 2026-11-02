@@ -1,6 +1,8 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.entity.minions;
 
+import com.bocrc.ripples_balls.init.AddonMinionSources;
 import com.bocrc.ripples_balls.init.power.AddonStands;
+import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.entity.minions.source.MinionSource;
 import com.github.standobyte.jojo.customobjects.EntityWithStandSkin;
 import com.github.standobyte.jojo.init.ModEntityAttributes;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
@@ -13,9 +15,16 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
@@ -30,18 +39,27 @@ import net.minecraft.world.entity.ai.goal.target.TargetGoal;
 import net.minecraft.world.entity.ai.targeting.TargetingConditions;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LightBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.entity.IEntityWithComplexSpawn;
+import org.jetbrains.annotations.ApiStatus;
 
 import javax.annotation.Nullable;
 import java.util.EnumSet;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 
 public class ScaryMonstersMinion extends PathfinderMob implements EntityWithStandSkin, IEntityWithComplexSpawn {
@@ -61,6 +79,12 @@ public class ScaryMonstersMinion extends PathfinderMob implements EntityWithStan
     public int attackStartTick = -1000;
     @Nullable
     public ResourceLocation paintedTexture;
+
+    @ApiStatus.Internal
+    public float _pendingBounce;
+    @ApiStatus.Internal
+    @Nullable
+    public SimpleContainer _container;
 
     protected ScaryMonstersMinion(EntityType<? extends PathfinderMob> entityType, Level level) {
         super(entityType, level);
@@ -101,11 +125,155 @@ public class ScaryMonstersMinion extends PathfinderMob implements EntityWithStan
     public void tick() {
         super.tick();
         this.removeVehicle();
-        if (!this.level().isClientSide) {
-            if (getOwner() == null || StandPower.get(getOwner()).getPowerType() != AddonStands.SCARY_MONSTERS.get()) {
-                revert();
-            }
+        if (this.level().isClientSide) {
+            cl_tickLight();
+            return;
         }
+        if (getOwner() == null || StandPower.get(getOwner()).getPowerType() != AddonStands.SCARY_MONSTERS.get()) {
+            revert();
+            return;
+        }
+        if (isAlive()) {
+            getSource().tick(this);
+        }
+    }
+
+    private static final EntityDataAccessor<Integer> DATA_FUSE = SynchedEntityData.defineId(ScaryMonstersMinion.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> DATA_BITES = SynchedEntityData.defineId(ScaryMonstersMinion.class, EntityDataSerializers.INT);
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(DATA_FUSE, -1);
+        builder.define(DATA_BITES, 0);
+    }
+
+    public int getFuse() {
+        return entityData.get(DATA_FUSE);
+    }
+
+    public void setFuse(int fuse) {
+        entityData.set(DATA_FUSE, fuse);
+    }
+
+    public int getBites() {
+        return entityData.get(DATA_BITES);
+    }
+
+    public void setBites(int bites) {
+        entityData.set(DATA_BITES, bites);
+    }
+
+    public MinionSource getSource() {
+        if (__source == null){
+            __source = AddonMinionSources.get(this);
+        }
+        return __source;
+    }
+
+    @Nullable
+    private MinionSource __source;
+
+    public void becomeBlock(BlockState state) {
+        sourceBlock = state;
+        sourceItem = ItemStack.EMPTY;
+        sourceEntity = null;
+    }
+
+    public BlockState sourceBlockOr(Block block) {
+        return sourceBlock != null ? sourceBlock : block.defaultBlockState();
+    }
+
+    public ItemStack sourceStack() {
+        if (!sourceItem.isEmpty()) return sourceItem;
+        if (sourceEntity != null && EntityType.by(sourceEntity).orElse(null) == EntityType.ITEM) {
+            return ItemStack.parseOptional(registryAccess(), sourceEntity.getCompound("Item"));
+        }
+        return ItemStack.EMPTY;
+    }
+
+    public Item sourceAsItem() {
+        return sourceBlock != null ? sourceBlock.getBlock().asItem() : sourceStack().getItem();
+    }
+
+    public void explode(float power) {
+        discard();
+        level().explode(this, getX(), getY(0.0625), getZ(), power, Level.ExplosionInteraction.TNT);
+    }
+
+    public boolean isInReach(Player player) {
+        return isAlive() && player.distanceToSqr(this) < 8 * 8;
+    }
+
+    @Override
+    protected InteractionResult mobInteract(Player player, InteractionHand hand) {
+        return getSource().use(this, player, hand);
+    }
+
+    @Override
+    public boolean hurt(DamageSource source, float amount) {
+        if (level().isClientSide() || isInvulnerableTo(source)) return super.hurt(source, amount);
+        float modified = getSource().hurt(this, source, amount);
+        if (modified <= 0) return false;
+        return super.hurt(source, modified);
+    }
+
+    @Override
+    public void die(DamageSource source) {
+        if (!level().isClientSide()) getSource().dropContents(this);
+        super.die(source);
+    }
+
+    @Override
+    public boolean causeFallDamage(float fallDistance, float multiplier, DamageSource source) {
+        if (getSource().fall(this, fallDistance)) return false;
+        return super.causeFallDamage(fallDistance, multiplier, source);
+    }
+
+    @Nullable
+    private BlockPos _lightPos;
+    @Nullable
+    private BlockState _lightReplaced;
+
+    private static final Set<Item> GLOWING_ITEMS = Set.of(Items.GLOWSTONE_DUST, Items.LAVA_BUCKET, Items.BLAZE_POWDER, Items.BLAZE_ROD);
+
+    private int sourceLightLevel() {
+        if (sourceBlock != null) return sourceBlock.getLightEmission();
+        Item item = sourceAsItem();
+        if (item instanceof BlockItem blockItem) return blockItem.getBlock().defaultBlockState().getLightEmission();
+        return GLOWING_ITEMS.contains(item) ? 15 : 0;
+    }
+
+    private void cl_tickLight() {
+        if (__lightLevel < 0) __lightLevel = sourceLightLevel();
+        if (__lightLevel == 0) return;
+
+        BlockPos pos = BlockPos.containing(getEyePosition());
+        BlockState eyeState = level().getBlockState(pos);
+        if (!eyeState.isAir() && !eyeState.is(Blocks.LIGHT)) pos = blockPosition();
+        BlockState state = level().getBlockState(pos);
+        if (pos.equals(_lightPos) && state.is(Blocks.LIGHT)) return;
+
+        cl_clearLight();
+        if (!state.isAir()) return;
+        _lightPos = pos;
+        _lightReplaced = state;
+        level().setBlock(pos, Blocks.LIGHT.defaultBlockState().setValue(LightBlock.LEVEL, __lightLevel), SILENT_BLOCK_UPDATE);
+    }
+
+    private int __lightLevel = -1;
+
+    private void cl_clearLight() {
+        if (_lightPos != null && level().getBlockState(_lightPos).is(Blocks.LIGHT)) {
+            level().setBlock(_lightPos, _lightReplaced, SILENT_BLOCK_UPDATE);
+        }
+        _lightPos = null;
+    }
+
+    @Override
+    public void onClientRemoval() {
+        super.onClientRemoval();
+        cl_clearLight();
     }
 
     @Nullable
@@ -154,7 +322,9 @@ public class ScaryMonstersMinion extends PathfinderMob implements EntityWithStan
     @Override
     public boolean doHurtTarget(Entity target) {
         level().broadcastEntityEvent(this, (byte) 4);
-        return super.doHurtTarget(target);
+        boolean hit = super.doHurtTarget(target);
+        if (hit && target instanceof LivingEntity living) getSource().hitTarget(this, living);
+        return hit;
     }
 
     @Override
@@ -173,6 +343,7 @@ public class ScaryMonstersMinion extends PathfinderMob implements EntityWithStan
 
     protected void spawnSource() {
         ServerLevel level = (ServerLevel) level();
+        getSource().saveContents(this);
         if (sourceEntity != null) {
             Entity entity = EntityType.loadEntityRecursive(sourceEntity, level, e -> {
                 e.moveTo(getX(), getY(), getZ(), getYRot(), e.getXRot());
@@ -186,6 +357,7 @@ public class ScaryMonstersMinion extends PathfinderMob implements EntityWithStan
         } else if (!sourceItem.isEmpty()) {
             level.addFreshEntity(new ItemEntity(level, getX(), getY(), getZ(), sourceItem.copy()));
         }
+        if (_container != null) _container.clearContent();
         sourceEntity = null;
         sourceBlock = null;
         sourceItem = ItemStack.EMPTY;
@@ -196,12 +368,23 @@ public class ScaryMonstersMinion extends PathfinderMob implements EntityWithStan
         for (int i = 0; i < 4 && !level.getBlockState(pos).canBeReplaced(); i++) {
             pos = pos.above();
         }
-        if (!level.getBlockState(pos).canBeReplaced()) {
-            Block.popResource(level, blockPosition(), new ItemStack(sourceBlock.getBlock()));
+        BlockPos otherHalf = otherHalfPos(sourceBlock, pos);
+        if (!level.getBlockState(pos).canBeReplaced() || otherHalf != null && !level.getBlockState(otherHalf).canBeReplaced()) {
+            dropSourceBlock(level);
             return;
         }
 
+        if (otherHalf != null) {
+            BlockState otherState = sourceBlock.hasProperty(BlockStateProperties.BED_PART) ? sourceBlock.cycle(BlockStateProperties.BED_PART) : sourceBlock.cycle(BlockStateProperties.DOUBLE_BLOCK_HALF);
+            level.setBlock(otherHalf, otherState, SILENT_BLOCK_UPDATE);
+        }
         BlockState state = Block.updateFromNeighbourShapes(sourceBlock, level, pos);
+        if (state.isAir()) {
+            if (otherHalf != null)
+                level.setBlock(otherHalf, level.getFluidState(otherHalf).createLegacyBlock(), SILENT_BLOCK_UPDATE);
+            dropSourceBlock(level);
+            return;
+        }
         if (state.hasProperty(BlockStateProperties.WATERLOGGED)) {
             state = state.setValue(BlockStateProperties.WATERLOGGED, level.getFluidState(pos).getType() == Fluids.WATER);
         }
@@ -215,15 +398,33 @@ public class ScaryMonstersMinion extends PathfinderMob implements EntityWithStan
         }
     }
 
+    private void dropSourceBlock(ServerLevel level) {
+        Block.popResource(level, blockPosition(), new ItemStack(sourceBlock.getBlock()));
+        getSource().dropContents(this);
+    }
+
+    public static final int SILENT_BLOCK_UPDATE = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
+    @Nullable
+    public static BlockPos otherHalfPos(BlockState state, BlockPos pos) {
+        if (state.hasProperty(BlockStateProperties.BED_PART))
+            return pos.relative(BedBlock.getConnectedDirection(state));
+        if (state.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF)) {
+            return state.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF) == DoubleBlockHalf.LOWER ? pos.above() : pos.below();
+        }
+        return null;
+    }
+
     @Override
     public void addAdditionalSaveData(CompoundTag nbt) {
         super.addAdditionalSaveData(nbt);
+        getSource().saveContents(this);
         if (ownerId != null) nbt.putUUID("Owner", ownerId);
         NBTUtil.put(nbt, "StandSkin", standSkin, StandSkinPath.CODEC);
         if (sourceEntity != null) nbt.put("SourceEntity", sourceEntity);
         if (sourceBlock != null) nbt.put("SourceBlock", NbtUtils.writeBlockState(sourceBlock));
         if (sourceBlockEntity != null) nbt.put("SourceBlockEntity", sourceBlockEntity);
         if (!sourceItem.isEmpty()) nbt.put("SourceItem", sourceItem.save(registryAccess()));
+        nbt.putInt("Fuse", getFuse());
     }
 
     @Override
@@ -235,6 +436,7 @@ public class ScaryMonstersMinion extends PathfinderMob implements EntityWithStan
         sourceBlock = nbt.contains("SourceBlock") ? NbtUtils.readBlockState(level().holderLookup(Registries.BLOCK), nbt.getCompound("SourceBlock")) : null;
         sourceBlockEntity = nbt.contains("SourceBlockEntity") ? nbt.getCompound("SourceBlockEntity") : null;
         sourceItem = ItemStack.parseOptional(registryAccess(), nbt.getCompound("SourceItem"));
+        setFuse(nbt.contains("Fuse") ? nbt.getInt("Fuse") : -1);
     }
 
     @Override
