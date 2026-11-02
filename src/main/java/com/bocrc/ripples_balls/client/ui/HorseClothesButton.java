@@ -98,6 +98,7 @@ public class HorseClothesButton {
         for (Slot slot : menu.slots) {
             if (!(slot instanceof HorseClothesSlot) || !slot.hasItem()) continue;
             Holder<ClothesSet> pieceSet = slot.getItem().get(ModItemDataComponents.CLOTHES_PIECE).getClothesSet();
+            if (HorseClothesLayer.getCoat(mount, pieceSet) == null) continue;
             if (clothesSet != null && !clothesSet.value().getCharacter().is(pieceSet.value().getCharacter())) return null;
             clothesSet = pieceSet;
         }

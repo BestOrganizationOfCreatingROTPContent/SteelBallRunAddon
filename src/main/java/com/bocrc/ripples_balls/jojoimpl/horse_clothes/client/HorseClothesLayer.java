@@ -8,10 +8,10 @@ import com.github.standobyte.jojo.core.JojoRegistries;
 import com.github.standobyte.jojo.init.ModItemDataComponents;
 import com.github.standobyte.jojo.mechanics.clothes.itemdata.ClothesPiece;
 import com.github.standobyte.jojo.mechanics.clothes.itemdata.ClothesSet;
-import com.github.standobyte.jojo.mechanics.clothes.itemdata.ClothesSlotType;
 import com.github.standobyte.jojo.mechanics.clothes.itemdata.StoryCharacter;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HorseModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -19,6 +19,8 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
+import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
@@ -81,8 +83,7 @@ public class HorseClothesLayer<T extends AbstractHorse, M extends HorseModel<T>>
 
     public static ResourceLocation getHorseTexture(Mob mount) {
         Holder<ClothesSet> clothesSet = getClothesSetByName(mount);
-        if (clothesSet == null) return null;
-        return clothesSet.value().getCharacter().unwrapKey().orElseThrow().location().withPath(p -> "textures/clothes/" + HorseClothesInventory.getClothesTag(mount).location().getPath() + "/" + p + "_coat.png");
+        return clothesSet != null ? getCoat(mount, clothesSet) : null;
     }
 
     public static Holder<ClothesSet> getClothesSetByName(Mob mount) {
@@ -91,14 +92,21 @@ public class HorseClothesLayer<T extends AbstractHorse, M extends HorseModel<T>>
         String name = mount.getCustomName().getString();
 
         for (Holder<ClothesSet> clothesSet : mount.level().registryAccess().registryOrThrow(JojoRegistries.CLOTHES_SETS_REG_KEY).getTagOrEmpty(clothesTag)) {
-            ClothesPiece piece = clothesSet.value().getPiece(ClothesSlotType.CHEST);
-            if (piece == null || piece.modelId.equals(ClothesPiece.DEFAULT_SKIN_MODEL)) continue;
-
-            Holder<StoryCharacter> character = clothesSet.value().getCharacter();
-            if (name.equalsIgnoreCase(character.value().getName(false).getString()) || name.equals(((StoryCharacterJpName) character.value()).ripples_balls$getNameJp())) {
-                return clothesSet;
+            StoryCharacter character = clothesSet.value().getCharacter().value();
+            if (name.equalsIgnoreCase(character.getName(false).getString()) || name.equals(((StoryCharacterJpName) character).ripples_balls$getNameJp())) {
+                if (getCoat(mount, clothesSet) != null) {
+                    return clothesSet;
+                }
             }
         }
         return null;
+    }
+
+    public static ResourceLocation getCoat(Mob mount, Holder<ClothesSet> clothesSet) {
+        TagKey<ClothesSet> clothesTag = HorseClothesInventory.getClothesTag(mount);
+        ResourceLocation coat = clothesSet.value().getCharacter().unwrapKey().orElseThrow().location().withPath(p -> "textures/clothes/" + clothesTag.location().getPath() + "/" + p + "_coat.png");
+        TextureManager textures = Minecraft.getInstance().getTextureManager();
+        textures.getTexture(coat);
+        return textures.getTexture(coat, MissingTextureAtlasSprite.getTexture()) != MissingTextureAtlasSprite.getTexture() ? coat : null;
     }
 }
