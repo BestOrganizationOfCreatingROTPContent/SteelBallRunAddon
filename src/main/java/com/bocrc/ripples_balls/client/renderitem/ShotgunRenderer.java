@@ -1,7 +1,6 @@
 package com.bocrc.ripples_balls.client.renderitem;
 
 import com.bocrc.ripples_balls.RipplesAddon;
-import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.item.guns.GunItem;
 import com.github.standobyte.jojo.client.entityanim.AnimationLoader;
 import com.github.standobyte.jojo.client.entityanim.AnimationSet;
@@ -11,10 +10,11 @@ import com.github.standobyte.jojo.client.itemrender.custommodel.CustomItemRender
 import com.github.standobyte.jojo.client.util.functions.ClientUtil;
 import com.github.standobyte.jojo.powersystem.entityaction.ActionAnimIdentifier;
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.util.Mth;
+import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
@@ -57,6 +57,7 @@ public class ShotgunRenderer extends CustomItemRenderer {
         pose.getForModelPart("hammer").apply(hammer);
         pose.getForModelPart("shell").apply(shell);
         super.doRender(itemStack, displayContext, poseStack, renderTypeBuffer, light, overlay);
+        renderExtraShells(anims, itemStack, poseStack, renderTypeBuffer, light, overlay, shotgun, shell);
 
         shotgun.resetPose();
         pump.resetPose();
@@ -64,14 +65,32 @@ public class ShotgunRenderer extends CustomItemRenderer {
         shell.resetPose();
     }
 
+    private void renderExtraShells(AnimationSet anims, ItemStack itemStack, PoseStack poseStack, MultiBufferSource renderTypeBuffer, int light, int overlay, ModelPart shotgun, ModelPart shell) {
+        RotpAnimDefinition anim = anims.getNamedAnim(SHOT_ANIM);
+        if (anim == null || GunItem.isReloading(itemStack) || !(itemStack.getItem() instanceof GunItem gun)) return;
+
+        float seconds = GunItem.secondsSinceShot(itemStack, Minecraft.getInstance().level, ClientUtil.partialTick());
+        VertexConsumer buffer = ItemRenderer.getFoilBufferDirect(renderTypeBuffer, renderType(texture), false, itemStack.hasFoil());
+        float shellDelay = 0.07f;
+        poseStack.pushPose();
+        model.getModelRoot().translateAndRotate(poseStack);
+        shotgun.translateAndRotate(poseStack);
+        for (int i = 1; i < gun.getAmmoPerShot(); i++) {
+            float shellSeconds = seconds - i * shellDelay;
+            if (shellSeconds < 0 || shellSeconds >= anim.lengthInSeconds) continue;
+
+            anim.calcAnimPose(shellSeconds, 1, null, null).getForModelPart("shell").apply(shell);
+            shell.render(poseStack, buffer, light, overlay, 0xFFFFFFFF);
+        }
+        poseStack.popPose();
+    }
+
     private AnimFramePose currentPose(AnimationSet anims, ItemStack itemStack) {
         if (GunItem.isReloading(itemStack) && itemStack.getItem() instanceof GunItem gun) {
             RotpAnimDefinition anim = anims.getNamedAnim(RELOAD_ANIM);
             if (anim == null) return null;
 
-            int ticksLeft = itemStack.getOrDefault(AddonItemComponents.GUN_RELOAD_TICKS, 0);
-            float progress = 1 - Mth.clamp((ticksLeft - ClientUtil.partialTick()) / gun.getReloadTicks(), 0, 1);
-            return anim.calcAnimPose(progress * anim.lengthInSeconds, 1, null, null);
+            return anim.calcAnimPose(gun.reloadAnimSeconds(itemStack, ClientUtil.partialTick()), 1, null, null);
         }
 
         RotpAnimDefinition anim = anims.getNamedAnim(SHOT_ANIM);

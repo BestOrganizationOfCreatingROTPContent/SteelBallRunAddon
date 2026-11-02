@@ -31,13 +31,18 @@ public class GunInput {
         }
 
         boolean ctrl = Screen.hasControlDown();
-        boolean heldRapidFire = ctrl && mc.options.keyAttack.isDown() && gun.canFire(stack, player);
+        boolean heldRapidFire = ctrl && !player.isShiftKeyDown() && mc.options.keyAttack.isDown() && gun.canFire(stack, player);
         if (!clicked && !heldRapidFire) {
             return;
         }
 
+        if (player.isShiftKeyDown()) {
+            PacketDistributor.sendToServer(new GunFirePacket(ctrl, true));
+            return;
+        }
+
         if (gun.fire(stack, player, gun.pickFireMode(stack, player.level(), ctrl))) {
-            PacketDistributor.sendToServer(new GunFirePacket(ctrl));
+            PacketDistributor.sendToServer(new GunFirePacket(ctrl, false));
         }
     }
 

@@ -1,7 +1,6 @@
 package com.bocrc.ripples_balls.client.entityanim;
 
 import com.bocrc.ripples_balls.RipplesAddon;
-import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.item.guns.GunItem;
 import com.bocrc.ripples_balls.mixin.client.accessor.CameraAccessor;
 import com.github.standobyte.jojo.client.entityanim.AnimationLoader;
@@ -31,6 +30,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ComputeFovModifierEvent;
 import net.neoforged.neoforge.client.event.RenderHandEvent;
 import net.neoforged.neoforge.client.event.RenderLivingEvent;
 import org.joml.Matrix3f;
@@ -45,6 +45,11 @@ public class GunPlayerAnim extends RotpAnimDefinition {
     public static Player curPlayer;
     public static RotpAnimDefinition curAnim;
     public static float curSeconds;
+    public static RotpAnimDefinition curHoldAnim;
+    public static RotpAnimDefinition curAimAnim;
+    public static float curAimAmount;
+    private static final AnimFramePose AIM_POSE = new AnimFramePose();
+    private static final AnimFramePose HOLD_POSE = new AnimFramePose();
 
     private GunPlayerAnim() {
         super(0, OptionalFloat.empty(), new HashMap<>(), new AnimInstructionTimelines(), null);
@@ -69,9 +74,8 @@ public class GunPlayerAnim extends RotpAnimDefinition {
 
         curSeconds = 0;
         if (GunItem.isReloading(stack) && reload != null) {
-            int ticksLeft = stack.getOrDefault(AddonItemComponents.GUN_RELOAD_TICKS, 0);
             curAnim = reload;
-            curSeconds = (1 - Mth.clamp((ticksLeft - event.partialTick) / gun.getReloadTicks(), 0, 1)) * reload.lengthInSeconds;
+            curSeconds = gun.reloadAnimSeconds(stack, event.partialTick);
         } else if (shot != null && sinceShot < shot.lengthInSeconds) {
             curAnim = shot;
             curSeconds = sinceShot;
@@ -81,11 +85,23 @@ public class GunPlayerAnim extends RotpAnimDefinition {
         if (curAnim == null) return;
 
         curPlayer = player;
+        curHoldAnim = getNamedAnim(anims, prefix + "hold");
+        curAimAnim = getNamedAnim(anims, prefix + "aim");
+        curAimAmount = GunItem.aimAmount(player, event.partialTick);
         event.animation = ANIM_CRUTCH;
     }
     
     private static RotpAnimDefinition getNamedAnim(AnimationSet anims, String name) {
         return anims.getNamedAnim(ActionAnimIdentifier.getOrCreate(name));
+    }
+
+    @SubscribeEvent
+    public static void zoomWhenAiming(ComputeFovModifierEvent event) {
+        Player player = event.getPlayer();
+        float amount = GunItem.aimAmount(player, ClientUtil.partialTick(player));
+        if (amount > 0 && player.getMainHandItem().getItem() instanceof GunItem gun) {
+            event.setNewFovModifier(event.getNewFovModifier() * Mth.lerp(amount, 1, gun.getAimFovModifier()));
+        }
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
@@ -133,12 +149,19 @@ public class GunPlayerAnim extends RotpAnimDefinition {
     @Override
     public void calcAnimPose(AnimFramePose dest, float seconds, float animSpeed, AnimMolangVariables animVariables, AnimFramePose prevPunchPose) {
         curAnim.calcAnimPose(dest, seconds, animSpeed, animVariables, prevPunchPose);
+        if (curAimAmount > 0 && curAimAnim != null && curHoldAnim != null) {
+            addAimPose(dest, animVariables);
+        }
         boolean leftHanded = curPlayer.getMainArm() == HumanoidArm.LEFT;
         if (leftHanded) {
             swapSides(dest, "right_arm", "left_arm");
             swapSides(dest, "right_arm_bend", "left_arm_bend");
             swapSides(dest, "right_item", "left_item");
             swapSides(dest, "right_shoulder", "left_shoulder");
+            ModelPartFrame head = dest.getIfPresent("head");
+            if (head != null) {
+                flipSide(head);
+            }
         }
 
         float pitch = animVariables.xRot * Mth.DEG_TO_RAD;
@@ -151,11 +174,23 @@ public class GunPlayerAnim extends RotpAnimDefinition {
         }
     }
 
+    private static void addAimPose(AnimFramePose dest, AnimMolangVariables animVariables) {
+        curAimAnim.calcAnimPose(AIM_POSE.clear(), 0, 1, animVariables, null);
+        curHoldAnim.calcAnimPose(HOLD_POSE.clear(), 0, 1, animVariables, null);
+        for (var entry : AIM_POSE.pose.entrySet()) {
+            ModelPartFrame hold = HOLD_POSE.getForModelPart(entry.getKey());
+            ModelPartFrame frame = dest.getForModelPart(entry.getKey());
+            frame.positionOffset.add(new Vector3f(entry.getValue().positionOffset).sub(hold.positionOffset).mul(curAimAmount));
+            frame.rotationOffset.add(new Vector3f(entry.getValue().rotationOffset).sub(hold.rotationOffset).mul(curAimAmount));
+        }
+    }
+
     private static void aimFirstPerson(AnimFramePose pose, float pitch, float yaw, boolean leftHanded) {
         Quaternionf look = new Quaternionf().rotationZYX(0, yaw, pitch);
         pose.getForModelPart("head_rot").rotationOffset.set(pitch, yaw, 0);
 
-        Vector3f viewShift = ((GunItem) curPlayer.getMainHandItem().getItem()).getFirstPersonView();
+        GunItem gun = (GunItem) curPlayer.getMainHandItem().getItem();
+        Vector3f viewShift = gun.getFirstPersonView().lerp(gun.getFirstPersonAimView(), curAimAmount);
         if (leftHanded) {
             viewShift.x = -viewShift.x;
         }
@@ -198,15 +233,19 @@ public class GunPlayerAnim extends RotpAnimDefinition {
 
         Quaternionf turn = new Quaternionf().rotationZYX(angles.z, angles.y, angles.x);
         if (pose.getIfPresent("right_arm") != null) {
-            ModelPartFrame shoulder = pose.getForModelPart("right_shoulder");
-            shoulder.rotationOffset.set(angles);
-            turn.transform(shoulder.positionOffset);
+            turnShoulderThirdPerson(pose.getForModelPart("right_shoulder"), 1, angles, turn);
         }
         if (pose.getIfPresent("left_arm") != null) {
-            ModelPartFrame shoulder = pose.getForModelPart("left_shoulder");
-            shoulder.rotationOffset.set(angles);
-            turn.transform(shoulder.positionOffset);
+            turnShoulderThirdPerson(pose.getForModelPart("left_shoulder"), -1, angles, turn);
         }
+    }
+
+    private static void turnShoulderThirdPerson(ModelPartFrame shoulder, float neckX, Vector3f angles, Quaternionf turn) {
+        float shoulderY = 1.5f;
+        Vector3f neckFromPivot = new Vector3f(neckX, -shoulderY, 0);
+        Vector3f turned = turn.transform(new Vector3f(neckFromPivot));
+        shoulder.rotationOffset.set(angles);
+        turn.transform(shoulder.positionOffset).add(neckFromPivot.sub(turned).mul(curAimAmount));
     }
 
     private static void swapSides(AnimFramePose pose, String rightBone, String leftBone) {

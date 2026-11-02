@@ -10,7 +10,7 @@ import org.joml.Vector3f;
 import java.util.List;
 
 public class ShotgunItem extends GunItem {
-    public static final int MAX_AMMO = 6;
+    public static final int MAX_AMMO = 8;
     private static final FireMode NORMAL_FIRE = new FireMode(1.5f, 5, 15, 6, 8);
 
     public ShotgunItem(Properties properties) {
@@ -23,8 +23,13 @@ public class ShotgunItem extends GunItem {
     }
 
     @Override
-    public int getReloadTicks() {
-        return 64;
+    public ReloadTiming getReloadTiming() {
+        return new ReloadTiming(0.5f, 0.36f, 0.54f, 6);
+    }
+
+    @Override
+    public Vector3f getFirstPersonAimView() {
+        return new Vector3f(3, 0.67f, -5);
     }
 
     @Override

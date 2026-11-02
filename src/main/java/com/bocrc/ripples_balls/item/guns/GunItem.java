@@ -15,28 +15,41 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
 
 import java.util.List;
 
 public abstract class GunItem extends Item {
+    private static final int AIM_TICKS = 4;
+
     public GunItem(Properties properties) {
         super(properties);
     }
 
-    public record FireMode(float damage, float spread, int cooldownTicks, float recoil, int bullets) {
-    }
+    public record FireMode(float damage, float spread, int cooldownTicks, float recoil, int bullets) { }
+
+    public record ReloadTiming(float introSeconds, float roundSeconds, float outroSeconds, int animRounds) { }
 
     public abstract int getMaxAmmo();
 
-    public abstract int getReloadTicks();
+    public abstract ReloadTiming getReloadTiming();
+
+    public int getAmmoPerShot() {
+        return 1;
+    }
 
     public abstract List<ItemStack> getFullReloadCost();
 
@@ -59,16 +72,73 @@ public abstract class GunItem extends Item {
         return null;
     }
 
-    protected boolean reloadNeedsHolding() {
-        return false;
-    }
-
     public String getPlayerAnimName() {
         return "unknown";
     }
 
     public Vector3f getFirstPersonView() {
         return new Vector3f(1f, -1f, -9);
+    }
+
+    public boolean canAim() {
+        return true;
+    }
+
+    public Vec3 getMuzzleOffset(boolean aiming) {
+        return aiming ? new Vec3(0, -0.11, 1.77) : new Vec3(0.12, -0.42, 2.05);
+    }
+
+    public float getAimFovModifier() {
+        return 0.7f;
+    }
+
+    public Vector3f getFirstPersonAimView() {
+        return getFirstPersonView();
+    }
+
+    public static float aimAmount(LivingEntity entity, float partialTick) {
+        ItemStack stack = entity.getMainHandItem();
+        if (!(stack.getItem() instanceof GunItem gun) || !gun.canAim() || isReloading(stack)) {
+            return 0;
+        }
+
+        float leaving = leavingAimAmount(stack, entity.level(), partialTick);
+        if (!entity.isUsingItem() || entity.getUseItem().getItem() != gun) {
+            return leaving;
+        }
+        return Math.max(Math.min((entity.getTicksUsingItem() + partialTick) / AIM_TICKS, 1), leaving);
+    }
+
+    private static float leavingAimAmount(ItemStack gun, Level level, float partialTick) {
+        Long endTick = gun.get(AddonItemComponents.GUN_AIM_END_TICK);
+        if (endTick == null) {
+            return 0;
+        }
+        return Mth.clamp(1 - (level.getGameTime() - endTick + partialTick) / AIM_TICKS, 0, 1);
+    }
+
+    @Override
+    public void onStopUsing(ItemStack gun, LivingEntity entity, int count) {
+        if (!canAim()) return;
+
+        int ticksAimed = Math.min(getUseDuration(gun, entity) - count, AIM_TICKS);
+        gun.set(AddonItemComponents.GUN_AIM_END_TICK, entity.level().getGameTime() - (AIM_TICKS - ticksAimed));
+    }
+
+    @Override
+    public int getUseDuration(ItemStack gun, LivingEntity entity) {
+        return canAim() ? 72000 : 0;
+    }
+
+    @Override
+    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        ItemStack gun = player.getItemInHand(hand);
+        if (hand != InteractionHand.MAIN_HAND || !canAim() || isReloading(gun)) {
+            return InteractionResultHolder.pass(gun);
+        }
+
+        player.startUsingItem(hand);
+        return InteractionResultHolder.consume(gun);
     }
 
     protected SoundEvent getShotSound() {
@@ -91,6 +161,30 @@ public abstract class GunItem extends Item {
         return gun.getOrDefault(AddonItemComponents.GUN_RELOAD_TICKS, 0) > 0;
     }
 
+    public int getReloadTicks(ItemStack gun) {
+        ReloadTiming timing = getReloadTiming();
+        int rounds = getMaxAmmo() - getAmmo(gun);
+        return Math.round((timing.introSeconds() + rounds * timing.roundSeconds() + timing.outroSeconds()) * 20);
+    }
+
+    public float reloadAnimSeconds(ItemStack gun, float partialTick) {
+        ReloadTiming timing = getReloadTiming();
+        int ticksLeft = gun.getOrDefault(AddonItemComponents.GUN_RELOAD_TICKS, 0);
+        float seconds = Math.max(getReloadTicks(gun) - ticksLeft + partialTick, 0) / 20;
+        if (seconds < timing.introSeconds()) {
+            return seconds;
+        }
+
+        int rounds = getMaxAmmo() - getAmmo(gun);
+        float roundsPassed = (seconds - timing.introSeconds()) / timing.roundSeconds();
+        if (roundsPassed < rounds) {
+            int round = Mth.floor(roundsPassed);
+            int animRound = Math.floorMod(timing.animRounds() - rounds + round, timing.animRounds());
+            return timing.introSeconds() + (animRound + roundsPassed - round) * timing.roundSeconds();
+        }
+        return timing.introSeconds() + (timing.animRounds() + roundsPassed - rounds) * timing.roundSeconds();
+    }
+
     public static float secondsSinceShot(ItemStack gun, Level level, float partialTick) {
         Long shotTick = gun.get(AddonItemComponents.GUN_LAST_SHOT_TICK);
         if (shotTick == null) {
@@ -100,27 +194,20 @@ public abstract class GunItem extends Item {
     }
 
     public boolean canFire(ItemStack gun, Player player) {
-        return getAmmo(gun) > 0 && !isReloading(gun) && !player.getCooldowns().isOnCooldown(this);
+        if (player.level().isClientSide() && leavingAimAmount(gun, player.level(), 0) > 0) {
+            return false;
+        }
+        return getAmmo(gun) >= getAmmoPerShot() && !isReloading(gun) && !player.getCooldowns().isOnCooldown(this);
     }
 
     public float getAimedBulletSpeed() {
         return 4;
     }
 
-    @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
-        ItemStack gun = player.getItemInHand(hand);
-        if (!player.isShiftKeyDown()) {
-            return InteractionResultHolder.pass(gun);
-        }
-
-        return startReload(gun, player) ? InteractionResultHolder.consume(gun) : InteractionResultHolder.fail(gun);
-    }
-
     public boolean fire(ItemStack gun, Player player, FireMode mode) {
         Level level = player.level();
         if (!canFire(gun, player)) {
-            if (getAmmo(gun) <= 0 && !isReloading(gun) && !player.getCooldowns().isOnCooldown(this)) {
+            if (getAmmo(gun) < getAmmoPerShot() && !isReloading(gun) && !player.getCooldowns().isOnCooldown(this)) {
                 level.playSound(player, player.getX(), player.getEyeY(), player.getZ(), getNoAmmoSound(), SoundSource.PLAYERS, 1, 1);
             }
             return false;
@@ -128,6 +215,7 @@ public abstract class GunItem extends Item {
 
         player.getCooldowns().addCooldown(this, mode.cooldownTicks());
         gun.set(AddonItemComponents.GUN_LAST_SHOT_TICK, level.getGameTime());
+        gun.set(ModItemDataComponents.GUN_AMMO, getAmmo(gun) - getAmmoPerShot());
         if (level.isClientSide()) {
             kickCameraWhenShooting(player, mode);
             return true;
@@ -137,7 +225,6 @@ public abstract class GunItem extends Item {
             spawnBullet(level, player, mode);
         }
         level.playSound(null, player.getX(), player.getEyeY(), player.getZ(), getShotSound(), SoundSource.PLAYERS, 1, 1);
-        gun.set(ModItemDataComponents.GUN_AMMO, getAmmo(gun) - 1);
         return true;
     }
 
@@ -156,7 +243,7 @@ public abstract class GunItem extends Item {
                 return super.hurtTarget(target, dmgSource, dmgAmount);
             }
         };
-        Vec3 pos = player.getEyePosition(1).subtract(0, bullet.getBbHeight() / 2, 0).add(player.getLookAngle());
+        Vec3 pos = muzzlePos(player).subtract(0, bullet.getBbHeight() / 2, 0);
         LivingEntity target = findAimTarget(player, mode);
         if (target != null) {
             Vec3 targetPos = target.position().add(0, target.getBbHeight() * 0.6, 0);
@@ -164,10 +251,35 @@ public abstract class GunItem extends Item {
             Vec3 aim = targetPos.add(lead).subtract(pos);
             bullet.shoot(aim.x, aim.y, aim.z, getAimedBulletSpeed(), mode.spread());
         } else {
-            bullet.shootFromRotation(player, 2f, mode.spread());
+            Vec3 aim = crosshairPos(player).subtract(pos);
+            bullet.shoot(aim.x, aim.y, aim.z, 2f, mode.spread());
         }
         bullet.setPos(pos.x, pos.y, pos.z);
         level.addFreshEntity(bullet);
+    }
+
+    private Vec3 muzzlePos(Player player) {
+        Vec3 eyes = player.getEyePosition();
+        Vec3 look = player.getLookAngle();
+        Vec3 right = Vec3.directionFromRotation(0, player.getYRot() + 90);
+        Vec3 up = right.cross(look);
+        Vec3 offset = getMuzzleOffset(player.isUsingItem() && player.getUseItem().getItem() == this).scale(player.getScale());
+        double side = player.getMainArm() == HumanoidArm.LEFT ? -offset.x : offset.x;
+        Vec3 muzzle = eyes.add(right.scale(side)).add(up.scale(offset.y)).add(look.scale(offset.z));
+
+        double muzzleDist = eyes.distanceTo(muzzle);
+        return eyes.distanceTo(crosshairPos(player)) <= muzzleDist + 0.5 ? eyes : muzzle;
+    }
+
+    private static Vec3 crosshairPos(Player player) {
+        double range = 64;
+        Vec3 eyes = player.getEyePosition();
+        Vec3 end = eyes.add(player.getLookAngle().scale(range));
+        BlockHitResult blockHit = player.level().clip(new ClipContext(eyes, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player));
+        Vec3 hitPos = blockHit.getLocation();
+        AABB box = player.getBoundingBox().expandTowards(hitPos.subtract(eyes)).inflate(1);
+        EntityHitResult entityHit = ProjectileUtil.getEntityHitResult(player, eyes, hitPos, box, entity -> !entity.isSpectator() && entity.isPickable() && !(entity instanceof BulletEntity), eyes.distanceToSqr(hitPos));
+        return entityHit != null ? entityHit.getLocation() : hitPos;
     }
 
     public void kickCameraWhenShooting(Player player, FireMode mode) {
@@ -175,7 +287,7 @@ public abstract class GunItem extends Item {
         player.setXRot(Mth.clamp(player.getXRot() - mode.recoil(), -90, 90));
     }
 
-    private boolean startReload(ItemStack gun, Player player) {
+    public boolean startReload(ItemStack gun, Player player) {
         if (isReloading(gun)) return false;
 
         boolean isServer = !player.level().isClientSide();
@@ -193,7 +305,7 @@ public abstract class GunItem extends Item {
         }
 
         if (isServer) {
-            gun.set(AddonItemComponents.GUN_RELOAD_TICKS, getReloadTicks());
+            gun.set(AddonItemComponents.GUN_RELOAD_TICKS, getReloadTicks(gun));
         }
         return true;
     }
@@ -241,7 +353,7 @@ public abstract class GunItem extends Item {
     public void inventoryTick(ItemStack gun, Level level, Entity entity, int slot, boolean isSelected) {
         if (level.isClientSide() || !isReloading(gun) || !(entity instanceof Player player)) return;
 
-        if (reloadNeedsHolding() && player.getMainHandItem() != gun && player.getOffhandItem() != gun) {
+        if (player.getMainHandItem() != gun && player.getOffhandItem() != gun) {
             gun.set(AddonItemComponents.GUN_RELOAD_TICKS, 0);
             return;
         }
@@ -276,6 +388,6 @@ public abstract class GunItem extends Item {
     @Override
     public void appendHoverText(ItemStack gun, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         tooltip.add(Component.translatable("item.ripples_balls.gun.ammo", getAmmo(gun), getMaxAmmo()).withStyle(ChatFormatting.GRAY));
-        tooltip.add(Component.translatable("item.ripples_balls.gun.reload_hint", Component.keybind("key.sneak"), Component.keybind("key.use")).withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.translatable("item.ripples_balls.gun.reload_hint", Component.keybind("key.sneak"), Component.keybind("key.attack")).withStyle(ChatFormatting.GRAY));
     }
 }

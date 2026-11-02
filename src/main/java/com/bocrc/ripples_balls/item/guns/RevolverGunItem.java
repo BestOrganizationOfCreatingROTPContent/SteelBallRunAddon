@@ -24,6 +24,16 @@ public class RevolverGunItem extends GunItem {
     }
 
     @Override
+    public Vector3f getFirstPersonAimView() {
+        return new Vector3f(3, 0.67f, -3);
+    }
+
+    @Override
+    public Vec3 getMuzzleOffset(boolean aiming) {
+        return aiming ? new Vec3(0, -0.11, 1.11) : new Vec3(0.24, -0.25, 1.42);
+    }
+
+    @Override
     public String getPlayerAnimName() {
         return "revolver";
     }
@@ -39,8 +49,8 @@ public class RevolverGunItem extends GunItem {
     }
 
     @Override
-    public int getReloadTicks() {
-        return 40;
+    public ReloadTiming getReloadTiming() {
+        return new ReloadTiming(0.8f, 0.24f, 0.9f, 6);
     }
 
     @Override

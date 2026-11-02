@@ -4,6 +4,7 @@ import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.client.renderitem.AchievementIconRenderer;
 import com.bocrc.ripples_balls.client.renderitem.RevolverRenderer;
 import com.bocrc.ripples_balls.client.renderitem.ShotgunRenderer;
+import com.bocrc.ripples_balls.client.renderitem.WinchesterRenderer;
 import com.bocrc.ripples_balls.client.renderitem.RingoClockRenderer;
 import com.bocrc.ripples_balls.client.renderitem.SteelBallRenderer;
 import com.bocrc.ripples_balls.init.AddonItems;
@@ -80,7 +81,7 @@ public class AddonCustomItemRenderers {
             }
         }, AddonItems.SHOTGUN);
 
-        event.registerItem(new ItemRendererProvider<>(() -> new RevolverRenderer(mc)) {
+        event.registerItem(new ItemRendererProvider<>(() -> new WinchesterRenderer(mc)) {
             @Override
             public HumanoidModel.@Nullable ArmPose getArmPose(LivingEntity entityLiving, InteractionHand hand, ItemStack itemStack) {
                 return !entityLiving.swinging ? HumanoidModel.ArmPose.SPYGLASS : super.getArmPose(entityLiving, hand, itemStack);
@@ -97,6 +98,7 @@ public class AddonCustomItemRenderers {
         AddonCustomItemRenderers.registerCustomBakedModel(AddonItems.RINGOS_WATCH.getId(), registry, BakedCustomModel::new);
         AddonCustomItemRenderers.registerCustomBakedModel(AddonItems.REVOLVER.getId(), registry, BakedCustomModel::new);
         AddonCustomItemRenderers.registerCustomBakedModel(AddonItems.SHOTGUN.getId(), registry, BakedCustomModel::new);
+        AddonCustomItemRenderers.registerCustomBakedModel(AddonItems.WINCHESTER_RIFLE.getId(), registry, BakedCustomModel::new);
     }
 
     public static void registerCustomBakedModel(ResourceLocation itemResLoc,
