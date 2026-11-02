@@ -46,24 +46,28 @@ public class HorseClothesLayer extends RenderLayer<Horse, HorseModel<Horse>> {
             VertexConsumer vertices = buffer.getBuffer(RenderType.entityCutoutNoCull(piece.textureActualPath));
             switch (HorseClothesInventory.SLOTS.get(slot)) {
                 case HEAD -> {
-                    renderPart(root.getChild("head_parts"), parent.headParts, poseStack, vertices, packedLight, overlay);
+                    renderPart(root, "head_parts", parent.headParts, poseStack, vertices, packedLight, overlay);
                 }
                 case CHEST -> {
-                    root.getChild("body").getChild("saddle").visible = horse.isSaddled();
-                    renderPart(root.getChild("body"), parent.body, poseStack, vertices, packedLight, overlay);
+                    if (root.hasChild("body") && root.getChild("body").hasChild("saddle")) {
+                        root.getChild("body").getChild("saddle").visible = horse.isSaddled();
+                    }
+                    renderPart(root, "body", parent.body, poseStack, vertices, packedLight, overlay);
                 }
                 case LEGS -> {
-                    renderPart(root.getChild("left_front_leg"), parent.leftFrontLeg, poseStack, vertices, packedLight, overlay);
-                    renderPart(root.getChild("right_front_leg"), parent.rightFrontLeg, poseStack, vertices, packedLight, overlay);
-                    renderPart(root.getChild("left_hind_leg"), parent.leftHindLeg, poseStack, vertices, packedLight, overlay);
-                    renderPart(root.getChild("right_hind_leg"), parent.rightHindLeg, poseStack, vertices, packedLight, overlay);
+                    renderPart(root, "left_front_leg", parent.leftFrontLeg, poseStack, vertices, packedLight, overlay);
+                    renderPart(root, "right_front_leg", parent.rightFrontLeg, poseStack, vertices, packedLight, overlay);
+                    renderPart(root, "left_hind_leg", parent.leftHindLeg, poseStack, vertices, packedLight, overlay);
+                    renderPart(root, "right_hind_leg", parent.rightHindLeg, poseStack, vertices, packedLight, overlay);
                 }
                 default -> {}
             }
         }
     }
 
-    private static void renderPart(ModelPart part, ModelPart vanillaPart, PoseStack poseStack, VertexConsumer vertices, int packedLight, int overlay) {
+    private static void renderPart(ModelPart root, String name, ModelPart vanillaPart, PoseStack poseStack, VertexConsumer vertices, int packedLight, int overlay) {
+        if (!root.hasChild(name)) return;
+        ModelPart part = root.getChild(name);
         part.copyFrom(vanillaPart);
         part.render(poseStack, vertices, packedLight, overlay);
     }
