@@ -17,8 +17,11 @@
         "StoryCharacterMixin"
     ],
     "client": [
+        "client.CamelRendererMixin",
+        "client.ChestedHorseRendererMixin",
         "client.HorseMarkingLayerMixin",
         "client.HorseRendererMixin",
+        "client.PigRendererMixin",
         "client.HumanoidModelMixin",
         "client.StandSkinActAnimMixin",
         "client.firstperson.ItemInHandRendererMixin",

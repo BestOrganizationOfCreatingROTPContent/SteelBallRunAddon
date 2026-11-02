@@ -1,7 +1,6 @@
 package com.bocrc.ripples_balls.jojoimpl.horse_clothes.client;
 
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
-import com.bocrc.ripples_balls.init.AddonTags;
 import com.bocrc.ripples_balls.jojoimpl.horse_clothes.HorseClothesInventory;
 import com.bocrc.ripples_balls.jojoimpl.horse_clothes.StoryCharacterJpName;
 import com.github.standobyte.jojo.client.entityrender.parsemodel.loader.RotpGeckoModelLoader;
@@ -22,19 +21,21 @@ import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.animal.horse.Horse;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.animal.horse.AbstractHorse;
 import net.minecraft.world.item.ItemStack;
 
-public class HorseClothesLayer extends RenderLayer<Horse, HorseModel<Horse>> {
-    public HorseClothesLayer(RenderLayerParent<Horse, HorseModel<Horse>> renderer) {
+public class HorseClothesLayer<T extends AbstractHorse, M extends HorseModel<T>> extends RenderLayer<T, M> {
+    public HorseClothesLayer(RenderLayerParent<T, M> renderer) {
         super(renderer);
     }
 
     @Override
-    public void render(PoseStack poseStack, MultiBufferSource buffer, int packedLight, Horse horse, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
+    public void render(PoseStack poseStack, MultiBufferSource buffer, int packedLight, T horse, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
         if (horse.isInvisible() || horse.isBaby() || !horse.hasData(AddonDataAttachmentTypes.HORSE_CLOTHES)) return;
         HorseClothesInventory clothes = horse.getData(AddonDataAttachmentTypes.HORSE_CLOTHES);
-        HorseModel<Horse> parent = getParentModel();
+        M parent = getParentModel();
         int overlay = LivingEntityRenderer.getOverlayCoords(horse, 0);
 
         for (int slot = 0; slot < clothes.getSlots(); slot++) {
@@ -65,30 +66,31 @@ public class HorseClothesLayer extends RenderLayer<Horse, HorseModel<Horse>> {
         }
     }
 
-    private static void renderPart(ModelPart root, String name, ModelPart vanillaPart, PoseStack poseStack, VertexConsumer vertices, int packedLight, int overlay) {
+    public static void renderPart(ModelPart root, String name, ModelPart vanillaPart, PoseStack poseStack, VertexConsumer vertices, int packedLight, int overlay) {
         if (!root.hasChild(name)) return;
         ModelPart part = root.getChild(name);
         part.copyFrom(vanillaPart);
         part.render(poseStack, vertices, packedLight, overlay);
     }
 
-    private static ClothesPiece getPiece(ItemStack item) {
+    public static ClothesPiece getPiece(ItemStack item) {
         if (item.isEmpty()) return null;
         ClothesPiece piece = item.get(ModItemDataComponents.CLOTHES_PIECE).getPiece();
         return piece == null || piece.modelId.equals(ClothesPiece.DEFAULT_SKIN_MODEL) ? null : piece;
     }
 
-    public static ResourceLocation getHorseTexture(Horse horse) {
-        Holder<ClothesSet> clothesSet = getClothesSetByName(horse);
+    public static ResourceLocation getHorseTexture(Mob mount) {
+        Holder<ClothesSet> clothesSet = getClothesSetByName(mount);
         if (clothesSet == null) return null;
-        return clothesSet.value().getCharacter().unwrapKey().orElseThrow().location().withPath(p -> "textures/clothes/horse/" + p + "_coat.png");
+        return clothesSet.value().getCharacter().unwrapKey().orElseThrow().location().withPath(p -> "textures/clothes/" + HorseClothesInventory.getClothesTag(mount).location().getPath() + "/" + p + "_coat.png");
     }
 
-    public static Holder<ClothesSet> getClothesSetByName(Horse horse) {
-        if (!horse.hasCustomName()) return null;
-        String name = horse.getCustomName().getString();
+    public static Holder<ClothesSet> getClothesSetByName(Mob mount) {
+        TagKey<ClothesSet> clothesTag = HorseClothesInventory.getClothesTag(mount);
+        if (clothesTag == null || !mount.hasCustomName()) return null;
+        String name = mount.getCustomName().getString();
 
-        for (Holder<ClothesSet> clothesSet : horse.level().registryAccess().registryOrThrow(JojoRegistries.CLOTHES_SETS_REG_KEY).getTagOrEmpty(AddonTags.Clothes.HORSE)) {
+        for (Holder<ClothesSet> clothesSet : mount.level().registryAccess().registryOrThrow(JojoRegistries.CLOTHES_SETS_REG_KEY).getTagOrEmpty(clothesTag)) {
             ClothesPiece piece = clothesSet.value().getPiece(ClothesSlotType.CHEST);
             if (piece == null || piece.modelId.equals(ClothesPiece.DEFAULT_SKIN_MODEL)) continue;
 

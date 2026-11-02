@@ -6,7 +6,7 @@ import com.bocrc.ripples_balls.jojoimpl.horse_clothes.HorseClothesInventory;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.NailData;
 import com.mojang.serialization.Codec;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.animal.horse.Horse;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -27,7 +27,7 @@ public final class AddonDataAttachmentTypes {
 			() -> AttachmentType.serializable(obj -> obj instanceof Player entity? new CorpseData(entity): null).build());
 
 	public static final Supplier<AttachmentType<HorseClothesInventory>> HORSE_CLOTHES = ATTACHMENT_TYPES.register("horse_clothes",
-			() -> AttachmentType.serializable(obj -> obj instanceof Horse horse ? new HorseClothesInventory(horse) : null).build());
+			() -> AttachmentType.serializable(obj -> obj instanceof Mob mount && HorseClothesInventory.getClothesTag(mount) != null ? new HorseClothesInventory(mount) : null).build());
 
 	public static final Supplier<AttachmentType<Integer>> HEY_YA_INVULN = ATTACHMENT_TYPES.register("hey_ya_invuln",
 			() -> AttachmentType.builder(() -> 0).serialize(Codec.INT).build());

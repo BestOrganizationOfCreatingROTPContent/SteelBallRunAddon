@@ -1,7 +1,13 @@
 package com.bocrc.ripples_balls.client;
 
+import com.bocrc.ripples_balls.jojoimpl.horse_clothes.client.CamelClothesLayer;
 import com.bocrc.ripples_balls.jojoimpl.horse_clothes.client.HorseClothesLayer;
+import com.bocrc.ripples_balls.jojoimpl.horse_clothes.client.PigClothesLayer;
+import net.minecraft.client.renderer.entity.CamelRenderer;
+import net.minecraft.client.renderer.entity.ChestedHorseRenderer;
 import net.minecraft.client.renderer.entity.HorseRenderer;
+import net.minecraft.client.renderer.entity.PigRenderer;
+import net.minecraft.world.entity.animal.horse.Mule;
 import net.minecraft.world.entity.EntityType;
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.client.entityrenderer.BlockBallProjectileRenderer;
@@ -119,8 +125,14 @@ public class ClientSetUp {
             castToHumanoid(playerRenderer).ifPresent(r -> addHumanoidLayers(r, context));
         }
         if (event.getRenderer(EntityType.HORSE) instanceof HorseRenderer horseRenderer) {
-            horseRenderer.addLayer(new HorseClothesLayer(horseRenderer));
+            horseRenderer.addLayer(new HorseClothesLayer<>(horseRenderer));
         }
+        ChestedHorseRenderer<Mule> muleRenderer = event.getRenderer(EntityType.MULE);
+        muleRenderer.addLayer(new HorseClothesLayer<>(muleRenderer));
+        CamelRenderer camelRenderer = event.getRenderer(EntityType.CAMEL);
+        camelRenderer.addLayer(new CamelClothesLayer(camelRenderer));
+        PigRenderer pigRenderer = event.getRenderer(EntityType.PIG);
+        pigRenderer.addLayer(new PigClothesLayer(pigRenderer));
     }
 
     private static <T extends LivingEntity, M extends HumanoidModel<T>> void addHumanoidLayers(LivingEntityRenderer<T, M> renderer, EntityRendererProvider.Context context) {

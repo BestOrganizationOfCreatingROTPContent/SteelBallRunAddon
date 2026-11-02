@@ -260,6 +260,7 @@ public final class AddonItems {
         if (!(stack.getItem() instanceof ClothesItem clothesItem)) return false;
         ClothesDataComponent data = clothesItem.getPiece(stack);
         if (data == null) return false;
-        return data.getClothesSet().is(AddonTags.Clothes.HORSE);
+        var clothesSet = data.getClothesSet();
+        return clothesSet.is(AddonTags.Clothes.HORSE) || clothesSet.is(AddonTags.Clothes.MULE) || clothesSet.is(AddonTags.Clothes.CAMEL) || clothesSet.is(AddonTags.Clothes.PIG);
     }
 }

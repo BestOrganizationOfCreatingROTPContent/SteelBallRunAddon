@@ -18,6 +18,12 @@ public class AddonTags {
     public static class Clothes {
         public static final TagKey<ClothesSet> HORSE = TagKey.create(JojoRegistries.CLOTHES_SETS_REG_KEY,
                 ResourceLocation.fromNamespaceAndPath(RipplesAddon.MOD_ID,"horse"));
+        public static final TagKey<ClothesSet> MULE = TagKey.create(JojoRegistries.CLOTHES_SETS_REG_KEY,
+                ResourceLocation.fromNamespaceAndPath(RipplesAddon.MOD_ID,"mule"));
+        public static final TagKey<ClothesSet> CAMEL = TagKey.create(JojoRegistries.CLOTHES_SETS_REG_KEY,
+                ResourceLocation.fromNamespaceAndPath(RipplesAddon.MOD_ID,"camel"));
+        public static final TagKey<ClothesSet> PIG = TagKey.create(JojoRegistries.CLOTHES_SETS_REG_KEY,
+                ResourceLocation.fromNamespaceAndPath(RipplesAddon.MOD_ID,"pig"));
     }
 
     public static class Blocks{

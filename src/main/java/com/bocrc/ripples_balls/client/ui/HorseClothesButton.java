@@ -11,12 +11,13 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.HorseInventoryScreen;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.animal.horse.Horse;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
 import net.neoforged.api.distmarker.Dist;
@@ -28,7 +29,7 @@ import net.neoforged.neoforge.client.event.ScreenEvent;
 @EventBusSubscriber(modid = RipplesAddon.MOD_ID, value = Dist.CLIENT)
 public class HorseClothesButton {
     private static final ResourceLocation SLOTS_SPRITE = ResourceLocation.withDefaultNamespace("container/horse/chest_slots");
-    private static final ResourceLocation HORSE_MENU_TEXTURE = ResourceLocation.withDefaultNamespace("textures/gui/container/horse.png");
+    public static final ResourceLocation HORSE_MENU_TEXTURE = ResourceLocation.withDefaultNamespace("textures/gui/container/horse.png");
 
     @SubscribeEvent
     public static void addButton(ScreenEvent.Init.Post event) {
@@ -53,10 +54,17 @@ public class HorseClothesButton {
 
     @SubscribeEvent
     public static void renderClothesSlots(ContainerScreenEvent.Render.Background event) {
-        if (!(event.getContainerScreen() instanceof HorseInventoryScreen screen)) return;
-        GuiGraphics graphics = event.getGuiGraphics();
-        if (screen.horse instanceof Horse horse && getShownClothesSet(screen, horse) != null) {
+        if (event.getContainerScreen() instanceof HorseInventoryScreen screen) {
+            renderClothesSlots(event.getGuiGraphics(), screen, screen.horse);
+        }
+    }
+
+    public static void renderClothesSlots(GuiGraphics graphics, AbstractContainerScreen<?> screen, Mob mount) {
+        if (getShownClothesSet(screen.getMenu(), mount) != null) {
             graphics.blit(HORSE_MENU_TEXTURE, screen.getGuiLeft(), screen.getGuiTop() - 12, 0, 0, screen.getXSize(), 16);
+        }
+        if (screen.getMenu().slots.stream().anyMatch(slot -> slot instanceof HorseClothesSlot clothesSlot && clothesSlot.shown)) {
+            graphics.blit(HORSE_MENU_TEXTURE, screen.getGuiLeft() + 79, screen.getGuiTop() + 17, 79, 17, 90, 54);
         }
         for (Slot slot : screen.getMenu().slots) {
             if (!(slot instanceof HorseClothesSlot clothesSlot) || !clothesSlot.shown) continue;
@@ -69,25 +77,30 @@ public class HorseClothesButton {
 
     @SubscribeEvent
     public static void renderCharacterName(ContainerScreenEvent.Render.Foreground event) {
-        if (!(event.getContainerScreen() instanceof HorseInventoryScreen screen) || !(screen.horse instanceof Horse horse)) return;
-        Holder<ClothesSet> clothesSet = getShownClothesSet(screen, horse);
+        if (event.getContainerScreen() instanceof HorseInventoryScreen screen) {
+            renderCharacterName(event.getGuiGraphics(), screen, screen.horse);
+        }
+    }
+
+    public static void renderCharacterName(GuiGraphics graphics, AbstractContainerScreen<?> screen, Mob mount) {
+        Holder<ClothesSet> clothesSet = getShownClothesSet(screen.getMenu(), mount);
         if (clothesSet == null) return;
 
         MutableComponent characterName = clothesSet.value().getCharacter().value().getName(true).copy();
         clothesSet.value().getStoryPart().ifPresent(storyPart -> characterName.append(storyPart.value().getPartIconAsText()));
         Component text = Component.translatable("jojo_ripples.menu.player.clothes.cur_character", characterName);
         Font font = Minecraft.getInstance().font;
-        event.getGuiGraphics().drawString(font, text, (screen.getXSize() - font.width(text)) / 2, -6, 0x404040, false);
+        graphics.drawString(font, text, (screen.getXSize() - font.width(text)) / 2, -6, 0x404040, false);
     }
 
-    private static Holder<ClothesSet> getShownClothesSet(HorseInventoryScreen screen, Horse horse) {
+    private static Holder<ClothesSet> getShownClothesSet(AbstractContainerMenu menu, Mob mount) {
         Holder<ClothesSet> clothesSet = null;
-        for (Slot slot : screen.getMenu().slots) {
+        for (Slot slot : menu.slots) {
             if (!(slot instanceof HorseClothesSlot) || !slot.hasItem()) continue;
             Holder<ClothesSet> pieceSet = slot.getItem().get(ModItemDataComponents.CLOTHES_PIECE).getClothesSet();
             if (clothesSet != null && !clothesSet.value().getCharacter().is(pieceSet.value().getCharacter())) return null;
             clothesSet = pieceSet;
         }
-        return clothesSet != null ? clothesSet : HorseClothesLayer.getClothesSetByName(horse);
+        return clothesSet != null ? clothesSet : HorseClothesLayer.getClothesSetByName(mount);
     }
 }

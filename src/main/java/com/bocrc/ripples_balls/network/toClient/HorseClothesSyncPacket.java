@@ -9,7 +9,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.animal.horse.Horse;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
@@ -38,8 +38,8 @@ public record HorseClothesSyncPacket(int entityId, List<ItemStack> items) implem
 
         @Override
         public void handle(HorseClothesSyncPacket payload, IPayloadContext context) {
-            if (!(ClientProxy.getEntityById(payload.entityId()) instanceof Horse horse)) return;
-            HorseClothesInventory clothes = horse.getData(AddonDataAttachmentTypes.HORSE_CLOTHES);
+            if (!(ClientProxy.getEntityById(payload.entityId()) instanceof Mob mount)) return;
+            HorseClothesInventory clothes = mount.getData(AddonDataAttachmentTypes.HORSE_CLOTHES);
             for (int i = 0; i < payload.items().size(); i++) {
                 clothes.setStackInSlot(i, payload.items().get(i));
             }

@@ -2,12 +2,12 @@ package com.bocrc.ripples_balls.mixin.client;
 
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.AddonItems;
+import com.bocrc.ripples_balls.jojoimpl.horse_clothes.HorseChestSlot;
 import com.bocrc.ripples_balls.jojoimpl.horse_clothes.HorseClothesInventory;
 import com.bocrc.ripples_balls.jojoimpl.horse_clothes.HorseClothesSlot;
 import com.github.standobyte.jojo.mechanics.clothes.itemdata.ClothesSlotType;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.animal.horse.AbstractHorse;
-import net.minecraft.world.entity.animal.horse.Horse;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -29,10 +29,19 @@ public abstract class HorseInventoryMenuMixin extends AbstractContainerMenu {
 
     @Inject(method = "<init>", at = @At("TAIL"))
     private void ripples_balls$addClothesSlots(int containerId, Inventory inventory, Container horseContainer, AbstractHorse horse, int columns, CallbackInfo ci) {
-        if (!(horse instanceof Horse)) return;
+        if (HorseClothesInventory.getClothesTag(horse) == null) return;
         HorseClothesInventory clothes = horse.getData(AddonDataAttachmentTypes.HORSE_CLOTHES);
+        HorseClothesSlot firstClothesSlot = null;
         for (ClothesSlotType type : HorseClothesInventory.SLOTS) {
-            addSlot(new HorseClothesSlot(clothes, type, 80, 18 + type.ordinal() * 18));
+            HorseClothesSlot clothesSlot = new HorseClothesSlot(clothes, type, 80, 18 + type.ordinal() * 18);
+            addSlot(clothesSlot);
+            if (firstClothesSlot == null) firstClothesSlot = clothesSlot;
+        }
+        for (int i = 0; i < slots.size(); i++) {
+            Slot slot = slots.get(i);
+            if (slot.getClass() == Slot.class && slot.container == horseContainer) {
+                slots.set(i, new HorseChestSlot(slot, firstClothesSlot));
+            }
         }
     }
 
