@@ -9,7 +9,8 @@
     "LivingEntityMixin",
     "MobMixin",
     "ModItemsCreativeTabMixin",
-    "ServerItemCooldownsMixin"
+    "ServerItemCooldownsMixin",
+    "ServerPlayerMixin"
   ],
   "client": [
     "client.HumanoidModelMixin",
