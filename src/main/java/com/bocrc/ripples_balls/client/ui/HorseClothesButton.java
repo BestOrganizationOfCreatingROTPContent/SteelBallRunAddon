@@ -2,14 +2,21 @@ package com.bocrc.ripples_balls.client.ui;
 
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.jojoimpl.horse_clothes.HorseClothesSlot;
+import com.bocrc.ripples_balls.jojoimpl.horse_clothes.client.HorseClothesLayer;
 import com.github.standobyte.jojo.client.ui.screen_widgets.ImageButton2;
+import com.github.standobyte.jojo.init.ModItemDataComponents;
 import com.github.standobyte.jojo.mechanics.clothes.client.ui.AddClothesButton;
+import com.github.standobyte.jojo.mechanics.clothes.itemdata.ClothesSet;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.inventory.HorseInventoryScreen;
+import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.animal.horse.Horse;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
 import net.neoforged.api.distmarker.Dist;
@@ -21,6 +28,7 @@ import net.neoforged.neoforge.client.event.ScreenEvent;
 @EventBusSubscriber(modid = RipplesAddon.MOD_ID, value = Dist.CLIENT)
 public class HorseClothesButton {
     private static final ResourceLocation SLOTS_SPRITE = ResourceLocation.withDefaultNamespace("container/horse/chest_slots");
+    private static final ResourceLocation HORSE_MENU_TEXTURE = ResourceLocation.withDefaultNamespace("textures/gui/container/horse.png");
 
     @SubscribeEvent
     public static void addButton(ScreenEvent.Init.Post event) {
@@ -47,6 +55,9 @@ public class HorseClothesButton {
     public static void renderClothesSlots(ContainerScreenEvent.Render.Background event) {
         if (!(event.getContainerScreen() instanceof HorseInventoryScreen screen)) return;
         GuiGraphics graphics = event.getGuiGraphics();
+        if (screen.horse instanceof Horse horse && getShownClothesSet(screen, horse) != null) {
+            graphics.blit(HORSE_MENU_TEXTURE, screen.getGuiLeft(), screen.getGuiTop() - 12, 0, 0, screen.getXSize(), 16);
+        }
         for (Slot slot : screen.getMenu().slots) {
             if (!(slot instanceof HorseClothesSlot clothesSlot) || !clothesSlot.shown) continue;
             int x = screen.getGuiLeft() + slot.x;
@@ -54,5 +65,29 @@ public class HorseClothesButton {
             graphics.blitSprite(SLOTS_SPRITE, 90, 54, 0, 0, x - 1, y - 1, 18, 18);
             graphics.drawString(Minecraft.getInstance().font, Component.translatable("ripples_balls.menu.horse.clothes." + clothesSlot.type.getSerializedName()), x + 20, y + 4, 0x404040, false);
         }
+    }
+
+    @SubscribeEvent
+    public static void renderCharacterName(ContainerScreenEvent.Render.Foreground event) {
+        if (!(event.getContainerScreen() instanceof HorseInventoryScreen screen) || !(screen.horse instanceof Horse horse)) return;
+        Holder<ClothesSet> clothesSet = getShownClothesSet(screen, horse);
+        if (clothesSet == null) return;
+
+        MutableComponent characterName = clothesSet.value().getCharacter().value().getName(true).copy();
+        clothesSet.value().getStoryPart().ifPresent(storyPart -> characterName.append(storyPart.value().getPartIconAsText()));
+        Component text = Component.translatable("jojo_ripples.menu.player.clothes.cur_character", characterName);
+        Font font = Minecraft.getInstance().font;
+        event.getGuiGraphics().drawString(font, text, (screen.getXSize() - font.width(text)) / 2, -6, 0x404040, false);
+    }
+
+    private static Holder<ClothesSet> getShownClothesSet(HorseInventoryScreen screen, Horse horse) {
+        Holder<ClothesSet> clothesSet = null;
+        for (Slot slot : screen.getMenu().slots) {
+            if (!(slot instanceof HorseClothesSlot) || !slot.hasItem()) continue;
+            Holder<ClothesSet> pieceSet = slot.getItem().get(ModItemDataComponents.CLOTHES_PIECE).getClothesSet();
+            if (clothesSet != null && !clothesSet.value().getCharacter().is(pieceSet.value().getCharacter())) return null;
+            clothesSet = pieceSet;
+        }
+        return clothesSet != null ? clothesSet : HorseClothesLayer.getClothesSetByName(horse);
     }
 }

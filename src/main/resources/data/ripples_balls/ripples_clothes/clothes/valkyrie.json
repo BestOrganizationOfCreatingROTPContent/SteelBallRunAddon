@@ -3,19 +3,22 @@
     "story_part": "jojo_ripples:p7",
     "pieces": {
         "head": {
-            "item_model": "ripples_balls:clothes/valkyrie_head",
+            "asset_id": "ripples_balls:horse/valkyrie",
+            "item_model": "ripples_balls:valkyrie_head",
             "item_name": {
                 "translate": "item.ripples_balls.valkyrie_head"
             }
         },
         "chest": {
-            "item_model": "ripples_balls:clothes/valkyrie_chest",
+            "asset_id": "ripples_balls:horse/valkyrie",
+            "item_model": "ripples_balls:valkyrie_chest",
             "item_name": {
                 "translate": "item.ripples_balls.valkyrie_chest"
             }
         },
         "legs": {
-            "item_model": "ripples_balls:clothes/valkyrie_legs",
+            "asset_id": "ripples_balls:horse/valkyrie",
+            "item_model": "ripples_balls:valkyrie_legs",
             "item_name": {
                 "translate": "item.ripples_balls.valkyrie_legs"
             }

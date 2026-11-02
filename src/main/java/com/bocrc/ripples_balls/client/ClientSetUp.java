@@ -1,5 +1,8 @@
 package com.bocrc.ripples_balls.client;
 
+import com.bocrc.ripples_balls.jojoimpl.horse_clothes.client.HorseClothesLayer;
+import net.minecraft.client.renderer.entity.HorseRenderer;
+import net.minecraft.world.entity.EntityType;
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.client.entityrenderer.BlockBallProjectileRenderer;
 import com.bocrc.ripples_balls.client.entityrenderer.CorpseRenderer;
@@ -114,6 +117,9 @@ public class ClientSetUp {
         }
         for (var playerRenderer : renderers.getSkinMap().values()) {
             castToHumanoid(playerRenderer).ifPresent(r -> addHumanoidLayers(r, context));
+        }
+        if (event.getRenderer(EntityType.HORSE) instanceof HorseRenderer horseRenderer) {
+            horseRenderer.addLayer(new HorseClothesLayer(horseRenderer));
         }
     }
 
