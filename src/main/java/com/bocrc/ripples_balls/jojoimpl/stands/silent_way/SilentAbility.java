@@ -24,8 +24,11 @@ public class SilentAbility extends EntityActionAbility {
         StandPower standPower = PowerClass.STAND.cast(context);
         if(standPower != null){
             Optional<OwnSoundEffect> effectOptional = standPower.userStandEffects.getEffectOfType(AddonStandEffects.OWN_SOUND.get());
-            if(effectOptional.isPresent() && effectOptional.get().getInnerSound() != DaSilentUtil.DaSoundsWae.NONE){
-                return super.checkSpecificConditions(context);
+            if(effectOptional.isPresent()){
+                OwnSoundEffect effect = effectOptional.get();
+                if(effect.getCurrAmount()>0){
+                    return super.checkSpecificConditions(context);
+                }
             }
         }
         return ConditionCheck.NEGATIVE;

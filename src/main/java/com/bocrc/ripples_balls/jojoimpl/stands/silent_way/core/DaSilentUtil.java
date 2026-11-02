@@ -62,6 +62,7 @@ import static com.github.standobyte.jojoimpl.stands.crazydiamond.CrazyDRepairIte
 
 @EventBusSubscriber
 public class DaSilentUtil {
+    //TODO FIND A WAY TO REGISTER GRIND STONE SOUND
     private static final ExplosionDamageCalculator WIND_DAMAGE_CALCULATOR = new SimpleExplosionDamageCalculator(true, false, Optional.of(1.22F), BuiltInRegistries.BLOCK.getTag(BlockTags.BLOCKS_WIND_CHARGE_EXPLOSIONS).map(Function.identity()));
     public static void doDaSound(Entity target, DaSoundsWae soundsWae, @Nullable UUID uuid, @Nullable Entity attacker ,@Nullable Vec3 position){
         switch (soundsWae){
@@ -164,6 +165,7 @@ public class DaSilentUtil {
                     level.playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.SCULK_SHRIEKER_SHRIEK, target.getSoundSource(), 1, 1);
                 }
             }
+            /*
             case GRIND_STONE -> {
                 if(target instanceof LivingEntity living){
                     Iterable<ItemStack> iterable = living.getAllSlots();
@@ -189,7 +191,7 @@ public class DaSilentUtil {
 
 
                 }
-            }
+            }*/
         }
     }
 
@@ -198,7 +200,7 @@ public class DaSilentUtil {
             case ELDER_GUARDIAN,MACE,EXPLOSION ->{
                 power.consumeStamina(50,false);
             }
-            case GRIND_STONE,LIGHTNING ->{
+            case /*GRIND_STONE,*/LIGHTNING ->{
                 power.consumeStamina(25,false);
             }
             default -> {
@@ -247,7 +249,7 @@ public class DaSilentUtil {
             case SHRIEKER -> Items.SCULK_SHRIEKER;
             case EXPLOSION -> Items.TNT_MINECART;
             case LIGHTNING -> Items.LIGHTNING_ROD;
-            case GRIND_STONE -> Items.GRINDSTONE;
+            /*case GRIND_STONE -> Items.GRINDSTONE;*/
             case WIND_CHARGE -> Items.WIND_CHARGE;
             case ELDER_GUARDIAN -> Items.ELDER_GUARDIAN_SPAWN_EGG;
         };
@@ -290,10 +292,12 @@ public class DaSilentUtil {
                             StandPower power = StandPower.get(userPlayer);
                             if(power != null){
                                 power.userStandEffects.getEffectsOfType(AddonStandEffects.SILENT_WAY.get()).forEach(soundCloudEffect -> {
-                                    if(soundCloudEffect.getItemTracker().equals(tracker.trackerId)){
-                                        doDaSound(entity,soundCloudEffect.getSoundsWae(),userPlayer.getUUID(),userPlayer,tracker.getPos(level,1));
-                                        consumeStamina(power,soundCloudEffect.getSoundsWae());
-                                        allTrackers.stopTracking(tracker.trackerId,level);
+                                    if(soundCloudEffect.getItemTracker() != null){
+                                        if(soundCloudEffect.getItemTracker().equals(tracker.trackerId)){
+                                            doDaSound(entity,soundCloudEffect.getSoundsWae(),userPlayer.getUUID(),userPlayer,tracker.getPos(level,1));
+                                            consumeStamina(power,soundCloudEffect.getSoundsWae());
+                                            allTrackers.stopTracking(tracker.trackerId,level);
+                                        }
                                     }
                                 });
                             }
@@ -316,14 +320,16 @@ public class DaSilentUtil {
                 if(power != null && event.getFace() != null){
                     power.userStandEffects.getEffectOfType(AddonStandEffects.SILENT_WAY.get()).ifPresent(soundCloudEffect -> {
                         if(soundCloudEffect.getTargetType() == SoundCloudEffect.TargetType.ITEM){
-                            if(tracker.trackerId.equals(soundCloudEffect.getItemTracker())){
-                                BlockPos truePos = getBlockPos(event);
-                                if(!event.getLevel().getBlockState(truePos).is(blockItem.getBlock())){
-                                    SoundCloudEffect newEffect = AddonStandEffects.SILENT_WAY.get().create(event.getLevel());
-                                    newEffect.withBlock(truePos).withSound(soundCloudEffect.getSoundsWae());
-                                    power.userStandEffects.addEffect(newEffect);
-                                    soundCloudEffect.remove();
-                                    return;
+                            if(soundCloudEffect.getItemTracker() != null){
+                                if(tracker.trackerId.equals(soundCloudEffect.getItemTracker())){
+                                    BlockPos truePos = getBlockPos(event);
+                                    if(!event.getLevel().getBlockState(truePos).is(blockItem.getBlock())){
+                                        SoundCloudEffect newEffect = AddonStandEffects.SILENT_WAY.get().create(event.getLevel());
+                                        newEffect.withBlock(truePos).withSound(soundCloudEffect.getSoundsWae());
+                                        power.userStandEffects.addEffect(newEffect);
+                                        soundCloudEffect.remove();
+                                        return;
+                                    }
                                 }
                             }
                         }
@@ -370,10 +376,12 @@ public class DaSilentUtil {
                     StandPower power = StandPower.get(userPlayer);
                     if(power != null){
                         power.userStandEffects.getEffectsOfType(AddonStandEffects.SILENT_WAY.get()).forEach(soundCloudEffect -> {
-                            if(soundCloudEffect.getItemTracker().equals(tracker.trackerId)){
-                                doDaSound(victim,soundCloudEffect.getSoundsWae(),userPlayer.getUUID(),trackEntity,tracker.getPos(level,1));
-                                consumeStamina(power,soundCloudEffect.getSoundsWae());
-                                power.addExp(.02f);
+                            if(soundCloudEffect.getItemTracker() != null){
+                                if(soundCloudEffect.getItemTracker().equals(tracker.trackerId)){
+                                    doDaSound(victim,soundCloudEffect.getSoundsWae(),userPlayer.getUUID(),trackEntity,tracker.getPos(level,1));
+                                    consumeStamina(power,soundCloudEffect.getSoundsWae());
+                                    power.addExp(.02f);
+                                }
                             }
                         });
                     }
@@ -409,10 +417,11 @@ public class DaSilentUtil {
         MACE,
         EXPLOSION,
         LIGHTNING,
-        GRIND_STONE;
+        /*GRIND_STONE*/;
         public static final Codec<DaSoundsWae> CODEC =
                 Codec.STRING.xmap(DaSoundsWae::valueOf, Enum::name);
     }
+
 
     @NotNull
     private static BlockPos getBlockPos(UseItemOnBlockEvent event) {

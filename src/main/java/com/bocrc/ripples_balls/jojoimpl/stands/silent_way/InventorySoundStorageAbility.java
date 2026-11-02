@@ -42,7 +42,7 @@ public class InventorySoundStorageAbility extends StandEntityAbility {
         StandPower standPower = PowerClass.STAND.cast(context);
         if(standPower != null){
             Optional<OwnSoundEffect> effectOptional = standPower.userStandEffects.getEffectOfType(AddonStandEffects.OWN_SOUND.get());
-            if(effectOptional.isPresent() && effectOptional.get().getInnerSound() != DaSilentUtil.DaSoundsWae.NONE){
+            if(effectOptional.isPresent() && effectOptional.get().getCurrAmount()>0){
                 return super.checkSpecificConditions(context);
             }
         }

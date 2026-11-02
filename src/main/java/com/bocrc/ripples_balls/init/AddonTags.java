@@ -11,6 +11,9 @@ public class AddonTags {
     public static class EntityTypes {
         public static final TagKey<EntityType<?>> NO_MEAT = TagKey.create(Registries.ENTITY_TYPE,
                 ResourceLocation.fromNamespaceAndPath(RipplesAddon.MOD_ID,"no_meat"));
+
+        public static final TagKey<EntityType<?>> WIND_CHARGE = TagKey.create(Registries.ENTITY_TYPE,
+                ResourceLocation.fromNamespaceAndPath(RipplesAddon.MOD_ID,"wind_charge"));
     }
 
     public static class Blocks{

@@ -38,7 +38,7 @@ public class SoundBarrageAbility extends StandEntityBarrageAbility {
                 if(optional.isPresent()){
                     OwnSoundEffect effect = optional.get();
                     SoundInfo data = target.getEntity().getData(AddonDataAttachmentTypes.SOUNDS_WAE);
-                    sound = effect.getInnerSound() != DaSilentUtil.DaSoundsWae.NONE && !data.isActive();
+                    sound = !data.isActive() && effect.getCurrAmount()>0;
                     if(sound){
                         SoundCloudEffect soundCloudEffect = AddonStandEffects.SILENT_WAY.get().create(level).withSound(effect.getInnerSound());
                         power.userStandEffects.addEffect(soundCloudEffect.withTarget(target.getEntity()));
@@ -58,7 +58,7 @@ public class SoundBarrageAbility extends StandEntityBarrageAbility {
                 Optional<OwnSoundEffect> optional = power.userStandEffects.getEffectOfType(AddonStandEffects.OWN_SOUND.get());
                 if(optional.isPresent()){
                     OwnSoundEffect effect = optional.get();
-                    sound = effect.getInnerSound() != DaSilentUtil.DaSoundsWae.NONE;
+                    sound = effect.getCurrAmount() >0;
                     if(sound){
                         AtomicBoolean hasEffect = new AtomicBoolean(false);
                         power.userStandEffects.getEffectsOfType(AddonStandEffects.SILENT_WAY.get()).forEach(ewfeect ->{

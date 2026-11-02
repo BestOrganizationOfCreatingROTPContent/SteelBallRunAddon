@@ -247,6 +247,7 @@
   "ripples_balls.wae.sounds.explosion": "Explosion",
   "ripples_balls.wae.sounds.lightning": "Lightning",
   "ripples_balls.wae.sounds.grind_stone": "Grind Stone",
+  "ripples_balls.sound_amount": "Amount: %s",
 
   "jojo.message.action_condition.balls.summon": "You need to summon at least once your stand"
 

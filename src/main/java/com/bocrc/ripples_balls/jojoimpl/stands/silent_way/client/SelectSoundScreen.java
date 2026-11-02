@@ -40,7 +40,7 @@ public class SelectSoundScreen extends Screen implements ScreenLetsUseWASD {
     protected static final ResourceLocation DEFAULT_TEXTURE = JojoMod.resLoc("textures/ability_wheel.png");
     protected ResourceLocation texture;
     protected final List<DaSilentUtil.DaSoundsWae> sounds = new ArrayList<>();
-    protected final List<Component> tooltip = new ArrayList<>(1);
+    protected final List<Component> tooltip = new ArrayList<>(2);
     protected StandPower standPower;
     protected StandSkin standSkin;
 
@@ -198,6 +198,10 @@ public class SelectSoundScreen extends Screen implements ScreenLetsUseWASD {
         String component = "ripples_balls.wae.sounds.";
         component = component.concat(soundsWae.name().toLowerCase());
         tooltip.add(Component.translatable(component).withStyle(ChatFormatting.BLACK));
+        standPower.userStandEffects.getEffectOfType(AddonStandEffects.OWN_SOUND.get()).ifPresent(effect -> {
+            String amount = "ripples_balls.sound_amount";
+            tooltip.add(Component.translatable(amount,effect.getAmount(soundsWae)).withStyle(ChatFormatting.GRAY));
+        });
         TooltipParams.set(TooltipParams.paperStyle());
         guiGraphics.renderComponentTooltip(font, tooltip, mouseX, mouseY);
     }

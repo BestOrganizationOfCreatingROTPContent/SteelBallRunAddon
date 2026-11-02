@@ -1,11 +1,11 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.silent_way;
 
 import com.bocrc.ripples_balls.init.power.AddonStandEffects;
+import com.bocrc.ripples_balls.network.toClient.UpdateAmountPacket;
 import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 import com.github.standobyte.jojo.powersystem.ability.AbilityUsageGroup;
-import com.github.standobyte.jojo.powersystem.ability.EntityActionAbility;
 import com.github.standobyte.jojo.powersystem.ability.condition.ConditionCheck;
 import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
@@ -14,13 +14,14 @@ import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntity;
 import com.github.standobyte.jojo.subsystems.itemtracking.ItemTracker;
 import com.github.standobyte.jojo.subsystems.itemtracking.ItemTracking;
-import com.github.standobyte.jojo.util.functions.ItemUtil;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.neoforged.neoforge.network.PacketDistributor;
 
 public class OffHandSoundStorageAbility extends SilentAbility {
 
@@ -78,6 +79,10 @@ public class OffHandSoundStorageAbility extends SilentAbility {
                             power.userStandEffects.getEffectOfType(AddonStandEffects.OWN_SOUND.get()).ifPresent(effect -> {
                                 SoundCloudEffect newEffect = AddonStandEffects.SILENT_WAY.get().create(level);
                                 power.userStandEffects.addEffect(newEffect.withTracker(tracker.trackerId).withSound(effect.getInnerSound()));
+                                effect.addAmount(effect.getInnerSound(),-1);
+                                if(player instanceof ServerPlayer serverPlayer){
+                                    PacketDistributor.sendToPlayer(serverPlayer,new UpdateAmountPacket(player.getId(),effect.getInnerSound(),effect.getAmount(effect.getInnerSound())));
+                                }
                             });
                             power.addExp(0.02f);
                         }

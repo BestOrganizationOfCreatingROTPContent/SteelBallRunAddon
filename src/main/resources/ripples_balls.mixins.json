@@ -5,12 +5,14 @@
   "refmap": "mixins.ripples_balls.refmap.json",
   "minVersion": "0.8.5",
   "mixins": [
+    "ElderGuardianMixing",
     "HurtByTargetGoalMixin",
     "LevelMixin",
     "LivingEntityMixin",
     "MobMixin",
     "ModItemsCreativeTabMixin",
     "NearestAttackableTargetGoalMixin",
+    "SculkShriekerBlockEntityMixin",
     "ServerItemCooldownsMixin"
   ],
   "client": [
