@@ -56,6 +56,7 @@
   "item.ripples_balls.silver_bullet_chest": "Silver Bullet's Blanket",
   "item.ripples_balls.silver_bullet_legs": "Silver Bullet's Leg Wraps",
   "item.ripples_balls.urmds_camel_chest": "Urmd's Camel's Number Plate",
+  "item.ripples_balls.pig_333_chest": "Pig 333's Number Plate",
   "ripples_balls.menu.horse.clothes": "Horse Clothes",
   "ripples_balls.menu.horse.clothes.head": "Head",
   "ripples_balls.menu.horse.clothes.chest": "Body",
@@ -205,12 +206,15 @@
   "character.ripples_balls.silver_bullet.short": "Silver Bullet",
   "character.ripples_balls.urmds_camel": "Urmd's Camel",
   "character.ripples_balls.urmds_camel.short": "Urmd's Camel",
+  "character.ripples_balls.pig_333": "Pig 333",
+  "character.ripples_balls.pig_333.short": "Pig 333",
 
   "clothes.ripples_balls.hot_pants_race": "Hot Pants's race clothes",
   "clothes.ripples_balls.valkyrie": "Valkyrie's horse clothes",
   "clothes.ripples_balls.slow_dancer": "Slow Dancer's horse clothes",
   "clothes.ripples_balls.silver_bullet": "Silver Bullet's horse clothes",
   "clothes.ripples_balls.urmds_camel": "Urmd's Camel's clothes",
+  "clothes.ripples_balls.pig_333": "Pig 333's clothes",
 
   "stand.ripples_balls.catch_tr": "Catch the Rainbow",
   "stand.ripples_balls.catch_tr.desc": "A power-type mask Stand that allows its user to manipulate the raindrops to its own purposes being able even of meld with the rain",

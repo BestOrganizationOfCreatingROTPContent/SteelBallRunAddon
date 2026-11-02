@@ -16,7 +16,7 @@ horse_clothes_example.jar:
     - assets/<namespace>: with "asset_id": "<namespace>:<mount>/<name>" in the clothes set the files are
         geo_rotp/misc/<mount>/<name>.geo.json - model exported from the Blockbench project (NOT geo_rotp/clothes, that folder is for human models)
         textures/clothes/<mount>/<name>.png - clothes texture
-        textures/clothes/<mount>/<character>_coat.png - coat, a mount named after the character gets it (english name in any case or the exact "name_jp"). A character with an "asset_id" in the chest piece must have this file
+        textures/clothes/<mount>/<character>_coat.png - coat, a mount named after the character gets it (english name in any case or the exact "name_jp"). Optional: without this file the set is just clothes and mount keeps its vanilla coat and the menu shows no character
         items, models/item, textures/item, lang - item icons and names
     If you keep it packed as the .jar file, DO NOT FORGET to edit the neoforge.mods.toml file in the META-INF directory and change the modId there. Rename the "horse_clothes_template" directories and ids to your modId as well.
     Also, "jojo_ripples" is the main mod's namespace and "ripples_balls" is SBRAddon's namespace, so you might want to rename the directories with this name to something else of your choice, preferrably your modId.
