@@ -13,6 +13,7 @@
     "ServerPlayerMixin"
   ],
   "client": [
+    "client.HumanoidClothesModelMixin",
     "client.HumanoidModelMixin",
     "client.ItemInHandLayerMixin",
     "client.StandSkinActAnimMixin",

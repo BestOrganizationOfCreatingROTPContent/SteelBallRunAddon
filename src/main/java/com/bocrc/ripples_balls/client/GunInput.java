@@ -3,6 +3,8 @@ package com.bocrc.ripples_balls.client;
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.item.guns.GunItem;
 import com.bocrc.ripples_balls.network.toServer.GunFirePacket;
+import com.github.standobyte.jojo.mechanics.jojopose.JojoPoseActionType;
+import com.github.standobyte.jojo.powersystem.entityaction.LivingComponentAction;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.player.LocalPlayer;
@@ -23,7 +25,7 @@ public class GunInput {
         if (player == null || mc.screen != null) return;
 
         ItemStack stack = player.getMainHandItem();
-        if (!(stack.getItem() instanceof GunItem gun)) return;
+        if (!(stack.getItem() instanceof GunItem gun) || LivingComponentAction.getCurEntityAction(player) instanceof JojoPoseActionType.PosingInstance) return;
 
         boolean clicked = false;
         while (mc.options.keyAttack.consumeClick()) {
