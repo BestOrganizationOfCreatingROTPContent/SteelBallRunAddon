@@ -1,5 +1,6 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.entity.minions;
 
+import com.bocrc.ripples_balls.init.power.AddonStands;
 import com.github.standobyte.jojo.customobjects.EntityWithStandSkin;
 import com.github.standobyte.jojo.init.ModEntityAttributes;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
@@ -100,6 +101,11 @@ public class ScaryMonstersMinion extends PathfinderMob implements EntityWithStan
     public void tick() {
         super.tick();
         this.removeVehicle();
+        if (!this.level().isClientSide) {
+            if (getOwner() == null || StandPower.get(getOwner()).getPowerType() != AddonStands.SCARY_MONSTERS.get()) {
+                revert();
+            }
+        }
     }
 
     @Nullable
