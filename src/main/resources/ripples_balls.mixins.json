@@ -16,7 +16,8 @@
         "ServerItemCooldownsMixin",
         "StoryCharacterMixin",
         "ServerGamePacketListenerImplMixin",
-        "CrazyDHealAbilityMixin"
+        "CrazyDHealAbilityMixin",
+        "FirstAidEventHandlerMixin"
     ],
     "client": [
         "client.CamelRendererMixin",

@@ -100,11 +100,19 @@ repositories {
             artifact()
         }
     }
+    maven {
+        name "Curse Maven"
+        url "https://cursemaven.com"
+        content {
+            includeGroup "curse.maven"
+        }
+    }
 }
 
 dependencies {
     implementation "net.neoforged:neoforge:${neo_version}"
     implementation "standobyte.jojo:ROTP-public-beta-NeoForge:${ripples_version}"
+    compileOnly "curse.maven:first-aid-new-1485848:9388541"
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {

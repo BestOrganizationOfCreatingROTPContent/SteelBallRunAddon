@@ -6,6 +6,8 @@ import java.util.UUID;
 
 import javax.annotation.Nullable;
 
+import org.jetbrains.annotations.ApiStatus;
+
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 
 import net.minecraft.core.BlockPos;
@@ -263,10 +265,25 @@ public class SeveredPartEntity extends PathfinderMob {
 		}
 		LivingEntity owner = getOwner();
 		if (owner != null && owner.isAlive() && !level().isClientSide()) {
-			return owner.hurt(source, amount);
+			_hurtOwner = owner;
+			_hurtPart = getPartType();
+			try {
+				return owner.hurt(source, amount);
+			}
+			finally {
+				_hurtOwner = null;
+				_hurtPart = null;
+			}
 		}
 		return super.hurt(source, amount);
 	}
+
+	@ApiStatus.Internal 
+	@Nullable 
+	public static LivingEntity _hurtOwner;
+	@ApiStatus.Internal
+	@Nullable 
+	public static BodyPartType _hurtPart;
 
 	@Override
 	public void tick() {
