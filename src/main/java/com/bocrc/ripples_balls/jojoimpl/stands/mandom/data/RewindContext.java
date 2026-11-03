@@ -1,6 +1,8 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.mandom.data;
 
 import com.bocrc.ripples_balls.RipplesAddon;
+import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
+import com.bocrc.ripples_balls.jojoimpl.body_parts.LivingBodyPartsData;
 import com.bocrc.ripples_balls.network.toClient.MandomResetDeathTimePacket;
 import com.bocrc.ripples_balls.network.toClient.MandomRewindEffectPacket;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntity;
@@ -23,6 +25,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
@@ -312,10 +315,12 @@ public class RewindContext {
                         RipplesAddon.getLogger().warn("Failed to recreate rewound entity {}", snapshot.entityTypeId());
                         continue;
                     }
+                    restoreBodyParts(entity, snapshot);
                     level.tryAddFreshEntityWithPassengers(entity);
                     continue;
                 }
                 loadEntitySnapshot(entity, snapshot);
+                restoreBodyParts(entity, snapshot);
             }
             catch (Exception e) {
                 RipplesAddon.getLogger().warn("failed to restore entity {}", snapshot.entityTypeId(), e);
@@ -489,6 +494,17 @@ public class RewindContext {
         }
 
         entity.load(tag);
+    }
+
+    private void restoreBodyParts(Entity entity, EntitySnapshot snapshot) {
+        if (!(entity instanceof LivingEntity living)) return;
+        CompoundTag attachments = snapshot.serializedNbt().getCompound("neoforge:attachments");
+        String key = NeoForgeRegistries.ATTACHMENT_TYPES.getKey(AddonDataAttachmentTypes.BODY_PARTS.get()).toString();
+        if (!attachments.contains(key) && !living.hasData(AddonDataAttachmentTypes.BODY_PARTS)) return;
+
+        LivingBodyPartsData bodyParts = LivingBodyPartsData.get(living);
+        bodyParts.deserializeNBT(living.registryAccess(), attachments.getCompound(key));
+        bodyParts.syncToSelfAndTracking();
     }
 
     private void loadPlayerSnapshot(ServerPlayer player, EntitySnapshot snapshot) {
