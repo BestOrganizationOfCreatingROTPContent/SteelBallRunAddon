@@ -17,7 +17,7 @@
         "StoryCharacterMixin",
         "ServerGamePacketListenerImplMixin",
         "CrazyDHealAbilityMixin",
-        "FirstAidEventHandlerMixin"
+        "compat.firstaid.FirstAidEventHandlerMixin"
     ],
     "client": [
         "client.CamelRendererMixin",
