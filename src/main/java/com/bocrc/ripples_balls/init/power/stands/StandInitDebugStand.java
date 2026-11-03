@@ -14,11 +14,11 @@ public class StandInitDebugStand {
     public static DebugPowerType create(ResourceLocation id) {
         return new DebugPowerType(
                 new StandStats.Builder()
-                        .power(0)
-                        .speed(0)
-                        .range(0, 0)
-                        .durability(0)
-                        .precision(0)
+                        .power(19)
+                        .speed(19)
+                        .range(2, 2)
+                        .durability(19)
+                        .precision(19)
                         .build(),
 
                 new MovesetBuilder()
