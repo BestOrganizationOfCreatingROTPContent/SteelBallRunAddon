@@ -23,7 +23,9 @@ public class StandInitDebugStand {
 
                 new MovesetBuilder()
                         .addAbility("placeholder", AddonStandAbilities._PLACEHOLDER)
-                        .withBind(InputMethod.CLICK, InputKey.C)
+                        .withBind(InputMethod.CLICK, InputKey.LMB)
+                        .addAbility("test_zip_unzip", AddonStandAbilities.TEST_ZIP_UNZIP)
+                        .withBind(InputMethod.CLICK, InputKey.RMB)
                 , id)
                 .discTooltipExperimental();
     }

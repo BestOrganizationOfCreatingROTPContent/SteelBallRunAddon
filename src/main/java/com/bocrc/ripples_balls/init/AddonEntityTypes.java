@@ -3,6 +3,7 @@ package com.bocrc.ripples_balls.init;
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.entity.CorpseEntity;
 import com.bocrc.ripples_balls.entity.projectile.ExplosiveProjectile;
+import com.bocrc.ripples_balls.jojoimpl.body_parts.SeveredPartEntity;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.BlockBallProjectile;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.SteelBallProjectile;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.BNRWKBombEntity;
@@ -125,9 +126,17 @@ public final class AddonEntityTypes {
 					.updateInterval(10)
 					.build(createIDFor(key)));
 
+	public static final DeferredHolder<EntityType<?>, EntityType<SeveredPartEntity>> SEVERED_PART = ENTITY_TYPES.register("severed_part", key ->
+			EntityType.Builder.<SeveredPartEntity>of(SeveredPartEntity::new, MobCategory.MISC)
+					.sized(0.5F, 0.5F)
+					.clientTrackingRange(32)
+					.updateInterval(2)
+					.build(createIDFor(key)));
+
 	@SubscribeEvent
 	public static void registerAttributes(EntityAttributeCreationEvent event) {
 		event.put(ACTED_STAND.get(), StandEntity.createAttributes().build());
+		event.put(SEVERED_PART.get(), SeveredPartEntity.createAttributes().build());
 	}
 
 	public static String createIDFor(ResourceLocation key) {

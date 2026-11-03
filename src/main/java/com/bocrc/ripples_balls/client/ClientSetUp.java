@@ -12,6 +12,7 @@ import net.minecraft.world.entity.EntityType;
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.client.entityrenderer.BlockBallProjectileRenderer;
 import com.bocrc.ripples_balls.client.entityrenderer.CorpseRenderer;
+import com.bocrc.ripples_balls.jojoimpl.body_parts.client.SeveredPartRenderer;
 import com.bocrc.ripples_balls.client.entityrenderer.KamikazeBeltLayer;
 import com.bocrc.ripples_balls.client.entityrenderer.SteelBallProjectileRenderer;
 import com.bocrc.ripples_balls.client.renderitem.SteelBallRenderer;
@@ -106,6 +107,7 @@ public class ClientSetUp {
         event.registerEntityRenderer(AddonEntityTypes.EXPLOSIVE.get(), ctx -> new ThrownItemRenderer<>(ctx, 1f, false));
       event.registerEntityRenderer(AddonEntityTypes.RAIN_KNIFE.get(), RainKnifeRenderer::new);
       event.registerEntityRenderer(AddonEntityTypes.WIRED_HOOK.get(), WiredHookRenderer::new);
+        event.registerEntityRenderer(AddonEntityTypes.SEVERED_PART.get(), SeveredPartRenderer::new);
     }
 
     public static void registerMarkers(Minecraft mc) {

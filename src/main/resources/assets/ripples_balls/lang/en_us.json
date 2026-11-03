@@ -254,5 +254,10 @@
   "advancements.ripples_balls.first_rewind.description": "Rewind time with Mandom for the first time",
   "item.ripples_balls.achievement_icon": "Achievement Icon",
   "advancements.ripples_balls.spin.title": "Rotation energy",
-  "advancements.ripples_balls.spin.description": "Obtain the Spin"
+  "advancements.ripples_balls.spin.description": "Obtain the Spin",
+  "entity.ripples_balls.severed_part": "Severed Body Part",
+  "ripples_balls.body_part.hint.release": "Press %s to put %s down",
+  "ripples_balls.body_part.cant_pickup.no_arm": "You can't pick this up without an arm to hold it!",
+  "ripples_balls.body_part.carry.offhand": "You need to free your off-hand to carry %s",
+  "jojo_ripples.ability.test_zip_unzip": "Zip / Unzip"
 }

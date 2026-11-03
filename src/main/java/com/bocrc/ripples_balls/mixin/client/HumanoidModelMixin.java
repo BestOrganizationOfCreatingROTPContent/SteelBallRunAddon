@@ -2,6 +2,7 @@ package com.bocrc.ripples_balls.mixin.client;
 
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonItemComponents;
+import com.bocrc.ripples_balls.jojoimpl.body_parts.client.BodyPartsClient;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.component.MeatMaskComponent;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.model.*;
@@ -45,6 +46,12 @@ public abstract class HumanoidModelMixin<T extends LivingEntity> extends Ageable
             }
         }
     }
+    @Inject(method = "setupAnim(Lnet/minecraft/world/entity/LivingEntity;FFFFF)V", at = @At("TAIL"))
+    private void ripples_balls$hideSeveredBodyParts(T entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch, CallbackInfo ci) {
+        BodyPartsClient.hideDetachedParts((Model) (Object) this, entity);
+        BodyPartsClient.setCarryingArmPose((Model) (Object) this, entity);
+    }
+
     @Shadow public ModelPart rightArm;
 
     @Shadow public ModelPart leftArm;

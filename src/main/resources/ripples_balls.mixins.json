@@ -14,7 +14,9 @@
         "MobMixin",
         "ModItemsCreativeTabMixin",
         "ServerItemCooldownsMixin",
-        "StoryCharacterMixin"
+        "StoryCharacterMixin",
+        "ServerGamePacketListenerImplMixin",
+        "CrazyDHealAbilityMixin"
     ],
     "client": [
         "client.CamelRendererMixin",
@@ -26,6 +28,10 @@
         "client.StandSkinActAnimMixin",
         "client.firstperson.ItemInHandRendererMixin",
         "client.item_rotation.ItemRendererMixin",
-        "client.HorseInventoryMenuMixin"
+        "client.HorseInventoryMenuMixin",
+        "client.LivingEntityRendererMixin",
+        "client.ItemInHandLayerMixin",
+        "client.HumanoidArmorLayerMixin",
+        "client.HumanoidClothesLayerMixin"
     ]
 }

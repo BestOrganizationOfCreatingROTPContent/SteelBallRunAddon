@@ -1,5 +1,6 @@
 package com.bocrc.ripples_balls.init.power;
 
+import com.bocrc.ripples_balls.jojoimpl.body_parts.ZipUnzipAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.abilities.BNRWKPlaceBombAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.abilities.BNRWKPlaceBombOnItemAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.catchtr.*;
@@ -135,4 +136,7 @@ public final class AddonStandAbilities {
 
     public static final DeferredHolder<AbilityType<?>, AbilityType<GiveSpinAbility>> _PLACEHOLDER = ABILITY_TYPES.register(
 			"test_placeholder", key -> new AbilityType<>(key, GiveSpinAbility::new));
+
+	public static final DeferredHolder<AbilityType<?>, AbilityType<ZipUnzipAbility>> TEST_ZIP_UNZIP = ABILITY_TYPES.register(
+			"test_zip_unzip", key -> new AbilityType<>(key, ZipUnzipAbility::new));
 }

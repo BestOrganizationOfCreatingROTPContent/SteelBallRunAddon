@@ -1,6 +1,7 @@
 package com.bocrc.ripples_balls.init;
 
 import com.bocrc.ripples_balls.RipplesAddon;
+import com.bocrc.ripples_balls.jojoimpl.body_parts.LivingBodyPartsData;
 import com.bocrc.ripples_balls.jojoimpl.corpse.CorpseData;
 import com.bocrc.ripples_balls.jojoimpl.horse_clothes.HorseClothesInventory;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.NailData;
@@ -28,6 +29,9 @@ public final class AddonDataAttachmentTypes {
 
 	public static final Supplier<AttachmentType<HorseClothesInventory>> HORSE_CLOTHES = ATTACHMENT_TYPES.register("horse_clothes",
 			() -> AttachmentType.serializable(obj -> obj instanceof Mob mount && HorseClothesInventory.getClothesTag(mount) != null ? new HorseClothesInventory(mount) : null).build());
+
+	public static final Supplier<AttachmentType<LivingBodyPartsData>> BODY_PARTS = ATTACHMENT_TYPES.register("body_parts",
+			() -> AttachmentType.serializable(obj -> obj instanceof LivingEntity entity ? new LivingBodyPartsData(entity) : null).build());
 
 	public static final Supplier<AttachmentType<Integer>> HEY_YA_INVULN = ATTACHMENT_TYPES.register("hey_ya_invuln",
 			() -> AttachmentType.builder(() -> 0).serialize(Codec.INT).build());
