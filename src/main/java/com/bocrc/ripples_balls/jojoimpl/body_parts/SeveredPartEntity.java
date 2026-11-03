@@ -11,6 +11,7 @@ import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundSetPassengersPacket;
 import net.minecraft.network.protocol.game.ServerboundPlayerActionPacket;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -199,16 +200,25 @@ public class SeveredPartEntity extends PathfinderMob {
 
 	public void releaseFromCarrier(@Nullable Vec3 throwMotion) {
 		stopRiding();
-		if (throwMotion != null) {
-			setDeltaMovement(throwMotion);
-			hasImpulse = true;
-		}
+		setDeltaMovement(throwMotion != null ? throwMotion : Vec3.ZERO);
+		hasImpulse = true;
 	}
 
 	@Override
 	public void stopRiding() {
+		LivingEntity carrier = getCarrier();
 		super.stopRiding();
 		entityData.set(CARRIED, false);
+		if (carrier instanceof ServerPlayer player) {
+			player.connection.send(new ClientboundSetPassengersPacket(player));
+		}
+		if (carrier != null) {
+			Vec3 pos = carrier.position().add(carryOffset(carrier));
+			if (!level().noCollision(this, getDimensions(getPose()).makeBoundingBox(pos))) {
+				pos = carrier.position();
+			}
+			moveTo(pos.x, pos.y, pos.z, carrier.yBodyRot, 0);
+		}
 	}
 
 	@Override
