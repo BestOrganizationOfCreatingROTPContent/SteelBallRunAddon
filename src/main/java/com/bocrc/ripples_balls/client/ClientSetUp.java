@@ -7,6 +7,10 @@ import com.bocrc.ripples_balls.client.ui.screen_jojomenu.SBRMenuTabs;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.init.AddonParticles;
 import com.bocrc.ripples_balls.init.power.AddonStands;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.client.entityrender.BlockBallProjectileRenderer;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.client.entityrender.IllusionRenderer;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.client.entityrender.SteelBallProjectileRenderer;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.client.entityrender.SteelBallShardShooterRenderer;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.client.BNRWKBombEntityRenderer;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.client.BNRWKBombMarker;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.client.BNRWKBombParticle;
@@ -76,7 +80,7 @@ public class ClientSetUp {
         event.registerEntityRenderer(AddonEntityTypes.ACTED_STAND.get(), ActedStandRenderer::new);
         event.registerEntityRenderer(AddonEntityTypes.BNRWK_BOMB.get(), BNRWKBombEntityRenderer::new);
         event.registerEntityRenderer(AddonEntityTypes.STEEL_BALL.get(), ctx -> new SteelBallProjectileRenderer(ctx, new SteelBallRenderer(mc)));
-        event.registerEntityRenderer(AddonEntityTypes.STEEL_BALL_BLOCK_SHARD_SHOOTER.get(), ctx -> new SteelBallShardShooterRenderer(ctx, new SteelBallRenderer(mc)));
+        event.registerEntityRenderer(AddonEntityTypes.STEEL_BALL_ON_GROUND.get(), ctx -> new SteelBallShardShooterRenderer(ctx, new SteelBallRenderer(mc)));
         event.registerEntityRenderer(AddonEntityTypes.CORPSE.get(), CorpseRenderer::new);
         event.registerEntityRenderer(AddonEntityTypes.MEAT_HARM.get(), MeatHarmRenderer::new);
         event.registerEntityRenderer(AddonEntityTypes.MEAT_HEAL.get(), MeatHealRender::new);
@@ -96,6 +100,7 @@ public class ClientSetUp {
                 .setDefaultSkinId(AddonStands.TUSK.getId()));
         event.registerEntityRenderer(AddonEntityTypes.EXPLOSIVE.get(), ctx -> new ThrownItemRenderer<>(ctx, 1f, false));
         event.registerEntityRenderer(AddonEntityTypes.SPIN_MASTER.get(), CharacterMobRenderer::new);
+        event.registerEntityRenderer(AddonEntityTypes.ILLUSION.get(), IllusionRenderer::new);
     }
 
     public static void registerMarkers(Minecraft mc) {
