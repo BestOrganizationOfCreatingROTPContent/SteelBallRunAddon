@@ -1,4 +1,4 @@
-package com.bocrc.ripples_balls.client.entityrenderer;
+package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.client.entityrender;
 
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.BlockBallProjectile;
 import com.github.standobyte.jojo.client.entityrender.entities.SimpleEntityModel;
@@ -20,7 +20,8 @@ import net.neoforged.neoforge.client.model.data.ModelData;
 
 import javax.annotation.Nullable;
 import java.util.List;
-
+// FIXME плавное вращение
+// FIXME починить смещение
 public class BlockBallProjectileRenderer extends SimpleEntityRenderer<BlockBallProjectile, SimpleEntityModel<BlockBallProjectile>> {
 
     public BlockBallProjectileRenderer(EntityRendererProvider.Context renderManager) {

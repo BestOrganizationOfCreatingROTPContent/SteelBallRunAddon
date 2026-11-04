@@ -1,4 +1,4 @@
-package com.bocrc.ripples_balls.client.entityrenderer;
+package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.client.entityrender;
 
 import com.bocrc.ripples_balls.client.projectiletracer.TrailRenderer;
 import com.bocrc.ripples_balls.init.AddonItemComponents;
