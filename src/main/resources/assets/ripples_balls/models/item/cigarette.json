@@ -1,0 +1,217 @@
+{
+    "gui_light": "front",
+    "textures": {
+        "0": "ripples_balls:item/cigarette",
+        "particle": "ripples_balls:item/cigarette"
+    },
+    "elements": [
+        {
+            "from": [
+                5.5,
+                7.5,
+                7.5
+            ],
+            "to": [
+                10.5,
+                8.5,
+                8.5
+            ],
+            "rotation": {
+                "origin": [
+                    8,
+                    8,
+                    8
+                ],
+                "axis": "x",
+                "angle": 45
+            },
+            "faces": {
+                "north": {
+                    "uv": [
+                        0,
+                        0,
+                        5,
+                        1
+                    ],
+                    "texture": "#0"
+                },
+                "south": {
+                    "uv": [
+                        6,
+                        0,
+                        11,
+                        1
+                    ],
+                    "texture": "#0"
+                },
+                "up": {
+                    "uv": [
+                        6,
+                        0,
+                        11,
+                        1
+                    ],
+                    "texture": "#0"
+                },
+                "down": {
+                    "uv": [
+                        6,
+                        0,
+                        11,
+                        1
+                    ],
+                    "texture": "#0"
+                },
+                "west": {
+                    "uv": [
+                        5,
+                        0,
+                        6,
+                        1
+                    ],
+                    "texture": "#0"
+                },
+                "east": {
+                    "uv": [
+                        11,
+                        0,
+                        12,
+                        1
+                    ],
+                    "texture": "#0"
+                }
+            }
+        }
+    ],
+    "display": {
+        "gui": {
+            "rotation": [
+                0,
+                0,
+                45
+            ],
+            "translation": [
+                0,
+                0,
+                0
+            ],
+            "scale": [
+                2.5,
+                2.5,
+                2.5
+            ]
+        },
+        "ground": {
+            "rotation": [
+                0,
+                0,
+                0
+            ],
+            "translation": [
+                0,
+                2,
+                0
+            ],
+            "scale": [
+                1,
+                1,
+                1
+            ]
+        },
+        "fixed": {
+            "rotation": [
+                0,
+                0,
+                45
+            ],
+            "translation": [
+                0,
+                0,
+                0
+            ],
+            "scale": [
+                1.6,
+                1.6,
+                1.6
+            ]
+        },
+        "firstperson_righthand": {
+            "rotation": [
+                0,
+                90,
+                20
+            ],
+            "translation": [
+                1.13,
+                3.2,
+                1.13
+            ],
+            "scale": [
+                1.3,
+                1.3,
+                1.3
+            ]
+        },
+        "firstperson_lefthand": {
+            "rotation": [
+                0,
+                -90,
+                -20
+            ],
+            "translation": [
+                1.13,
+                3.2,
+                1.13
+            ],
+            "scale": [
+                1.3,
+                1.3,
+                1.3
+            ]
+        }
+    },
+    "overrides": [
+        {
+            "predicate": {
+                "ripples_balls:count": 2
+            },
+            "model": "ripples_balls:item/cigarette_2"
+        },
+        {
+            "predicate": {
+                "ripples_balls:count": 3
+            },
+            "model": "ripples_balls:item/cigarette_3"
+        },
+        {
+            "predicate": {
+                "ripples_balls:count": 4
+            },
+            "model": "ripples_balls:item/cigarette_4"
+        },
+        {
+            "predicate": {
+                "ripples_balls:count": 5
+            },
+            "model": "ripples_balls:item/cigarette_5"
+        },
+        {
+            "predicate": {
+                "ripples_balls:count": 6
+            },
+            "model": "ripples_balls:item/cigarette_6"
+        },
+        {
+            "predicate": {
+                "ripples_balls:count": 7
+            },
+            "model": "ripples_balls:item/cigarette_7"
+        },
+        {
+            "predicate": {
+                "ripples_balls:count": 8
+            },
+            "model": "ripples_balls:item/cigarette_8"
+        }
+    ]
+}

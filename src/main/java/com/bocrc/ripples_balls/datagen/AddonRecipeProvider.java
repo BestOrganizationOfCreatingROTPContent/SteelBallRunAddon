@@ -59,5 +59,16 @@ public class AddonRecipeProvider extends RecipeProvider implements IConditionBui
                 .requires(AddonItems.DETONATOR)
                 .unlockedBy("has_detonator", has(AddonItems.DETONATOR))
                 .save(recipeOutput, RipplesAddon.resLoc("detonator_reset"));
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, AddonItems.CIGARETTE)
+                .requires(Items.PAPER)
+                .requires(Items.DRIED_KELP)
+                .unlockedBy("has_dried_kelp", has(Items.DRIED_KELP))
+                .save(recipeOutput, RipplesAddon.resLoc("cigarette"));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, AddonItems.CIGARETTE_PACK)
+                .requires(Items.PAPER, 2)
+                .requires(Items.RED_DYE)
+                .unlockedBy("has_cigarette", has(AddonItems.CIGARETTE))
+                .save(recipeOutput, RipplesAddon.resLoc("cigarette_pack"));
     }
 }

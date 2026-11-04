@@ -4,6 +4,10 @@ import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.item.*;
 import com.bocrc.ripples_balls.item.component.AchievementIconComponent;
 import com.bocrc.ripples_balls.item.component.DetonativeItemComponent;
+import com.bocrc.ripples_balls.item.guns.RevolverGunItem;
+import com.bocrc.ripples_balls.item.guns.ShotgunItem;
+import com.bocrc.ripples_balls.item.guns.WinchesterRifleItem;
+import com.github.standobyte.jojo.init.ModItemDataComponents;
 import com.bocrc.ripples_balls.item.component.DetonatorItemComponent;
 import com.bocrc.ripples_balls.jojoimpl.corpse.CorpseInventory;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
@@ -27,12 +31,10 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.DyedItemColor;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.BooleanAttribute;
@@ -130,6 +132,31 @@ public final class AddonItems {
             () -> new DetonatorItem(new Item.Properties()
                     .component(AddonItemComponents.DETONATOR, new DetonatorItemComponent(DetonatorItem.DEFAULT_DELAY, -1))
                     .stacksTo(1)));
+
+    public static final DeferredItem<Item> CIGARETTE = ITEMS.registerItem("cigarette",
+            CigaretteItem::new, new Item.Properties()
+                    .stacksTo(8));
+    public static final DeferredItem<Item> CIGARETTE_PACK = ITEMS.register("cigarette_pack",
+            () -> new CigarettePackItem(new Item.Properties()
+                    .component(AddonItemComponents.CIGARETTE_COUNT, 0)
+                    .stacksTo(1)));
+
+    public static final DeferredItem<Item> REVOLVER = ITEMS.register("revolver",
+            () -> new RevolverGunItem(new Item.Properties()
+                    .component(ModItemDataComponents.GUN_AMMO, RevolverGunItem.MAX_AMMO)
+                    .stacksTo(1)));
+
+    public static final DeferredItem<Item> SHOTGUN = ITEMS.register("shotgun",
+            () -> new ShotgunItem(new Item.Properties()
+                    .component(ModItemDataComponents.GUN_AMMO, ShotgunItem.MAX_AMMO)
+                    .stacksTo(1)));
+
+    public static final DeferredItem<Item> WINCHESTER_RIFLE = ITEMS.register("winchester_rifle",
+            () -> new WinchesterRifleItem(new Item.Properties()
+                    .component(ModItemDataComponents.GUN_AMMO, WinchesterRifleItem.MAX_AMMO)
+                    .stacksTo(1)));
+
+    public static final DeferredItem<Item> KUMA_CHAN = ITEMS.registerSimpleItem("kuma_chan", new Item.Properties().stacksTo(1));
 
 
     // <====== Saint's corpse ======>
@@ -234,12 +261,21 @@ public final class AddonItems {
                 output.accept(SAINTS_LEFT_ARM);
                 output.accept(SAINTS_RIGHT_LEG);
                 output.accept(SAINTS_LEFT_LEG);
-
                 output.accept(SteelBallItem.withSpinCharge(0));
 //                output.accept(RINGOS_WATCH);
                 output.accept(EXPLOSIVE);
                 output.accept(KAMIKAZE_BELT);
                 output.accept(DETONATOR);
+                output.accept(CIGARETTE);
+                output.accept(CIGARETTE_PACK);
+                output.accept(Util.make(CIGARETTE_PACK.toStack(), pack -> pack.set(AddonItemComponents.CIGARETTE_COUNT.get(), 16)));
+                output.accept(KUMA_CHAN);
+                output.accept(REVOLVER);
+                output.accept(SHOTGUN);
+                output.accept(WINCHESTER_RIFLE);
+                parameters.holders().lookupOrThrow(Registries.ENCHANTMENT).listElements()
+                        .filter(enchantment -> enchantment.key().location().getNamespace().equals(RipplesAddon.MOD_ID))
+                        .forEach(enchantment -> output.accept(EnchantedBookItem.createForEnchantment(new EnchantmentInstance(enchantment, 1))));
             })
             .withTabFactory(AddonItemsCreativeTab::new).build());
 

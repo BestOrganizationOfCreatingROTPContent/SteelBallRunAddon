@@ -33,6 +33,10 @@ public final class AddonDataAttachmentTypes {
 	public static final Supplier<AttachmentType<LivingBodyPartsData>> BODY_PARTS = ATTACHMENT_TYPES.register("body_parts",
 			() -> AttachmentType.serializable(obj -> obj instanceof LivingEntity entity ? new LivingBodyPartsData(entity) : null).build());
 
+	// cigarettos
+	public static final Supplier<AttachmentType<Integer>> EXHALE_TICKS = ATTACHMENT_TYPES.register("exhale_ticks",
+			() -> AttachmentType.builder(() -> 0).build());
+
 	public static final Supplier<AttachmentType<Integer>> HEY_YA_INVULN = ATTACHMENT_TYPES.register("hey_ya_invuln",
 			() -> AttachmentType.builder(() -> 0).serialize(Codec.INT).build());
 
