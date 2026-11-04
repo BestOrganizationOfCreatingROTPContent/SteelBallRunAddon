@@ -1,6 +1,6 @@
 package com.bocrc.ripples_balls.mixin;
 
-import com.bocrc.ripples_balls.entity.StructureEntity;
+import com.bocrc.ripples_balls.entity.structure.StructureEntity;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;

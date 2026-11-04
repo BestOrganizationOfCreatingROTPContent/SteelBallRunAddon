@@ -1,4 +1,4 @@
-package com.bocrc.ripples_balls.entity;
+package com.bocrc.ripples_balls.entity.structure;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;

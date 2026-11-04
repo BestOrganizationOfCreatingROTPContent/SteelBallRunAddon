@@ -2,7 +2,7 @@ package com.bocrc.ripples_balls.init;
 
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.entity.CorpseEntity;
-import com.bocrc.ripples_balls.entity.StructureEntity;
+import com.bocrc.ripples_balls.entity.structure.StructureEntity;
 import com.bocrc.ripples_balls.entity.projectile.ExplosiveProjectile;
 import com.bocrc.ripples_balls.jojoimpl.devil_palm.DevilPalmEntity;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.BlockBallProjectile;

@@ -1,6 +1,6 @@
 package com.bocrc.ripples_balls.mixin;
 
-import com.bocrc.ripples_balls.entity.StructureEntity;
+import com.bocrc.ripples_balls.entity.structure.StructureEntity;
 import com.bocrc.ripples_balls.jojoimpl.stands.mandom.data.RewindContext;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.MinecraftServer;

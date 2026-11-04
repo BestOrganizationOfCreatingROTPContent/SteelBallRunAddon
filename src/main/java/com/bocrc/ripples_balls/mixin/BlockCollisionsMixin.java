@@ -1,6 +1,6 @@
 package com.bocrc.ripples_balls.mixin;
 
-import com.bocrc.ripples_balls.entity.StructureEntity;
+import com.bocrc.ripples_balls.entity.structure.StructureEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockCollisions;
 import net.minecraft.world.level.BlockGetter;

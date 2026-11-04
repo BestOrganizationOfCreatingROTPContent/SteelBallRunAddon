@@ -1,6 +1,6 @@
 package com.bocrc.ripples_balls.jojoimpl.devil_palm;
 
-import com.bocrc.ripples_balls.entity.StructureEntity;
+import com.bocrc.ripples_balls.entity.structure.StructureEntity;
 import com.bocrc.ripples_balls.item.CorpsePartItem;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.powersystem.standpower.type.StandType;

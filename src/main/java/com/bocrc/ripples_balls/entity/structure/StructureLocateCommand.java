@@ -1,4 +1,4 @@
-package com.bocrc.ripples_balls.entity;
+package com.bocrc.ripples_balls.entity.structure;
 
 import com.bocrc.ripples_balls.RipplesAddon;
 import net.minecraft.ChatFormatting;
