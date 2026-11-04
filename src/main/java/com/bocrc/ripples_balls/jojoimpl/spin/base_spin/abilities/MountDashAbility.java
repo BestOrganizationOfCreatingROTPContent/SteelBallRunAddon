@@ -12,6 +12,9 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Saddleable;
 import net.minecraft.world.phys.Vec3;
 
+// TODO damage mobs that you collide with
+// TODO break fragile blocks behind the mount
+
 public class MountDashAbility extends SpinActionAbility {
     public MountDashAbility(AbilityType<?> abilityType, AbilityId abilityId) {
         super(abilityType, abilityId, MountDashAbility.HorseDash::new);

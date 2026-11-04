@@ -332,6 +332,7 @@ public class SteelBallProjectile extends ModdedProjectileEntity implements ItemS
         super.writeSpawnData(buffer);
         ItemStack.STREAM_CODEC.encode(buffer, steelBall);
         buffer.writeBoolean(isReturning());
+        buffer.writeInt(ballThrow.ordinal());
     }
 
     @Override
@@ -339,6 +340,7 @@ public class SteelBallProjectile extends ModdedProjectileEntity implements ItemS
         super.readSpawnData(additionalData);
         steelBall = ItemStack.STREAM_CODEC.decode(additionalData);
         setReturning(additionalData.readBoolean());
+        ballThrow = BallThrow.values()[additionalData.readInt()];
     }
     public boolean isReturning() {
         return isReturning;

@@ -22,6 +22,7 @@
     "HumanoidArmorLayerMixin",
     "ItemInHandLayerMixin",
     "client.ActedStandSelectActMixin",
+    "client.MarkerOffsetMixin",
     "client.StandSkinActAnimMixin",
     "client.firstperson.ItemInHandRendererMixin",
     "client.item_rotation.ItemRendererMixin"

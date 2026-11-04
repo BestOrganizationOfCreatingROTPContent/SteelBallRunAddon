@@ -16,6 +16,8 @@ import com.github.standobyte.jojo.subsystems.target.ActionTarget;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 
+// TODO mastery system that removes the example requirement
+
 public class GoldenRectangleAbility extends SpinActionAbility {
     public GoldenRectangleAbility(AbilityType<?> abilityType, AbilityId abilityId) {
         super(abilityType, abilityId, GoldenRectangleAbility.GoldenRectangle::new);

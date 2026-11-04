@@ -12,6 +12,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 
+// TODO (possibly as a passive skill) rotate enemy to a random direction
+
 public class SpinPushAbility extends SpinActionAbility {
     public SpinPushAbility(AbilityType<?> abilityType, AbilityId abilityId) {
         super(abilityType, abilityId, SpinPushAbility.SpinPush::new);

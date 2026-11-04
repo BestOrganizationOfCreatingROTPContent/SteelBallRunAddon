@@ -25,6 +25,9 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 
+// TODO better animation
+// TODO enchantment-like white glint layer for user
+
 @EventBusSubscriber(modid = RipplesAddon.MOD_ID)
 public class TightenSkinAbility extends SpinActionAbility {
     public TightenSkinAbility(AbilityType<?> abilityType, AbilityId abilityId) {
