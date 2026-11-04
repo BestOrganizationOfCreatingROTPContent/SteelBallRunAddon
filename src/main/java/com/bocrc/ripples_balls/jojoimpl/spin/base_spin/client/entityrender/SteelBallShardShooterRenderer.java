@@ -1,8 +1,7 @@
-package com.bocrc.ripples_balls.client.entityrenderer;
+package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.client.entityrender;
 
 import com.bocrc.ripples_balls.init.AddonItemComponents;
-import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.SteelBallBlockShardShooter;
-import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.SteelBallProjectile;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.SteelBallOnGround;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
 import com.github.standobyte.jojo.client.itemrender.custommodel.CustomItemRenderer;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -15,7 +14,7 @@ import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemDisplayContext;
 
-public class SteelBallShardShooterRenderer extends EntityRenderer<SteelBallBlockShardShooter> {
+public class SteelBallShardShooterRenderer extends EntityRenderer<SteelBallOnGround> {
     private final CustomItemRenderer itemRenderer;
 
     public SteelBallShardShooterRenderer(EntityRendererProvider.Context context, CustomItemRenderer steelBallRenderer) {
@@ -24,7 +23,7 @@ public class SteelBallShardShooterRenderer extends EntityRenderer<SteelBallBlock
     }
 
     @Override
-    public void render(SteelBallBlockShardShooter entity, float entityYaw, float partialTick, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
+    public void render(SteelBallOnGround entity, float entityYaw, float partialTick, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
         if (entity.tickCount >= 2) {
             ItemSpinCharge charge = entity.getItem().get(AddonItemComponents.SPIN_CHARGE.get());
             float rotation = charge != null ? charge.getRotationDegrees(partialTick) : 0;
@@ -43,7 +42,7 @@ public class SteelBallShardShooterRenderer extends EntityRenderer<SteelBallBlock
     }
 
     @Override
-    public ResourceLocation getTextureLocation(SteelBallBlockShardShooter steelBall) {
+    public ResourceLocation getTextureLocation(SteelBallOnGround steelBall) {
         return TextureAtlas.LOCATION_BLOCKS;
     }
 }

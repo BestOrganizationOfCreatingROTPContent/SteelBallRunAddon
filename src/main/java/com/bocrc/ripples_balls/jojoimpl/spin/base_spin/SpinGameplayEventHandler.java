@@ -1,11 +1,15 @@
 package com.bocrc.ripples_balls.jojoimpl.spin.base_spin;
 
+import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.init.power.AddonPlayerPowers;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.IllusionEntity;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
 import com.github.standobyte.jojo.powersystem.playerpower.PlayerPower;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.ItemStack;
@@ -14,9 +18,11 @@ import net.minecraft.world.level.block.Blocks;
 import net.neoforged.bus.api.ICancellableEvent;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 import java.util.Optional;
+import java.util.UUID;
 
 @EventBusSubscriber
 public class SpinGameplayEventHandler {
@@ -55,6 +61,20 @@ public class SpinGameplayEventHandler {
                 ItemStack createdSteelBall = SteelBallItem.withSpinChargeAndColor(0, color);
                 player.addItem(createdSteelBall);
             }
+        }
+    }
+
+    @SubscribeEvent
+    public static void swapTargetToIllusion(LivingChangeTargetEvent event) {
+        //☠ SIX SEVEEEN ☠
+        LivingEntity originalTarget = event.getOriginalAboutToBeSetTarget();
+        if (originalTarget == null || originalTarget instanceof IllusionEntity) return;
+        LivingEntity attacker = event.getEntity();
+        UUID illusionId = originalTarget.getData(AddonDataAttachmentTypes.OPTICAL_ILLUSION_ID);
+        Entity potentialIllusion = attacker.level().getEntities().get(illusionId);
+        if (!illusionId.toString().equals("681a5650-b715-4b39-b1b5-86b399dbba69")
+                && potentialIllusion instanceof IllusionEntity illusion) {
+            event.setNewAboutToBeSetTarget(illusion);
         }
     }
 

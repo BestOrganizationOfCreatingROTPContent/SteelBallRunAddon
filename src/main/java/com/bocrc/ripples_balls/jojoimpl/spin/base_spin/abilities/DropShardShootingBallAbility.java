@@ -1,6 +1,6 @@
 package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.abilities;
 
-import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.SteelBallBlockShardShooter;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.SteelBallOnGround;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
@@ -29,7 +29,7 @@ public class DropShardShootingBallAbility extends SpinActionAbility {
         public void actionPerformStart() {
             ItemStack mainHandItem = performer.getMainHandItem();
             ItemStack offHandItem = performer.getOffhandItem();
-            SteelBallBlockShardShooter projectile = null;
+            SteelBallOnGround projectile = null;
             if (mainHandItem.getItem() instanceof SteelBallItem){
                 ItemStack copyOfMainHandBall = mainHandItem.copy();
                 projectile = getProjectile(copyOfMainHandBall);
@@ -48,8 +48,8 @@ public class DropShardShootingBallAbility extends SpinActionAbility {
             }
         }
 
-        public SteelBallBlockShardShooter getProjectile(ItemStack ballStack) {
-            return new SteelBallBlockShardShooter(performer, level(), ballStack);
+        public SteelBallOnGround getProjectile(ItemStack ballStack) {
+            return new SteelBallOnGround(performer, level(), ballStack, SteelBallOnGround.BallEffect.SHOOTING_SHARDS);
         }
     }
 }

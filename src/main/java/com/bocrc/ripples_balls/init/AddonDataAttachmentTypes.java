@@ -5,13 +5,16 @@ import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.NailData;
 import com.bocrc.ripples_balls.jojoimpl.corpse.CorpseData;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.attachments.BlockTransparencyTracker;
 import com.mojang.serialization.Codec;
+import net.minecraft.core.UUIDUtil;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
+import java.util.UUID;
 import java.util.function.Supplier;
 
 public final class AddonDataAttachmentTypes {
@@ -36,5 +39,14 @@ public final class AddonDataAttachmentTypes {
             () -> AttachmentType.serializable(obj -> obj instanceof Level level ? new BlockTransparencyTracker(level) : null).build());
 
 	public static final Supplier<AttachmentType<Integer>> ANIM_ID = ATTACHMENT_TYPES.register("anim_id",
-			()->AttachmentType.builder(()->0).build());
+			() -> AttachmentType.builder(() -> 0).build());
+
+	public static final Supplier<AttachmentType<Boolean>> SEES_OPTICAL_ILLUSION = ATTACHMENT_TYPES.register("sees_optical_illusion",
+			() -> AttachmentType.builder(() -> false).serialize(Codec.BOOL).build());
+
+	public static final Supplier<AttachmentType<UUID>> OPTICAL_ILLUSION_ID = ATTACHMENT_TYPES.register("optical_illusion_id",
+			() -> AttachmentType.builder(() -> UUID.fromString("681a5650-b715-4b39-b1b5-86b399dbba69")).serialize(UUIDUtil.CODEC).build());
+
+	public static final Supplier<AttachmentType<Vec3>> OPTICAL_ILLUSION_OFFSET = ATTACHMENT_TYPES.register("optical_illusion_offset",
+			() -> AttachmentType.builder(() -> Vec3.ZERO).serialize(Vec3.CODEC).build());
 }

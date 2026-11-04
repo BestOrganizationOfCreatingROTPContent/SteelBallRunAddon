@@ -1,6 +1,7 @@
 package com.bocrc.ripples_balls.init.power;
 
 import com.bocrc.ripples_balls.RipplesAddon;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.effects.AirLensCustomEffect;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.effects.AttackRedirectCustomEffect;
 import com.github.standobyte.jojo.core.JojoRegistries;
 import com.github.standobyte.jojo.entityattachment.custom_effect.EntityCustomEffectType;
@@ -12,5 +13,8 @@ public class AddonCustomEffects {
 
     public static final DeferredHolder<EntityCustomEffectType<?>, EntityCustomEffectType<AttackRedirectCustomEffect>> REDIRECT_ATTACK = CUSTOM_EFFECT_TYPES.register(
             "attack_redirect", key -> new EntityCustomEffectType<>(key, AttackRedirectCustomEffect::new));
+
+    public static final DeferredHolder<EntityCustomEffectType<?>, EntityCustomEffectType<AirLensCustomEffect>> AIR_LENS = CUSTOM_EFFECT_TYPES.register(
+            "air_lens", key -> new EntityCustomEffectType<>(key, AirLensCustomEffect::new));
 
 }

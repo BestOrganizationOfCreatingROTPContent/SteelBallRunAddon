@@ -1,12 +1,14 @@
 package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity;
 
-import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.init.AddonItemComponents;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.effects.AirLensCustomEffect;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
 import com.github.standobyte.jojo.subsystems.ServerBlockDestroyTracker;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.BlockParticleOption;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -24,20 +26,37 @@ import java.util.UUID;
 
 import static com.github.standobyte.jojoimpl.stands.crazydiamond.CrazyDBlockBulletAbility.hardMaterial;
 
-public class SteelBallBlockShardShooter extends Entity implements ItemSupplier, TraceableEntity, IEntityWithComplexSpawn {
+public class SteelBallOnGround extends Entity implements ItemSupplier, TraceableEntity, IEntityWithComplexSpawn {
     public ItemStack steelBall;
     private UUID ownerUUID;
     private Entity cachedOwner;
 
-    public SteelBallBlockShardShooter(EntityType<?> entityType, Level level) {
+    private BallEffect ballEffect;
+
+    public enum BallEffect {
+        SHOOTING_SHARDS(1, 1),
+        MIRAGES(0F, 2);
+
+        public final float damageMultiplier;
+
+        public final float spinConsumptionMultiplier;
+
+        BallEffect(float damageMultiplier, float spinConsumptionMultiplier){
+            this.damageMultiplier = damageMultiplier;
+            this.spinConsumptionMultiplier = spinConsumptionMultiplier;
+        }
+    }
+
+    public SteelBallOnGround(EntityType<?> entityType, Level level) {
         super(entityType, level);
     }
 
-    public SteelBallBlockShardShooter(LivingEntity owner, Level level, ItemStack steelBall) {
-        super(AddonEntityTypes.STEEL_BALL_BLOCK_SHARD_SHOOTER.get(), level);
+    public SteelBallOnGround(LivingEntity owner, Level level, ItemStack steelBall, BallEffect ballEffect) {
+        super(AddonEntityTypes.STEEL_BALL_ON_GROUND.get(), level);
         this.steelBall = steelBall;
         this.cachedOwner = owner;
         this.ownerUUID = owner.getUUID();
+        this.ballEffect = ballEffect;
     }
 
     protected void dropTheBall() {
@@ -64,7 +83,7 @@ public class SteelBallBlockShardShooter extends Entity implements ItemSupplier, 
         return 0.03F;
     }
 
-    protected void consumeSpin(float spinUsage){
+    protected void consumeSpin(float spinUsage) {
         ItemStack steelBall = getItem();
         ItemSpinCharge spinCharge = steelBall.get(AddonItemComponents.SPIN_CHARGE.get());
         if (spinCharge != null) spinCharge.consumeSpinCharge(spinUsage);
@@ -87,52 +106,76 @@ public class SteelBallBlockShardShooter extends Entity implements ItemSupplier, 
         this.setDeltaMovement(this.getDeltaMovement().add(0.0F, -getDefaultGravity(), 0.0F));
         super.tick();
         this.move(MoverType.SELF, this.getDeltaMovement());
-
-        if (!level().isClientSide()) {
-
-            BlockPos[] neighbourBlocks = getBlocksAround(this.blockPosition());
-            if (getOwner() == null
-                    || !(getOwner() instanceof LivingEntity livingOwner)
-                    || getSpinCharge() <= 0) {
-                dropTheBall();
-                return;
-            }
-
-            int firstBlockIndex = -1;
-            for (int i = 0; i < 6; i++){
-                BlockPos pos = neighbourBlocks[i];
-                if (hardMaterial(level().getBlockState(pos))) {
-                    firstBlockIndex = i;
-                    break;
-                }
-            }
-
-            if (tickCount == 200 || firstBlockIndex == -1) {
-                if (tickCount >= 20) returnTheBall(livingOwner);
-                return;
-            }
-            BlockPos firstBlockPos = neighbourBlocks[firstBlockIndex];
-            Block block = level().getBlockState(firstBlockPos).getBlock();
-            if (tickCount % 3 == 0) {
-                ServerBlockDestroyTracker.BlockBreakResult blockBreak = ServerBlockDestroyTracker.addBlockDestroyProgress((ServerLevel) level(), this,
-                        firstBlockPos, level().getBlockState(firstBlockPos), 0.4F);
-
-                consumeSpin(Math.min(
-                        (this.isGoldenRectangle() ? 1
-                        : level().getBlockState(firstBlockPos).getDestroySpeed(level(), firstBlockPos) + 1),
-                        getSpinCharge()));
-
-                if (blockBreak.progressNew >= 1) {
-                    level().destroyBlock(firstBlockPos, false, this);
-                }
-                BlockBallProjectile projectile = new BlockBallProjectile(livingOwner, level());
-                projectile.setBlock(block);
-                projectile.moveTo(this.getEyePosition());
-                projectile.shootFromRotation(this, 1.0F, 10.0F);
-                level().addFreshEntity(projectile);
-            }
+        if (getOwner() == null
+                || !(getOwner() instanceof LivingEntity livingOwner)
+                || getSpinCharge() <= 0) {
+            dropTheBall();
+            return;
         }
-        RipplesAddon.getLogger().info("{}", getDeltaMovement());
+        if (!this.level().isClientSide()) {
+            ((ServerLevel)this.level()).sendParticles((
+                    new BlockParticleOption(
+                            ParticleTypes.BLOCK,
+                            level().getBlockState(blockPosition())))
+                            .setPos(blockPosition()),
+                    getX(),
+                    getY(),
+                    getZ(),
+                    3,
+                    (double)0.0F,
+                    (double)0.0F,
+                    (double)0.0F,
+                    (double)0.15F);
+        }
+        if (ballEffect == null) return;
+        switch (ballEffect) {
+            case MIRAGES:
+                level().getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(8)).forEach(entity -> {
+                    AirLensCustomEffect airLens = AirLensCustomEffect.getActualAirLensEffect(entity, true);
+                    airLens.setCenter(this.position());
+                    airLens.tickCount = 0;
+                });
+                if (tickCount == 200) returnTheBall(livingOwner);
+                return;
+            default:
+                if (!level().isClientSide()) {
+                    BlockPos[] neighbourBlocks = getBlocksAround(this.blockPosition());
+
+                    int firstBlockIndex = -1;
+                    for (int i = 0; i < 6; i++){
+                        BlockPos pos = neighbourBlocks[i];
+                        if (hardMaterial(level().getBlockState(pos))) {
+                            firstBlockIndex = i;
+                            break;
+                        }
+                    }
+
+                    if (tickCount == 200 || firstBlockIndex == -1) {
+                        if (tickCount >= 20) returnTheBall(livingOwner);
+                        return;
+                    }
+                    BlockPos firstBlockPos = neighbourBlocks[firstBlockIndex];
+                    Block block = level().getBlockState(firstBlockPos).getBlock();
+                    if (tickCount % 3 == 0) {
+                        ServerBlockDestroyTracker.BlockBreakResult blockBreak = ServerBlockDestroyTracker.addBlockDestroyProgress((ServerLevel) level(), this,
+                                firstBlockPos, level().getBlockState(firstBlockPos), 0.4F);
+
+                        consumeSpin(Math.min(
+                                (this.isGoldenRectangle() ? 1
+                                        : level().getBlockState(firstBlockPos).getDestroySpeed(level(), firstBlockPos) + 1),
+                                getSpinCharge()));
+
+                        if (blockBreak.progressNew >= 1) {
+                            level().destroyBlock(firstBlockPos, false, this);
+                        }
+                        BlockBallProjectile projectile = new BlockBallProjectile(livingOwner, level());
+                        projectile.setBlock(block);
+                        projectile.moveTo(this.getEyePosition());
+                        projectile.shootFromRotation(this, 1.0F, 10.0F);
+                        level().addFreshEntity(projectile);
+                    }
+                }
+        }
     }
 
     private BlockPos[] getBlocksAround(BlockPos initialPos) {
@@ -161,13 +204,15 @@ public class SteelBallBlockShardShooter extends Entity implements ItemSupplier, 
     @Override
     public void writeSpawnData(RegistryFriendlyByteBuf buffer) {
         ItemStack.STREAM_CODEC.encode(buffer, steelBall);
-        buffer.writeInt(cachedOwner.getId());
+        buffer.writeUUID(ownerUUID);
+        buffer.writeInt(ballEffect.ordinal());
     }
 
     @Override
     public void readSpawnData(RegistryFriendlyByteBuf additionalData) {
         steelBall = ItemStack.STREAM_CODEC.decode(additionalData);
-        setOwner(level().getEntity(additionalData.readInt()));
+        setOwner(level().getEntities().get(additionalData.readUUID()));
+        ballEffect = BallEffect.values()[additionalData.readInt()];
     }
 
     @Override

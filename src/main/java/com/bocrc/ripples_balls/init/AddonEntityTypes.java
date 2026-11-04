@@ -3,9 +3,7 @@ package com.bocrc.ripples_balls.init;
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.entity.CorpseEntity;
 import com.bocrc.ripples_balls.entity.projectile.ExplosiveProjectile;
-import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.BlockBallProjectile;
-import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.SteelBallBlockShardShooter;
-import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.SteelBallProjectile;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.*;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.npc.SpinMaster;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.BNRWKBombEntity;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile.MeatDeformEntity;
@@ -118,8 +116,8 @@ public final class AddonEntityTypes {
                     .updateInterval(10)
                     .build(createIDFor(key)));
 
-	public static final DeferredHolder<EntityType<?>, EntityType<SteelBallBlockShardShooter>> STEEL_BALL_BLOCK_SHARD_SHOOTER = ENTITY_TYPES.register("steel_ball_block_shard_shooter", key ->
-			EntityType.Builder.<SteelBallBlockShardShooter>of(SteelBallBlockShardShooter::new, MobCategory.MISC)
+	public static final DeferredHolder<EntityType<?>, EntityType<SteelBallOnGround>> STEEL_BALL_ON_GROUND = ENTITY_TYPES.register("steel_ball_block_shard_shooter", key ->
+			EntityType.Builder.<SteelBallOnGround>of(SteelBallOnGround::new, MobCategory.MISC)
 //			.noLootTable()
 					.sized(0.25F, 0.25F)
 					.clientTrackingRange(4)
@@ -142,11 +140,19 @@ public final class AddonEntityTypes {
 					.updateInterval(2)
 					.build(createIDFor(key)));
 
+	public static final DeferredHolder<EntityType<?>, EntityType<IllusionEntity>> ILLUSION = ENTITY_TYPES.register("illusion", key ->
+			EntityType.Builder.<IllusionEntity>of(IllusionEntity::new, MobCategory.MISC)
+					.sized(0.1F, 0.1F)
+					.clientTrackingRange(32)
+					.updateInterval(2)
+					.build(createIDFor(key)));
+
 
 	@SubscribeEvent
 	public static void registerAttributes(EntityAttributeCreationEvent event) {
 		event.put(ACTED_STAND.get(), StandEntity.createAttributes().build());
 		event.put(SPIN_MASTER.get(), PowerUserMobEntity.createAttributes().build());
+		event.put(ILLUSION.get(), IllusionEntity.createLivingAttributes().build());
 	}
 
 	public static String createIDFor(ResourceLocation key) {
