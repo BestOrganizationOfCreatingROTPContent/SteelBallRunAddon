@@ -1,0 +1,10 @@
+{
+  "type": "ripples_balls:camp",
+  "biomes": "#ripples_balls:has_structure/camp",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin",
+  "start_pool": "ripples_balls:camp/villager_camp",
+  "radius": 8,
+  "max_height_difference": 3
+}

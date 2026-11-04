@@ -166,5 +166,11 @@
   "ripples_balls.screen.act_selection_wheel": "Select Act",
 
   "stand.ripples_balls.bnrwk": "Boku no Rhythm wo Kiitekure",
-  "stand.ripples_balls.bnrwk.desc": "A mid-ranged stand which can put bombs into any material he touches"
+  "stand.ripples_balls.bnrwk.desc": "A mid-ranged stand which can put bombs into any material he touches",
+
+  "filled_map.ripples_balls.villager_camp": "Camp Map",
+  "filled_map.ripples_balls.village": "Village Map",
+  "filled_map.ripples_balls.pillager_outpost": "Outpost Map",
+  "filled_map.ripples_balls.mansion": "Mansion Map",
+  "filled_map.ripples_balls.trial_chambers": "Trial Chambers Map"
 }
