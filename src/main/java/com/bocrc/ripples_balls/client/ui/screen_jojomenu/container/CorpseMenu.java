@@ -55,8 +55,6 @@ public class CorpseMenu extends AbstractContainerMenu {
         addCorpseSlot(getWindowWidth() - 50, 160, CorpseInventory.CorpseParts.LEFT_LEG);
     }
 
-    // todo quick interaction with slots (item auto-throwing)
-
     private void addCorpseSlot(int windowPosX, int windowPosY, CorpseInventory.CorpseParts partType) {
         int width = 20;
         int height = 20;
@@ -75,6 +73,13 @@ public class CorpseMenu extends AbstractContainerMenu {
 
     private int getWindowWidth() { return 230; }
     private int getWindowHeight() { return 227; }
+
+    @Override
+    public void setCarried(ItemStack stack) {
+        if (stack != ItemStack.EMPTY) {
+            player.drop(stack, true);
+        }
+    }
 
     @Override
     public ItemStack quickMoveStack(Player player, int i) {
