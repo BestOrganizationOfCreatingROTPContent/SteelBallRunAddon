@@ -9,6 +9,7 @@ import com.bocrc.ripples_balls.init.AddonParticles;
 import com.bocrc.ripples_balls.init.power.AddonStands;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.client.entityrender.BlockBallProjectileRenderer;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.client.entityrender.GyroHolsterBallsLayer;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.client.entityrender.TightenSkinGlintLayer;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.client.entityrender.IllusionRenderer;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.client.entityrender.SteelBallProjectileRenderer;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.client.entityrender.SteelBallShardShooterRenderer;
@@ -124,6 +125,7 @@ public class ClientSetUp {
     private static <T extends LivingEntity, M extends HumanoidModel<T>> void addHumanoidLayers(LivingEntityRenderer<T, M> renderer, EntityRendererProvider.Context context) {
         renderer.addLayer(new DisguiseLayer<>(renderer));
         renderer.addLayer(new GyroHolsterBallsLayer<>(renderer));
+        renderer.addLayer(new TightenSkinGlintLayer<>(renderer));
         renderer.addLayer(new KamikazeBeltLayer<>(renderer,
                 new HumanoidArmorModel<>(context.bakeLayer(ModelLayers.PLAYER_OUTER_ARMOR))));
     }
