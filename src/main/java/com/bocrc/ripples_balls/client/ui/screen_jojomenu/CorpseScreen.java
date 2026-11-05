@@ -22,6 +22,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
+import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
 import org.joml.Quaternionf;
 import org.joml.Vector2f;
@@ -30,15 +31,18 @@ public class CorpseScreen extends AbstractContainerScreen<CorpseMenu> implements
     public static final ResourceLocation WINDOW = RipplesAddon.resLoc("textures/gui/paper_style/sbr_corpse.png");
 
     private CorpseEntity corpse;
+    private Quaternionf rotation = new Quaternionf();
 
     protected TabCategory category;
     protected Tab tab;
+
+    protected CorpseMenu menu;
 
     public CorpseScreen(CorpseMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
         tab = SBRMenuTabs.CORPSE_TAB;
         category = tab.getCategory();
-
+        this.menu = menu;
     }
 
     @Override
@@ -62,6 +66,10 @@ public class CorpseScreen extends AbstractContainerScreen<CorpseMenu> implements
     @Override
     public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
         super.render(guiGraphics, mouseX, mouseY, partialTick);
+
+        // for some reason ts doesn't render
+        if (hoveredSlot != null)
+            renderTooltip(guiGraphics, mouseX, mouseY);
     }
 
     @Override
@@ -139,9 +147,15 @@ public class CorpseScreen extends AbstractContainerScreen<CorpseMenu> implements
         float posY = windowPosY + getWindowY(this);
 
         Vector2f pivot = getPivot(posX, posY);
-        Quaternionf rotation = new Quaternionf()
+        Quaternionf finalRotation = new Quaternionf()
                 .rotateY(-(mouseX - pivot.x) / (this.width / 2.0f) / (2.0f * (float)Math.PI))
-                .rotateX(-(mouseY - pivot.y) / (this.height / 2.0f) / (2.0f * (float)Math.PI));
+                .rotateX(-(mouseY - pivot.y) / (this.height / 2.0f) / (2.0f * (float)Math.PI) / 2);
+
+        if (!finalRotation.equals(rotation)) {
+            var dot = rotation.dot(finalRotation);
+
+            rotation.nlerpIterative(finalRotation, dot * 0.02f, 0.1f);
+        }
 
         poseStack.pushPose();
         poseStack.translate(posX, posY, 50);
@@ -206,6 +220,22 @@ public class CorpseScreen extends AbstractContainerScreen<CorpseMenu> implements
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
         if (clickTab(mouseX, mouseY, button, this)) return true;
         return super.mouseClicked(mouseX, mouseY, button);
+    }
+
+    @Nullable
+    protected Slot findSlot(double mouseX, double mouseY) {
+        for (int i = 0; i < this.menu.slots.size(); i++) {
+            Slot slot = this.menu.slots.get(i);
+
+            if (this.isHovering(slot, mouseX, mouseY)) {
+                return slot;
+            }
+        }
+        return null;
+    }
+
+    protected boolean isHovering(Slot slot, double mouseX, double mouseY) {
+        return this.isHovering(slot.x, slot.y, 20, 20, mouseX, mouseY);
     }
 
     @Override

@@ -4,20 +4,22 @@ import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.item.*;
 import com.bocrc.ripples_balls.item.component.AchievementIconComponent;
 import com.bocrc.ripples_balls.item.component.DetonativeItemComponent;
+import com.bocrc.ripples_balls.item.component.DetonatorItemComponent;
 import com.bocrc.ripples_balls.item.guns.RevolverGunItem;
 import com.bocrc.ripples_balls.item.guns.ShotgunItem;
 import com.bocrc.ripples_balls.item.guns.WinchesterRifleItem;
-import com.github.standobyte.jojo.init.ModItemDataComponents;
-import com.bocrc.ripples_balls.item.component.DetonatorItemComponent;
 import com.bocrc.ripples_balls.jojoimpl.corpse.CorpseInventory;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
 import com.bocrc.ripples_balls.jojoimpl.stands.catchtr.core.RainBladeItem;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.CreamStarterItem;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.MeatMaskItem;
+import com.github.standobyte.jojo.init.ModEntityAttributes;
+import com.github.standobyte.jojo.init.ModItemDataComponents;
 import com.github.standobyte.jojo.mechanics.clothes.ClothesItem;
 import com.github.standobyte.jojo.mechanics.clothes.itemdata.ClothesDataComponent;
 import com.github.standobyte.jojo.mechanics.standdisc.StandDiscItem;
+import net.minecraft.ChatFormatting;
 import net.minecraft.Util;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
@@ -44,6 +46,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
+import java.util.List;
 import java.util.Optional;
 
 @EventBusSubscriber(modid = RipplesAddon.MOD_ID)
@@ -94,10 +97,18 @@ public final class AddonItems {
     public static final ResourceLocation FALL_DAMAGE_MULTIPLIER_ID = RipplesAddon.resLoc("fall_damage_multiplier");
     public static final ResourceLocation SAFE_FALL_DISTANCE_ID = RipplesAddon.resLoc("safe_fall_distance");
 
+    public static final ResourceLocation STAND_STRENGTH_ID = RipplesAddon.resLoc("stand_strength");
+    public static final ResourceLocation STAND_SPEED_ID = RipplesAddon.resLoc("stand_speed");
+    public static final ResourceLocation STAND_EFFECTIVE_RANGE_ID = RipplesAddon.resLoc("stand_effective_range");
+    public static final ResourceLocation STAND_MAX_RANGE_ID = RipplesAddon.resLoc("stand_max_range");
+    public static final ResourceLocation STAND_DURABILITY_ID = RipplesAddon.resLoc("stand_durability");
+    public static final ResourceLocation STAND_PRECISION_ID = RipplesAddon.resLoc("stand_precision");
+    public static final ResourceLocation SUN_BURN_DAMAGE_ID = RipplesAddon.resLoc("sun_burn_damage");
+
     public static final ResourceLocation BASE_ABILITY_COOLDOWN_ID = RipplesAddon.resLoc("base_ability_cooldown");
     public static final ResourceLocation BASE_ITEM_COOLDOWN_ID = RipplesAddon.resLoc("base_item_cooldown");
     public static final ResourceLocation BASE_NEGATIVE_EFFECTS_DURATION_ID = RipplesAddon.resLoc("base_negative_effect_duration");
-    public static final ResourceLocation BASE_POWER_ENERGY_COST_ID = RipplesAddon.resLoc("base_power_energy_cost");
+    public static final ResourceLocation BASE_POWER_ENERGY_COST_ID = RipplesAddon.resLoc("base_power_energy_cost"); // needs to be checked with each power type
     public static final ResourceLocation BASE_STAND_STAMINA_COST_ID = RipplesAddon.resLoc("base_stand_stamina_cost");
     public static final ResourceLocation SUPERSTITION_ID = RipplesAddon.resLoc("superstition"); // todo corpse finder events
 
@@ -156,7 +167,13 @@ public final class AddonItems {
                     .component(ModItemDataComponents.GUN_AMMO, WinchesterRifleItem.MAX_AMMO)
                     .stacksTo(1)));
 
-    public static final DeferredItem<Item> KUMA_CHAN = ITEMS.registerSimpleItem("kuma_chan", new Item.Properties().stacksTo(1));
+    public static final DeferredItem<Item> KUMA_CHAN = ITEMS.register("kuma_chan",
+            () -> new Item(new Item.Properties().stacksTo(1)) {
+                @Override
+                public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
+                    tooltipComponents.add(Component.translatable(String.format("tooltip.%s.kuma_chan", RipplesAddon.MOD_ID)).withStyle(ChatFormatting.GRAY));
+                }
+            });
 
 
     // <====== Saint's corpse ======>
@@ -165,6 +182,7 @@ public final class AddonItems {
                     .stacksTo(2)
                     .rarity(Rarity.UNCOMMON)
                     .attributes(ItemAttributeModifiers.builder()
+                            .add(ModEntityAttributes.STAND_PRECISION, new AttributeModifier(STAND_PRECISION_ID, 0.7, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), EquipmentSlotGroup.HEAD)
                             .add(Attributes.LUCK, new AttributeModifier(LUCK_ID, Math.PI, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.HEAD)
                             .add(SUPERSTITION, new AttributeModifier(SUPERSTITION_ID, 1, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.HEAD)
                             .build())
@@ -175,8 +193,8 @@ public final class AddonItems {
             .stacksTo(1)
             .rarity(Rarity.UNCOMMON)
                     .attributes(ItemAttributeModifiers.builder()
-                            .add(BASE_POWER_ENERGY_COST, new AttributeModifier(BASE_POWER_ENERGY_COST_ID, -Math.PI / 10, AttributeModifier.Operation.ADD_MULTIPLIED_BASE), EquipmentSlotGroup.HEAD)
-                            .add(BASE_STAND_STAMINA_COST, new AttributeModifier(BASE_STAND_STAMINA_COST_ID, -Math.PI / 10, AttributeModifier.Operation.ADD_MULTIPLIED_BASE), EquipmentSlotGroup.HEAD)
+                            .add(BASE_POWER_ENERGY_COST, new AttributeModifier(BASE_POWER_ENERGY_COST_ID, -0.3, AttributeModifier.Operation.ADD_MULTIPLIED_BASE), EquipmentSlotGroup.HEAD)
+                            .add(BASE_STAND_STAMINA_COST, new AttributeModifier(BASE_STAND_STAMINA_COST_ID, -0.3, AttributeModifier.Operation.ADD_MULTIPLIED_BASE), EquipmentSlotGroup.HEAD)
                             .build()));
 
     public static final DeferredItem<CorpsePartItem> SAINTS_BODY = ITEMS.registerItem("saints_body",
@@ -184,8 +202,9 @@ public final class AddonItems {
                     .stacksTo(1)
                     .rarity(Rarity.UNCOMMON)
                     .attributes(ItemAttributeModifiers.builder()
-                            .add(Attributes.ARMOR, new AttributeModifier(ARMOR_ID, Math.PI / 10, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), EquipmentSlotGroup.CHEST)
-                            .add(Attributes.ARMOR_TOUGHNESS, new AttributeModifier(ARMOR_TOUGHNESS_ID, Math.PI / 10, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), EquipmentSlotGroup.CHEST)
+                            .add(ModEntityAttributes.STAND_DURABILITY, new AttributeModifier(STAND_DURABILITY_ID, 0.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), EquipmentSlotGroup.CHEST)
+                            .add(Attributes.ARMOR, new AttributeModifier(ARMOR_ID, 0.4, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), EquipmentSlotGroup.CHEST)
+                            .add(Attributes.ARMOR_TOUGHNESS, new AttributeModifier(ARMOR_TOUGHNESS_ID, 0.2, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), EquipmentSlotGroup.CHEST)
                             .build()));
 
     public static final DeferredItem<CorpsePartItem> SAINTS_SPINE = ITEMS.registerItem("saints_spine",
@@ -193,8 +212,9 @@ public final class AddonItems {
                     .stacksTo(1)
                     .rarity(Rarity.UNCOMMON)
                     .attributes(ItemAttributeModifiers.builder()
-                            .add(Attributes.BURNING_TIME, new AttributeModifier(BURNING_TIME_ID, -Math.PI / 10, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), EquipmentSlotGroup.CHEST)
-                            .add(BASE_NEGATIVE_EFFECTS_DURATION, new AttributeModifier(BASE_NEGATIVE_EFFECTS_DURATION_ID, -Math.PI / 10, AttributeModifier.Operation.ADD_MULTIPLIED_BASE), EquipmentSlotGroup.CHEST)
+                            .add(ModEntityAttributes.SUN_BURN_DAMAGE, new AttributeModifier(SUN_BURN_DAMAGE_ID, -0.6, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), EquipmentSlotGroup.CHEST)
+                            .add(Attributes.BURNING_TIME, new AttributeModifier(BURNING_TIME_ID, -0.6, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), EquipmentSlotGroup.CHEST)
+                            .add(BASE_NEGATIVE_EFFECTS_DURATION, new AttributeModifier(BASE_NEGATIVE_EFFECTS_DURATION_ID, -0.45, AttributeModifier.Operation.ADD_MULTIPLIED_BASE), EquipmentSlotGroup.CHEST)
                             .build()));
 
     public static final DeferredItem<CorpsePartItem> SAINTS_HEART = ITEMS.registerItem("saints_heart",
@@ -202,8 +222,8 @@ public final class AddonItems {
                     .stacksTo(1)
                     .rarity(Rarity.UNCOMMON)
                     .attributes(ItemAttributeModifiers.builder()
-                            .add(BASE_ITEM_COOLDOWN, new AttributeModifier(BASE_ITEM_COOLDOWN_ID, -Math.PI / 10, AttributeModifier.Operation.ADD_MULTIPLIED_BASE), EquipmentSlotGroup.CHEST)
-                            .add(BASE_ABILITY_COOLDOWN, new AttributeModifier(BASE_ABILITY_COOLDOWN_ID, -Math.PI / 10, AttributeModifier.Operation.ADD_MULTIPLIED_BASE), EquipmentSlotGroup.CHEST)
+                            .add(BASE_ITEM_COOLDOWN, new AttributeModifier(BASE_ITEM_COOLDOWN_ID, -0.6, AttributeModifier.Operation.ADD_MULTIPLIED_BASE), EquipmentSlotGroup.CHEST)
+                            .add(BASE_ABILITY_COOLDOWN, new AttributeModifier(BASE_ABILITY_COOLDOWN_ID, -0.3, AttributeModifier.Operation.ADD_MULTIPLIED_BASE), EquipmentSlotGroup.CHEST)
                             .build()));
 
     public static final DeferredItem<CorpsePartItem> SAINTS_RIGHT_ARM = ITEMS.registerItem("saints_right_arm",
@@ -211,8 +231,9 @@ public final class AddonItems {
                     .stacksTo(1)
                     .rarity(Rarity.UNCOMMON)
                     .attributes(ItemAttributeModifiers.builder()
-                            .add(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_ID, Math.PI / 2, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
-                            .add(Attributes.MINING_EFFICIENCY, new AttributeModifier(BASE_ATTACK_SPEED_ID, Math.PI / 2, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+                            .add(ModEntityAttributes.STAND_SPEED, new AttributeModifier(STAND_SPEED_ID, 0.6, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), EquipmentSlotGroup.MAINHAND)
+                            .add(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_ID, 2, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+                            .add(Attributes.MINING_EFFICIENCY, new AttributeModifier(BASE_ATTACK_SPEED_ID, 2, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
                             .build()));
 
     public static final DeferredItem<CorpsePartItem> SAINTS_LEFT_ARM = ITEMS.registerItem("saints_left_arm",
@@ -220,8 +241,9 @@ public final class AddonItems {
                     .stacksTo(1)
                     .rarity(Rarity.UNCOMMON)
                     .attributes(ItemAttributeModifiers.builder()
-                            .add(Attributes.BLOCK_INTERACTION_RANGE, new AttributeModifier(BLOCK_REACH_ID, Math.PI / 2, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.OFFHAND)
-                            .add(Attributes.ENTITY_INTERACTION_RANGE, new AttributeModifier(ENTITY_REACH_ID, Math.PI / 2, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.OFFHAND)
+                            .add(ModEntityAttributes.STAND_MAX_RANGE, new AttributeModifier(STAND_MAX_RANGE_ID, 0.8, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), EquipmentSlotGroup.OFFHAND)
+                            .add(Attributes.BLOCK_INTERACTION_RANGE, new AttributeModifier(BLOCK_REACH_ID, 3, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.OFFHAND)
+                            .add(Attributes.ENTITY_INTERACTION_RANGE, new AttributeModifier(ENTITY_REACH_ID, 3, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.OFFHAND)
                             .build()));
 
     public static final DeferredItem<CorpsePartItem> SAINTS_RIGHT_LEG = ITEMS.registerItem("saints_right_leg",
@@ -229,8 +251,9 @@ public final class AddonItems {
                     .stacksTo(1)
                     .rarity(Rarity.UNCOMMON)
                     .attributes(ItemAttributeModifiers.builder()
-                            .add(Attributes.SAFE_FALL_DISTANCE, new AttributeModifier(SAFE_FALL_DISTANCE_ID, Math.PI / 5, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.LEGS)
-                            .add(Attributes.FALL_DAMAGE_MULTIPLIER, new AttributeModifier(FALL_DAMAGE_MULTIPLIER_ID, -Math.PI / 10, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), EquipmentSlotGroup.LEGS)
+                            .add(ModEntityAttributes.STAND_STRENGTH, new AttributeModifier(STAND_STRENGTH_ID, 0.6, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), EquipmentSlotGroup.LEGS)
+                            .add(Attributes.SAFE_FALL_DISTANCE, new AttributeModifier(SAFE_FALL_DISTANCE_ID, 8, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.LEGS)
+                            .add(Attributes.FALL_DAMAGE_MULTIPLIER, new AttributeModifier(FALL_DAMAGE_MULTIPLIER_ID, -0.3, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), EquipmentSlotGroup.LEGS)
                             .build()));
 
     public static final DeferredItem<CorpsePartItem> SAINTS_LEFT_LEG = ITEMS.registerItem("saints_left_leg",
@@ -238,8 +261,9 @@ public final class AddonItems {
                     .stacksTo(1)
                     .rarity(Rarity.UNCOMMON)
                     .attributes(ItemAttributeModifiers.builder()
-                            .add(Attributes.KNOCKBACK_RESISTANCE, new AttributeModifier(KNOCKBACK_RESISTANCE_ID, Math.PI / 10, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), EquipmentSlotGroup.LEGS)
-                            .add(Attributes.EXPLOSION_KNOCKBACK_RESISTANCE, new AttributeModifier(EXPLOSION_KNOCKBACK_RESISTANCE_ID, Math.PI / 10, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), EquipmentSlotGroup.LEGS)
+                            .add(ModEntityAttributes.STAND_EFFECTIVE_RANGE, new AttributeModifier(STAND_EFFECTIVE_RANGE_ID, 1, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), EquipmentSlotGroup.LEGS)
+                            .add(Attributes.KNOCKBACK_RESISTANCE, new AttributeModifier(KNOCKBACK_RESISTANCE_ID, 0.4, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), EquipmentSlotGroup.LEGS)
+                            .add(Attributes.EXPLOSION_KNOCKBACK_RESISTANCE, new AttributeModifier(EXPLOSION_KNOCKBACK_RESISTANCE_ID, 0.4, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), EquipmentSlotGroup.LEGS)
                             .build()));
 
 
