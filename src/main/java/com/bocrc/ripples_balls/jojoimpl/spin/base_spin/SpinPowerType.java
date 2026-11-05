@@ -64,6 +64,7 @@ public class SpinPowerType extends PlayerPowerType<SpinData> {
                     .addSkill(new SpinUnlockableSkill("body_spin_charge").setPassive().prerequisiteSkill("charge_spin"))
                     .addSkill(new SpinUnlockableSkill("projectile_spin").prerequisiteSkill("charge_spin").withAbility("throw_ball").withAbility("throw_projectile"))
                     .addSkill(new SpinUnlockableSkill("spin_push").setSpinMasteryToUnlock(250).prerequisiteSkill("body_spin_charge"))
+                    .addSkill(new SpinUnlockableSkill("spin_rotate_enemy").setSpinMasteryToUnlock(500).setPassive().prerequisiteSkill("spin_push"))
                     .addSkill(new SpinUnlockableSkill("throw_disarming_ball").setSpinMasteryToUnlock(250).prerequisiteSkill("projectile_spin").withAbility("throw_disarming_ball"))
                     .addSkill(new SpinUnlockableSkill("throw_redirecting_ball").setSpinMasteryToUnlock(250).prerequisiteSkill("throw_disarming_ball").withAbility("throw_redirecting_ball"))
                     .addSkill(new SpinUnlockableSkill("throw_scanning_ball").setSpinMasteryToUnlock(500).prerequisiteSkill("projectile_spin").withAbility("throw_scanning_ball"))

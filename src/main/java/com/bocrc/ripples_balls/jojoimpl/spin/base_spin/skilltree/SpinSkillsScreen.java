@@ -26,6 +26,7 @@ public class SpinSkillsScreen extends SpinMenuScreen {
             Map.entry("charge_spin", new Point(8, 70)),
 
             Map.entry("body_spin_charge", new Point(8, 104)),
+            Map.entry("spin_rotate_enemy", new Point(8, 138)),
             Map.entry("tighten_skin", new Point(48, 104)),
             Map.entry("spin_push", new Point(48, 138)),
             Map.entry("bleeding_removal", new Point(88, 104)),
