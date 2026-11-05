@@ -65,7 +65,6 @@ public class SteelBallItem extends Item implements ProjectileItem, IClientItemEx
                 UUID.randomUUID(),
                 50,
                 spinCharge,
-                0,
                 false,
                 false,
                 100));
@@ -204,7 +203,6 @@ public class SteelBallItem extends Item implements ProjectileItem, IClientItemEx
                         UUID.randomUUID(),
                         50,
                         0,
-                        0,
                         false,
                         false,
                         100));
@@ -218,12 +216,13 @@ public class SteelBallItem extends Item implements ProjectileItem, IClientItemEx
                 UUID.randomUUID(),
                 50,
                 0,
-                0,
                 false,
                 false,
                 100));
         if (stackSpinCharge.getSpinCharge() > 1f) {
+            stackSpinCharge = stackSpinCharge.copy();
             stackSpinCharge.consumeSpinCharge(1f);
+            stack.set(AddonItemComponents.SPIN_CHARGE.get(), stackSpinCharge);
             return true;
         }
         return false;

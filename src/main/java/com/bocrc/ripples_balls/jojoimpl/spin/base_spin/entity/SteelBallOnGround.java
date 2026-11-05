@@ -86,7 +86,11 @@ public class SteelBallOnGround extends Entity implements ItemSupplier, Traceable
     protected void consumeSpin(float spinUsage) {
         ItemStack steelBall = getItem();
         ItemSpinCharge spinCharge = steelBall.get(AddonItemComponents.SPIN_CHARGE.get());
-        if (spinCharge != null) spinCharge.consumeSpinCharge(spinUsage);
+        if (spinCharge != null) {
+            spinCharge = spinCharge.copy();
+            spinCharge.consumeSpinCharge(spinUsage);
+            steelBall.set(AddonItemComponents.SPIN_CHARGE.get(), spinCharge);
+        }
     }
 
     protected float getSpinCharge() {

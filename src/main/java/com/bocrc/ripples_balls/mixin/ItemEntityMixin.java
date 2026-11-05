@@ -16,7 +16,10 @@ public abstract class ItemEntityMixin {
 
     @Inject(method = "tick", at = @At("TAIL"))
     private void tickSpinCharge(CallbackInfo ci) {
+        ItemEntity itemEntity = (ItemEntity) (Object) this;
         ItemStack stack = getItem();
-        ItemSpinCharge.tick(stack);
+        if (ItemSpinCharge.tick(stack, itemEntity.level())) {
+            itemEntity.setItem(stack.copy());
+        }
     }
 }

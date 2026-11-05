@@ -28,8 +28,6 @@ public class SteelBallProjectileRenderer extends EntityRenderer<SteelBallProject
         this.trailRenderer = new TrailRenderer();
     }
 
-    // TODO fix ball noclip
-    // TODO fix ball item desync (golden ratio does not update and spin speed is too high)
     public void render(SteelBallProjectile entity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
         if (entity.tickCount >= 2) {
             int tracerColor = FastColor.ARGB32.color(248, 212, 86);

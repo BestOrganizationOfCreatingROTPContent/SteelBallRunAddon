@@ -26,7 +26,9 @@ public class ContainerSlotMixin {
         if (!(container instanceof Inventory)) {
             ItemSpinCharge spinCharge = stack.get(AddonItemComponents.SPIN_CHARGE.get());
             if (spinCharge != null) {
+                spinCharge = spinCharge.copy();
                 spinCharge.setSpinCharge(0);
+                stack.set(AddonItemComponents.SPIN_CHARGE.get(), spinCharge);
                 if (!(stack.getItem() instanceof SteelBallItem)) stack.remove(AddonItemComponents.SPIN_CHARGE.get());
             }
         }

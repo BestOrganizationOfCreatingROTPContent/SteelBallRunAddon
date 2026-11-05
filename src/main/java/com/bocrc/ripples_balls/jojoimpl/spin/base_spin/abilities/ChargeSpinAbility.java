@@ -2,6 +2,7 @@ package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.abilities;
 
 import com.bocrc.ripples_balls.init.power.AddonPlayerPowers;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.SpinData;
+import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.util.SpinUtil;
@@ -126,10 +127,14 @@ public class ChargeSpinAbility extends SpinActionAbility {
                 }
 
                 if (mainHandBallSpinCharge != null && mainHandBallSpinCharge.canCharge()) {
+                    mainHandBallSpinCharge = mainHandBallSpinCharge.copy();
                     mainHandBallSpinCharge.consumeSpinCharge(-0.5F);
+                    mainHandBall.set(AddonItemComponents.SPIN_CHARGE.get(), mainHandBallSpinCharge);
                 }
                 if (offHandBallSpinCharge != null && offHandBallSpinCharge.canCharge()) {
+                    offHandBallSpinCharge = offHandBallSpinCharge.copy();
                     offHandBallSpinCharge.consumeSpinCharge(-0.5F);
+                    offHandBall.set(AddonItemComponents.SPIN_CHARGE.get(), offHandBallSpinCharge);
                 }
                 if (!(mainHandBallSpinCharge != null && mainHandBallSpinCharge.canCharge()) || !(offHandBallSpinCharge != null && offHandBallSpinCharge.canCharge()))
                     spin.consumeBodySpin(-0.5F);

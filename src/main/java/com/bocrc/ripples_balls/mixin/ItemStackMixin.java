@@ -15,6 +15,6 @@ public class ItemStackMixin {
     @Inject(method = "inventoryTick", at = @At("TAIL"))
     private void tickSpinCharge(Level level, Entity entity, int inventorySlot, boolean isCurrentItem, CallbackInfo ci) {
         ItemStack stack = (ItemStack) (Object) this;
-        ItemSpinCharge.tick(stack);
+        ItemSpinCharge.tick(stack, level);
     }
 }
