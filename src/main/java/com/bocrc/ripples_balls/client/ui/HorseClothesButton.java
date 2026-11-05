@@ -44,7 +44,7 @@ public class HorseClothesButton {
                     menu.clickMenuButton(mc.player, 0);
                     mc.gameMode.handleInventoryButtonClick(menu.containerId, 0);
                 },
-                Tooltip.create(Component.translatable("ripples_balls.menu.horse.clothes"))) {
+                Tooltip.create(Component.translatable("ripples_balls.menu.mount.clothes"))) {
             @Override
             public boolean isFocused() {
                 return false;
@@ -71,7 +71,7 @@ public class HorseClothesButton {
             int x = screen.getGuiLeft() + slot.x;
             int y = screen.getGuiTop() + slot.y;
             graphics.blitSprite(SLOTS_SPRITE, 90, 54, 0, 0, x - 1, y - 1, 18, 18);
-            graphics.drawString(Minecraft.getInstance().font, Component.translatable("ripples_balls.menu.horse.clothes." + clothesSlot.type.getSerializedName()), x + 20, y + 4, 0x404040, false);
+            graphics.drawString(Minecraft.getInstance().font, Component.translatable("ripples_balls.menu.mount.clothes." + clothesSlot.type.getSerializedName()), x + 20, y + 4, 0x404040, false);
         }
     }
 
