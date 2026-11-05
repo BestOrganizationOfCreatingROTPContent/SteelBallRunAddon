@@ -462,7 +462,7 @@ public class SpinRangedCombatAI extends NpcCombatAiPrototype {
     }
 
     protected void checkAndPerformDefence(LivingEntity target) {
-        if (this.isTimeToAttack() && _MobAIVanillaClassesHelper.getSensing(this.entity, _entityAsMob).hasLineOfSight(target)
+        if (this.isTimeToAttack() && this.entity.distanceToSqr(target) < 4 * 4 && _MobAIVanillaClassesHelper.getSensing(this.entity, _entityAsMob).hasLineOfSight(target)
                 && this.entity instanceof SpinMaster spinMaster) {
             this.resetAttackCooldown();
             this.entity.swing(InteractionHand.MAIN_HAND);

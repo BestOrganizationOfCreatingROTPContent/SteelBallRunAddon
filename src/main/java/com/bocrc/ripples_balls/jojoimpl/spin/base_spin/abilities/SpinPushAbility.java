@@ -37,6 +37,7 @@ public class SpinPushAbility extends SpinActionAbility {
             if (performer instanceof Player) {
                 aimTarget = LivingComponentAction.getAim(performer).getTarget();
             } else if (performer instanceof Mob mob) {
+                if (mob.getTarget() == null || mob.distanceToSqr(mob.getTarget()) > 4 * 4) return;
                 aimTarget = new ActionTarget(mob.getTarget());
             } else {
                 return;
