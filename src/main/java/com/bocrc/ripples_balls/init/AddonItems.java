@@ -19,6 +19,7 @@ import com.github.standobyte.jojo.init.ModItemDataComponents;
 import com.github.standobyte.jojo.mechanics.clothes.ClothesItem;
 import com.github.standobyte.jojo.mechanics.clothes.itemdata.ClothesDataComponent;
 import com.github.standobyte.jojo.mechanics.standdisc.StandDiscItem;
+import net.minecraft.ChatFormatting;
 import net.minecraft.Util;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
@@ -45,6 +46,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
+import java.util.List;
 import java.util.Optional;
 
 @EventBusSubscriber(modid = RipplesAddon.MOD_ID)
@@ -165,7 +167,13 @@ public final class AddonItems {
                     .component(ModItemDataComponents.GUN_AMMO, WinchesterRifleItem.MAX_AMMO)
                     .stacksTo(1)));
 
-    public static final DeferredItem<Item> KUMA_CHAN = ITEMS.registerSimpleItem("kuma_chan", new Item.Properties().stacksTo(1));
+    public static final DeferredItem<Item> KUMA_CHAN = ITEMS.register("kuma_chan",
+            () -> new Item(new Item.Properties().stacksTo(1)) {
+                @Override
+                public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
+                    tooltipComponents.add(Component.translatable(String.format("tooltip.%s.kuma_chan", RipplesAddon.MOD_ID)).withStyle(ChatFormatting.GRAY));
+                }
+            });
 
 
     // <====== Saint's corpse ======>

@@ -21,7 +21,7 @@
   "item.ripples_balls.meat_mask_used": "Meat Mask of %s",
 
   "item.ripples_balls.ringos_watch": "Ringo's Watch",
-  "tooltip.ripples_balls.ringos_watch": "Only %s seconds. Not a second more, not a second less. For precisely %s seconds.",
+  "tooltip.ripples_balls.ringos_watch": "Only %s seconds. Not a second more, not a second less. For precisely %s seconds",
 
   "item.ripples_balls.explosive": "Explosive",
   "item.ripples_balls.kamikaze_belt": "Kamikaze Belt",
@@ -277,7 +277,10 @@
   "advancements.ripples_balls.first_rewind.title": "Time Rewinder",
   "advancements.ripples_balls.first_rewind.description": "Rewind time with Mandom for the first time",
   "item.ripples_balls.achievement_icon": "Achievement Icon",
+
   "item.ripples_balls.kuma_chan": "Kuma-chan",
+  "tooltip.ripples_balls.kuma_chan": "Sleeping holding this item in hand will delay next phantoms' spawn",
+
   "item.ripples_balls.revolver": "Revolver",
   "item.ripples_balls.shotgun": "Shotgun",
   "item.ripples_balls.winchester_rifle": "Winchester Rifle",
