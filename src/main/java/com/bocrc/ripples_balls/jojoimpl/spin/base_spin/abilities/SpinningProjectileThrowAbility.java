@@ -1,9 +1,14 @@
 package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.abilities;
 
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
 import com.bocrc.ripples_balls.network.toClient.AnimIDPacket;
+import com.github.standobyte.jojo.powersystem.Power;
+import com.github.standobyte.jojo.powersystem.ability.Ability;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 import com.github.standobyte.jojo.powersystem.ability.AbilityUsageGroup;
+import com.github.standobyte.jojo.powersystem.ability.condition.AvailableAbilities;
+import com.github.standobyte.jojo.powersystem.ability.condition.ConditionCheck;
 import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
@@ -28,6 +33,25 @@ public class SpinningProjectileThrowAbility extends SpinActionAbility {
         setDefaultPhaseLength(ActionPhase.RECOVERY, 5);
     }
 
+    private static boolean isThrowable(ItemStack stack) {
+        return stack.getItem() instanceof ProjectileItem && !(stack.getItem() instanceof SteelBallItem);
+    }
+
+    @Override
+    public Ability replaceWithSubAbility(Power<?> context, AvailableAbilities abilities) {
+        if (context.getUser().getMainHandItem().getItem() instanceof SteelBallItem
+                || context.getUser().getOffhandItem().getItem() instanceof SteelBallItem) {
+            return abilities.getContextVariation("throw_ball");
+        }
+        return super.replaceWithSubAbility(context, abilities);
+    }
+
+    @Override
+    public ConditionCheck checkSpecificConditions(Power<?> power) {
+        if (!isThrowable(power.getUser().getMainHandItem()) && !isThrowable(power.getUser().getOffhandItem())) return ConditionCheck.NEGATIVE;
+        return super.checkSpecificConditions(power);
+    }
+
     public static class SpinningProjectileThrow extends EntityActionInstance {
         public SpinningProjectileThrow(EntityActionType ability) {
             super(ability);
@@ -38,12 +62,12 @@ public class SpinningProjectileThrowAbility extends SpinActionAbility {
             boolean rightHanded = performer.getMainArm() == HumanoidArm.RIGHT;
             ItemStack mainHandItem = performer.getMainHandItem();
             ItemStack offHandItem = performer.getOffhandItem();
-            if (mainHandItem.getItem() instanceof ProjectileItem) {
+            if (isThrowable(mainHandItem)) {
                 if (!level().isClientSide) {
                     int id = rightHanded ? 1 : 2;
                     PacketDistributor.sendToPlayersTrackingEntityAndSelf(performer, new AnimIDPacket(performer.getId(), id));
                 }
-            } else if (offHandItem.getItem() instanceof ProjectileItem) {
+            } else if (isThrowable(offHandItem)) {
                 if (!level().isClientSide) {
                     int id = rightHanded ? 2 : 1;
                     PacketDistributor.sendToPlayersTrackingEntityAndSelf(performer, new AnimIDPacket(performer.getId(), id));
@@ -56,12 +80,12 @@ public class SpinningProjectileThrowAbility extends SpinActionAbility {
             ItemStack mainHandItem = performer.getMainHandItem();
             ItemStack offHandItem = performer.getOffhandItem();
             Projectile projectile = null;
-            if (mainHandItem.getItem() instanceof ProjectileItem projectileItem) {
+            if (isThrowable(mainHandItem) && mainHandItem.getItem() instanceof ProjectileItem projectileItem) {
                 ItemStack copyOfItem = mainHandItem.copy();
                 projectile = projectileItem.asProjectile(level(), performer.getEyePosition(), copyOfItem, Direction.UP);
                 mainHandItem.shrink(1);
 
-            } else if (offHandItem.getItem() instanceof ProjectileItem projectileItem) {
+            } else if (isThrowable(offHandItem) && offHandItem.getItem() instanceof ProjectileItem projectileItem) {
                 ItemStack copyOfItem = offHandItem.copy();
                 projectile = projectileItem.asProjectile(level(), performer.getEyePosition(), copyOfItem, Direction.UP);
                 offHandItem.shrink(1);

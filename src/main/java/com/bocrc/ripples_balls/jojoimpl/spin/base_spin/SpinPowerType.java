@@ -91,7 +91,6 @@ public class SpinPowerType extends PlayerPowerType<SpinData> {
                     .makeControlScheme("keybinds")
                     .makeHotbar(1, InputKey.LMB, InputKey.V)
                     .addToHotbar("throw_projectile", 1, InputMethod.CLICK)
-                    .addHotbarSlotVariation("throw_ball", "throw_projectile", InputKey.Modifier.CONTROL, InputMethod.CLICK)
                     .addToHotbar("spin_push", 1, InputMethod.CLICK)
                     .addToHotbar("throw_disarming_ball", 1, InputMethod.CLICK)
                     .addHotbarSlotVariation("throw_redirecting_ball", "throw_disarming_ball", InputKey.Modifier.CONTROL, InputMethod.CLICK)
