@@ -1,0 +1,26 @@
+package com.bocrc.ripples_balls.mixin.client;
+
+import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ScaryMonstersStandSummon;
+import com.github.standobyte.jojo.client.standskin.StandSkin;
+import com.github.standobyte.jojo.client.ui.hud_power.PowerHud;
+import com.github.standobyte.jojo.client.ui.utils.GuiIcon;
+import com.github.standobyte.jojo.powersystem.standpower.StandPower;
+import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.resources.ResourceLocation;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Redirect;
+
+@Mixin(value = PowerHud.class, remap = false)
+public class PowerHudMixin {
+    @Redirect(method = "renderStandIcon(Lcom/github/standobyte/jojo/powersystem/standpower/StandPower;Lcom/mojang/blaze3d/vertex/PoseStack;FFI)V",
+            at = @At(value = "INVOKE", target = "Lcom/github/standobyte/jojo/client/standskin/StandSkin;getStandIcon()Lcom/github/standobyte/jojo/client/ui/utils/GuiIcon;"),
+            remap = false)
+    private static GuiIcon ripples_balls$scaryMonstersHybridIcon(StandSkin skin, StandPower standPower, PoseStack pose, float x, float y, int color) {
+        GuiIcon icon = skin.getStandIcon();
+        if (!(standPower.getSummonedStand() instanceof ScaryMonstersStandSummon stand) || stand.isFullForm()) return icon;
+
+        ResourceLocation hybridTex = skin.getTexture(skin.standTypeId.withPath("textures/stand_icon_hybrid.png"), icon.file);
+        return hybridTex.equals(icon.file) ? icon : new GuiIcon(hybridTex, 16, 16);
+    }
+}

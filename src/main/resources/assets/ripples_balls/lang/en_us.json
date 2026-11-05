@@ -300,5 +300,11 @@
   "ripples_balls.body_part.hint.release": "Press %s to put %s down",
   "ripples_balls.body_part.cant_pickup.no_arm": "You can't pick this up without an arm to hold it!",
   "ripples_balls.body_part.carry.offhand": "You need to free your off-hand to carry %s",
-  "jojo_ripples.ability.test_zip_unzip": "Zip / Unzip"
+  "jojo_ripples.ability.test_zip_unzip": "Zip / Unzip",
+  "ripples_balls.wip": "%s is not implemented yet",
+
+  "entity.ripples_balls.scary_monsters_walkable_minion": "Dinosaur",
+  "entity.ripples_balls.scary_monsters_flyable_minion": "Dimorphodon",
+  "entity.ripples_balls.scary_monsters_swimmable_minion": "Spinosaur",
+  "item.ripples_balls.dino_item.tooltip": "Dinosaurified"
 }

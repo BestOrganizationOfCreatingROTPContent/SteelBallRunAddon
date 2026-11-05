@@ -9,6 +9,7 @@ import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.BNRWKItemBombComponent;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.component.CreamStarterData;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.component.MeatMaskComponent;
 import com.mojang.serialization.Codec;
+import com.github.standobyte.jojo.customobjects.EntityWithStandSkin;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -42,6 +43,11 @@ public class AddonItemComponents {
                     .cacheEncoding()
                     .build()
     );
+
+    public static final Supplier<DataComponentType<EntityWithStandSkin.StandSkinPath>> DINO_ITEM = DATA_COMPONENT_TYPES.registerComponentType("dino_item",
+            builder -> builder
+                    .persistent(EntityWithStandSkin.StandSkinPath.CODEC)
+                    .networkSynchronized(EntityWithStandSkin.StandSkinPath.STREAM_CODEC));
 
     public static final Supplier<DataComponentType<ItemSpinCharge>> SPIN_CHARGE = DATA_COMPONENT_TYPES.registerComponentType("item_spin_charge",
             builder -> builder

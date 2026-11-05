@@ -1,6 +1,7 @@
 package com.bocrc.ripples_balls.init.power;
 
 import com.bocrc.ripples_balls.jojoimpl.body_parts.ZipUnzipAbility;
+import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.abilities.BNRWKPlaceBombAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.abilities.BNRWKPlaceBombOnItemAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.abilities.BNRWKPlaceParticleBombAbility;
@@ -12,6 +13,14 @@ import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.*;
 import com.bocrc.ripples_balls.jojoimpl.stands.mandom.abilities.TimeRewindAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.ability.WiredAmbushAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.ability.WiredHookAbility;
+import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ability.ScaryMonstersBarrageAbility;
+import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ability.ScaryMonstersCarryAbility;
+import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ability.ScaryMonstersMakeItemMinionAbility;
+import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ability.ScaryMonstersMakeMinionAbility;
+import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ability.ScaryMonstersRevertMinionAbility;
+import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ScaryMonstersFullSelfTransformEffect;
+import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ability.ScaryMonstersPlaceholderAbility;
+import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ability.ScaryMonstersPunchAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.ActSelectAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.ShootNailAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.*;
@@ -19,14 +28,19 @@ import com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.TwentyCenturyBoy
 import com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.test.GiveSpinAbility;
 import com.github.standobyte.jojo.entityattachment.custom_effect.EntityCustomEffectType;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.ability.WiredSendAwayAbility;
+import com.github.standobyte.jojo.core.JojoRegistries;
+import com.github.standobyte.jojo.entityattachment.custom_effect.EntityCustomEffectType;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
 import static com.github.standobyte.jojo.core.JojoRegistries.ABILITY_TYPES;
 import static com.github.standobyte.jojo.init.power.ModStandAbilities.STAND_EFFECT_TYPES;
 
 public final class AddonStandAbilities {
+	public static final DeferredRegister<EntityCustomEffectType<?>> STAND_EFFECTS = DeferredRegister.create(JojoRegistries.STAND_EFFECTS_REG, RipplesAddon.MOD_ID);
+
 	public static void load() {}
 
 	// <================================== Cream Starter ==================================>
@@ -146,6 +160,34 @@ public final class AddonStandAbilities {
 	// <================================== Civil War ==================================>
 	public static final DeferredHolder<AbilityType<?>, AbilityType<CivilWarGetGuiltAbility>> CIVIL_WAR_GET_GUILT = ABILITY_TYPES.register(
 			"civil_war_get_guilt", key -> new AbilityType<>(key, CivilWarGetGuiltAbility::new));
+
+    // <================================== Scary Monsters ==================================>
+
+	public static final DeferredHolder<EntityCustomEffectType<?>, EntityCustomEffectType<ScaryMonstersFullSelfTransformEffect>> EFFECT_SM_SELF_FULL_TRANSFORM = STAND_EFFECTS.register(
+			"sm_self_full_transform", key -> new EntityCustomEffectType<>(key, ScaryMonstersFullSelfTransformEffect::new));
+
+	public static final DeferredHolder<AbilityType<?>, AbilityType<ScaryMonstersPlaceholderAbility>> SM_PARTIAL_PLACEHOLDER = ABILITY_TYPES.register(
+			"sm_partial_placeholder", key -> new AbilityType<>(key, (AbilityType<ScaryMonstersPlaceholderAbility> abilityType, AbilityId abilityId) -> new ScaryMonstersPlaceholderAbility(abilityType, abilityId, false)));
+
+	public static final DeferredHolder<AbilityType<?>, AbilityType<ScaryMonstersPlaceholderAbility>> SM_FULL_PLACEHOLDER = ABILITY_TYPES.register(
+			"sm_full_placeholder", key -> new AbilityType<>(key, (AbilityType<ScaryMonstersPlaceholderAbility> abilityType, AbilityId abilityId) -> new ScaryMonstersPlaceholderAbility(abilityType, abilityId, true)));
+	public static final DeferredHolder<AbilityType<?>, AbilityType<ScaryMonstersCarryAbility>> SM_CARRY = ABILITY_TYPES.register(
+			"sm_carry", key -> new AbilityType<>(key, ScaryMonstersCarryAbility::new));
+	public static final DeferredHolder<AbilityType<?>, AbilityType<ScaryMonstersPunchAbility>> SM_CLAW_SLASH = ABILITY_TYPES.register(
+			"sm_claw_slash", key -> new AbilityType<>(key, (AbilityType<ScaryMonstersPunchAbility> abilityType, AbilityId abilityId) -> new ScaryMonstersPunchAbility(abilityType, abilityId, false, 5, 3.5)));
+	public static final DeferredHolder<AbilityType<?>, AbilityType<ScaryMonstersBarrageAbility>> SM_CLAW_BARRAGE = ABILITY_TYPES.register(
+			"sm_claw_barrage", key -> new AbilityType<>(key, (AbilityType<ScaryMonstersBarrageAbility> abilityType, AbilityId abilityId) -> new ScaryMonstersBarrageAbility(abilityType, abilityId, false, 1.5F, 3.5)));
+	public static final DeferredHolder<AbilityType<?>, AbilityType<ScaryMonstersPunchAbility>> SM_PUNCH = ABILITY_TYPES.register(
+			"sm_punch", key -> new AbilityType<>(key, (AbilityType<ScaryMonstersPunchAbility> abilityType, AbilityId abilityId) -> new ScaryMonstersPunchAbility(abilityType, abilityId, true, 8, 4.5)));
+	public static final DeferredHolder<AbilityType<?>, AbilityType<ScaryMonstersBarrageAbility>> SM_BARRAGE = ABILITY_TYPES.register(
+			"sm_barrage", key -> new AbilityType<>(key, (AbilityType<ScaryMonstersBarrageAbility> abilityType, AbilityId abilityId) -> new ScaryMonstersBarrageAbility(abilityType, abilityId, true, 2.5F, 4.5)));
+	public static final DeferredHolder<AbilityType<?>, AbilityType<ScaryMonstersMakeMinionAbility>> SM_MAKE_MINION = ABILITY_TYPES.register(
+			"sm_make_minion", key -> new AbilityType<>(key, ScaryMonstersMakeMinionAbility::new));
+	public static final DeferredHolder<AbilityType<?>, AbilityType<ScaryMonstersMakeItemMinionAbility>> SM_MAKE_ITEM_MINION = ABILITY_TYPES.register(
+			"sm_make_item_minion", key -> new AbilityType<>(key, ScaryMonstersMakeItemMinionAbility::new));
+	public static final DeferredHolder<AbilityType<?>, AbilityType<ScaryMonstersRevertMinionAbility>> SM_REVERT_MINION = ABILITY_TYPES.register(
+			"sm_revert_minion", key -> new AbilityType<>(key, ScaryMonstersRevertMinionAbility::new));
+
 
     // <================================== Other ==================================>
 

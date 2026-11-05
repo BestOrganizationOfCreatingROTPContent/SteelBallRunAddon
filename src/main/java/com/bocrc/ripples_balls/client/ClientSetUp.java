@@ -22,6 +22,7 @@ import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.init.AddonParticles;
 import com.bocrc.ripples_balls.init.power.AddonStands;
 import com.bocrc.ripples_balls.init.power.stands.StandInitTwentyCenturyBoy;
+import com.bocrc.ripples_balls.init.power.stands.StandInitScaryMonsters;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.client.BNRWKBombEntityRenderer;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.client.BNRWKBombMarker;
 import com.bocrc.ripples_balls.jojoimpl.stands.chocolate_disco.client.CSSelectedEntityMarker;
@@ -37,6 +38,8 @@ import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.client.TotBMagni
 import com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.client.TwentyCenturyBoyStandSkinView;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.client.renderer.WiredHookRenderer;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.client.renderer.WiredMouthLayer;
+import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.client.renderer.ScaryMonstersMinionRenderer;
+import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.client.ScaryMonstersSkinView;
 import com.bocrc.ripples_balls.powersystem.standpower.act.client.ActedCosmeticStandStats;
 import com.bocrc.ripples_balls.powersystem.standpower.act.client.ActedStandRenderer;
 import com.github.standobyte.jojo.client.entityrender.entities.SimpleEntityModel;
@@ -84,6 +87,7 @@ public class ClientSetUp {
         registerMarkers(mc);
 
         StandSkinsScreen.skinViewTypes.put(StandInitTwentyCenturyBoy.SKIN_UI_TYPE, TwentyCenturyBoyStandSkinView::new);
+		StandSkinsScreen.skinViewTypes.put(StandInitScaryMonsters.SKIN_VIEW_TYPE, ScaryMonstersSkinView::new);
     }
 
     @SubscribeEvent
@@ -110,6 +114,9 @@ public class ClientSetUp {
       event.registerEntityRenderer(AddonEntityTypes.RAIN_KNIFE.get(), RainKnifeRenderer::new);
       event.registerEntityRenderer(AddonEntityTypes.WIRED_HOOK.get(), WiredHookRenderer::new);
         event.registerEntityRenderer(AddonEntityTypes.SEVERED_PART.get(), SeveredPartRenderer::new);
+        event.registerEntityRenderer(AddonEntityTypes.SCARY_MONSTERS_WALKABLE_MINION.get(), ctx -> new ScaryMonstersMinionRenderer<>(ctx, "walkable", 0.3F));
+        event.registerEntityRenderer(AddonEntityTypes.SCARY_MONSTERS_FLYABLE_MINION.get(), ctx -> new ScaryMonstersMinionRenderer<>(ctx, "flyable", 0.3F));
+        event.registerEntityRenderer(AddonEntityTypes.SCARY_MONSTERS_SWIMMABLE_MINION.get(), ctx -> new ScaryMonstersMinionRenderer<>(ctx, "swimmable", 0.35F));
     }
 
     public static void registerMarkers(Minecraft mc) {

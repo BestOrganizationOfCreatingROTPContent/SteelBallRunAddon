@@ -7,6 +7,7 @@ import com.bocrc.ripples_balls.jojoimpl.horse_clothes.HorseClothesInventory;
 import com.bocrc.ripples_balls.jojoimpl.stands.civil_war.guilt.GuiltData;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.NailData;
 import com.mojang.serialization.Codec;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
@@ -40,6 +41,9 @@ public final class AddonDataAttachmentTypes {
 	// cigarettos
 	public static final Supplier<AttachmentType<Integer>> EXHALE_TICKS = ATTACHMENT_TYPES.register("exhale_ticks",
 			() -> AttachmentType.builder(() -> 0).build());
+	// don't kill me plz
+	public static final Supplier<AttachmentType<Boolean>> CREATIVE_FLYING = ATTACHMENT_TYPES.register("creative_flying",
+			() -> AttachmentType.builder(() -> false).sync(ByteBufCodecs.BOOL).build());
 
 	public static final Supplier<AttachmentType<Integer>> HEY_YA_INVULN = ATTACHMENT_TYPES.register("hey_ya_invuln",
 			() -> AttachmentType.builder(() -> 0).serialize(Codec.INT).build());
