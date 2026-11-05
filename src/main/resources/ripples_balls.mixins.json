@@ -6,12 +6,17 @@
   "minVersion": "0.8.5",
   "mixins": [
     "AbilityCooldownTrackerMixin",
+    "ActedStandUnlockAct",
+    "ActedStandUnlockActByUnlockingAllSkills",
     "BlockCollisionsMixin",
     "ClothesDispenseMixin",
     "ClothesItemMixin",
     "ClothesSlotTypeMixin",
+    "ContainerSlotMixin",
     "CrazyDHealAbilityMixin",
     "EntityMixin",
+    "ItemEntityMixin",
+    "ItemStackMixin",
     "LevelMixin",
     "LivingEntityMixin",
     "MannequinEntityMixin",
@@ -20,6 +25,8 @@
     "PlayerMixin",
     "PlayerPowerMixin",
     "ProjectileEffectAdderMixin",
+    "ProjectileMixin",
+    "ProjectileOnEntityHitAccessor",
     "ServerGamePacketListenerImplMixin",
     "ServerItemCooldownsMixin",
     "ServerPlayerMixin",
@@ -28,6 +35,7 @@
     "compat.firstaid.FirstAidEventHandlerMixin"
   ],
   "client": [
+    "client.ActedStandSelectActMixin",
     "client.CamelRendererMixin",
     "client.ChestedHorseRendererMixin",
     "client.DinoItemRendererMixin",
@@ -43,6 +51,7 @@
     "client.ItemInHandLayerMixin",
     "client.LevelRendererMixin",
     "client.LivingEntityRendererMixin",
+    "client.MarkerOffsetMixin",
     "client.PigRendererMixin",
     "client.PlayerItemInHandLayerMixin",
     "client.PlayerRendererMixin",
@@ -56,6 +65,7 @@
     "client.accessor.ParticleAccessor",
     "client.accessor.ParticleEngineAccessor",
     "client.firstperson.ItemInHandRendererMixin",
+    "client.item_rotation.ItemInHandRendererSpinMixin",
     "client.item_rotation.ItemRendererMixin"
   ]
 }

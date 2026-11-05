@@ -8,6 +8,8 @@ import com.bocrc.ripples_balls.jojoimpl.body_parts.SeveredPartEntity;
 import com.bocrc.ripples_balls.jojoimpl.devil_palm.DevilPalmEntity;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.BlockBallProjectile;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.SteelBallProjectile;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.*;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.npc.SpinMaster;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.BNRWKBombEntity;
 import com.bocrc.ripples_balls.jojoimpl.stands.catchtr.core.RainBladeEntity;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile.MeatDeformEntity;
@@ -17,8 +19,11 @@ import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.entity.minions.Sca
 import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.entity.minions.ScaryMonstersMinion;
 import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.entity.minions.ScaryMonstersSwimmableMinion;
 import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.entity.minions.ScaryMonstersWalkableMinion;
-import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.NailProjectile;
+import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.entity.NailProjectile;
+import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.entity.VoidEntity;
+import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.entity.WormholeEntity;
 import com.bocrc.ripples_balls.powersystem.standpower.act.ActedStandEntity;
+import com.github.standobyte.jojo.adventure.npc.PowerUserMobEntity;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntity;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.entity.WiredHookEntity;
 import net.minecraft.core.registries.Registries;
@@ -107,6 +112,20 @@ public final class AddonEntityTypes {
                     .updateInterval(10)
                     .build(createIDFor(key)));
 
+	public static final DeferredHolder<EntityType<?>, EntityType<WormholeEntity>> WORMHOLE = ENTITY_TYPES.register("wormhole", key ->
+			EntityType.Builder.of(WormholeEntity::new, MobCategory.MISC)
+					.sized(0.8f, 0.1f)
+					.clientTrackingRange(4)
+					.updateInterval(5)
+					.build(createIDFor(key)));
+
+	public static final DeferredHolder<EntityType<?>, EntityType<VoidEntity>> VOID = ENTITY_TYPES.register("void", key ->
+			EntityType.Builder.<VoidEntity>of(VoidEntity::new, MobCategory.MISC)
+					.sized(0.4f, 0.05f)
+					.clientTrackingRange(4)
+					.updateInterval(5)
+					.build(createIDFor(key)));
+
     public static final DeferredHolder<EntityType<?>, EntityType<BlockBallProjectile>> BLOCK_BALL = ENTITY_TYPES.register("block_ball", key ->
             EntityType.Builder.<BlockBallProjectile>of(BlockBallProjectile::new, MobCategory.MISC)
 //			.noLootTable()
@@ -114,6 +133,14 @@ public final class AddonEntityTypes {
                     .clientTrackingRange(4)
                     .updateInterval(10)
                     .build(createIDFor(key)));
+
+	public static final DeferredHolder<EntityType<?>, EntityType<SteelBallOnGround>> STEEL_BALL_ON_GROUND = ENTITY_TYPES.register("steel_ball_block_shard_shooter", key ->
+			EntityType.Builder.<SteelBallOnGround>of(SteelBallOnGround::new, MobCategory.MISC)
+//			.noLootTable()
+					.sized(0.25F, 0.25F)
+					.clientTrackingRange(4)
+					.updateInterval(10)
+					.build(createIDFor(key)));
 
 	public static final DeferredHolder<EntityType<?>, EntityType<ExplosiveProjectile>> EXPLOSIVE = ENTITY_TYPES.register("explosive", key ->
 			EntityType.Builder.<ExplosiveProjectile>of(ExplosiveProjectile::new, MobCategory.MISC)
@@ -167,10 +194,28 @@ public final class AddonEntityTypes {
 					.clientTrackingRange(32)
 					.updateInterval(2)
 					.build(createIDFor(key)));
+	public static final DeferredHolder<EntityType<?>, EntityType<SpinMaster>> SPIN_MASTER = ENTITY_TYPES.register("spin_master", key ->
+			EntityType.Builder.<SpinMaster>of(SpinMaster::new, MobCategory.MISC)
+					.sized(0.6F, 1.8F)
+					.eyeHeight(1.62F)
+					.vehicleAttachment(Player.DEFAULT_VEHICLE_ATTACHMENT)
+					.clientTrackingRange(32)
+					.updateInterval(2)
+					.build(createIDFor(key)));
+
+	public static final DeferredHolder<EntityType<?>, EntityType<IllusionEntity>> ILLUSION = ENTITY_TYPES.register("illusion", key ->
+			EntityType.Builder.<IllusionEntity>of(IllusionEntity::new, MobCategory.MISC)
+					.sized(0.1F, 0.1F)
+					.clientTrackingRange(32)
+					.updateInterval(2)
+					.build(createIDFor(key)));
+
 
 	@SubscribeEvent
 	public static void registerAttributes(EntityAttributeCreationEvent event) {
 		event.put(ACTED_STAND.get(), StandEntity.createAttributes().build());
+		event.put(SPIN_MASTER.get(), PowerUserMobEntity.createAttributes().build());
+		event.put(ILLUSION.get(), IllusionEntity.createLivingAttributes().build());
 		event.put(SEVERED_PART.get(), SeveredPartEntity.createAttributes().build());
 
 		event.put(SCARY_MONSTERS_WALKABLE_MINION.get(), ScaryMonstersMinion.createMinionAttributes().build());

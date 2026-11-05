@@ -1,10 +1,7 @@
 package com.bocrc.ripples_balls;
 
 import com.bocrc.ripples_balls.init.*;
-import com.bocrc.ripples_balls.init.power.AddonPlayerPowers;
-import com.bocrc.ripples_balls.init.power.AddonStandAbilities;
-import com.bocrc.ripples_balls.init.power.AddonStandEffects;
-import com.bocrc.ripples_balls.init.power.AddonStands;
+import com.bocrc.ripples_balls.init.power.*;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.BNRWKExplosion;
 import com.github.standobyte.jojo.init.ModCustomExplosions;
 import com.mojang.logging.LogUtils;
@@ -42,8 +39,10 @@ public class RipplesAddon {
         AddonStandAbilities.load();
         AddonStandAbilities.STAND_EFFECTS.register(modEventBus);
         AddonPlayerPowers.PLAYER_POWERS.register(modEventBus);
+        AddonPlayerPowers.ABILITY_TYPES.register(modEventBus);
         AddonStands.STANDS.register(modEventBus);
         AddonStandEffects.STAND_EFFECT_TYPES.register(modEventBus);
+        AddonCustomEffects.CUSTOM_EFFECT_TYPES.register(modEventBus);
     }
 
     @SubscribeEvent

@@ -1,6 +1,6 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk;
 
-import com.bocrc.ripples_balls.init.power.AddonStandEffects;
+import com.bocrc.ripples_balls.powersystem.standpower.act.ActDataStandEffect;
 import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
@@ -28,8 +28,9 @@ public class TuskAbility extends StandEntityAbility {
 
     @Override
     public boolean isAbilityAvailable(Power<?> context) {
-        StandPower power = StandPower.get(context.getUser());
-        int currAct = power.userStandEffects.getOrCreateEffect(AddonStandEffects.ACT_DATA.get()).getCurrentAct();
-        return super.isAbilityAvailable(context) && (currAct == requiredAct() || requiredAct() == -1);
+        if (requiredAct() == -1) return super.isAbilityAvailable(context);
+
+        int currAct = ActDataStandEffect.currentAct(StandPower.get(context.getUser()));
+        return super.isAbilityAvailable(context) && currAct == requiredAct();
     }
 }

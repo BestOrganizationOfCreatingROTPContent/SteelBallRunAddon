@@ -1,0 +1,18 @@
+{
+  "targets": [
+    "lens_swap"
+  ],
+  "passes": [
+    {
+      "name": "ripples_balls:lens",
+      "intarget": "minecraft:main",
+      "outtarget": "lens_swap",
+      "use_linear_filter": true
+    },
+    {
+      "name": "blit",
+      "intarget": "lens_swap",
+      "outtarget": "minecraft:main"
+    }
+  ]
+}

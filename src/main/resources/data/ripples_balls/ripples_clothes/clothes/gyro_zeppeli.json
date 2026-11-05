@@ -4,7 +4,7 @@
   "pieces": {
     "head": {
       "asset_id": "ripples_balls:gyro_zeppeli",
-      "item_model": "ripples_balls:clothes/gyro_zeppeli_head",
+      "item_model": "ripples_balls:gyro_zeppeli_head",
       "item_name": {
         "translate": "item.ripples_balls.gyro_zeppeli_head"
       },
@@ -13,7 +13,7 @@
 
     "chest": {
       "asset_id": "ripples_balls:gyro_zeppeli",
-      "item_model": "ripples_balls:clothes/gyro_zeppeli_chest",
+      "item_model": "ripples_balls:gyro_zeppeli_chest",
       "item_name": {
         "translate": "item.ripples_balls.gyro_zeppeli_chest"
       }
@@ -21,7 +21,7 @@
 
     "legs": {
       "asset_id": "ripples_balls:gyro_zeppeli",
-      "item_model": "ripples_balls:clothes/gyro_zeppeli_legs",
+      "item_model": "ripples_balls:gyro_zeppeli_legs",
       "item_name": {
         "translate": "item.ripples_balls.gyro_zeppeli_legs"
       }
@@ -29,7 +29,7 @@
 
     "feet": {
       "asset_id": "ripples_balls:gyro_zeppeli",
-      "item_model": "ripples_balls:clothes/gyro_zeppeli_feet",
+      "item_model": "ripples_balls:gyro_zeppeli_feet",
       "item_name": {
         "translate": "item.ripples_balls.gyro_zeppeli_feet"
       }

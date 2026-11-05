@@ -22,6 +22,7 @@ import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ScaryMonstersFullS
 import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ability.ScaryMonstersPlaceholderAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ability.ScaryMonstersPunchAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.ActSelectAbility;
+import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.ChargeNailSpinAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.ShootNailAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.*;
 import com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.TwentyCenturyBoyDefensivePoseAction;
@@ -107,6 +108,8 @@ public final class AddonStandAbilities {
 
     public static final DeferredHolder<AbilityType<?>, AbilityType<ShootNailAbility>> SHOOT_NAIL = ABILITY_TYPES.register(
             "shoot_nail", key -> new AbilityType<>(key, ShootNailAbility::new));
+    public static final DeferredHolder<AbilityType<?>, AbilityType<ChargeNailSpinAbility>> CHARGE_NAIL_SPIN = ABILITY_TYPES.register(
+            "charge_nail_spin", key -> new AbilityType<>(key, ChargeNailSpinAbility::new));
 
     // <================================== Boku No Rhythm Wo Kiitekure ==================================>
     public static final DeferredHolder<AbilityType<?>, AbilityType<BNRWKPlaceBombAbility>> BNRWK_BOMB = ABILITY_TYPES.register(

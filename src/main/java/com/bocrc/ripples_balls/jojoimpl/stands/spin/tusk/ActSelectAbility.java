@@ -1,12 +1,15 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk;
 
-import com.bocrc.ripples_balls.init.power.AddonStandEffects;
-import com.bocrc.ripples_balls.powersystem.standpower.act.ActedStandType;
+import com.bocrc.ripples_balls.powersystem.standpower.act.ActDataStandEffect;
+import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
+import com.github.standobyte.jojo.powersystem.ability.condition.ConditionCheck;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.LivingEntity;
 
 public class ActSelectAbility extends TuskAbility {
     private final int act;
@@ -19,6 +22,17 @@ public class ActSelectAbility extends TuskAbility {
         return act;
     }
 
+    @Override
+    public ConditionCheck checkSpecificConditions(Power<?> context) {
+        LivingEntity user = context.getUser();
+        ActDataStandEffect actData = user != null ? ActDataStandEffect.get(StandPower.get(user)) : null;
+        if (actData == null) return ConditionCheck.NEGATIVE;
+        if (act > actData.getMaxUnlockedAct()) {
+            return ConditionCheck.createNegative(Component.translatable("ripples_balls.message.act_locked"));
+        }
+        return super.checkSpecificConditions(context);
+    }
+
     public static class SelectAct extends EntityActionInstance {
         private final int act;
         public SelectAct(EntityActionType ability, int act) {
@@ -28,9 +42,10 @@ public class ActSelectAbility extends TuskAbility {
 
         @Override
         public void actionPerformStart() {
-            StandPower standPower = StandPower.get(getPowerUser());
-            if (standPower != null && standPower.getPowerType() instanceof ActedStandType){
-                standPower.userStandEffects.getOrCreateEffect(AddonStandEffects.ACT_DATA.get()).setCurrentAct(act);
+            ActDataStandEffect actData = ActDataStandEffect.get(StandPower.get(getPowerUser()));
+            if (actData != null && act <= actData.getMaxUnlockedAct()) {
+                actData.setCurrentAct(act);
+                actData.resync();
             }
         }
     }

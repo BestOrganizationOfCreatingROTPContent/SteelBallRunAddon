@@ -1,5 +1,6 @@
 package com.bocrc.ripples_balls;
 
+import com.bocrc.ripples_balls.network.toClient.*;
 import com.bocrc.ripples_balls.network.BombSyncPacket;
 import com.bocrc.ripples_balls.network.toClient.BodyPartsSyncPacket;
 import com.bocrc.ripples_balls.network.toClient.HorseClothesSyncPacket;
@@ -14,6 +15,7 @@ import com.bocrc.ripples_balls.network.toServer.DeleteNonHumanoidModels;
 import com.bocrc.ripples_balls.network.toServer.GunFirePacket;
 import com.bocrc.ripples_balls.network.toServer.ScaryMonstersHitboxSyncPacket;
 import com.bocrc.ripples_balls.network.toServer.ScaryMonstersMenuPacket;
+import com.bocrc.ripples_balls.network.toServer.SelectActPacket;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -45,8 +47,17 @@ public class PacketsAddonRegister {
         PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToServer, new GunFirePacket.Handler(RipplesAddon.resLoc("gun_fire")));
         PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToServer, new ScaryMonstersMenuPacket.Handler(RipplesAddon.resLoc("scary_monsters_menu")));
         PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToServer, new ScaryMonstersHitboxSyncPacket.Handler(RipplesAddon.resLoc("scary_monsters_hitbox_sync")));
+        PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToServer, new SelectActPacket.Handler(RipplesAddon.resLoc("select_act")));
 
         PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToClient, new BombSyncPacket.Handler(RipplesAddon.resLoc("bomb_ticks")));
+
+        PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToClient, new BlockTransparencySyncPacket.Handler(RipplesAddon.resLoc("block_transparency")));
+        PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToClient, new SteelBallProjectileSyncPacket.Handler(RipplesAddon.resLoc("steel_ball")));
+        PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToClient, new HolsterBallsSyncPacket.Handler(RipplesAddon.resLoc("holster_balls")));
+        PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToClient, new AnimIDPacket.Handler(RipplesAddon.resLoc("anim_id")));
+
+        PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToClient, new SpinMasterInteractionPacket.Handler(RipplesAddon.resLoc("spin_master_interaction")));
+
     }
 
     public static interface PacketHandler<T extends CustomPacketPayload> {

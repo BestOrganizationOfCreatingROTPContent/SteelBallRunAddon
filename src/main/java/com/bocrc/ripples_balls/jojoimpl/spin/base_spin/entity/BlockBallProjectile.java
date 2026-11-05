@@ -1,6 +1,7 @@
 package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity;
 
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
+import com.github.standobyte.jojo.customobjects.entity_projectile.BlockShardEntity;
 import com.github.standobyte.jojo.customobjects.entity_projectile.ModdedProjectileEntity;
 import com.github.standobyte.jojo.util.functions.DamageUtil;
 import com.github.standobyte.jojo.util.functions_network.NetworkUtil;
@@ -23,17 +24,21 @@ import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 
 public class BlockBallProjectile extends ModdedProjectileEntity {
     public float rotationDegrees = 0;
+    public float rotationDegreesO = 0;
     protected Block block;
     protected ResourceLocation blockTex = null;
+
+
 
     public BlockBallProjectile(LivingEntity shooter, Level level) {
         super(AddonEntityTypes.BLOCK_BALL.get(), shooter, level);
     }
-    public void updateRotation(){
-        rotationDegrees += 25;
+    public void updateRotation() {
         if (rotationDegrees > 360 || rotationDegrees < -360){
             rotationDegrees = rotationDegrees % 360;
         }
+        rotationDegreesO = rotationDegrees;
+        rotationDegrees += 25;
     }
 
     @Override
@@ -89,6 +94,7 @@ public class BlockBallProjectile extends ModdedProjectileEntity {
 //					targetLiving.addEffect(new MobEffectInstance(ModStatusEffects.FREEZE.get(), duration, amplifier, false, false, true));
                 }
             }
+
         }
         return hurt;
     }

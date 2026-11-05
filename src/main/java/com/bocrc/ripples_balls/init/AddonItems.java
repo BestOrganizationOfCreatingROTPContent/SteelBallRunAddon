@@ -48,6 +48,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 @EventBusSubscriber(modid = RipplesAddon.MOD_ID)
 public final class AddonItems {
@@ -58,7 +59,7 @@ public final class AddonItems {
   public static final DeferredItem<Item> MEAT_MASK = ITEMS.registerItem("meat_mask", MeatMaskItem::new, new Item.Properties().stacksTo(1));
 
 	public static final DeferredItem<Item> STEEL_BALL = ITEMS.register("steel_ball", () -> new SteelBallItem(new SteelBallItem.Properties()
-            .component(AddonItemComponents.SPIN_CHARGE, new ItemSpinCharge())
+            .component(AddonItemComponents.SPIN_CHARGE, new ItemSpinCharge(UUID.fromString("00000000-0000-0000-0000-000000000000"), 10, 0, false, false, 100))
             .component(DataComponents.DYED_COLOR, new DyedItemColor(0xFFFFFF, true))
             .stacksTo(1)));
 
@@ -190,8 +191,8 @@ public final class AddonItems {
 
     public static final DeferredItem<CorpsePartItem> SAINTS_SKULL = ITEMS.registerItem("saints_skull",
             p -> new CorpsePartItem(p, CorpseInventory.CorpseParts.SKULL), new Item.Properties()
-            .stacksTo(1)
-            .rarity(Rarity.UNCOMMON)
+                    .stacksTo(1)
+                    .rarity(Rarity.UNCOMMON)
                     .attributes(ItemAttributeModifiers.builder()
                             .add(BASE_POWER_ENERGY_COST, new AttributeModifier(BASE_POWER_ENERGY_COST_ID, -0.3, AttributeModifier.Operation.ADD_MULTIPLIED_BASE), EquipmentSlotGroup.HEAD)
                             .add(BASE_STAND_STAMINA_COST, new AttributeModifier(BASE_STAND_STAMINA_COST_ID, -0.3, AttributeModifier.Operation.ADD_MULTIPLIED_BASE), EquipmentSlotGroup.HEAD)
@@ -269,8 +270,8 @@ public final class AddonItems {
 
     public static final DeferredItem<Item> SAINTS_BONE = ITEMS.registerItem("saints_bone",
             p -> new CorpsePartItem(p, CorpseInventory.CorpseParts.ANY), new Item.Properties()
-            .stacksTo(1)
-            .rarity(Rarity.EPIC));
+                    .stacksTo(1)
+                    .rarity(Rarity.EPIC));
 
     public static final DeferredHolder<CreativeModeTab, AddonItemsCreativeTab> ADDON_TAB = CREATIVE_MODE_TABS.register(RipplesAddon.MOD_ID + "_main", () -> (AddonItemsCreativeTab) CreativeModeTab.builder()
             .title(Component.translatable("itemGroup." + RipplesAddon.MOD_ID + "_main"))

@@ -10,19 +10,21 @@ import net.minecraft.client.renderer.entity.PigRenderer;
 import net.minecraft.world.entity.animal.horse.Mule;
 import net.minecraft.world.entity.EntityType;
 import com.bocrc.ripples_balls.RipplesAddon;
-import com.bocrc.ripples_balls.client.entityrenderer.BlockBallProjectileRenderer;
-import com.bocrc.ripples_balls.client.entityrenderer.CorpseRenderer;
+import com.bocrc.ripples_balls.client.entityrenderer.*;
 import com.bocrc.ripples_balls.jojoimpl.body_parts.client.SeveredPartRenderer;
-import com.bocrc.ripples_balls.client.entityrenderer.KamikazeBeltLayer;
-import com.bocrc.ripples_balls.client.entityrenderer.SteelBallProjectileRenderer;
 import com.bocrc.ripples_balls.client.renderitem.SteelBallRenderer;
-import com.bocrc.ripples_balls.client.ui.RipplesBallsTabs;
 import com.bocrc.ripples_balls.client.ui.screen_jojomenu.SBRMenuTabs;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.init.AddonParticles;
 import com.bocrc.ripples_balls.init.power.AddonStands;
 import com.bocrc.ripples_balls.init.power.stands.StandInitTwentyCenturyBoy;
 import com.bocrc.ripples_balls.init.power.stands.StandInitScaryMonsters;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.client.entityrender.BlockBallProjectileRenderer;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.client.entityrender.GyroHolsterBallsLayer;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.client.entityrender.TightenSkinGlintLayer;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.client.entityrender.IllusionRenderer;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.client.entityrender.SteelBallProjectileRenderer;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.client.entityrender.SteelBallShardShooterRenderer;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.client.BNRWKBombEntityRenderer;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.client.BNRWKBombMarker;
 import com.bocrc.ripples_balls.jojoimpl.stands.chocolate_disco.client.CSSelectedEntityMarker;
@@ -40,12 +42,15 @@ import com.bocrc.ripples_balls.jojoimpl.stands.wired.client.renderer.WiredHookRe
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.client.renderer.WiredMouthLayer;
 import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.client.renderer.ScaryMonstersMinionRenderer;
 import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.client.ScaryMonstersSkinView;
+import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.client.NailHudElement;
 import com.bocrc.ripples_balls.powersystem.standpower.act.client.ActedCosmeticStandStats;
 import com.bocrc.ripples_balls.powersystem.standpower.act.client.ActedStandRenderer;
+import com.github.standobyte.jojo.adventure.npc.client.CharacterMobRenderer;
 import com.github.standobyte.jojo.client.entityrender.entities.SimpleEntityModel;
 import com.github.standobyte.jojo.client.entityrender.entities.SimpleEntityRenderer;
 import com.github.standobyte.jojo.client.standskin.StandSkinsScreen;
 import com.github.standobyte.jojo.client.ui.StandStatsRenderer;
+import com.github.standobyte.jojo.client.ui.hud_power.PowerHud;
 import com.github.standobyte.jojo.client.ui.marker.MarkerRenderer;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import net.minecraft.client.Minecraft;
@@ -72,7 +77,7 @@ public class ClientSetUp {
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onClientSetup(FMLClientSetupEvent event) {
         SBRMenuTabs.initDefaults();
-        RipplesBallsTabs.initDefaults();
+
         StandStatsRenderer.overrideCosmeticStats(AddonStands.TWENTY_CENTURY_BOY.getId(), new StandStatsRenderer.CosmeticStandStats() {
             @Override
             public String statRankLetter(StandStatsRenderer.HexagonStandStat stat, StandPower standData, double statConvertedValue) {
@@ -89,6 +94,7 @@ public class ClientSetUp {
 
         StandSkinsScreen.skinViewTypes.put(StandInitTwentyCenturyBoy.SKIN_UI_TYPE, TwentyCenturyBoyStandSkinView::new);
 		StandSkinsScreen.skinViewTypes.put(StandInitScaryMonsters.SKIN_VIEW_TYPE, ScaryMonstersSkinView::new);
+        PowerHud.abilityHUDInstance.addElement(new NailHudElement("nail_hud", 81, 36, 32, 32));
     }
 
     @SubscribeEvent
@@ -103,14 +109,24 @@ public class ClientSetUp {
         event.registerEntityRenderer(AddonEntityTypes.ACTED_STAND.get(), ActedStandRenderer::new);
         event.registerEntityRenderer(AddonEntityTypes.BNRWK_BOMB.get(), BNRWKBombEntityRenderer::new);
         event.registerEntityRenderer(AddonEntityTypes.STEEL_BALL.get(), ctx -> new SteelBallProjectileRenderer(ctx, new SteelBallRenderer(mc)));
+        event.registerEntityRenderer(AddonEntityTypes.STEEL_BALL_ON_GROUND.get(), ctx -> new SteelBallShardShooterRenderer(ctx, new SteelBallRenderer(mc)));
         event.registerEntityRenderer(AddonEntityTypes.CORPSE.get(), CorpseRenderer::new);
         event.registerEntityRenderer(AddonEntityTypes.MEAT_HARM.get(), MeatHarmRenderer::new);
         event.registerEntityRenderer(AddonEntityTypes.MEAT_HEAL.get(), MeatHealRender::new);
         event.registerEntityRenderer(AddonEntityTypes.MEAT_DEFORM.get(), MeatDeformRender::new);
-        event.registerEntityRenderer(AddonEntityTypes.BLOCK_BALL.get(), ctx -> new BlockBallProjectileRenderer(ctx).initResourceModel(RipplesAddon.resLoc("block_ball"), SimpleEntityModel::new, false));
-        event.registerEntityRenderer(AddonEntityTypes.NAIL.get(), ctx -> new SimpleEntityRenderer<>(ctx)
+        event.registerEntityRenderer(AddonEntityTypes.BLOCK_BALL.get(), ctx -> new BlockBallProjectileRenderer(ctx).initResourceModel(RipplesAddon.resLoc("block_ball"), SimpleEntityModel::new, true));
+        event.registerEntityRenderer(AddonEntityTypes.NAIL.get(), ctx -> new NailProjectileRenderer(ctx)
                 .initResourceModel(RipplesAddon.resLoc("nail"), SimpleEntityModel::new, true)
                 .initTexture(RipplesAddon.resLoc("textures/entity/nail.png"), true));
+        event.registerEntityRenderer(AddonEntityTypes.WORMHOLE.get(), ctx -> new WormholeEntityRenderer<>(ctx)
+                .initResourceModel(RipplesAddon.resLoc("wormhole"), SimpleEntityModel::new, true)
+                .initTexture(RipplesAddon.resLoc("textures/entity/wormhole.png"), true)
+                .setDefaultSkinId(AddonStands.TUSK.getId()));
+        // todo separate model for the void
+        event.registerEntityRenderer(AddonEntityTypes.VOID.get(), ctx -> new SimpleEntityRenderer<>(ctx)
+                .initResourceModel(RipplesAddon.resLoc("wormhole"), SimpleEntityModel::new, true)
+                .initTexture(RipplesAddon.resLoc("textures/entity/wormhole.png"), true)
+                .setDefaultSkinId(AddonStands.TUSK.getId()));
         event.registerEntityRenderer(AddonEntityTypes.EXPLOSIVE.get(), ctx -> new ThrownItemRenderer<>(ctx, 1f, false));
       event.registerEntityRenderer(AddonEntityTypes.RAIN_KNIFE.get(), RainKnifeRenderer::new);
       event.registerEntityRenderer(AddonEntityTypes.WIRED_HOOK.get(), WiredHookRenderer::new);
@@ -119,6 +135,8 @@ public class ClientSetUp {
         event.registerEntityRenderer(AddonEntityTypes.SCARY_MONSTERS_FLYABLE_MINION.get(), ctx -> new ScaryMonstersMinionRenderer<>(ctx, "flyable", 0.3F));
         event.registerEntityRenderer(AddonEntityTypes.SCARY_MONSTERS_SWIMMABLE_MINION.get(), ctx -> new ScaryMonstersMinionRenderer<>(ctx, "swimmable", 0.35F));
         AddonEntityTypes.STRUCTURES.forEach(type -> event.registerEntityRenderer(type.get(), NoopRenderer::new));
+        event.registerEntityRenderer(AddonEntityTypes.SPIN_MASTER.get(), CharacterMobRenderer::new);
+        event.registerEntityRenderer(AddonEntityTypes.ILLUSION.get(), IllusionRenderer::new);
     }
 
     public static void registerMarkers(Minecraft mc) {
@@ -152,6 +170,8 @@ public class ClientSetUp {
 
     private static <T extends LivingEntity, M extends HumanoidModel<T>> void addHumanoidLayers(LivingEntityRenderer<T, M> renderer, EntityRendererProvider.Context context) {
         renderer.addLayer(new DisguiseLayer<>(renderer));
+        renderer.addLayer(new GyroHolsterBallsLayer<>(renderer));
+        renderer.addLayer(new TightenSkinGlintLayer<>(renderer));
         renderer.addLayer(new KamikazeBeltLayer<>(renderer,
                 new HumanoidArmorModel<>(context.bakeLayer(ModelLayers.PLAYER_OUTER_ARMOR))));
         renderer.addLayer(new CTRLayer<>(renderer));
