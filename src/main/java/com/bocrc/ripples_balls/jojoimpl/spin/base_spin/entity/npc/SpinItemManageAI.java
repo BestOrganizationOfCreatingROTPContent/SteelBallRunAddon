@@ -81,8 +81,8 @@ public class SpinItemManageAI extends ItemManageAI {
                 ItemStack stack = throwables.getFirst();
                 if (hand == InteractionHand.OFF_HAND) playerWrapper.getInventory().offhand.set(0, stack.copy());
                 else playerWrapper.getInventory().items.set(0, stack.copy());
-                stack.shrink(1);
-                if (stack.isEmpty()) throwables.removeFirst();
+                stack.setCount(0);
+                throwables.removeFirst();
             }
         }
 

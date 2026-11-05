@@ -74,6 +74,7 @@ public class ItemSpinCharge {
     private static final Map<UUID, Long> CL_ROTATION_TICKS = new HashMap<>();
 
     public void cl_updateRotation(long gameTime) {
+        if (id.toString().equals("00000000-0000-0000-0000-000000000000")) return;
         Long lastTick = CL_ROTATION_TICKS.put(id, gameTime);
         if (lastTick != null && lastTick == gameTime) return;
         Lerp.FloatValue rotationDegrees = CL_ROTATIONS.computeIfAbsent(id, __ -> new Lerp.FloatValue());
@@ -92,6 +93,12 @@ public class ItemSpinCharge {
     public static boolean tick(ItemStack stack, Level level) {
         ItemSpinCharge spinCharge = stack.get(AddonItemComponents.SPIN_CHARGE.get());
         if (spinCharge == null) return false;
+        if (!level.isClientSide() && spinCharge.getId().toString().equals("00000000-0000-0000-0000-000000000000")) {
+            ItemSpinCharge withId = spinCharge.copy();
+            withId.setId(UUID.randomUUID());
+            stack.set(AddonItemComponents.SPIN_CHARGE.get(), withId);
+            return true;
+        }
         if (level.isClientSide()) {
             spinCharge.cl_updateRotation(level.getGameTime());
             return false;
@@ -144,7 +151,7 @@ public class ItemSpinCharge {
 
     public static final Codec<ItemSpinCharge> CODEC = RecordCodecBuilder.create(instance ->
             instance.group(
-                    UUIDUtil.CODEC.optionalFieldOf("id", UUID.randomUUID()).forGetter(ItemSpinCharge::getId),
+                    UUIDUtil.CODEC.optionalFieldOf("id", UUID.fromString("00000000-0000-0000-0000-000000000000")).forGetter(ItemSpinCharge::getId),
                     Codec.FLOAT.optionalFieldOf("maxSpinCharge", 10.0F).forGetter(ItemSpinCharge::getMaxSpinCharge),
                     Codec.FLOAT.optionalFieldOf("spinCharge", 0.0F).forGetter(ItemSpinCharge::getSpinCharge),
                     Codec.BOOL.optionalFieldOf("goldenRectangle", false).forGetter(ItemSpinCharge::isGoldenRectangle),

@@ -295,20 +295,22 @@ public class SteelBallProjectile extends ModdedProjectileEntity implements ItemS
 
     @Override
     public void tick() {
-        super.tick();
-        if (level().isClientSide()) {
-            ItemSpinCharge spinCharge = getItem().get(AddonItemComponents.SPIN_CHARGE.get());
-            if (spinCharge != null) spinCharge.cl_updateRotation(level().getGameTime());
-        }
         if (!level().isClientSide() && !isAcceptibleReturnOwner()){
             this.discard();
             spawnAtLocation(getItem(), 0.1F);
+            return;
+        }
+        super.tick();
+        if (isRemoved()) return;
+        if (level().isClientSide()) {
+            ItemSpinCharge spinCharge = getItem().get(AddonItemComponents.SPIN_CHARGE.get());
+            if (spinCharge != null) spinCharge.cl_updateRotation(level().getGameTime());
         }
         if (isReturning() && getOwner() != null) {
             Vec3 vectorToOwner = position().vectorTo(getOwner().getEyePosition().add(0, 0, 0));
             Vec3 rotationsToOwner = vectorToOwner.normalize();
             this.setDeltaMovement(this.getDeltaMovement().scale(0.3F).add(rotationsToOwner.scale(0.7F)));
-            if (vectorToOwner.length() <= 0.75F) {
+            if (!level().isClientSide() && vectorToOwner.length() <= 0.75F) {
                 this.discard();
                 if (!catchTheBallWith(InteractionHand.MAIN_HAND) && !catchTheBallWith(InteractionHand.OFF_HAND)) {
                     dropTheBall();

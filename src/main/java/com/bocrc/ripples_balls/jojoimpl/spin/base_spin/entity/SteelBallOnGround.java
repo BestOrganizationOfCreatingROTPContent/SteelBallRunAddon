@@ -110,13 +110,13 @@ public class SteelBallOnGround extends Entity implements ItemSupplier, Traceable
         this.setDeltaMovement(this.getDeltaMovement().add(0.0F, -getDefaultGravity(), 0.0F));
         super.tick();
         this.move(MoverType.SELF, this.getDeltaMovement());
-        if (getOwner() == null
-                || !(getOwner() instanceof LivingEntity livingOwner)
-                || getSpinCharge() <= 0) {
-            dropTheBall();
-            return;
-        }
         if (!this.level().isClientSide()) {
+            if (getOwner() == null
+                    || !(getOwner() instanceof LivingEntity)
+                    || getSpinCharge() <= 0) {
+                dropTheBall();
+                return;
+            }
             ((ServerLevel)this.level()).sendParticles((
                     new BlockParticleOption(
                             ParticleTypes.BLOCK,
@@ -139,7 +139,7 @@ public class SteelBallOnGround extends Entity implements ItemSupplier, Traceable
                     airLens.setCenter(this.position());
                     airLens.tickCount = 0;
                 });
-                if (tickCount == 200) returnTheBall(livingOwner);
+                if (!level().isClientSide() && tickCount == 200) returnTheBall((LivingEntity) getOwner());
                 return;
             default:
                 if (!level().isClientSide()) {
@@ -155,7 +155,7 @@ public class SteelBallOnGround extends Entity implements ItemSupplier, Traceable
                     }
 
                     if (tickCount == 200 || firstBlockIndex == -1) {
-                        if (tickCount >= 20) returnTheBall(livingOwner);
+                        if (tickCount >= 20) returnTheBall((LivingEntity) getOwner());
                         return;
                     }
                     BlockPos firstBlockPos = neighbourBlocks[firstBlockIndex];
@@ -172,7 +172,7 @@ public class SteelBallOnGround extends Entity implements ItemSupplier, Traceable
                         if (blockBreak.progressNew >= 1) {
                             level().destroyBlock(firstBlockPos, false, this);
                         }
-                        BlockBallProjectile projectile = new BlockBallProjectile(livingOwner, level());
+                        BlockBallProjectile projectile = new BlockBallProjectile((LivingEntity) getOwner(), level());
                         projectile.setBlock(block);
                         projectile.moveTo(this.getEyePosition());
                         projectile.shootFromRotation(this, 1.0F, 10.0F);

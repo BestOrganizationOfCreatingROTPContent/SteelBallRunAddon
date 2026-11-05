@@ -35,8 +35,11 @@ public class SpinMaster extends PowerUserMobEntity {
     public void onAddedToLevel() {
         super.onAddedToLevel();
         PlayerPower.get(this).setPowerType(AddonPlayerPowers.SPIN.get());
-        this.setItemInHand(InteractionHand.MAIN_HAND, SteelBallItem.withSpinChargeAndColor(50, 0x74E400));
-        this.setItemInHand(InteractionHand.OFF_HAND, SteelBallItem.withSpinChargeAndColor(50, 0x74E400));
+        if (!level().isClientSide() && !gotStartingBalls) {
+            gotStartingBalls = true;
+            this.setItemInHand(InteractionHand.MAIN_HAND, SteelBallItem.withSpinChargeAndColor(50, 0x74E400));
+            this.setItemInHand(InteractionHand.OFF_HAND, SteelBallItem.withSpinChargeAndColor(50, 0x74E400));
+        }
     }
 
     @Override
@@ -48,6 +51,7 @@ public class SpinMaster extends PowerUserMobEntity {
         }
     }
 
+    private boolean gotStartingBalls = false;
     public long lastThrowTick = 0;
     protected SpinRangedCombatAI srcai;
     protected SpinItemManageAI ballManager = new SpinItemManageAI();
@@ -83,10 +87,12 @@ public class SpinMaster extends PowerUserMobEntity {
     @Override
     public void addAdditionalSaveData(CompoundTag nbt) {
         super.addAdditionalSaveData(nbt);
+        nbt.putBoolean("GotStartingBalls", gotStartingBalls);
     }
 
     @Override
     public void readAdditionalSaveData(CompoundTag nbt) {
         super.readAdditionalSaveData(nbt);
+        gotStartingBalls = nbt.getBoolean("GotStartingBalls");
     }
 }

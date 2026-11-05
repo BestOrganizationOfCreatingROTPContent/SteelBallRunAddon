@@ -51,7 +51,7 @@ public class SteelBallItem extends Item implements ProjectileItem, IClientItemEx
 
     @Override
     public Projectile asProjectile(Level level, Position pos, ItemStack stack, Direction direction) {
-        return new SteelBallProjectile(null, level, stack, SteelBallProjectile.BallThrow.BASE_THROW);
+        return new SteelBallProjectile(null, level, stack.copyWithCount(1), SteelBallProjectile.BallThrow.BASE_THROW);
 
     }
 
@@ -90,7 +90,7 @@ public class SteelBallItem extends Item implements ProjectileItem, IClientItemEx
                 0.4F / (level.getRandom().nextFloat() * 0.4F + 0.5F)
         );
         if (!level.isClientSide) {
-            SteelBallProjectile steelBall = new SteelBallProjectile(player, level, itemstack, SteelBallProjectile.BallThrow.BASE_THROW);
+            SteelBallProjectile steelBall = new SteelBallProjectile(player, level, itemstack.copyWithCount(1), SteelBallProjectile.BallThrow.BASE_THROW);
             steelBall.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0F, 1.0F, 2.0F);
             level.addFreshEntity(steelBall);
         }
