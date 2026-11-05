@@ -31,6 +31,7 @@ public class CorpseScreen extends AbstractContainerScreen<CorpseMenu> implements
     public static final ResourceLocation WINDOW = RipplesAddon.resLoc("textures/gui/paper_style/sbr_corpse.png");
 
     private CorpseEntity corpse;
+    private Quaternionf rotation = new Quaternionf();
 
     protected TabCategory category;
     protected Tab tab;
@@ -146,9 +147,15 @@ public class CorpseScreen extends AbstractContainerScreen<CorpseMenu> implements
         float posY = windowPosY + getWindowY(this);
 
         Vector2f pivot = getPivot(posX, posY);
-        Quaternionf rotation = new Quaternionf()
+        Quaternionf finalRotation = new Quaternionf()
                 .rotateY(-(mouseX - pivot.x) / (this.width / 2.0f) / (2.0f * (float)Math.PI))
-                .rotateX(-(mouseY - pivot.y) / (this.height / 2.0f) / (2.0f * (float)Math.PI));
+                .rotateX(-(mouseY - pivot.y) / (this.height / 2.0f) / (2.0f * (float)Math.PI) / 2);
+
+        if (!finalRotation.equals(rotation)) {
+            var dot = rotation.dot(finalRotation);
+
+            rotation.nlerpIterative(finalRotation, dot * 0.02f, 0.1f);
+        }
 
         poseStack.pushPose();
         poseStack.translate(posX, posY, 50);
