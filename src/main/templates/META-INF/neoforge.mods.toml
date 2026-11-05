@@ -1,6 +1,6 @@
 modLoader="javafml"
 loaderVersion="${loader_version_range}"
-license="GNU GPL v3.0"
+license="GNU GPL v3.0 (code), All Rights Reserved (assets)"
 
 [[mods]]
 modId="${mod_id}"

@@ -151,6 +151,11 @@ publishing {
     }
 }
 
+tasks.named('jar', Jar).configure {
+    exclude { it.name.toLowerCase().startsWith('readme') || it.name.toLowerCase().startsWith('user content') }
+    from('LICENSE', 'LICENSE.md')
+}
+
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
 }
@@ -162,5 +167,3 @@ idea {
         downloadJavadoc = true
     }
 }
-
-println("// made with Bob")
