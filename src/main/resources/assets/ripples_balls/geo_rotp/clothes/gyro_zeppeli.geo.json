@@ -106,6 +106,18 @@
 					]
 				},
 				{
+					"name": "holster_ball_right",
+					"parent": "slot1_body",
+					"pivot": [-6.14738, 9.69286, 0.1],
+					"rotation": [0, 0, -10]
+				},
+				{
+					"name": "holster_ball_left",
+					"parent": "slot1_body",
+					"pivot": [6.14738, 8.89286, 0.1],
+					"rotation": [0, 0, 10]
+				},
+				{
 					"name": "left_arm",
 					"pivot": [5, 22, 0]
 				},

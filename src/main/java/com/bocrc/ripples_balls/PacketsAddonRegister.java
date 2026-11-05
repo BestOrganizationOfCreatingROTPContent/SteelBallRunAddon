@@ -31,6 +31,7 @@ public class PacketsAddonRegister {
 
         PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToClient, new BlockTransparencySyncPacket.Handler(RipplesAddon.resLoc("block_transparency")));
         PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToClient, new SteelBallProjectileSyncPacket.Handler(RipplesAddon.resLoc("steel_ball")));
+        PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToClient, new HolsterBallsSyncPacket.Handler(RipplesAddon.resLoc("holster_balls")));
         PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToClient, new AnimIDPacket.Handler(RipplesAddon.resLoc("anim_id")));
 
         PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToClient, new SpinMasterInteractionPacket.Handler(RipplesAddon.resLoc("spin_master_interaction")));
