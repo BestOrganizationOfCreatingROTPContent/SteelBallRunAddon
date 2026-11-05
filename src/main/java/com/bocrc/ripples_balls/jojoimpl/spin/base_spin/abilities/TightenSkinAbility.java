@@ -25,15 +25,13 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 
-// TODO better animation
-
 @EventBusSubscriber(modid = RipplesAddon.MOD_ID)
 public class TightenSkinAbility extends SpinActionAbility {
     public TightenSkinAbility(AbilityType<?> abilityType, AbilityId abilityId) {
         super(abilityType, abilityId, TightenSkinAbility.TightenSkin::new);
         setDefaultPhaseLength(ActionPhase.WINDUP, 1);
         setDefaultPhaseLength(ActionPhase.PERFORM, 100);
-        setDefaultPhaseLength(ActionPhase.RECOVERY,1);
+        setDefaultPhaseLength(ActionPhase.RECOVERY,5);
     }
 
     @Override
@@ -74,7 +72,7 @@ public class TightenSkinAbility extends SpinActionAbility {
     @SubscribeEvent
     public static void reduceDamage(LivingDamageEvent.Pre event) {
         LivingEntity performer = event.getEntity();
-        if (LivingComponentAction.getCurEntityAction(performer) instanceof TightenSkin) {
+        if (LivingComponentAction.getCurEntityAction(performer) instanceof TightenSkin tightenSkin && tightenSkin.getPhase() != ActionPhase.RECOVERY) {
             event.setNewDamage(event.getOriginalDamage() * 0.25F);
         }
 
@@ -85,7 +83,7 @@ public class TightenSkinAbility extends SpinActionAbility {
         if (result.getType() == HitResult.Type.ENTITY){
             EntityHitResult entityHitResult = (EntityHitResult) result;
             if (entityHitResult.getEntity() instanceof LivingEntity performer){
-                if (LivingComponentAction.getCurEntityAction(performer) instanceof TightenSkin tightenSkin) {
+                if (LivingComponentAction.getCurEntityAction(performer) instanceof TightenSkin tightenSkin && tightenSkin.getPhase() != ActionPhase.RECOVERY) {
                     event.setCanceled(true);
                     event.getProjectile().deflect(ProjectileDeflection.REVERSE, performer, event.getProjectile().getOwner(), true);
                     ((TightenSkinAbility) tightenSkin.ability).gainSpinMastery(performer, 1f);
