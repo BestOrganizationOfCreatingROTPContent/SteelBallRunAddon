@@ -36,8 +36,13 @@
 					"pivot": [0, 18, 9]
 				},
 				{
-					"name": "head",
+					"name": "head_rot",
 					"parent": "torso_bend",
+					"pivot": [0, 24, 9]
+				},
+				{
+					"name": "head",
+					"parent": "head_rot",
 					"pivot": [0, 24, 9],
 					"cubes": [
 						{"origin": [-3.5, 24, 5.5], "size": [7, 7, 7], "uv": [1, 1]},

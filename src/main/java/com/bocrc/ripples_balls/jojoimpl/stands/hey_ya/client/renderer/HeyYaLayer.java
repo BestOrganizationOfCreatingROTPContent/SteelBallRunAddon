@@ -7,10 +7,9 @@ import com.github.standobyte.jojo.client.entityanim.RotpAnimDefinition;
 import com.github.standobyte.jojo.client.entityanim.molang.AnimMolangQuery.AnimMolangVariables;
 import com.github.standobyte.jojo.client.entityrender.entities.SimpleEntityModel;
 import com.github.standobyte.jojo.client.entityrender.stand.StandEntityRenderer;
-import com.github.standobyte.jojo.client.firstperson.FirstPersonModelLayer;
 import com.github.standobyte.jojo.client.standskin.StandSkin;
 import com.github.standobyte.jojo.client.standskin.StandSkinsLoader;
-import com.github.standobyte.jojo.powersystem.entityaction.ActionAnimIdentifier;
+import com.github.standobyte.jojo.mechanics.clothes.mannequin.MannequinEntity;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.v1_21_4_stuff.missingmethods.ARGB;
 import com.github.standobyte.v1_21_4_stuff.missingmethods.Model_1_21_2plus;
@@ -21,97 +20,71 @@ import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
 
-public class HeyYaLayer<T extends LivingEntity, M extends HumanoidModel<T>>
-        extends RenderLayer<T, M> implements FirstPersonModelLayer {
+import java.util.WeakHashMap;
+
+public class HeyYaLayer<T extends LivingEntity, M extends HumanoidModel<T>> extends RenderLayer<T, M> {
     private static final ResourceLocation MODEL = RipplesAddon.resLoc("hey_ya");
     private static final ResourceLocation TEXTURE = RipplesAddon.resLoc("textures/entity/hey_ya.png");
+    private final WeakHashMap<LivingEntity, HeyYaState> states = new WeakHashMap<>();
 
     public HeyYaLayer(RenderLayerParent<T, M> renderer) {
         super(renderer);
     }
 
-    public static boolean isHeyYaActive(StandPower power) {
-        return power != null && power.hasPower()
-                && power.getPowerType() == AddonStands.HEY_YA.get()
-                && power.isSummoned();
-    }
-
     @Override
     public void render(PoseStack poseStack, MultiBufferSource buffer, int packedLight, T t, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
-        if (!ClientGlobals.canSeeStands || (t.isInvisible())) {
+        if (!ClientGlobals.canSeeStands || (t.isInvisible() && !(t instanceof MannequinEntity))) {
             return;
         }
-        Minecraft mc = Minecraft.getInstance();
-        if (t == mc.player && mc.options.getCameraType().isFirstPerson()) {
+        if (t == Minecraft.getInstance().player && Minecraft.getInstance().options.getCameraType().isFirstPerson()) {
             return;
         }
 
-        StandPower power = StandPower.get(t);
-        if (isHeyYaActive(power)) {
-            renderHeyYa(poseStack, buffer, packedLight, power, t, partialTicks, ageInTicks, netHeadYaw, headPitch, false, 1.0f);
-        }
-    }
-
-    @Override
-    public void renderHandFirstPerson(HumanoidArm humanoidArm, PoseStack poseStack, MultiBufferSource buffer, int packedLight, LivingEntity t, LivingEntityRenderer<?, ?> livingEntityRenderer, float partialTick) {
-        if (!ClientGlobals.canSeeStands) return;
-        StandPower power = StandPower.get(t);
-        if (isHeyYaActive(power)) {
-            float partialTicks = Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(true);
-
-            float ageInTicks = t.tickCount + partialTicks;
-            poseStack.pushPose();
-            if (humanoidArm == HumanoidArm.RIGHT) {
-                poseStack.translate(0.3D, -0.4D, -0.6D);
+        var power = StandPower.get(t);
+        if (power != null && power.hasPower() && power.getPowerType() == AddonStands.HEY_YA.get()) {
+            HeyYaState state = states.computeIfAbsent(t, k -> new HeyYaState());
+            float time = t.tickCount + partialTicks;
+            float dt = time - state.time;
+            if (Float.isNaN(state.time) || dt < 0 || dt > 5 || t instanceof MannequinEntity) {
+                state.summon = power.isSummoned() ? 1 : 0;
             } else {
-                poseStack.translate(-0.3D, -0.4D, -0.6D);
+                state.summon = power.isSummoned() ? Math.min(state.summon + dt / 6F, 1) : Math.max(state.summon - dt / 5F, 0);
             }
-            renderHeyYa(poseStack, buffer, packedLight, power, t, partialTicks, ageInTicks, 0, 0, true, 1.0f);
+            state.time = time;
+            if (state.summon <= 0) return;
+
+            StandSkin skin = StandSkinsLoader.getInstance().getSkin(power);
+            if (skin == null) throw new NullPointerException("Hey Ya's skin is null");
+            LayerDefinition layerDef = skin.getModelDef(MODEL);
+            if (layerDef == null) return;
+
+            SimpleEntityModel<LivingEntity> model = new SimpleEntityModel<>(layerDef.bakeRoot());
+            ((Model_1_21_2plus) model).jojo_ripples$initRoot(model.root());
+            if (model.root().hasChild("Player")) {
+                model.root().getChild("Player").visible = false;
+            }
+
+            RotpAnimDefinition anim = skin.getAnimation(MODEL, StandEntityRenderer.IDLE_ANIM);
+            if (anim != null) {
+                anim.animate(model, anim.getAnimTime(ageInTicks), 1.0F, AnimMolangVariables.extract(t, partialTicks), null);
+            }
+
+            poseStack.pushPose();
+            getParentModel().body.translateAndRotate(poseStack);
+            VertexConsumer vertexConsumer = buffer.getBuffer(RenderType.entityTranslucent(skin.getTexture(TEXTURE)));
+            model.renderToBuffer(poseStack, vertexConsumer, packedLight, OverlayTexture.NO_OVERLAY, ARGB.white(Math.min(state.summon * 2, 1.0f)));
             poseStack.popPose();
         }
     }
 
-    private void renderHeyYa(PoseStack poseStack, MultiBufferSource buffer, int packedLight, StandPower power, LivingEntity entity, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch, boolean firstPerson, float alpha) {
-        StandSkin skin = StandSkinsLoader.getInstance().getSkin(power);
-        if (skin == null) throw new NullPointerException("Hey Ya's skin is null");
-        ResourceLocation texture = skin.getTexture(TEXTURE);
-        LayerDefinition layerDef = skin.getModelDef(MODEL);
-        if (layerDef == null) return;
-
-        SimpleEntityModel<LivingEntity> model = new SimpleEntityModel<>(layerDef.bakeRoot());
-        ((Model_1_21_2plus) model).jojo_ripples$initRoot(model.root());
-
-        if (model.root().hasChild("Player")) {
-            model.root().getChild("Player").visible = false;
-        }
-
-        if (skin != null) {
-            ActionAnimIdentifier animToPlay = (!firstPerson && entity.isCrouching())
-                    ? ActionAnimIdentifier.getOrCreate("crouch").setIdle()
-                    : StandEntityRenderer.IDLE_ANIM;
-
-            RotpAnimDefinition anim = skin.getAnimation(MODEL, animToPlay);
-            if (anim == null) {
-                anim = skin.getAnimation(MODEL, StandEntityRenderer.IDLE_ANIM);
-            }
-
-            if (anim != null) {
-                float animTime = anim.getAnimTime(ageInTicks);
-                AnimMolangVariables animVariables = AnimMolangVariables.extract(entity, partialTicks);
-                anim.animate(model, animTime, 1.0F, animVariables, null);
-            }
-        }
-
-        VertexConsumer vertexConsumer = buffer.getBuffer(RenderType.entityTranslucent(texture));
-        int color = ARGB.white(alpha);
-        model.renderToBuffer(poseStack, vertexConsumer, packedLight, OverlayTexture.NO_OVERLAY, color);
+    static class HeyYaState {
+        float time = Float.NaN;
+        float summon;
     }
 }
