@@ -108,8 +108,8 @@ public class MandomLayer<T extends LivingEntity, M extends HumanoidModel<T>> ext
                 }
             }
 
-            float yaw = netHeadYaw;
-            float pitch = headPitch;
+            float yaw = t instanceof MannequinEntity ? 0 : netHeadYaw;
+            float pitch = t instanceof MannequinEntity ? 0 : headPitch;
             if (state.target != null && state.target.isAlive() && !t.isVisuallySwimming() && !t.isFallFlying() && !t.isSleeping()) {
                 float bodyYaw = Mth.rotLerp(partialTicks, t.yBodyRotO, t.yBodyRot);
                 Vec3 mandomPos = t.getEyePosition(partialTicks).add(-Mth.cos(bodyYaw * Mth.DEG_TO_RAD) * 0.6, 0, -Mth.sin(bodyYaw * Mth.DEG_TO_RAD) * 0.6);
