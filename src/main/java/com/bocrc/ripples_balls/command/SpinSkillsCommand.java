@@ -95,7 +95,8 @@ public class SpinSkillsCommand {
 
             PowerData spinData = power.getCurTypeData();
             if (spinData == null) continue;
-            spinData.getAllSkills().keySet().forEach(skill -> spinData.unlockSkill(power, skill));
+            spinData.getAllSkills().keySet().forEach(skill -> spinData._setSkillUnlocked(skill, true, true));
+            spinData.syncUnlockedSkills(livingEntity);
             i++;
         }
 
