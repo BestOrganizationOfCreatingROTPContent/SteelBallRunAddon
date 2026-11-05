@@ -16,6 +16,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RenderGuiEvent;
+import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.client.event.RenderLivingEvent;
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 
@@ -25,9 +26,20 @@ import static com.bocrc.ripples_balls.jojoimpl.spin.base_spin.effects.AttackRedi
 
 @EventBusSubscriber
 public class SpinClientEvents {
+    private static boolean _inLevel;
+
+    @SubscribeEvent
+    public static void trackLevelRender(RenderLevelStageEvent event) {
+        if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_SKY) {
+            _inLevel = true;
+        } else if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_LEVEL) {
+            _inLevel = false;
+        }
+    }
 
     @SubscribeEvent
     public static void applyIllusionOffset(RenderLivingEvent.Pre event) {
+        if (!_inLevel) return;
         Player watcher = ClientProxy.getClientPlayer();
         if (hasAirLensEffect(watcher)) {
             LivingEntity entity = event.getEntity();
