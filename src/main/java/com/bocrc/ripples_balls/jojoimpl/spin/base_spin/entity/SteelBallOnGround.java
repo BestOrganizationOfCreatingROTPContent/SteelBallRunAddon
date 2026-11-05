@@ -194,25 +194,31 @@ public class SteelBallOnGround extends Entity implements ItemSupplier, Traceable
     @Override
     protected void readAdditionalSaveData(CompoundTag compoundTag) {
         this.steelBall = ItemStack.parse(this.registryAccess(), compoundTag.getCompound("Item")).orElse(null);
+        if (compoundTag.hasUUID("Owner")) this.ownerUUID = compoundTag.getUUID("Owner");
+        if (compoundTag.contains("BallEffect")) this.ballEffect = BallEffect.values()[compoundTag.getInt("BallEffect")];
     }
 
     @Override
     protected void addAdditionalSaveData(CompoundTag compoundTag) {
         compoundTag.put("Item", this.getItem().save(this.registryAccess()));
+        if (ownerUUID != null) compoundTag.putUUID("Owner", ownerUUID);
+        if (ballEffect != null) compoundTag.putInt("BallEffect", ballEffect.ordinal());
     }
 
     @Override
     public void writeSpawnData(RegistryFriendlyByteBuf buffer) {
         ItemStack.STREAM_CODEC.encode(buffer, steelBall);
-        buffer.writeUUID(ownerUUID);
-        buffer.writeInt(ballEffect.ordinal());
+        buffer.writeBoolean(ownerUUID != null);
+        if (ownerUUID != null) buffer.writeUUID(ownerUUID);
+        buffer.writeInt(ballEffect != null ? ballEffect.ordinal() : -1);
     }
 
     @Override
     public void readSpawnData(RegistryFriendlyByteBuf additionalData) {
         steelBall = ItemStack.STREAM_CODEC.decode(additionalData);
-        setOwner(level().getEntities().get(additionalData.readUUID()));
-        ballEffect = BallEffect.values()[additionalData.readInt()];
+        if (additionalData.readBoolean()) setOwner(level().getEntities().get(additionalData.readUUID()));
+        int effect = additionalData.readInt();
+        ballEffect = effect >= 0 ? BallEffect.values()[effect] : null;
     }
 
     @Override
