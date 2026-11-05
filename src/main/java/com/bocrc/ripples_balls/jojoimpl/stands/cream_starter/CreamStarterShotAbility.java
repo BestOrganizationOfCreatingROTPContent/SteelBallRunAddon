@@ -31,9 +31,9 @@ public class CreamStarterShotAbility extends CreamStarterAbility{
     public CreamStarterShotAbility(AbilityType<?> abilityType, AbilityId abilityId) {
         super(abilityType, abilityId, ShotCreamInstance::new);
         this.usageGroup = AbilityUsageGroup.COMBAT;
-        setDefaultPhaseLength(ActionPhase.WINDUP, 1);
+        setDefaultPhaseLength(ActionPhase.WINDUP, 2);
         setDefaultPhaseLength(ActionPhase.PERFORM, 40);
-        setDefaultPhaseLength(ActionPhase.RECOVERY,1);
+        setDefaultPhaseLength(ActionPhase.RECOVERY,6);
     }
 
     @Override

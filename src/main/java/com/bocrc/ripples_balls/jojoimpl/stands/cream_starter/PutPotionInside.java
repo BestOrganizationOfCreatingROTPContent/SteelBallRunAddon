@@ -25,7 +25,7 @@ public class PutPotionInside extends CreamStarterAbility{
         this.usageGroup = AbilityUsageGroup.SPECIAL;
         this.setDefaultPhaseLength(ActionPhase.WINDUP,10);
         this.setDefaultPhaseLength(ActionPhase.PERFORM,1);
-        this.setDefaultPhaseLength(ActionPhase.RECOVERY, 1);
+        this.setDefaultPhaseLength(ActionPhase.RECOVERY, 6);
     }
 
     @Override
@@ -63,16 +63,17 @@ public class PutPotionInside extends CreamStarterAbility{
                 }
             }
 
-            if(phase == ActionPhase.RECOVERY){
+            if(phase == ActionPhase.RECOVERY && potion != null){
                 if(!level().isClientSide){
                     ItemEntity item = new ItemEntity(level(),performer.getX(),performer.getY(),performer.getZ(), new ItemStack(Items.GLASS_BOTTLE));
                     level().addFreshEntity(item);
-                    if(potion != null && !potion.isEmpty() && hand != null){
+                    if(!potion.isEmpty() && hand != null){
                         ItemStack stack = potion.copy();
                         stack.shrink(1);
                         performer.setItemInHand(hand,stack);
                     }
                 }
+                potion = null;
             }
 
         }

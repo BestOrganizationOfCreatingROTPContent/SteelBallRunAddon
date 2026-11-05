@@ -33,7 +33,7 @@ public class FillEntitiesAction extends CreamStarterAbility{
         this.usageGroup = AbilityUsageGroup.SPECIAL;
         setDefaultPhaseLength(ActionPhase.WINDUP,2);
         setDefaultPhaseLength(ActionPhase.PERFORM, 1);
-        setDefaultPhaseLength(ActionPhase.RECOVERY,2);
+        setDefaultPhaseLength(ActionPhase.RECOVERY,6);
     }
 
     @Override

@@ -10,6 +10,7 @@ import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 import com.github.standobyte.jojo.powersystem.ability.AbilityUsageGroup;
+import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
 import com.github.standobyte.jojo.powersystem.ability.condition.ConditionCheck;
 import com.github.standobyte.jojo.powersystem.ability.controls.InputMethod;
 import com.github.standobyte.jojo.powersystem.ability.input.ActionInputBuffer;
@@ -27,6 +28,7 @@ public class GiveMeatMaskAction extends CreamStarterAbility{
     public GiveMeatMaskAction(AbilityType<?> abilityType, AbilityId abilityId) {
         super(abilityType, abilityId);
         usageGroup = AbilityUsageGroup.UTILITY;
+        setDefaultPhaseLength(ActionPhase.RECOVERY, 12);
     }
 
     @Override

@@ -8,6 +8,7 @@ import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 import com.github.standobyte.jojo.powersystem.ability.AbilityUsageGroup;
+import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
 import com.github.standobyte.jojo.powersystem.ability.controls.InputMethod;
 import com.github.standobyte.jojo.powersystem.ability.input.ActionInputBuffer;
 import com.github.standobyte.jojo.powersystem.entityaction.HeldInput;
@@ -23,6 +24,7 @@ public class ChangeModeAbility extends CreamStarterAbility{
     public ChangeModeAbility(AbilityType<?> abilityType, AbilityId abilityId) {
         super(abilityType, abilityId);
         this.usageGroup = AbilityUsageGroup.SPECIAL;
+        setDefaultPhaseLength(ActionPhase.RECOVERY, 10);
         this.nameless = Component.translatable("jojo_ripples.skill.cs_mode");
         this.damage = Component.translatable("ripples_balls.mode.damage");
         this.heal = Component.translatable("ripples_balls.mode.healing");

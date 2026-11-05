@@ -28,7 +28,7 @@ public class FillAbility extends CreamStarterAbility {
         super(abilityType, abilityId);
         this.usageGroup = AbilityUsageGroup.SPECIAL;
         this.setDefaultPhaseLength(ActionPhase.PERFORM,Float.MAX_VALUE);
-        this.setDefaultPhaseLength(ActionPhase.RECOVERY, 0);
+        this.setDefaultPhaseLength(ActionPhase.RECOVERY, 5);
     }
 
     @Override

@@ -29,7 +29,7 @@ public class PutItemAction extends CreamStarterAbility{
         this.usageGroup = AbilityUsageGroup.COMBAT;
         this.setDefaultPhaseLength(ActionPhase.BUTTON_CHARGE,15);
         this.setDefaultPhaseLength(ActionPhase.PERFORM,1);
-        this.setDefaultPhaseLength(ActionPhase.RECOVERY, 1);
+        this.setDefaultPhaseLength(ActionPhase.RECOVERY, 6);
     }
 
     @Override
@@ -111,6 +111,7 @@ public class PutItemAction extends CreamStarterAbility{
 
         @Override
         public void onButtonStopHold() {
+            if (getPhase() == ActionPhase.RECOVERY) return;
             setPhaseStart(ActionPhase.RECOVERY);
             syncPhaseChanges();
         }

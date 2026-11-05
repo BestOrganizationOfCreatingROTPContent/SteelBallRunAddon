@@ -47,7 +47,7 @@ public class StandInitCreamStarter {
                         .inHotbar(0,InputMethod.HOLD)
 
                         .addAbility("cs_auto_heal", AddonStandAbilities.AUTO_HEAL)
-                        .inHotbar(0, InputMethod.CLICK)
+                        .inHotbar(0, InputMethod.HOLD)
 
                         .addAbility("meat_mask", AddonStandAbilities.MEAT_MASK)
                         .inHotbar(0, InputMethod.CLICK)
