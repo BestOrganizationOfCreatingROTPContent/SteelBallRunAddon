@@ -27,3 +27,4 @@ src/generated/resources/.cache
 src/generated/resources/.cache
 
 repo
+/gradle/gradle-daemon-jvm.properties
