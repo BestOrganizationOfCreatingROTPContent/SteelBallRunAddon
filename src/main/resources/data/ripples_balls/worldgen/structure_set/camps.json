@@ -1,0 +1,26 @@
+{
+  "structures": [
+    {
+      "structure": "ripples_balls:villager_camp",
+      "weight": 3
+    },
+    {
+      "structure": "ripples_balls:bandit_camp",
+      "weight": 2
+    },
+    {
+      "structure": "ripples_balls:abandoned_villager_camp",
+      "weight": 2
+    },
+    {
+      "structure": "ripples_balls:abandoned_bandit_camp",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 48,
+    "separation": 24,
+    "salt": 1587342091
+  }
+}

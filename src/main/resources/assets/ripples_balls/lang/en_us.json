@@ -306,5 +306,10 @@
   "entity.ripples_balls.scary_monsters_walkable_minion": "Dinosaur",
   "entity.ripples_balls.scary_monsters_flyable_minion": "Dimorphodon",
   "entity.ripples_balls.scary_monsters_swimmable_minion": "Spinosaur",
-  "item.ripples_balls.dino_item.tooltip": "Dinosaurified"
+  "item.ripples_balls.dino_item.tooltip": "Dinosaurified",
+  "filled_map.ripples_balls.villager_camp": "Camp Map",
+  "filled_map.ripples_balls.village": "Village Map",
+  "filled_map.ripples_balls.pillager_outpost": "Outpost Map",
+  "filled_map.ripples_balls.mansion": "Mansion Map",
+  "filled_map.ripples_balls.trial_chambers": "Trial Chambers Map"
 }

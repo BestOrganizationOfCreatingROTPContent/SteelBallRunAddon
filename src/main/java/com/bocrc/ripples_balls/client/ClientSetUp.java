@@ -54,6 +54,7 @@ import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
+import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.api.distmarker.Dist;
@@ -117,6 +118,7 @@ public class ClientSetUp {
         event.registerEntityRenderer(AddonEntityTypes.SCARY_MONSTERS_WALKABLE_MINION.get(), ctx -> new ScaryMonstersMinionRenderer<>(ctx, "walkable", 0.3F));
         event.registerEntityRenderer(AddonEntityTypes.SCARY_MONSTERS_FLYABLE_MINION.get(), ctx -> new ScaryMonstersMinionRenderer<>(ctx, "flyable", 0.3F));
         event.registerEntityRenderer(AddonEntityTypes.SCARY_MONSTERS_SWIMMABLE_MINION.get(), ctx -> new ScaryMonstersMinionRenderer<>(ctx, "swimmable", 0.35F));
+        AddonEntityTypes.STRUCTURES.forEach(type -> event.registerEntityRenderer(type.get(), NoopRenderer::new));
     }
 
     public static void registerMarkers(Minecraft mc) {

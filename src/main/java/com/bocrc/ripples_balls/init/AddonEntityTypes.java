@@ -2,8 +2,10 @@ package com.bocrc.ripples_balls.init;
 
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.entity.CorpseEntity;
+import com.bocrc.ripples_balls.entity.structure.StructureEntity;
 import com.bocrc.ripples_balls.entity.projectile.ExplosiveProjectile;
 import com.bocrc.ripples_balls.jojoimpl.body_parts.SeveredPartEntity;
+import com.bocrc.ripples_balls.jojoimpl.devil_palm.DevilPalmEntity;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.BlockBallProjectile;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.SteelBallProjectile;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.BNRWKBombEntity;
@@ -29,6 +31,10 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Supplier;
 
 @EventBusSubscriber(modid = RipplesAddon.MOD_ID)
 public final class AddonEntityTypes {
@@ -89,6 +95,9 @@ public final class AddonEntityTypes {
 					.noSummon()
 					.sized(0.6f, 2f)
 					.build(createIDFor(key)));
+
+	public static final List<Supplier<? extends EntityType<? extends StructureEntity>>> STRUCTURES = new ArrayList<>();
+	public static final DeferredHolder<EntityType<?>, EntityType<DevilPalmEntity>> DEVIL_PALM = structure("devil_palm", DevilPalmEntity::new);
 
     public static final DeferredHolder<EntityType<?>, EntityType<NailProjectile>> NAIL = ENTITY_TYPES.register("nail", key ->
             EntityType.Builder.<NailProjectile>of(NailProjectile::new, MobCategory.MISC)
@@ -167,6 +176,16 @@ public final class AddonEntityTypes {
 		event.put(SCARY_MONSTERS_WALKABLE_MINION.get(), ScaryMonstersMinion.createMinionAttributes().build());
 		event.put(SCARY_MONSTERS_FLYABLE_MINION.get(), ScaryMonstersFlyableMinion.createAttributes().build());
 		event.put(SCARY_MONSTERS_SWIMMABLE_MINION.get(), ScaryMonstersSwimmableMinion.createAttributes().build());
+	}
+
+	private static <T extends StructureEntity> DeferredHolder<EntityType<?>, EntityType<T>> structure(String name, EntityType.EntityFactory<T> factory) {
+		DeferredHolder<EntityType<?>, EntityType<T>> type = ENTITY_TYPES.register(name, key -> EntityType.Builder.of(factory, MobCategory.MISC)
+				.fireImmune()
+				.clientTrackingRange(16)
+				.updateInterval(20)
+				.build(createIDFor(key)));
+		STRUCTURES.add(type);
+		return type;
 	}
 
 	public static String createIDFor(ResourceLocation key) {

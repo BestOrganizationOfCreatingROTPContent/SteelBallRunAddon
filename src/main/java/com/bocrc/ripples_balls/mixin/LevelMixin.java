@@ -1,5 +1,6 @@
 package com.bocrc.ripples_balls.mixin;
 
+import com.bocrc.ripples_balls.entity.structure.StructureEntity;
 import com.bocrc.ripples_balls.jojoimpl.stands.mandom.data.RewindContext;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.MinecraftServer;
@@ -15,6 +16,12 @@ import java.util.Objects;
 
 @Mixin(Level.class)
 public abstract class LevelMixin {
+    @Inject(method = "getBlockState", at = @At("RETURN"), cancellable = true, require = 1)
+    private void ripples_balls$structureBlockState(BlockPos pos, CallbackInfoReturnable<BlockState> cir) {
+        Level self = (Level) (Object) this;
+        if (!self.isClientSide()) cir.setReturnValue(StructureEntity.overrideState(self, pos, cir.getReturnValue()));
+    }
+
     @Inject(method = "setBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;I)Z", at = @At("HEAD"))
     private void registerBlockChange(BlockPos pos, BlockState newState, int flags, CallbackInfoReturnable<Boolean> cir) {
         if (!((Object) this instanceof ServerLevel serverLevel)) {
