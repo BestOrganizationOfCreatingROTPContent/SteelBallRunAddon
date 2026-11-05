@@ -14,6 +14,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Saddleable;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.BambooSaplingBlock;
 import net.minecraft.world.level.block.BambooStalkBlock;
 import net.minecraft.world.level.block.Blocks;
@@ -63,7 +64,7 @@ public class MountDashAbility extends SpinActionAbility {
             yRot = performer.getYRot();
             if (!level().isClientSide) {
                 LivingEntity vehicle = (LivingEntity) performer.getVehicle();
-                vehicle.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 100, 3, false, false, false));
+                vehicle.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, performer instanceof Player ? 100 : 20, 3, false, false, false));
                 ((SpinActionAbility) this.ability).gainSpinMastery(performer, 1f);
             }
         }

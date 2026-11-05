@@ -6,6 +6,7 @@ import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
 import com.bocrc.ripples_balls.network.toClient.SpinMasterInteractionPacket;
 import com.github.standobyte.jojo.adventure.npc.PowerUserMobEntity;
+import com.github.standobyte.jojo.init.ModItems;
 import com.github.standobyte.jojo.powersystem.PowerClass;
 import com.github.standobyte.jojo.powersystem.playerpower.PlayerPower;
 import net.minecraft.nbt.CompoundTag;
@@ -13,11 +14,10 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.network.PacketDistributor;
-
-// TODO защита при помощи натяжения кожи при наличии дальнобойного противника
 
 public class SpinMaster extends PowerUserMobEntity {
 
@@ -48,6 +48,7 @@ public class SpinMaster extends PowerUserMobEntity {
         }
     }
 
+    public long lastThrowTick = 0;
     protected SpinRangedCombatAI srcai;
     protected SpinItemManageAI ballManager = new SpinItemManageAI();
 
@@ -66,9 +67,16 @@ public class SpinMaster extends PowerUserMobEntity {
     }
 
     @Override
+    public boolean canAttack(LivingEntity target) {
+        if (target instanceof SpinMaster) return false;
+        return super.canAttack(target);
+    }
+
+    @Override
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
-        if (player instanceof ServerPlayer serverPlayer)
+        if (player instanceof ServerPlayer serverPlayer && !player.isHolding(ModItems.CHARACTER_TEST.get())) {
             PacketDistributor.sendToPlayer(serverPlayer, new SpinMasterInteractionPacket());
+        }
         return super.mobInteract(player, hand);
     }
 

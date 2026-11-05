@@ -11,6 +11,7 @@ import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.world.entity.HumanoidArm;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -72,11 +73,13 @@ public class BallThrowAbility extends SpinActionAbility {
             if (projectile != null) {
                 projectile.moveTo(performer.getEyePosition());
                 if (performer instanceof Mob mob && mob.getTarget() != null) {
-                    double d0 = mob.getTarget().getX() - mob.getX();
-                    double d1 = mob.getTarget().getY(0.125f) - projectile.getY();
-                    double d2 = mob.getTarget().getZ() - mob.getZ();
-                    double d3 = Math.sqrt(d0 * d0 + d2 * d2);
-                    projectile.shoot(d0, d1 + d3 * 0.2, d2, 2.0f, 0.0f);
+                    LivingEntity target = mob.getTarget();
+                    double d3 = Math.sqrt(Math.pow(target.getX() - projectile.getX(), 2) + Math.pow(target.getZ() - projectile.getZ(), 2));
+                    double ticks = Math.min(d3 / 2.0, 20);
+                    double d0 = target.getX() + (target.getX() - target.xo) * ticks - projectile.getX();
+                    double d1 = target.getY(0.5) - projectile.getY();
+                    double d2 = target.getZ() + (target.getZ() - target.zo) * ticks - projectile.getZ();
+                    projectile.shoot(d0, d1 + 0.015 * ticks * ticks / 2, d2, 2.0f, 0.0f);
                     performer.lookAt(EntityAnchorArgument.Anchor.FEET, mob.getTarget().position());
                 } else {
                     projectile.shootFromRotation(performer, 2.0F, 0.0F);

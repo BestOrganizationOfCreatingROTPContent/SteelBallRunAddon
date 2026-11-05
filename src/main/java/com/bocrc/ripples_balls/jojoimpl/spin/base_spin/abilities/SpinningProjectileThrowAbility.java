@@ -93,9 +93,10 @@ public class SpinningProjectileThrowAbility extends SpinActionAbility {
             if (projectile != null) {
                 projectile.moveTo(performer.getEyePosition());
                 if (performer instanceof Mob mob && mob.getTarget() != null) {
-                    double d0 = mob.getTarget().getX() - mob.getX();
+                    double ticks = Math.min(Math.sqrt(Math.pow(mob.getTarget().getX() - mob.getX(), 2) + Math.pow(mob.getTarget().getZ() - mob.getZ(), 2)) / 1.5, 20);
+                    double d0 = mob.getTarget().getX() + (mob.getTarget().getX() - mob.getTarget().xo) * ticks - mob.getX();
                     double d1 = mob.getTarget().getY(0.125f) - projectile.getY();
-                    double d2 = mob.getTarget().getZ() - mob.getZ();
+                    double d2 = mob.getTarget().getZ() + (mob.getTarget().getZ() - mob.getTarget().zo) * ticks - mob.getZ();
                     double d3 = Math.sqrt(d0 * d0 + d2 * d2);
                     projectile.shoot(d0, d1 + d3 * 0.2, d2, 1.5f, 1.0f);
                     performer.lookAt(EntityAnchorArgument.Anchor.FEET, mob.getTarget().position());
