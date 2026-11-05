@@ -35,6 +35,12 @@ public class SpinMaster extends PowerUserMobEntity {
     public void onAddedToLevel() {
         super.onAddedToLevel();
         PlayerPower.get(this).setPowerType(AddonPlayerPowers.SPIN.get());
+        if (!level().isClientSide()) {
+            PlayerPower.get(this).getCurTypeData(AddonPlayerPowers.SPIN).ifPresent(spinData -> {
+                spinData.getAllSkills().keySet().forEach(skill -> spinData._setSkillUnlocked(skill, true, true));
+                spinData.syncUnlockedSkills(this);
+            });
+        }
         if (!level().isClientSide() && !gotStartingBalls) {
             gotStartingBalls = true;
             this.setItemInHand(InteractionHand.MAIN_HAND, SteelBallItem.withSpinChargeAndColor(50, 0x74E400));
