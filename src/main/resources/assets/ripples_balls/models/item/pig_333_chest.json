@@ -1,0 +1,6 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "ripples_balls:item/pig_333_chest"
+  }
+}

@@ -23,6 +23,7 @@ public class DataGenerators {
         CompletableFuture<HolderLookup.Provider> lookupProvider = event.getLookupProvider();
 
         generator.addProvider(event.includeServer(), new AddonRecipeProvider(output, lookupProvider));
+        generator.addProvider(event.includeServer(), new AddonAdvancementProvider(output, lookupProvider));
         generator.addProvider(event.includeServer(), DAMAGE_TYPES.makeTagsDatagenProvider(event));
     }
 }

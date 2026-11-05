@@ -1,14 +1,17 @@
 package com.bocrc.ripples_balls.init;
 
 import com.bocrc.ripples_balls.RipplesAddon;
+import com.bocrc.ripples_balls.item.component.AchievementIconComponent;
 import com.bocrc.ripples_balls.item.component.DetonativeItemComponent;
 import com.bocrc.ripples_balls.item.component.DetonatorItemComponent;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.BNRWKItemBombComponent;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.component.CreamStarterData;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.component.MeatMaskComponent;
+import com.mojang.serialization.Codec;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.function.Supplier;
@@ -20,6 +23,14 @@ public class AddonItemComponents {
             ()-> DataComponentType.<CreamStarterData>builder()
                     .persistent(CreamStarterData.CODEC)
                     .networkSynchronized(CreamStarterData.STREAM_CODEC)
+                    .cacheEncoding()
+                    .build()
+    );
+
+    public static final Supplier<DataComponentType<AchievementIconComponent>> ACHIEVEMENT_ICON = DATA_COMPONENT_TYPES.register("achievement_icon",
+            () -> DataComponentType.<AchievementIconComponent>builder()
+                    .persistent(AchievementIconComponent.CODEC)
+                    .networkSynchronized(AchievementIconComponent.STREAM_CODEC)
                     .cacheEncoding()
                     .build()
     );
@@ -44,6 +55,31 @@ public class AddonItemComponents {
                     .persistent(BNRWKItemBombComponent.CODEC)
                     .networkSynchronized(BNRWKItemBombComponent.STREAM_CODEC)
                     .cacheEncoding());
+
+    public static final Supplier<DataComponentType<Integer>> CIGARETTE_BURN = DATA_COMPONENT_TYPES.registerComponentType("cigarette_burn",
+            builder -> builder
+                    .persistent(Codec.INT)
+                    .networkSynchronized(ByteBufCodecs.VAR_INT));
+
+    public static final Supplier<DataComponentType<Integer>> CIGARETTE_COUNT = DATA_COMPONENT_TYPES.registerComponentType("cigarette_count",
+            builder -> builder
+                    .persistent(Codec.INT)
+                    .networkSynchronized(ByteBufCodecs.VAR_INT));
+
+    public static final Supplier<DataComponentType<Long>> GUN_AIM_END_TICK = DATA_COMPONENT_TYPES.registerComponentType("gun_aim_end_tick",
+            builder -> builder
+                    .persistent(Codec.LONG)
+                    .networkSynchronized(ByteBufCodecs.VAR_LONG));
+
+    public static final Supplier<DataComponentType<Long>> GUN_LAST_SHOT_TICK = DATA_COMPONENT_TYPES.registerComponentType("gun_last_shot_tick",
+            builder -> builder
+                    .persistent(Codec.LONG)
+                    .networkSynchronized(ByteBufCodecs.VAR_LONG));
+
+    public static final Supplier<DataComponentType<Integer>> GUN_RELOAD_TICKS = DATA_COMPONENT_TYPES.registerComponentType("gun_reload_ticks",
+            builder -> builder
+                    .persistent(Codec.INT)
+                    .networkSynchronized(ByteBufCodecs.VAR_INT));
 
     public static final Supplier<DataComponentType<DetonatorItemComponent>> DETONATOR = DATA_COMPONENT_TYPES.registerComponentType("item_detonator",
             builder -> builder

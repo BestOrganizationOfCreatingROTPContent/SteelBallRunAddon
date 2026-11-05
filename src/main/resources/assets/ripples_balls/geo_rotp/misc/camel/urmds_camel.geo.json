@@ -1,0 +1,69 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.urmds_camel",
+				"texture_width": 64,
+				"texture_height": 64
+			},
+			"bones": [
+				{
+					"name": "body",
+					"pivot": [
+						0,
+						20,
+						9.5
+					],
+					"cubes": [
+						{
+							"origin": [
+								-7.5,
+								24,
+								-0.5
+							],
+							"size": [
+								15,
+								8,
+								13
+							],
+							"inflate": 0.2,
+							"uv": {
+								"up": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										15,
+										13
+									]
+								},
+								"west": {
+									"uv": [
+										15,
+										0
+									],
+									"uv_size": [
+										13,
+										8
+									]
+								},
+								"east": {
+									"uv": [
+										28,
+										0
+									],
+									"uv_size": [
+										13,
+										8
+									]
+								}
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}

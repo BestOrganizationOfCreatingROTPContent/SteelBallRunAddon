@@ -210,6 +210,6 @@ public class CorpseScreen extends AbstractContainerScreen<CorpseMenu> implements
 
     @Override
     public boolean isPauseScreen() {
-        return false;
+        return true;
     }
 }

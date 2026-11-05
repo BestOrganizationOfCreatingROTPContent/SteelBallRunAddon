@@ -7,9 +7,11 @@ modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
 authors="Weever, TiltoZavrium, MakutaZeml, DikiyTechies"
-logoFile="icon.png"
+logoFile="banner.png"
 credits='''
     StandoByte - creator of the ROTP
+    AugustDR - modeller for this mod
+    TheDoGGyS - help with ideas, assets
 '''
 description='''
     An addon thats adds Steel Ball Run content for the Ripples of the Past mod.

@@ -3,15 +3,18 @@ package com.bocrc.ripples_balls.init;
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.entity.CorpseEntity;
 import com.bocrc.ripples_balls.entity.projectile.ExplosiveProjectile;
+import com.bocrc.ripples_balls.jojoimpl.body_parts.SeveredPartEntity;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.BlockBallProjectile;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.SteelBallProjectile;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.BNRWKBombEntity;
+import com.bocrc.ripples_balls.jojoimpl.stands.catchtr.core.RainBladeEntity;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile.MeatDeformEntity;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile.MeatHarmEntity;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile.MeatHealEntity;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.NailProjectile;
 import com.bocrc.ripples_balls.powersystem.standpower.act.ActedStandEntity;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntity;
+import com.bocrc.ripples_balls.jojoimpl.stands.wired.entity.WiredHookEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
@@ -105,11 +108,35 @@ public final class AddonEntityTypes {
 					.clientTrackingRange(4)
 					.updateInterval(10)
 					.build(createIDFor(key)));
+    public static final DeferredHolder<EntityType<?>, EntityType<WiredHookEntity>> WIRED_HOOK = ENTITY_TYPES.register("wired_hook", key ->
+            EntityType.Builder.<WiredHookEntity>of((type, level) -> new WiredHookEntity(type, level), MobCategory.MISC)
+                    .noSave()
+                    .noSummon()
+                    .sized(0.25F, 0.25F)
+                    .clientTrackingRange(32)
+                    .updateInterval(1)
+                    .build(createIDFor(key)));
 
+
+	public static final DeferredHolder<EntityType<?>, EntityType<RainBladeEntity>> RAIN_KNIFE = ENTITY_TYPES.register("rain_knife", key ->
+			EntityType.Builder.<RainBladeEntity>of(RainBladeEntity::new, MobCategory.MISC)
+//			.noLootTable()
+					.sized(0.25F, 0.25F)
+					.clientTrackingRange(24)
+					.updateInterval(10)
+					.build(createIDFor(key)));
+
+	public static final DeferredHolder<EntityType<?>, EntityType<SeveredPartEntity>> SEVERED_PART = ENTITY_TYPES.register("severed_part", key ->
+			EntityType.Builder.<SeveredPartEntity>of(SeveredPartEntity::new, MobCategory.MISC)
+					.sized(0.5F, 0.5F)
+					.clientTrackingRange(32)
+					.updateInterval(2)
+					.build(createIDFor(key)));
 
 	@SubscribeEvent
 	public static void registerAttributes(EntityAttributeCreationEvent event) {
 		event.put(ACTED_STAND.get(), StandEntity.createAttributes().build());
+		event.put(SEVERED_PART.get(), SeveredPartEntity.createAttributes().build());
 	}
 
 	public static String createIDFor(ResourceLocation key) {

@@ -1,8 +1,18 @@
 package com.bocrc.ripples_balls.client;
 
+import com.bocrc.ripples_balls.jojoimpl.horse_clothes.client.CamelClothesLayer;
+import com.bocrc.ripples_balls.jojoimpl.horse_clothes.client.HorseClothesLayer;
+import com.bocrc.ripples_balls.jojoimpl.horse_clothes.client.PigClothesLayer;
+import net.minecraft.client.renderer.entity.CamelRenderer;
+import net.minecraft.client.renderer.entity.ChestedHorseRenderer;
+import net.minecraft.client.renderer.entity.HorseRenderer;
+import net.minecraft.client.renderer.entity.PigRenderer;
+import net.minecraft.world.entity.animal.horse.Mule;
+import net.minecraft.world.entity.EntityType;
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.client.entityrenderer.BlockBallProjectileRenderer;
 import com.bocrc.ripples_balls.client.entityrenderer.CorpseRenderer;
+import com.bocrc.ripples_balls.jojoimpl.body_parts.client.SeveredPartRenderer;
 import com.bocrc.ripples_balls.client.entityrenderer.KamikazeBeltLayer;
 import com.bocrc.ripples_balls.client.entityrenderer.SteelBallProjectileRenderer;
 import com.bocrc.ripples_balls.client.renderitem.SteelBallRenderer;
@@ -11,19 +21,27 @@ import com.bocrc.ripples_balls.client.ui.screen_jojomenu.SBRMenuTabs;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.init.AddonParticles;
 import com.bocrc.ripples_balls.init.power.AddonStands;
+import com.bocrc.ripples_balls.init.power.stands.StandInitTwentyCenturyBoy;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.client.BNRWKBombEntityRenderer;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.client.BNRWKBombMarker;
+import com.bocrc.ripples_balls.jojoimpl.stands.chocolate_disco.client.CSSelectedEntityMarker;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.client.BNRWKBombParticle;
+import com.bocrc.ripples_balls.jojoimpl.stands.catchtr.client.CTRLayer;
+import com.bocrc.ripples_balls.jojoimpl.stands.catchtr.client.entityrenderer.RainKnifeRenderer;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.client.renderer.DisguiseLayer;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.client.renderer.MeatDeformRender;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.client.renderer.MeatHarmRenderer;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.client.renderer.MeatHealRender;
 import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.client.TotBEntityMagnetsMarker;
 import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.client.TotBMagnifyParticlesMarker;
+import com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.client.TwentyCenturyBoyStandSkinView;
+import com.bocrc.ripples_balls.jojoimpl.stands.wired.client.renderer.WiredHookRenderer;
+import com.bocrc.ripples_balls.jojoimpl.stands.wired.client.renderer.WiredMouthLayer;
 import com.bocrc.ripples_balls.powersystem.standpower.act.client.ActedCosmeticStandStats;
 import com.bocrc.ripples_balls.powersystem.standpower.act.client.ActedStandRenderer;
 import com.github.standobyte.jojo.client.entityrender.entities.SimpleEntityModel;
 import com.github.standobyte.jojo.client.entityrender.entities.SimpleEntityRenderer;
+import com.github.standobyte.jojo.client.standskin.StandSkinsScreen;
 import com.github.standobyte.jojo.client.ui.StandStatsRenderer;
 import com.github.standobyte.jojo.client.ui.marker.MarkerRenderer;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
@@ -64,6 +82,8 @@ public class ClientSetUp {
         StandStatsRenderer.overrideCosmeticStats(AddonStands.TUSK.getId(), new ActedCosmeticStandStats());
         Minecraft mc = Minecraft.getInstance();
         registerMarkers(mc);
+
+        StandSkinsScreen.skinViewTypes.put(StandInitTwentyCenturyBoy.SKIN_UI_TYPE, TwentyCenturyBoyStandSkinView::new);
     }
 
     @SubscribeEvent
@@ -87,12 +107,16 @@ public class ClientSetUp {
                 .initResourceModel(RipplesAddon.resLoc("nail"), SimpleEntityModel::new, true)
                 .initTexture(RipplesAddon.resLoc("textures/entity/nail.png"), true));
         event.registerEntityRenderer(AddonEntityTypes.EXPLOSIVE.get(), ctx -> new ThrownItemRenderer<>(ctx, 1f, false));
+      event.registerEntityRenderer(AddonEntityTypes.RAIN_KNIFE.get(), RainKnifeRenderer::new);
+      event.registerEntityRenderer(AddonEntityTypes.WIRED_HOOK.get(), WiredHookRenderer::new);
+        event.registerEntityRenderer(AddonEntityTypes.SEVERED_PART.get(), SeveredPartRenderer::new);
     }
 
     public static void registerMarkers(Minecraft mc) {
         MarkerRenderer.registerMarkerRenderer(new BNRWKBombMarker(mc));
         MarkerRenderer.registerMarkerRenderer(new TotBMagnifyParticlesMarker(mc));
         MarkerRenderer.registerMarkerRenderer(new TotBEntityMagnetsMarker(mc));
+        MarkerRenderer.registerMarkerRenderer(new CSSelectedEntityMarker(mc));
     }
 
     @SubscribeEvent
@@ -106,11 +130,22 @@ public class ClientSetUp {
         for (var playerRenderer : renderers.getSkinMap().values()) {
             castToHumanoid(playerRenderer).ifPresent(r -> addHumanoidLayers(r, context));
         }
+        if (event.getRenderer(EntityType.HORSE) instanceof HorseRenderer horseRenderer) {
+            horseRenderer.addLayer(new HorseClothesLayer<>(horseRenderer));
+        }
+        ChestedHorseRenderer<Mule> muleRenderer = event.getRenderer(EntityType.MULE);
+        muleRenderer.addLayer(new HorseClothesLayer<>(muleRenderer));
+        CamelRenderer camelRenderer = event.getRenderer(EntityType.CAMEL);
+        camelRenderer.addLayer(new CamelClothesLayer(camelRenderer));
+        PigRenderer pigRenderer = event.getRenderer(EntityType.PIG);
+        pigRenderer.addLayer(new PigClothesLayer(pigRenderer));
     }
 
     private static <T extends LivingEntity, M extends HumanoidModel<T>> void addHumanoidLayers(LivingEntityRenderer<T, M> renderer, EntityRendererProvider.Context context) {
         renderer.addLayer(new DisguiseLayer<>(renderer));
         renderer.addLayer(new KamikazeBeltLayer<>(renderer,
                 new HumanoidArmorModel<>(context.bakeLayer(ModelLayers.PLAYER_OUTER_ARMOR))));
+        renderer.addLayer(new CTRLayer<>(renderer));
+        renderer.addLayer(new WiredMouthLayer<>(renderer));
     }
 }

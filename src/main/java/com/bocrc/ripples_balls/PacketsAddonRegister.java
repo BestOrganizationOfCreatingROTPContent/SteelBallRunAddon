@@ -1,10 +1,16 @@
 package com.bocrc.ripples_balls;
 
 import com.bocrc.ripples_balls.network.BombSyncPacket;
+import com.bocrc.ripples_balls.network.toClient.BodyPartsSyncPacket;
+import com.bocrc.ripples_balls.network.toClient.HorseClothesSyncPacket;
 import com.bocrc.ripples_balls.network.toClient.MandomResetDeathTimePacket;
 import com.bocrc.ripples_balls.network.toClient.MandomRewindEffectPacket;
+import com.bocrc.ripples_balls.network.toClient.StandSoundPacket;
 import com.bocrc.ripples_balls.network.toClient.SyncHadCorpsePacket;
+import com.bocrc.ripples_balls.network.toServer.BodyPartsModelTypesPacket;
 import com.bocrc.ripples_balls.network.toServer.CorpseScreenOpenPacket;
+import com.bocrc.ripples_balls.network.toServer.DeleteNonHumanoidModels;
+import com.bocrc.ripples_balls.network.toServer.GunFirePacket;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -24,8 +30,15 @@ public class PacketsAddonRegister {
         PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToClient, new SyncHadCorpsePacket.Handler(RipplesAddon.resLoc("had_corpse")));
         PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToClient, new MandomResetDeathTimePacket.Handler(RipplesAddon.resLoc("mandom_reset")));
         PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToClient, new MandomRewindEffectPacket.Handler(RipplesAddon.resLoc("mandom_rewind_effect")));
+        PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToClient, new StandSoundPacket.Handler(RipplesAddon.resLoc("stand_sound")));
+        PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToClient, new HorseClothesSyncPacket.Handler(RipplesAddon.resLoc("horse_clothes")));
+        PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToClient, new BodyPartsSyncPacket.Handler(RipplesAddon.resLoc("body_parts")));
+
 
         PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToServer, new CorpseScreenOpenPacket.Handler(RipplesAddon.resLoc("corpse_menu")));
+        PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToServer, new DeleteNonHumanoidModels.Handler(RipplesAddon.resLoc("remove_mob_mask")));
+        PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToServer, new BodyPartsModelTypesPacket.Handler(RipplesAddon.resLoc("body_parts_models")));
+        PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToServer, new GunFirePacket.Handler(RipplesAddon.resLoc("gun_fire")));
 
         PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToClient, new BombSyncPacket.Handler(RipplesAddon.resLoc("bomb_ticks")));
     }

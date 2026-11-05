@@ -1,0 +1,34 @@
+{
+    "parent": "ripples_balls:root",
+    "criteria": {
+        "done": {
+            "trigger": "minecraft:impossible"
+        }
+    },
+    "display": {
+        "description": {
+            "translate": "advancements.ripples_balls.spin.description"
+        },
+        "icon": {
+            "components": {
+                "minecraft:dyed_color": {
+                    "rgb": 2539600
+                },
+                "ripples_balls:item_spin_charge": {
+                    "spinCharge": 20.0
+                }
+            },
+            "count": 1,
+            "id": "ripples_balls:steel_ball"
+        },
+        "title": {
+            "translate": "advancements.ripples_balls.spin.title"
+        }
+    },
+    "requirements": [
+        [
+            "done"
+        ]
+    ],
+    "sends_telemetry_event": true
+}

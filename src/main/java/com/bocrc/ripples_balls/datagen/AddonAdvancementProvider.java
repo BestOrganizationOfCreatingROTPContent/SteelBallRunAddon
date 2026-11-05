@@ -1,0 +1,67 @@
+package com.bocrc.ripples_balls.datagen;
+
+import com.bocrc.ripples_balls.RipplesAddon;
+import com.bocrc.ripples_balls.init.AddonItemComponents;
+import com.bocrc.ripples_balls.init.AddonItems;
+import com.bocrc.ripples_balls.init.power.AddonStands;
+import com.bocrc.ripples_balls.item.component.AchievementIconComponent;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
+import net.minecraft.advancements.*;
+import net.minecraft.advancements.critereon.ImpossibleTrigger;
+import net.minecraft.advancements.critereon.PlayerTrigger;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.data.PackOutput;
+import net.minecraft.data.advancements.AdvancementProvider;
+import net.minecraft.data.advancements.AdvancementSubProvider;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
+
+import java.util.List;
+import java.util.concurrent.CompletableFuture;
+import java.util.function.Consumer;
+
+public class AddonAdvancementProvider extends AdvancementProvider {
+    public AddonAdvancementProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+        super(output, registries, List.of(new Achievements()));
+    }
+
+    private static class Achievements implements AdvancementSubProvider {
+        @Override
+        public void generate(HolderLookup.Provider registries, Consumer<AdvancementHolder> saver) {
+            AdvancementHolder root = Advancement.Builder.advancement()
+                    .display(icon(AchievementIconComponent.texture(RipplesAddon.resLoc("gui/addon_icon"))), title("root"), desc("root"),
+                            ResourceLocation.withDefaultNamespace("textures/gui/advancements/backgrounds/stone.png"),
+                            AdvancementType.TASK, false, false, false)
+                    .addCriterion("done", PlayerTrigger.TriggerInstance.tick())
+                    .save(saver, RipplesAddon.resLoc("root").toString());
+
+            // <=== Mandom ===>
+            achievement(saver, root, "first_rewind", icon(AchievementIconComponent.stand(AddonStands.MANDOM.getId())), AdvancementType.TASK);
+
+            // <=== Spin ===>
+            achievement(saver, root, "spin", SteelBallItem.withSpinCharge(20), AdvancementType.TASK);
+        }
+
+        private static void achievement(Consumer<AdvancementHolder> saver, AdvancementHolder parent, String id, ItemStack icon, AdvancementType frame) {
+            Advancement.Builder.advancement().parent(parent)
+                    .display(icon, title(id), desc(id), null, frame, true, true, false)
+                    .addCriterion("done", CriteriaTriggers.IMPOSSIBLE.createCriterion(new ImpossibleTrigger.TriggerInstance()))
+                    .save(saver, RipplesAddon.resLoc(id).toString());
+        }
+
+        private static ItemStack icon(AchievementIconComponent component) {
+            ItemStack stack = AddonItems.ACHIEVEMENT_ICON.toStack();
+            stack.set(AddonItemComponents.ACHIEVEMENT_ICON.get(), component);
+            return stack;
+        }
+
+        private static Component title(String id) {
+            return Component.translatable("advancements.ripples_balls." + id + ".title");
+        }
+
+        private static Component desc(String id) {
+            return Component.translatable("advancements.ripples_balls." + id + ".description");
+        }
+    }
+}

@@ -1,0 +1,1 @@
+I think we need to use something liek "mechanics" folder to have some abstract systems that we can use in abilities, because body parts it's abstract system and we need to use it in a bunch of stands

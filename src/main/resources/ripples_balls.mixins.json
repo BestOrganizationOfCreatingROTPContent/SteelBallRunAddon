@@ -1,23 +1,44 @@
 {
-  "required": true,
-  "compatibilityLevel": "JAVA_21",
-  "package": "com.bocrc.ripples_balls.mixin",
-  "refmap": "mixins.ripples_balls.refmap.json",
-  "minVersion": "0.8.5",
-  "mixins": [
-    "LevelMixin",
-    "LivingEntityMixin",
-    "MobMixin",
-    "ServerItemCooldownsMixin",
-    "LivingEntityMixin",
-    "ProjectileEffectAdderMixin",
-    "ServerItemCooldownsMixin"
-  ],
-  "client": [
-    "HumanoidArmorLayerMixin",
-    "ItemInHandLayerMixin",
-    "client.StandSkinActAnimMixin",
-    "client.firstperson.ItemInHandRendererMixin",
-    "client.item_rotation.ItemRendererMixin"
-  ]
+    "required": true,
+    "compatibilityLevel": "JAVA_21",
+    "package": "com.bocrc.ripples_balls.mixin",
+    "refmap": "mixins.ripples_balls.refmap.json",
+    "minVersion": "0.8.5",
+    "mixins": [
+        "ClothesDispenseMixin",
+        "ClothesItemMixin",
+        "ClothesSlotTypeMixin",
+        "LevelMixin",
+        "LivingEntityMixin",
+        "MannequinEntityMixin",
+        "MobMixin",
+        "ModItemsCreativeTabMixin",
+        "ProjectileEffectAdderMixin",
+        "ServerItemCooldownsMixin",
+        "ServerPlayerMixin",
+        "StoryCharacterMixin",
+        "ServerGamePacketListenerImplMixin",
+        "CrazyDHealAbilityMixin",
+        "compat.firstaid.FirstAidEventHandlerMixin"
+    ],
+    "client": [
+        "client.CamelRendererMixin",
+        "client.ChestedHorseRendererMixin",
+        "client.HorseMarkingLayerMixin",
+        "client.HorseRendererMixin",
+        "client.PigRendererMixin",
+        "client.HumanoidClothesModelMixin",
+        "client.HumanoidModelMixin",
+        "client.StandSkinActAnimMixin",
+        "client.accessor.CameraAccessor",
+        "client.accessor.ParticleAccessor",
+        "client.accessor.ParticleEngineAccessor",
+        "client.firstperson.ItemInHandRendererMixin",
+        "client.item_rotation.ItemRendererMixin",
+        "client.HorseInventoryMenuMixin",
+        "client.LivingEntityRendererMixin",
+        "client.ItemInHandLayerMixin",
+        "client.HumanoidArmorLayerMixin",
+        "client.HumanoidClothesLayerMixin"
+    ]
 }

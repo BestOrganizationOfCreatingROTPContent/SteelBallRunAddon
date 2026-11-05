@@ -1,0 +1,24 @@
+{
+    "character": "ripples_balls:slow_dancer",
+    "story_part": "jojo_ripples:p7",
+    "pieces": {
+        "head": {
+            "item_model": "ripples_balls:clothes/slow_dancer_head",
+            "item_name": {
+                "translate": "item.ripples_balls.slow_dancer_head"
+            }
+        },
+        "chest": {
+            "item_model": "ripples_balls:clothes/slow_dancer_chest",
+            "item_name": {
+                "translate": "item.ripples_balls.slow_dancer_chest"
+            }
+        },
+        "legs": {
+            "item_model": "ripples_balls:clothes/slow_dancer_legs",
+            "item_name": {
+                "translate": "item.ripples_balls.slow_dancer_legs"
+            }
+        }
+    }
+}

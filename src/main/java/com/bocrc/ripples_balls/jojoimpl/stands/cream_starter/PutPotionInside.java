@@ -57,7 +57,7 @@ public class PutPotionInside extends CreamStarterAbility{
                         potion = performer.getItemInHand(hand);
                         creamStarterData.setEffect(potion);
                         creamStarterData.setMeatEffect(Math.min(60, creamStarterData.getMeat()));
-                        RipplesAddon.getLogger().debug("Ticks {}",curPhaseTick);
+//                        RipplesAddon.getLogger().debug("Ticks {}",curPhaseTick);
                     }
 
                 }
