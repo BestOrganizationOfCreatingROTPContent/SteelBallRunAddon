@@ -37,7 +37,7 @@ public class SpinMaster extends PowerUserMobEntity {
         PlayerPower.get(this).setPowerType(AddonPlayerPowers.SPIN.get());
         if (!level().isClientSide()) {
             PlayerPower.get(this).getCurTypeData(AddonPlayerPowers.SPIN).ifPresent(spinData -> {
-                spinData.getAllSkills().keySet().forEach(skill -> spinData._setSkillUnlocked(skill, true, true));
+                spinData.getAllSkills().keySet().forEach(skill -> spinData._setSkillUnlocked(skill, true));
                 spinData.syncUnlockedSkills(this);
             });
         }
