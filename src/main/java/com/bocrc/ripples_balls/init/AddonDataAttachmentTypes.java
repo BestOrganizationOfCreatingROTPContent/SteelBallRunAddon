@@ -4,6 +4,7 @@ import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.jojoimpl.body_parts.LivingBodyPartsData;
 import com.bocrc.ripples_balls.jojoimpl.corpse.CorpseData;
 import com.bocrc.ripples_balls.jojoimpl.horse_clothes.HorseClothesInventory;
+import com.bocrc.ripples_balls.jojoimpl.stands.civil_war.guilt.GuiltData;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.NailData;
 import com.mojang.serialization.Codec;
 import net.minecraft.world.entity.LivingEntity;
@@ -23,6 +24,9 @@ public final class AddonDataAttachmentTypes {
 
     public static final Supplier<AttachmentType<NailData>> NAILS = ATTACHMENT_TYPES.register("nails",
             () -> AttachmentType.serializable(obj -> obj instanceof LivingEntity entity ? new NailData(entity) : null).build());
+
+	public static final Supplier<AttachmentType<GuiltData>> GUILT = ATTACHMENT_TYPES.register("guilt",
+			() -> AttachmentType.serializable(obj -> obj instanceof LivingEntity entity ? new GuiltData(entity) : null).build());
 
 	public static final Supplier<AttachmentType<CorpseData>> CORPSE_HOLDER = ATTACHMENT_TYPES.register("corpse_holder",
 			() -> AttachmentType.serializable(obj -> obj instanceof Player entity? new CorpseData(entity): null).build());
