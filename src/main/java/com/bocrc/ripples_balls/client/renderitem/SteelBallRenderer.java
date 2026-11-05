@@ -64,7 +64,7 @@ public class SteelBallRenderer extends CustomItemRenderer {
                 break;
             case THIRD_PERSON_RIGHT_HAND, THIRD_PERSON_LEFT_HAND:
             default:
-                poseStack.translate(0, -1.05F, 0F);
+                poseStack.translate(0, -1.05F, -0.078F);
                 poseStack.scale(0.7f, 0.7f, 0.7f);
                 break;
         }
