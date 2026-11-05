@@ -25,6 +25,7 @@
     "client.MarkerOffsetMixin",
     "client.StandSkinActAnimMixin",
     "client.firstperson.ItemInHandRendererMixin",
+    "client.item_rotation.ItemInHandRendererSpinMixin",
     "client.item_rotation.ItemRendererMixin"
   ]
 }

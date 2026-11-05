@@ -78,8 +78,9 @@ public class ItemSpinCharge {
         if (lastTick != null && lastTick == gameTime) return;
         Lerp.FloatValue rotationDegrees = CL_ROTATIONS.computeIfAbsent(id, __ -> new Lerp.FloatValue());
         rotationDegrees.set((rotationDegrees.get() + spinCharge * 2), true);
-        if (spinCharge == 0) {
-            rotationDegrees.set(0, false);
+        if (rotationDegrees.value >= 360) {
+            rotationDegrees.value -= 360;
+            rotationDegrees.prevValue -= 360;
         }
     }
 
