@@ -73,6 +73,7 @@
   "attributes.ripples_balls.generic.base_power_energy_cost": "Power Energy Cost",
   "attributes.ripples_balls.generic.base_stand_stamina_cost": "Stand Stamina Cost",
   "attributes.ripples_balls.generic.superstition": "(WIP) Superstition",
+  "attribute.name.jojo_ripples.sun_burn_damage": "Sun Burn Damage",
 
 
   "jojo_ripples.ability.cs_shot": "Shot Meat Cream",
