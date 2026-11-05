@@ -16,9 +16,8 @@ import static com.bocrc.ripples_balls.jojoimpl.spin.base_spin.skilltree.SpinMenu
 
 final class SpinSkillWidget {
     static final int SIZE = 26;
-    private static final ResourceLocation LOCKED = RipplesAddon.resLoc("textures/gui/paper_style/widget/frame_texture_locked.png");
-    private static final ResourceLocation UNLOCKED = RipplesAddon.resLoc("textures/gui/paper_style/widget/frame_texture_unlocked.png");
-    final SpinUnlockableSkill skill;
+    private static final ResourceLocation LOCKED = RipplesAddon.resLoc("textures/gui/paper_style/widget/skill_frame.png");
+    private static final ResourceLocation UNLOCKED = RipplesAddon.resLoc("textures/gui/paper_style/widget/skill_frame_learned.png");    final SpinUnlockableSkill skill;
     final int worldX;
     final int worldY;
 

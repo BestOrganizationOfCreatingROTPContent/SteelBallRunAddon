@@ -56,9 +56,16 @@ public class SpinMasterScreen extends Screen {
                 if (from == null) continue;
                 int x1 = treeX + from.x() + 13, y1 = treeY + from.y() + 13;
                 int x2 = treeX + node.worldX + 13, y2 = treeY + node.worldY + 13;
-                int color = data != null && data.isSkillUnlocked(prerequisite) ? GREEN : 0xFF9B907C;
-                graphics.fill(Math.min(x1, x2), y1, Math.max(x1, x2) + 1, y1 + 2, color);
-                graphics.fill(x2, Math.min(y1, y2), x2 + 2, Math.max(y1, y2) + 1, color);
+                boolean learned = data != null && data.isSkillUnlocked(prerequisite);
+                int color = learned ? 0xFFFFFFFF : 0xFF9B907C;
+                int width = 2;
+                if (learned) {
+                    width = 1;
+                    graphics.fill(Math.min(x1, x2) - 1, y1 - 1, Math.max(x1, x2) + 2, y1 + 2, 0xFF000000);
+                    graphics.fill(x2 - 1, Math.min(y1, y2) - 1, x2 + 2, Math.max(y1, y2) + 2, 0xFF000000);
+                }
+                graphics.fill(Math.min(x1, x2), y1, Math.max(x1, x2) + 1, y1 + width, color);
+                graphics.fill(x2, Math.min(y1, y2), x2 + width, Math.max(y1, y2) + 1, color);
             }
         }
         SpinSkillWidget hovered = null;

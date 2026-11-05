@@ -52,12 +52,11 @@ public class SpinPowerType extends PlayerPowerType<SpinData> {
             "drop_shard_shooting_ball", key -> new AbilityType<>(key, DropShardShootingBallAbility::new));
 
     public static final DeferredHolder<AbilityType<?>, AbilityType<Ability>> OPTICAL_ILLUSIONS = ABILITY_TYPES.register(
-            "optical_illusions", key -> new AbilityType<>(key, MiragesAbility::new));
+            "optical_illusions", key -> new AbilityType<>(key, OpticalIllusionsAbility::new));
 
 
     // TODO spin mastery rebalance
     // TODO cooldowns
-    // TODO optical_illusions integration to skill tree
 
     public static final DeferredHolder<PlayerPowerType<?>, SpinPowerType> SPIN = PLAYER_POWERS.register(
             "spin", key -> new SpinPowerType(key, new MovesetBuilder()
@@ -68,7 +67,7 @@ public class SpinPowerType extends PlayerPowerType<SpinData> {
                     .addSkill(new SpinUnlockableSkill("throw_disarming_ball").setSpinMasteryToUnlock(250).prerequisiteSkill("projectile_spin").withAbility("throw_disarming_ball"))
                     .addSkill(new SpinUnlockableSkill("throw_redirecting_ball").setSpinMasteryToUnlock(250).prerequisiteSkill("throw_disarming_ball").withAbility("throw_redirecting_ball"))
                     .addSkill(new SpinUnlockableSkill("throw_scanning_ball").setSpinMasteryToUnlock(500).prerequisiteSkill("projectile_spin").withAbility("throw_scanning_ball"))
-                    .addSkill(new SpinUnlockableSkill("optical_illusions").setSpinMasteryToUnlock(750).setPassive().prerequisiteSkill("tighten_skin"))
+                    .addSkill(new SpinUnlockableSkill("optical_illusions").setSpinMasteryToUnlock(750).setPassive().prerequisiteSkill("throw_scanning_ball"))
                     .addSkill(new SpinUnlockableSkill("ball_creation").setSpinMasteryToUnlock(500).setPassive().prerequisiteSkill("projectile_spin").withAbility("ball_barrage", "drop_shard_shooting_ball"))
                     .addSkill(new SpinUnlockableSkill("tighten_skin").setSpinMasteryToUnlock(250).prerequisiteSkill("body_spin_charge").withAbility("tighten_skin"))
                     .addSkill(new SpinUnlockableSkill("bleeding_removal").setSpinMasteryToUnlock(250).setPassive().prerequisiteSkill("tighten_skin"))
