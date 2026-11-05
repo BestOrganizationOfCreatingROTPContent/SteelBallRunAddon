@@ -4,6 +4,7 @@ import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.attachments.BlockTransparencyTracker;
 import com.github.standobyte.jojo.client.rendertype.CustomMultiBufferSource;
+import com.github.standobyte.jojo.client.util.functions.ClientUtil;
 import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -16,6 +17,7 @@ import net.minecraft.client.renderer.RenderStateShard;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.BlockRenderDispatcher;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.BlockPos;
@@ -60,6 +62,7 @@ public class TranslucentBlockRender {
             RenderStateShard.OutputStateShard targetShard = new RenderStateShard.OutputStateShard(
                     "spin_scanned_blocks",
                     () -> {
+                        Minecraft.getInstance().getMainRenderTarget().bindWrite(false);
                         RenderSystem.disableDepthTest();
                         RenderSystem.enableBlend();
                         RenderSystem.blendFunc(GlStateManager.SourceFactor.CONSTANT_ALPHA, GlStateManager.DestFactor.ONE_MINUS_CONSTANT_ALPHA);
@@ -90,7 +93,7 @@ public class TranslucentBlockRender {
                 -projectedView.z());
 
         BlockRenderDispatcher renderer = mc.getBlockRenderer();
-        BlockEntityRenderDispatcher blockEntityRenderer = mc.getBlockEntityRenderDispatcher();
+        BlockEntityRenderDispatcher blockEntityRenderers = mc.getBlockEntityRenderDispatcher();
         int overlayFade = Math.abs((int) (Util.getMillis() % 2000) / 100 - 10);
         int overlayTexture = OverlayTexture.pack(overlayFade, 10);
         blocks.forEach((targetPos, transparency) -> {
@@ -126,14 +129,16 @@ public class TranslucentBlockRender {
                             1010,
                             color,
                             model,
-                            null
+                            renderType
                     );
                 }
             }
-            if (mc.level.getBlockEntity(targetPos) != null) {
-                BlockEntity blockEntity = mc.level.getBlockEntity(targetPos);
-                MultiBufferSource multibuffersource1 =renderType -> buffers.getBuffer(renderType);
-                blockEntityRenderer.render(blockEntity, 0, poseStack, multibuffersource1);
+            BlockEntity blockEntity = mc.level.getBlockEntity(targetPos);
+            if (blockEntity != null) {
+                BlockEntityRenderer<BlockEntity> blockEntityRenderer = blockEntityRenderers.getRenderer(blockEntity);
+                if (blockEntityRenderer != null) {
+                    blockEntityRenderer.render(blockEntity, 0, poseStack, buffers, ClientUtil.MAX_LIGHT, OverlayTexture.NO_OVERLAY);
+                }
             }
 
             poseStack.popPose();

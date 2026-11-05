@@ -63,9 +63,6 @@ public class SimilarBlockBatchRendererUtil {
     }
 
 
-    // TODO multiblock (doors & beds) render
-    // TODO transparent block render
-    // TODO trapdoor render fix
     public static void tesselateWithBlockTypeO(
             ModelBlockRenderer blockRenderer,
             BlockAndTintGetter level,
@@ -98,7 +95,7 @@ public class SimilarBlockBatchRendererUtil {
         random.setSeed(seed);
         List<BakedQuad> list1 = model.getQuads(state, null, random, modelData, renderType);
         if (!list1.isEmpty()) {
-            blockRenderer.renderModelFaceFlat(level, state, pos, -1, packedOverlay, true, poseStack, consumer, list1, bitset);
+            blockRenderer.renderModelFaceFlat(level, state, pos, ClientUtil.MAX_LIGHT, packedOverlay, false, poseStack, consumer, list1, bitset);
         }
     }
 }

@@ -26,7 +26,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
@@ -228,7 +227,7 @@ public class SteelBallProjectile extends ModdedProjectileEntity implements ItemS
                     for (int y = -2; y < 3; y++) {
                         for (int z = -2; z < 3; z++) {
                             BlockPos scanPos = pos.offset(x, y, z);
-                            if (level.getBlockState(scanPos).canOcclude() && !level.getBlockState(scanPos).is(BlockTags.AIR)) {
+                            if (!level.getBlockState(scanPos).getCollisionShape(level, scanPos).isEmpty()) {
                                 transparencyTracker.addBlockTransparency(scanPos);
                             }
                         }
