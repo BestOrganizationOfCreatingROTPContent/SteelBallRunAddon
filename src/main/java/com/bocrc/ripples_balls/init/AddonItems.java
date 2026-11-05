@@ -106,7 +106,7 @@ public final class AddonItems {
     public static final ResourceLocation BASE_ABILITY_COOLDOWN_ID = RipplesAddon.resLoc("base_ability_cooldown");
     public static final ResourceLocation BASE_ITEM_COOLDOWN_ID = RipplesAddon.resLoc("base_item_cooldown");
     public static final ResourceLocation BASE_NEGATIVE_EFFECTS_DURATION_ID = RipplesAddon.resLoc("base_negative_effect_duration");
-    public static final ResourceLocation BASE_POWER_ENERGY_COST_ID = RipplesAddon.resLoc("base_power_energy_cost");
+    public static final ResourceLocation BASE_POWER_ENERGY_COST_ID = RipplesAddon.resLoc("base_power_energy_cost"); // needs to be checked with each power type
     public static final ResourceLocation BASE_STAND_STAMINA_COST_ID = RipplesAddon.resLoc("base_stand_stamina_cost");
     public static final ResourceLocation SUPERSTITION_ID = RipplesAddon.resLoc("superstition"); // todo corpse finder events
 

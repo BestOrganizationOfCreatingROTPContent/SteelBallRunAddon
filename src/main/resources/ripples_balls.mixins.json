@@ -15,10 +15,12 @@
     "MannequinEntityMixin",
     "MobMixin",
     "ModItemsCreativeTabMixin",
+    "PlayerPowerMixin",
     "ProjectileEffectAdderMixin",
     "ServerGamePacketListenerImplMixin",
     "ServerItemCooldownsMixin",
     "ServerPlayerMixin",
+    "StandPowerMixin",
     "StoryCharacterMixin",
     "compat.firstaid.FirstAidEventHandlerMixin"
   ],
