@@ -90,15 +90,17 @@ public class ChargeSpinAbility extends SpinActionAbility {
             boolean rightHanded = performer.getMainArm() == HumanoidArm.RIGHT;
             ItemStack mainHandItem = performer.getMainHandItem();
             ItemStack offHandItem = performer.getOffhandItem();
-            if (mainHandItem.getItem() instanceof SteelBallItem) {
+            if (mainHandItem.getItem() instanceof SteelBallItem && offHandItem.getItem() instanceof SteelBallItem) {
                 if (!level().isClientSide) {
-                    int id = rightHanded ? 1 : 2;
-                    PacketDistributor.sendToPlayersTrackingEntityAndSelf(performer, new AnimIDPacket(performer.getId(), id));
+                    PacketDistributor.sendToPlayersTrackingEntityAndSelf(performer, new AnimIDPacket(performer.getId(), 3));
+                }
+            } else if (mainHandItem.getItem() instanceof SteelBallItem) {
+                if (!level().isClientSide) {
+                    PacketDistributor.sendToPlayersTrackingEntityAndSelf(performer, new AnimIDPacket(performer.getId(), rightHanded ? 1 : 2));
                 }
             } else if (offHandItem.getItem() instanceof SteelBallItem) {
                 if (!level().isClientSide) {
-                    int id = rightHanded ? 2 : 1;
-                    PacketDistributor.sendToPlayersTrackingEntityAndSelf(performer, new AnimIDPacket(performer.getId(), id));
+                    PacketDistributor.sendToPlayersTrackingEntityAndSelf(performer, new AnimIDPacket(performer.getId(), rightHanded ? 2 : 1));
                 }
             }
         }
@@ -114,14 +116,12 @@ public class ChargeSpinAbility extends SpinActionAbility {
                 ItemSpinCharge mainHandBallSpinCharge = SpinUtil.getOrCreateStackSpinCharge(mainHandBall);
                 ItemSpinCharge offHandBallSpinCharge = SpinUtil.getOrCreateStackSpinCharge(offHandBall);
                 if (!level().isClientSide) {
-                    if ((mainHandBallSpinCharge != null && mainHandBallSpinCharge.canCharge()) && (offHandBallSpinCharge != null && offHandBallSpinCharge.canCharge())) {
+                    if (mainHandBallSpinCharge != null && offHandBallSpinCharge != null) {
                         PacketDistributor.sendToPlayersTrackingEntityAndSelf(performer, new AnimIDPacket(performer.getId(), 3));
-                    } else if (mainHandBallSpinCharge != null && mainHandBallSpinCharge.canCharge()) {
-                        int animID = rightHanded ? 1 : 2;
-                        PacketDistributor.sendToPlayersTrackingEntityAndSelf(performer, new AnimIDPacket(performer.getId(), animID));
-                    } else if (offHandBallSpinCharge != null && offHandBallSpinCharge.canCharge()) {
-                        int animID = rightHanded ? 2 : 1;
-                        PacketDistributor.sendToPlayersTrackingEntityAndSelf(performer, new AnimIDPacket(performer.getId(), animID));
+                    } else if (mainHandBallSpinCharge != null) {
+                        PacketDistributor.sendToPlayersTrackingEntityAndSelf(performer, new AnimIDPacket(performer.getId(), rightHanded ? 1 : 2));
+                    } else if (offHandBallSpinCharge != null) {
+                        PacketDistributor.sendToPlayersTrackingEntityAndSelf(performer, new AnimIDPacket(performer.getId(), rightHanded ? 2 : 1));
                     }
                 }
 
