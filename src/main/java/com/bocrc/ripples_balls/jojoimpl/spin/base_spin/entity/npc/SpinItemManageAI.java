@@ -19,7 +19,6 @@ import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.Map;
 
-// TODO фикс синхронизации поворотов шаров в руках NPC
 public class SpinItemManageAI extends ItemManageAI {
 
     public SpinItemManageAI() {

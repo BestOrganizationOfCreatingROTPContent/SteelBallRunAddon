@@ -2,6 +2,7 @@ package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.npc;
 
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.init.power.AddonPlayerPowers;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
 import com.bocrc.ripples_balls.network.toClient.SpinMasterInteractionPacket;
 import com.github.standobyte.jojo.adventure.npc.PowerUserMobEntity;
@@ -36,6 +37,15 @@ public class SpinMaster extends PowerUserMobEntity {
         PlayerPower.get(this).setPowerType(AddonPlayerPowers.SPIN.get());
         this.setItemInHand(InteractionHand.MAIN_HAND, SteelBallItem.withSpinChargeAndColor(50, 0x74E400));
         this.setItemInHand(InteractionHand.OFF_HAND, SteelBallItem.withSpinChargeAndColor(50, 0x74E400));
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (level().isClientSide()) {
+            ItemSpinCharge.tick(getMainHandItem(), level());
+            ItemSpinCharge.tick(getOffhandItem(), level());
+        }
     }
 
     protected SpinRangedCombatAI srcai;
