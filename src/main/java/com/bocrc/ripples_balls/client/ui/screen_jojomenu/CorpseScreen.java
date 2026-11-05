@@ -22,6 +22,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
+import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
 import org.joml.Quaternionf;
 import org.joml.Vector2f;
@@ -34,11 +35,13 @@ public class CorpseScreen extends AbstractContainerScreen<CorpseMenu> implements
     protected TabCategory category;
     protected Tab tab;
 
+    protected CorpseMenu menu;
+
     public CorpseScreen(CorpseMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
         tab = SBRMenuTabs.CORPSE_TAB;
         category = tab.getCategory();
-
+        this.menu = menu;
     }
 
     @Override
@@ -62,6 +65,10 @@ public class CorpseScreen extends AbstractContainerScreen<CorpseMenu> implements
     @Override
     public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
         super.render(guiGraphics, mouseX, mouseY, partialTick);
+
+        // for some reason ts doesn't render
+        if (hoveredSlot != null)
+            renderTooltip(guiGraphics, mouseX, mouseY);
     }
 
     @Override
@@ -206,6 +213,22 @@ public class CorpseScreen extends AbstractContainerScreen<CorpseMenu> implements
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
         if (clickTab(mouseX, mouseY, button, this)) return true;
         return super.mouseClicked(mouseX, mouseY, button);
+    }
+
+    @Nullable
+    protected Slot findSlot(double mouseX, double mouseY) {
+        for (int i = 0; i < this.menu.slots.size(); i++) {
+            Slot slot = this.menu.slots.get(i);
+
+            if (this.isHovering(slot, mouseX, mouseY)) {
+                return slot;
+            }
+        }
+        return null;
+    }
+
+    protected boolean isHovering(Slot slot, double mouseX, double mouseY) {
+        return this.isHovering(slot.x, slot.y, 20, 20, mouseX, mouseY);
     }
 
     @Override
