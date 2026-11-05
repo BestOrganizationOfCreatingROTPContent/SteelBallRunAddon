@@ -95,21 +95,18 @@ public class HeyYaLayer<T extends LivingEntity, M extends HumanoidModel<T>>
 
         if (skin != null) {
             ActionAnimIdentifier animToPlay = (!firstPerson && entity.isCrouching())
-                    ? ActionAnimIdentifier.getOrCreate("crouch", true)
+                    ? ActionAnimIdentifier.getOrCreate("crouch").setIdle()
                     : StandEntityRenderer.IDLE_ANIM;
 
-            RotpAnimDefinition anim = skin.getAnimation(MODEL, anims -> {
-                if (anims == null) {
-                    return null;
-                }
-                RotpAnimDefinition selectedAnim = anims.getNamedAnim(animToPlay);
-                return selectedAnim != null ? selectedAnim : anims.getNamedAnim(StandEntityRenderer.IDLE_ANIM);
-            });
+            RotpAnimDefinition anim = skin.getAnimation(MODEL, animToPlay);
+            if (anim == null) {
+                anim = skin.getAnimation(MODEL, StandEntityRenderer.IDLE_ANIM);
+            }
 
             if (anim != null) {
                 float animTime = anim.getAnimTime(ageInTicks);
                 AnimMolangVariables animVariables = AnimMolangVariables.extract(entity, partialTicks);
-                anim.animate(model, animVariables, null, animTime, 1.0F);
+                anim.animate(model, animTime, 1.0F, animVariables, null);
             }
         }
 

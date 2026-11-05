@@ -189,13 +189,13 @@ public class MandomLayer<T extends LivingEntity, M extends HumanoidModel<T>> ext
 
         AnimMolangVariables animVariables = AnimMolangVariables.extract(entity, partialTicks);
         frame.clear();
-        RotpAnimDefinition idle = skin.getAnimation(MODEL_ID, anims -> anims != null ? anims.getNamedAnim(StandEntityRenderer.IDLE_ANIM) : null);
+        RotpAnimDefinition idle = skin.getAnimation(MODEL_ID, StandEntityRenderer.IDLE_ANIM);
         if (idle != null) {
             idle.calcAnimPose(frame, idle.getAnimTime(ageInTicks), 1, animVariables, null);
         }
 
         if (userModel != null && state.rightGrip < 1) {
-            RotpAnimDefinition armMissing = skin.getAnimation(MODEL_ID, anims -> anims != null ? anims.getNamedAnim(ActionAnimIdentifier.getOrCreate("arm_missing_right")) : null);
+            RotpAnimDefinition armMissing = skin.getAnimation(MODEL_ID, ActionAnimIdentifier.getOrCreate("arm_missing_right"));
             if (armMissing != null) {
                 overlay.clear();
                 armMissing.calcAnimPose(overlay, armMissing.getAnimTime(ageInTicks), 1, animVariables, null);
@@ -208,7 +208,7 @@ public class MandomLayer<T extends LivingEntity, M extends HumanoidModel<T>> ext
             }
         }
         if (userModel != null && state.leftGrip < 1) {
-            RotpAnimDefinition armMissing = skin.getAnimation(MODEL_ID, anims -> anims != null ? anims.getNamedAnim(ActionAnimIdentifier.getOrCreate("arm_missing_left")) : null);
+            RotpAnimDefinition armMissing = skin.getAnimation(MODEL_ID, ActionAnimIdentifier.getOrCreate("arm_missing_left"));
             if (armMissing != null) {
                 overlay.clear();
                 armMissing.calcAnimPose(overlay, armMissing.getAnimTime(ageInTicks), 1, animVariables, null);
@@ -222,7 +222,7 @@ public class MandomLayer<T extends LivingEntity, M extends HumanoidModel<T>> ext
         }
 
         if (state.summon < 1) {
-            RotpAnimDefinition summon = skin.getAnimation(MODEL_ID, anims -> anims != null ? anims.getNamedAnim(ActionAnimIdentifier.getOrCreate(state.summoning ? "summon" : "unsummon")) : null);
+            RotpAnimDefinition summon = skin.getAnimation(MODEL_ID, ActionAnimIdentifier.getOrCreate(state.summoning ? "summon" : "unsummon"));
             if (summon != null) {
                 overlay.clear();
                 summon.calcAnimPose(overlay, (state.summoning ? state.summon : 1 - state.summon) * summon.lengthInSeconds, 1, animVariables, null);
