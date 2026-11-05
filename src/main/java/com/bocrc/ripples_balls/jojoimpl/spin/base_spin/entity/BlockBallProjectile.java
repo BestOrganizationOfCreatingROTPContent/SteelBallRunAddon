@@ -24,6 +24,7 @@ import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 
 public class BlockBallProjectile extends ModdedProjectileEntity {
     public float rotationDegrees = 0;
+    public float rotationDegreesO = 0;
     protected Block block;
     protected ResourceLocation blockTex = null;
 
@@ -33,10 +34,11 @@ public class BlockBallProjectile extends ModdedProjectileEntity {
         super(AddonEntityTypes.BLOCK_BALL.get(), shooter, level);
     }
     public void updateRotation() {
-        rotationDegrees += 25;
         if (rotationDegrees > 360 || rotationDegrees < -360){
             rotationDegrees = rotationDegrees % 360;
         }
+        rotationDegreesO = rotationDegrees;
+        rotationDegrees += 25;
     }
 
     @Override
