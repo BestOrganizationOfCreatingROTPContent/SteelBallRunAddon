@@ -74,6 +74,8 @@ public class AirLensCustomEffect extends EntityCustomEffect {
 
     @Nullable
     public static AirLensCustomEffect getActualAirLensEffect(LivingEntity entity, boolean createIfAbsent) {
+        // closed beta: getCustomEffects was renamed to EntityCustomEffectsClass.getCustomNonStandEffects(entity, createIfAbsent)
+        // FIXME this line is what crashes addon on the closed beta (NoSuchMethodError)
         EntityCustomEffectsMap<EntityCustomEffect> effects = EntityCustomEffectsClass.getCustomEffects(entity, createIfAbsent);
         if (effects != null) {
             Optional<AirLensCustomEffect> existing = effects.getEffects().stream()

@@ -37,6 +37,8 @@ public class NailBarrageAbility extends TuskAbility {
                         && targetFromAim.getMainEntity().distanceToSqr(getPowerUser()) <= 20.25) {
                     Entity target = LivingComponentAction.getAim(performer).getTarget().getMainEntity();
                     target.invulnerableTime = 0;
+                    // closed beta: cast the source to DamageSourceModified to stop hurt sound / camera shake spam
+                    // jojo_ripples$setNoHurtSound(true), jojo_ripples$setNoFlinchModelAnim(true), jojo_ripples$setCameraTiltMultiplier(...)
                     target.hurt(new DamageSource(DamageUtil.type(level(), ModDamageTypes.STAND_ATTACK), getPowerUser()), 1f);
                 }
             }

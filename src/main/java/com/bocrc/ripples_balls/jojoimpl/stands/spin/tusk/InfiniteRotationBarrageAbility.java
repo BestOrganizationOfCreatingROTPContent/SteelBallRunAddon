@@ -98,6 +98,7 @@ public class InfiniteRotationBarrageAbility extends TuskAbility {
                     }
                     Vec3 center = targetEntity.getBoundingBox().getCenter();
                     targetEntity.invulnerableTime = 0;
+                    // closed beta: DamageSourceModified can mute hurt sound / camera tilt for hit
                     targetEntity.hurt(new DamageSource(DamageUtil.type(level(), AddonDamageType.INFINITE_ROTATION), stand, getPowerUser()), 2F);
                     ((ServerLevel) level()).sendParticles(ParticleTypes.CRIT, center.x, center.y, center.z, 6, 0.3, 0.3, 0.3, 0.2);
                     StandUtil.broadcastSound((ServerLevel) level(), center, ModSoundEvents.STAND_PUNCH_LIGHT, true, StandPower.get(getPowerUser()), stand.getSoundSource(), 1, 1);
