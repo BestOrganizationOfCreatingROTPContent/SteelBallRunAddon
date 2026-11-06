@@ -46,7 +46,11 @@ public class SteelBallItem extends Item implements ProjectileItem, IClientItemEx
 
     @Override
     public ItemStack getDefaultInstance() {
-        return SteelBallItem.withSpinCharge(0);
+        ItemStack ball = SteelBallItem.withSpinCharge(0);
+        ItemSpinCharge noId = ball.get(AddonItemComponents.SPIN_CHARGE).copy();
+        noId.setId(new UUID(0, 0));
+        ball.set(AddonItemComponents.SPIN_CHARGE, noId);
+        return ball;
     }
 
     @Override
