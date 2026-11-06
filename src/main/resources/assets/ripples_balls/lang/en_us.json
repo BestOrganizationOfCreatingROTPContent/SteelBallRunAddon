@@ -261,6 +261,8 @@
 
   "character.ripples_balls.hot_pants": "Hot Pants",
   "character.ripples_balls.hot_pants.short": "Hot Pants",
+  "character.ripples_balls.gyro_zeppeli": "Gyro Zeppeli",
+  "character.ripples_balls.gyro_zeppeli.short": "Gyro",
   "character.ripples_balls.valkyrie": "Valkyrie",
   "character.ripples_balls.valkyrie.short": "Valkyrie",
   "character.ripples_balls.slow_dancer": "Slow Dancer",
@@ -273,6 +275,7 @@
   "character.ripples_balls.pig_333.short": "Pig 333",
 
   "clothes.ripples_balls.hot_pants_race": "Hot Pants's race clothes",
+  "clothes.ripples_balls.gyro_zeppeli": "Gyro Zeppeli's clothes",
   "clothes.ripples_balls.valkyrie": "Valkyrie's horse clothes",
   "clothes.ripples_balls.slow_dancer": "Slow Dancer's horse clothes",
   "clothes.ripples_balls.silver_bullet": "Silver Bullet's horse clothes",
@@ -283,6 +286,11 @@
   "item.ripples_balls.hot_pants_chest": "Hot Pant's long blouse",
   "item.ripples_balls.hot_pants_legs": "Hot Pant's baggy striped leggings",
   "item.ripples_balls.hot_pants_feet": "Hot Pants't boots",
+
+  "item.ripples_balls.gyro_zeppeli_head": "Gyro's hat",
+  "item.ripples_balls.gyro_zeppeli_chest": "Gyro's studded shirt",
+  "item.ripples_balls.gyro_zeppeli_legs": "Gyro's riding pants",
+  "item.ripples_balls.gyro_zeppeli_feet": "Gyro's boots",
 
   "item.ripples_balls.valkyrie_head": "Valkyrie's Bridle",
   "item.ripples_balls.valkyrie_chest": "Valkyrie's Blanket",

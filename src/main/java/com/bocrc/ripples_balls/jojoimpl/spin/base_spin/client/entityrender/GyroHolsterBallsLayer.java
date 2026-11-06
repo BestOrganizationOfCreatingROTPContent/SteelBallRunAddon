@@ -2,6 +2,10 @@ package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.client.entityrender;
 
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.GyroHolsterBalls;
+import com.github.standobyte.jojo.client.entityanim.IHumanoidAnimModel;
+import com.github.standobyte.jojo.client.entityanim.player.PlayerAnimRigLoad;
+import com.github.standobyte.jojo.client.entityrender.ModelPartWithName;
+import com.github.standobyte.jojo.client.entityrender.ModelWithExtraFeatures;
 import com.github.standobyte.jojo.client.entityrender.parsemodel.loader.ResourceModelEntry;
 import com.github.standobyte.jojo.client.entityrender.parsemodel.loader.RotpGeckoModelLoader;
 import com.github.standobyte.jojo.mechanics.clothes.client.layer.ClothesModelEntry;
@@ -62,7 +66,14 @@ public class GyroHolsterBallsLayer<T extends LivingEntity, M extends HumanoidMod
                             if (holster != null) {
                                 int color = balls.get(i).getOrDefault(DataComponents.DYED_COLOR, new DyedItemColor(0xFFFFFF, true)).rgb();
                                 poseStack.pushPose();
-                                clothesModel.body.translateAndRotate(poseStack);
+                                if (((IHumanoidAnimModel) getParentModel()).jojo_rippes$isPlayingAnimation()) {
+                                    for (ModelPartWithName part : ((ModelWithExtraFeatures) PlayerAnimRigLoad.getModel()).jojo_ripples$getPathToModelPart("torso_lower")) {
+                                        part.part().translateAndRotate(poseStack);
+                                    }
+                                    poseStack.translate(0, -0.375F, 0);
+                                } else {
+                                    clothesModel.body.translateAndRotate(poseStack);
+                                }
                                 chestPart.translateAndRotate(poseStack);
                                 holster.translateAndRotate(poseStack);
                                 poseStack.scale(0.5F, 0.5F, 0.5F);
