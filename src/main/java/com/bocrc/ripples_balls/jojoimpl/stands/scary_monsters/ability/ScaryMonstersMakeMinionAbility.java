@@ -22,7 +22,10 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.FlyingMob;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Saddleable;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ambient.Bat;
+import net.minecraft.world.entity.boss.wither.WitherBoss;
+import net.minecraft.world.entity.monster.warden.Warden;
 import net.minecraft.world.entity.animal.FlyingAnimal;
 import net.minecraft.world.entity.animal.allay.Allay;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -106,6 +109,9 @@ public class ScaryMonstersMakeMinionAbility extends Ability {
 				else {
 					minion.scaleToSource(entity.getBbWidth(), entity.getBbHeight());
 				}
+				if (entity instanceof Warden) {
+					minion.getAttribute(Attributes.SCALE).setBaseValue(Math.min(minion.getAttribute(Attributes.SCALE).getBaseValue() * 1.6, 4));
+				}
 				entity.discard();
 				level.addFreshEntity(minion);
 			}
@@ -167,7 +173,7 @@ public class ScaryMonstersMakeMinionAbility extends Ability {
 	private static EntityType<? extends ScaryMonstersMinion> minionTypeFor(Entity entity) {
 		if (entity instanceof ItemEntity itemEntity) return minionTypeFor(itemEntity.getItem());
 		if (entity instanceof FlyingAnimal || entity instanceof FlyingMob || entity instanceof Bat
-				|| entity instanceof Allay || entity instanceof Vex || entity instanceof Blaze) return AddonEntityTypes.SCARY_MONSTERS_FLYABLE_MINION.get();
+				|| entity instanceof Allay || entity instanceof Vex || entity instanceof Blaze || entity instanceof WitherBoss) return AddonEntityTypes.SCARY_MONSTERS_FLYABLE_MINION.get();
 		if (entity.getType().is(EntityTypeTags.AQUATIC)) return AddonEntityTypes.SCARY_MONSTERS_SWIMMABLE_MINION.get();
 		return AddonEntityTypes.SCARY_MONSTERS_WALKABLE_MINION.get();
 	}

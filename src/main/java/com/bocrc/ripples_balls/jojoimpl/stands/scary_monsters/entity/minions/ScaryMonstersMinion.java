@@ -8,11 +8,16 @@ import com.github.standobyte.jojo.init.ModEntityAttributes;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.util.functions.NBTUtil;
 import com.github.standobyte.jojo.util.functions_network.NetworkUtil;
+import com.bocrc.ripples_balls.mixin.LivingEntitySoundsInvoker;
+import com.bocrc.ripples_balls.mixin.MobAmbientSoundInvoker;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.DoubleTag;
+import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -20,6 +25,8 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -37,21 +44,25 @@ import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.TargetGoal;
 import net.minecraft.world.entity.ai.targeting.TargetingConditions;
+import net.minecraft.world.entity.decoration.ItemFrame;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.StandingAndWallBlockItem;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LightBlock;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+import net.minecraft.world.level.block.state.properties.RotationSegment;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.entity.IEntityWithComplexSpawn;
 import org.jetbrains.annotations.ApiStatus;
@@ -77,8 +88,23 @@ public class ScaryMonstersMinion extends PathfinderMob implements EntityWithStan
     public ItemStack sourceItem = ItemStack.EMPTY;
 
     public int attackStartTick = -1000;
+    public String attackAnim = "bite";
     @Nullable
     public ResourceLocation paintedTexture;
+    public float mouthOpen;
+    public float mouthOpenO;
+
+    public int busyTicks;
+    @Nullable
+    public Entity busyLookAt;
+    public int quietTicks;
+    public int sonicBoomCooldown;
+    @Nullable
+    public LivingEntity heardTarget;
+    public int admireTicks;
+    public int curiousCooldown;
+    @Nullable
+    private Entity entityForSounds;
 
     @ApiStatus.Internal
     public float _pendingBounce;
@@ -113,6 +139,7 @@ public class ScaryMonstersMinion extends PathfinderMob implements EntityWithStan
 
     @Override
     protected void registerGoals() {
+        goalSelector.addGoal(1, new BusyGoal());
         goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.2, true));
         goalSelector.addGoal(3, new FollowOwnerGoal());
         goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 8));
@@ -127,7 +154,12 @@ public class ScaryMonstersMinion extends PathfinderMob implements EntityWithStan
         this.removeVehicle();
         if (this.level().isClientSide) {
             cl_tickLight();
+            mouthOpenO = mouthOpen;
+            mouthOpen = Mth.approach(mouthOpen, getOpenCount() > 0 ? 1 : 0, 0.2F);
             return;
+        }
+        if (busyTicks > 0) {
+            busyTicks--;
         }
         if (getOwner() == null || StandPower.get(getOwner()).getPowerType() != AddonStands.SCARY_MONSTERS.get()) {
             revert();
@@ -140,12 +172,22 @@ public class ScaryMonstersMinion extends PathfinderMob implements EntityWithStan
 
     private static final EntityDataAccessor<Integer> DATA_FUSE = SynchedEntityData.defineId(ScaryMonstersMinion.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> DATA_BITES = SynchedEntityData.defineId(ScaryMonstersMinion.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> DATA_OPEN = SynchedEntityData.defineId(ScaryMonstersMinion.class, EntityDataSerializers.INT);
 
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(DATA_FUSE, -1);
         builder.define(DATA_BITES, 0);
+        builder.define(DATA_OPEN, 0);
+    }
+
+    public int getOpenCount() {
+        return entityData.get(DATA_OPEN);
+    }
+
+    public void setOpenCount(int openCount) {
+        entityData.set(DATA_OPEN, openCount);
     }
 
     public int getFuse() {
@@ -207,7 +249,12 @@ public class ScaryMonstersMinion extends PathfinderMob implements EntityWithStan
 
     @Override
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
-        return getSource().use(this, player, hand);
+        InteractionResult result = getSource().use(this, player, hand);
+        if (result.consumesAction() && !level().isClientSide()) {
+            busyTicks = 60;
+            busyLookAt = player;
+        }
+        return result;
     }
 
     @Override
@@ -221,7 +268,69 @@ public class ScaryMonstersMinion extends PathfinderMob implements EntityWithStan
     @Override
     public void die(DamageSource source) {
         if (!level().isClientSide()) getSource().dropContents(this);
+        if (!level().isClientSide()) playSound(SoundEvents.SNIFFER_DEATH, 0.5F, getVoicePitch());
         super.die(source);
+    }
+
+    @Nullable
+    private Entity getEntityForSounds() {
+        if (entityForSounds == null && sourceEntity != null) {
+            entityForSounds = EntityType.create(sourceEntity, level()).orElse(null);
+        }
+        return entityForSounds;
+    }
+
+    @Nullable
+    private SoundType getSourceSoundType() {
+        if (sourceBlock != null) return sourceBlock.getSoundType();
+        if (sourceAsItem() instanceof BlockItem blockItem) return blockItem.getBlock().defaultBlockState().getSoundType();
+        return null;
+    }
+
+    @Override
+    @Nullable
+    protected SoundEvent getAmbientSound() {
+        if (getEntityForSounds() instanceof Mob mob) {
+            return ((MobAmbientSoundInvoker) mob).ripples_balls$getAmbientSound();
+        }
+        return null;
+    }
+
+    @Override
+    protected SoundEvent getHurtSound(DamageSource damageSource) {
+        if (getEntityForSounds() instanceof LivingEntity living) {
+            return ((LivingEntitySoundsInvoker) living).ripples_balls$getHurtSound(damageSource);
+        } else if (getSourceSoundType() != null) {
+            return getSourceSoundType().getHitSound();
+        }
+        return super.getHurtSound(damageSource);
+    }
+
+    @Override
+    protected SoundEvent getDeathSound() {
+        if (getEntityForSounds() instanceof LivingEntity living) {
+            return ((LivingEntitySoundsInvoker) living).ripples_balls$getDeathSound();
+        } else if (getSourceSoundType() != null) {
+            return getSourceSoundType().getBreakSound();
+        }
+        return super.getDeathSound();
+    }
+
+    @Override
+    public float getVoicePitch() {
+        return super.getVoicePitch() * 0.65F / Mth.sqrt(getScale());
+    }
+
+    @Override
+    public void playAmbientSound() {
+        super.playAmbientSound();
+        playSound(SoundEvents.SNIFFER_IDLE, 0.4F, getVoicePitch());
+    }
+
+    @Override
+    protected void playHurtSound(DamageSource source) {
+        super.playHurtSound(source);
+        playSound(SoundEvents.SNIFFER_HURT, 0.4F, getVoicePitch());
     }
 
     @Override
@@ -321,22 +430,64 @@ public class ScaryMonstersMinion extends PathfinderMob implements EntityWithStan
 
     @Override
     public boolean doHurtTarget(Entity target) {
-        level().broadcastEntityEvent(this, (byte) 4);
-        boolean hit = super.doHurtTarget(target);
-        if (hit && target instanceof LivingEntity living) getSource().hitTarget(this, living);
-        return hit;
+        int attack = random.nextInt(3);
+        if (attack == 1 && getBites() >= 6) attack = 0;
+        if (attack == 2 && (this instanceof ScaryMonstersFlyableMinion || getBites() >= 4)) attack = 0;
+
+        if (attack == 1) {
+            level().broadcastEntityEvent(this, (byte) 100);
+            boolean hit = super.doHurtTarget(target);
+            if (hit && target instanceof LivingEntity living) {
+                getSource().hitTarget(this, living);
+                if (this instanceof ScaryMonstersFlyableMinion) {
+                    living.knockback(1.2F, getX() - living.getX(), getZ() - living.getZ());
+                } else if (getBites() < 5) {
+                    living.invulnerableTime = 0;
+                    living.hurt(damageSources().mobAttack(this), (float) getAttributeValue(Attributes.ATTACK_DAMAGE) * 0.5F);
+                }
+            }
+            return hit;
+        } else if (attack == 2) {
+            level().broadcastEntityEvent(this, (byte) 101);
+            boolean hit = false;
+            for (LivingEntity living : level().getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(1.5 * getScale()), e -> e != this && e.isAlive() && !isAlliedTo(e))) {
+                if (living.hurt(damageSources().mobAttack(this), (float) getAttributeValue(Attributes.ATTACK_DAMAGE) * 0.7F)) {
+                    living.knockback(1.2F * (1 - getBites() * 0.25F), getX() - living.getX(), getZ() - living.getZ());
+                    getSource().hitTarget(this, living);
+                    hit = true;
+                }
+            }
+            if (hit) setLastHurtMob(target);
+            return hit;
+        } else {
+            level().broadcastEntityEvent(this, (byte) 4);
+            boolean hit = super.doHurtTarget(target);
+            if (hit && target instanceof LivingEntity living) getSource().hitTarget(this, living);
+            return hit;
+        }
     }
 
     @Override
     public void handleEntityEvent(byte id) {
         if (id == 4) {
             attackStartTick = tickCount;
+            attackAnim = this instanceof ScaryMonstersFlyableMinion ? "attack" : "bite";
+        } else if (id == 100) {
+            attackStartTick = tickCount;
+            attackAnim = this instanceof ScaryMonstersFlyableMinion ? "wing_slash" : "claw";
+        } else if (id == 101) {
+            attackStartTick = tickCount;
+            attackAnim = "tail_whip";
         } else {
             super.handleEntityEvent(id);
         }
     }
 
     public void revert() {
+        if (!getMainHandItem().isEmpty()) {
+            spawnAtLocation(getMainHandItem());
+            setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
+        }
         spawnSource();
         discard();
     }
@@ -344,7 +495,9 @@ public class ScaryMonstersMinion extends PathfinderMob implements EntityWithStan
     protected void spawnSource() {
         ServerLevel level = (ServerLevel) level();
         getSource().saveContents(this);
-        if (sourceEntity != null) {
+        if (sourceEntity != null && (sourceEntity.getString("id").equals("minecraft:item_frame") || sourceEntity.getString("id").equals("minecraft:glow_item_frame"))) {
+            placeItemFrame(level);
+        } else if (sourceEntity != null) {
             Entity entity = EntityType.loadEntityRecursive(sourceEntity, level, e -> {
                 e.moveTo(getX(), getY(), getZ(), getYRot(), e.getXRot());
                 return e;
@@ -363,6 +516,31 @@ public class ScaryMonstersMinion extends PathfinderMob implements EntityWithStan
         sourceItem = ItemStack.EMPTY;
     }
 
+    private void placeItemFrame(ServerLevel level) {
+        BlockPos pos = blockPosition();
+        ItemFrame frame = null;
+        for (Direction direction : Direction.values()) {
+            CompoundTag nbt = sourceEntity.copy();
+            ListTag position = new ListTag();
+            position.add(DoubleTag.valueOf(getX()));
+            position.add(DoubleTag.valueOf(getY()));
+            position.add(DoubleTag.valueOf(getZ()));
+            nbt.put("Pos", position);
+            nbt.putInt("TileX", pos.getX());
+            nbt.putInt("TileY", pos.getY());
+            nbt.putInt("TileZ", pos.getZ());
+            nbt.putByte("Facing", (byte) direction.get3DDataValue());
+            frame = (ItemFrame) EntityType.create(nbt, level).orElse(null);
+            if (frame != null && frame.survives()) {
+                level.addFreshEntity(frame);
+                return;
+            }
+        }
+        if (frame != null) {
+            frame.dropItem(null);
+        }
+    }
+
     private void placeSourceBlock(ServerLevel level) {
         BlockPos pos = blockPosition();
         for (int i = 0; i < 4 && !level.getBlockState(pos).canBeReplaced(); i++) {
@@ -379,6 +557,13 @@ public class ScaryMonstersMinion extends PathfinderMob implements EntityWithStan
             level.setBlock(otherHalf, otherState, SILENT_BLOCK_UPDATE);
         }
         BlockState state = Block.updateFromNeighbourShapes(sourceBlock, level, pos);
+        if (state.isAir() && sourceBlock.getBlock().asItem() instanceof StandingAndWallBlockItem standingItem && standingItem.getBlock() != sourceBlock.getBlock()) {
+            BlockState standing = standingItem.getBlock().defaultBlockState();
+            if (standing.hasProperty(BlockStateProperties.ROTATION_16)) {
+                standing = standing.setValue(BlockStateProperties.ROTATION_16, RotationSegment.convertToSegment(getYRot() + 180));
+            }
+            state = Block.updateFromNeighbourShapes(standing, level, pos);
+        }
         if (state.isAir()) {
             if (otherHalf != null)
                 level.setBlock(otherHalf, level.getFluidState(otherHalf).createLegacyBlock(), SILENT_BLOCK_UPDATE);
@@ -466,6 +651,25 @@ public class ScaryMonstersMinion extends PathfinderMob implements EntityWithStan
     @Override
     public void setStandSkinId(StandSkinPath skin) {
         this.standSkin = skin;
+    }
+
+    protected class BusyGoal extends Goal {
+        protected BusyGoal() {
+            setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
+        }
+
+        @Override
+        public boolean canUse() {
+            return (busyTicks > 0 || getOpenCount() > 0) && getTarget() == null;
+        }
+
+        @Override
+        public void tick() {
+            getNavigation().stop();
+            if (busyLookAt != null && busyLookAt.isAlive()) {
+                getLookControl().setLookAt(busyLookAt, 30, 30);
+            }
+        }
     }
 
     protected class FollowOwnerGoal extends Goal {

@@ -67,6 +67,18 @@ public class StorageSource extends MinionSource {
             public boolean stillValid(Player player) {
                 return minion.isInReach(player);
             }
+
+            @Override
+            public void startOpen(Player player) {
+                minion.setOpenCount(minion.getOpenCount() + 1);
+                minion.busyLookAt = player;
+            }
+
+            @Override
+            public void stopOpen(Player player) {
+                minion.setOpenCount(Math.max(minion.getOpenCount() - 1, 0));
+                minion.busyTicks = 20;
+            }
         };
         if (minion.sourceBlockEntity != null) {
             ContainerHelper.loadAllItems(minion.sourceBlockEntity, minion._container.getItems(), minion.registryAccess());

@@ -39,6 +39,8 @@ import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.decoration.GlowItemFrame;
+import net.minecraft.world.entity.decoration.ItemFrame;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
@@ -91,6 +93,13 @@ public class ScaryMonstersMinionRenderer<T extends ScaryMonstersMinion> extends 
 
 		model.root().getAllParts().forEach(ModelPart::resetPose);
 		animate(entity, skin, model, partialTick);
+		float mouthOpen = Mth.lerp(partialTick, entity.mouthOpenO, entity.mouthOpen);
+		if (mouthOpen > 0) {
+			RotpAnimDefinition mouthAnim = skin.getAnimation(modelPath, ActionAnimIdentifier.getOrCreate("mouth_open"));
+			if (mouthAnim != null) {
+				applyAnim(mouthAnim, mouthOpen * 5, entity, model, partialTick);
+			}
+		}
 		hideBittenOff(entity, skin, model, partialTick);
 
 		if (entity.paintedTexture == null) {
@@ -117,7 +126,7 @@ public class ScaryMonstersMinionRenderer<T extends ScaryMonstersMinion> extends 
 		float animTicks = ticks;
 		boolean flyable = entity instanceof ScaryMonstersFlyableMinion;
 
-		RotpAnimDefinition attackAnim = skin.getAnimation(modelPath, ActionAnimIdentifier.getOrCreate(flyable ? "attack" : "bite"));
+		RotpAnimDefinition attackAnim = skin.getAnimation(modelPath, ActionAnimIdentifier.getOrCreate(entity.attackAnim));
 		float sinceAttack = ticks - entity.attackStartTick;
 		if (attackAnim != null && sinceAttack < attackAnim.lengthInSeconds * 20) {
 			applyAnim(attackAnim, sinceAttack, entity, model, partialTick);
@@ -169,6 +178,10 @@ public class ScaryMonstersMinionRenderer<T extends ScaryMonstersMinion> extends 
 			Entity source = EntityType.create(entity.sourceEntity, entity.level()).orElse(null);
 			if (source instanceof ItemEntity itemEntity) {
 				sourceTexture = itemTexture(itemEntity.getItem(), entity);
+			}
+			else if (source instanceof ItemFrame frame) {
+				sourceTexture = !frame.getItem().isEmpty() ? itemTexture(frame.getItem(), entity)
+						: ResourceLocation.withDefaultNamespace(frame instanceof GlowItemFrame ? "textures/block/glow_item_frame.png" : "textures/block/item_frame.png");
 			}
 			else if (source != null) {
 				sourceTexture = mc.getEntityRenderDispatcher().getRenderer(source).getTextureLocation(source);

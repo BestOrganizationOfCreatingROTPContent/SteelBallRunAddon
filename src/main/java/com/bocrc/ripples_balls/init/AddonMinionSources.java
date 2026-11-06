@@ -33,7 +33,9 @@ public class AddonMinionSources {
     public static final MinionSource BED = new BedSource();
 
     public static final MinionSource BURNING = register(new BurningSource(), Items.CAMPFIRE, Items.SOUL_CAMPFIRE, Items.BLAZE_POWDER, Items.BLAZE_ROD, Items.FIRE_CHARGE);
-    public static final MinionSource MELTING = register(new MeltingSource(), Items.MAGMA_BLOCK, Items.LAVA_BUCKET);
+    public static final MinionSource MELTING = register(new MeltingSource(), Items.LAVA_BUCKET);
+    public static final MinionSource MAGMA_BLOCK = register(new MagmaBlockSource(), Items.MAGMA_BLOCK);
+    public static final MinionSource MAGMA_CUBE = registerEntity(register(new MagmaCubeSource(), Items.MAGMA_CREAM), EntityType.MAGMA_CUBE);
     public static final MinionSource FREEZING = register(new FreezingSource(), Items.SNOW_BLOCK, Items.SNOWBALL, Items.POWDER_SNOW_BUCKET);
     public static final MinionSource ICE = register(new FreezingWaterSource(), Items.ICE, Items.PACKED_ICE, Items.BLUE_ICE);
 
@@ -47,7 +49,7 @@ public class AddonMinionSources {
 
     public static final MinionSource THORNS = register(new ThornySource(2), Items.SWEET_BERRIES, Items.POINTED_DRIPSTONE);
     public static final MinionSource CACTUS = register(new CactusSource(), Items.CACTUS);
-    public static final MinionSource SLIME = register(new BouncySource(), Items.SLIME_BLOCK, Items.SLIME_BALL);
+    public static final MinionSource SLIME = registerEntity(register(new BouncySource(), Items.SLIME_BLOCK, Items.SLIME_BALL), EntityType.SLIME);
     public static final MinionSource STICKY = register(new HitEffectSource(MobEffects.MOVEMENT_SLOWDOWN, 60, 2), Items.HONEY_BLOCK, Items.HONEY_BOTTLE, Items.COBWEB);
     public static final MinionSource WITHER_ROSE = register(new HitEffectSource(MobEffects.WITHER, 100, 0), Items.WITHER_ROSE);
     public static final MinionSource POISONOUS = register(new HitEffectSource(MobEffects.POISON, 100, 0), Items.PUFFERFISH, Items.POISONOUS_POTATO, Items.SPIDER_EYE);
@@ -69,6 +71,12 @@ public class AddonMinionSources {
     public static final MinionSource ANVIL = register(new AnvilSource(), Items.ANVIL, Items.CHIPPED_ANVIL, Items.DAMAGED_ANVIL);
 
     public static final MinionSource CAKE = register(new CakeSource(), Items.CAKE);
+    public static final MinionSource SIGN = new SignSource();
+
+    public static final MinionSource WARDEN = registerEntity(new WardenSource(), EntityType.WARDEN);
+    public static final MinionSource WITHER = registerEntity(new WitherSource(), EntityType.WITHER);
+    public static final MinionSource WITHER_SKELETON = registerEntity(new HitEffectSource(MobEffects.WITHER, 200, 0), EntityType.WITHER_SKELETON);
+    public static final MinionSource PIGLIN = registerEntity(new PiglinSource(), EntityType.PIGLIN);
 
     private static MinionSource register(MinionSource source, Item... items) {
         for (Item item : items) {
@@ -94,6 +102,7 @@ public class AddonMinionSources {
     public static MinionSource get(ScaryMonstersMinion minion) {
         Item item = minion.sourceAsItem();
         if (item != Items.AIR) {
+            if (new ItemStack(item).is(ItemTags.SIGNS) || new ItemStack(item).is(ItemTags.HANGING_SIGNS)) return SIGN;
             return new ItemStack(item).is(ItemTags.BEDS) ? BED : BY_ITEM.getOrDefault(item, NONE);
         }
         if (minion.sourceEntity == null) return NONE;

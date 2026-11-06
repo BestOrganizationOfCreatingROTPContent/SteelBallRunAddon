@@ -19,6 +19,8 @@
     "ItemStackMixin",
     "LevelMixin",
     "LivingEntityMixin",
+    "LivingEntitySoundsInvoker",
+    "MobAmbientSoundInvoker",
     "MannequinEntityMixin",
     "MobMixin",
     "ModItemsCreativeTabMixin",
