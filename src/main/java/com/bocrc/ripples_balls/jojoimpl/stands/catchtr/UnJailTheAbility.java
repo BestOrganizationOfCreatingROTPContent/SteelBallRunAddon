@@ -11,6 +11,7 @@ import com.github.standobyte.jojo.powersystem.ability.condition.AvailableAbiliti
 import com.github.standobyte.jojo.powersystem.ability.condition.ConditionCheck;
 import com.github.standobyte.jojo.powersystem.ability.controls.InputMethod;
 import com.github.standobyte.jojo.powersystem.ability.input.ActionInputBuffer;
+import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
 import com.github.standobyte.jojo.powersystem.entityaction.HeldInput;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import net.minecraft.network.FriendlyByteBuf;
@@ -23,6 +24,7 @@ public class UnJailTheAbility extends CatchTheAbility{
 
     public UnJailTheAbility(AbilityType<?> abilityType, AbilityId abilityId) {
         super(abilityType, abilityId);
+        setDefaultPhaseLength(ActionPhase.RECOVERY,8);
     }
 
 

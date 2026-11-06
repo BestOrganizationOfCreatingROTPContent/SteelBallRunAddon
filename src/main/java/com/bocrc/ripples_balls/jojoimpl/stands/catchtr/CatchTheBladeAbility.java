@@ -14,7 +14,6 @@ import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 import com.github.standobyte.jojo.powersystem.ability.AbilityUsageGroup;
 import com.github.standobyte.jojo.powersystem.ability.condition.AvailableAbilities;
 import com.github.standobyte.jojo.powersystem.ability.condition.ConditionCheck;
-import com.github.standobyte.jojo.powersystem.entityaction.ActionAnimIdentifier;
 import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.LivingComponentAction;
@@ -23,7 +22,6 @@ import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandStatFormulas;
 import net.minecraft.Util;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -108,14 +106,6 @@ public class CatchTheBladeAbility extends CatchTheAbility{
         return ConditionCheck.NEGATIVE;
     }
 
-
-    @Override
-    public ActionAnimIdentifier getEntityAnim(EntityActionInstance action) {
-        if(action.getPowerUser().getMainArm() == HumanoidArm.LEFT){
-            return ActionAnimIdentifier.getOrCreate(abilityId.nameInMoveset().concat("_l"),false);
-        }
-        return super.getEntityAnim(action);
-    }
 
     public static class CatchingTheBlade extends EntityActionInstance {
         public CatchingTheBlade(EntityActionType ability) {

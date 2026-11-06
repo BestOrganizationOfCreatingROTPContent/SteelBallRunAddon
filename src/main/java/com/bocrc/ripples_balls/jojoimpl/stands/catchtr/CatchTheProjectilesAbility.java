@@ -19,7 +19,7 @@ public class CatchTheProjectilesAbility extends CatchTheAbility{
         usageGroup = AbilityUsageGroup.COMBAT;
         setDefaultPhaseLength(ActionPhase.BUTTON_CHARGE,40);
         setDefaultPhaseLength(ActionPhase.PERFORM,1);
-        setDefaultPhaseLength(ActionPhase.RECOVERY,1);
+        setDefaultPhaseLength(ActionPhase.RECOVERY,8);
     }
 
     @Override

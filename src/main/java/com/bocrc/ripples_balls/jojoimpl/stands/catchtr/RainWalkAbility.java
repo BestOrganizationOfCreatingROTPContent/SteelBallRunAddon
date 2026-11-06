@@ -21,6 +21,7 @@ public class RainWalkAbility extends CatchTheAbility {
         this.usageGroup = AbilityUsageGroup.UTILITY;
         setDefaultPhaseLength(ActionPhase.BUTTON_CHARGE,20);
         setDefaultPhaseLength(ActionPhase.PERFORM,2);
+        setDefaultPhaseLength(ActionPhase.RECOVERY,6);
     }
 
 

@@ -4,7 +4,6 @@ import com.bocrc.ripples_balls.RipplesAddon;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 import com.github.standobyte.jojo.powersystem.ability.AbilityUsageGroup;
-import com.github.standobyte.jojo.powersystem.entityaction.ActionAnimIdentifier;
 import com.github.standobyte.jojo.powersystem.entityaction.ActionOBB;
 import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
@@ -19,7 +18,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
@@ -40,14 +38,6 @@ public class CatchThePunchAbility extends CatchTheAbility{
         setDefaultPhaseLength(ActionPhase.BUTTON_CHARGE, 40);
         setDefaultPhaseLength(ActionPhase.PERFORM, 1);
         setDefaultPhaseLength(ActionPhase.RECOVERY, 20);
-    }
-
-    @Override
-    public ActionAnimIdentifier getEntityAnim(EntityActionInstance action) {
-        if(action.getPowerUser().getMainArm() == HumanoidArm.LEFT){
-            return ActionAnimIdentifier.getOrCreate(abilityId.nameInMoveset().concat("_l"),false);
-        }
-        return super.getEntityAnim(action);
     }
 
     public static class PunchRain extends EntityActionInstance implements ActionOBB {
