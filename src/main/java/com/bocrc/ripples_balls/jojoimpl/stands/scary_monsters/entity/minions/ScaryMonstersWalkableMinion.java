@@ -1,6 +1,7 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.entity.minions;
 
 import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ability.ScaryMonstersCarryAbility;
+import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.entity.minions.source.MountSource;
 import net.minecraft.core.Holder;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -24,7 +25,7 @@ import net.minecraft.world.phys.Vec3;
 import javax.annotation.Nullable;
 import java.util.List;
 
-public class ScaryMonstersWalkableMinion extends ScaryMonstersMinion implements PlayerRideableJumping {
+public class ScaryMonstersWalkableMinion extends ScaryMonstersMinion implements PlayerRideableJumping, HasCustomInventoryScreen {
     public boolean rideable;
     private float jumpPendingScale;
     private boolean isJumping;
@@ -66,6 +67,8 @@ public class ScaryMonstersWalkableMinion extends ScaryMonstersMinion implements 
 
     @Override
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
+        InteractionResult belt = putOnKamikazeBelt(player, hand);
+        if (belt != InteractionResult.PASS) return belt;
         if (rideable && !isSaddled() && player.getItemInHand(hand).is(Items.SADDLE)) {
             if (!level().isClientSide()) {
                 setSaddled(true);
@@ -86,6 +89,13 @@ public class ScaryMonstersWalkableMinion extends ScaryMonstersMinion implements 
             player.startRiding(this);
         }
         return InteractionResult.sidedSuccess(level().isClientSide());
+    }
+
+    @Override
+    public void openCustomInventoryScreen(Player player) {
+        if (rideable && isOwnedBy(player) && getSource() instanceof MountSource mount) {
+            mount.openMenu(this, player);
+        }
     }
 
     @Override

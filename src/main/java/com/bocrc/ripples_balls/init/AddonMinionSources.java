@@ -77,6 +77,8 @@ public class AddonMinionSources {
     public static final MinionSource WITHER = registerEntity(new WitherSource(), EntityType.WITHER);
     public static final MinionSource WITHER_SKELETON = registerEntity(new HitEffectSource(MobEffects.WITHER, 200, 0), EntityType.WITHER_SKELETON);
     public static final MinionSource PIGLIN = registerEntity(new PiglinSource(), EntityType.PIGLIN);
+    public static final MinionSource MOUNT = registerEntity(new MountSource(), EntityType.HORSE, EntityType.DONKEY, EntityType.MULE, EntityType.LLAMA, EntityType.TRADER_LLAMA,
+            EntityType.CAMEL, EntityType.SKELETON_HORSE, EntityType.ZOMBIE_HORSE, EntityType.PIG, EntityType.STRIDER);
 
     private static MinionSource register(MinionSource source, Item... items) {
         for (Item item : items) {
@@ -85,8 +87,10 @@ public class AddonMinionSources {
         return source;
     }
 
-    private static MinionSource registerEntity(MinionSource source, EntityType<?> type) {
-        BY_ENTITY.put(type, source);
+    private static MinionSource registerEntity(MinionSource source, EntityType<?>... types) {
+        for (EntityType<?> type : types) {
+            BY_ENTITY.put(type, source);
+        }
         return source;
     }
 

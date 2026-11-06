@@ -5,6 +5,7 @@ import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.jojoimpl.corpse.CorpseData;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSources;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -51,7 +52,7 @@ public class GameplayEventHandler {
 
     @SubscribeEvent(priority = EventPriority.NORMAL)
     public static void onLivingRemove(EntityLeaveLevelEvent event) {
-        if (event.getEntity() instanceof LivingEntity livingEntity) {
+        if (event.getEntity() instanceof LivingEntity livingEntity && livingEntity.getRemovalReason() != Entity.RemovalReason.UNLOADED_TO_CHUNK && livingEntity.getRemovalReason() != Entity.RemovalReason.DISCARDED) {
             triggerKamikaze(livingEntity);
         }
     }

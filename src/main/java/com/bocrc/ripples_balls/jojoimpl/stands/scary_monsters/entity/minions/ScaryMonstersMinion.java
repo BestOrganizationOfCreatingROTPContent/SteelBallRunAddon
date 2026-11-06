@@ -2,7 +2,9 @@ package com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.entity.minions;
 
 import com.bocrc.ripples_balls.init.AddonMinionSources;
 import com.bocrc.ripples_balls.init.power.AddonStands;
+import com.bocrc.ripples_balls.item.KamikazeBeltItem;
 import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.entity.minions.source.MinionSource;
+import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.entity.minions.source.MountSource;
 import com.github.standobyte.jojo.customobjects.EntityWithStandSkin;
 import com.github.standobyte.jojo.init.ModEntityAttributes;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
@@ -249,12 +251,34 @@ public class ScaryMonstersMinion extends PathfinderMob implements EntityWithStan
 
     @Override
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
+        InteractionResult belt = putOnKamikazeBelt(player, hand);
+        if (belt != InteractionResult.PASS) return belt;
+        if (isOwnedBy(player) && player.isSecondaryUseActive() && player.getItemInHand(hand).isEmpty()
+                && !getItemBySlot(EquipmentSlot.CHEST).isEmpty() && !(getSource() instanceof MountSource)) {
+            if (!level().isClientSide()) {
+                player.setItemInHand(hand, getItemBySlot(EquipmentSlot.CHEST));
+                setItemSlot(EquipmentSlot.CHEST, ItemStack.EMPTY);
+            }
+            return InteractionResult.sidedSuccess(level().isClientSide());
+        }
         InteractionResult result = getSource().use(this, player, hand);
         if (result.consumesAction() && !level().isClientSide()) {
             busyTicks = 60;
             busyLookAt = player;
         }
         return result;
+    }
+
+    protected InteractionResult putOnKamikazeBelt(Player player, InteractionHand hand) {
+        ItemStack item = player.getItemInHand(hand);
+        if (!(item.getItem() instanceof KamikazeBeltItem) || !isOwnedBy(player) || !getItemBySlot(EquipmentSlot.CHEST).isEmpty()) return InteractionResult.PASS;
+        if (!level().isClientSide()) {
+            setItemSlot(EquipmentSlot.CHEST, item.copyWithCount(1));
+            setDropChance(EquipmentSlot.CHEST, 2.0F);
+            item.consume(1, player);
+            playSound(SoundEvents.ARMOR_EQUIP_LEATHER.value(), 1, 1);
+        }
+        return InteractionResult.sidedSuccess(level().isClientSide());
     }
 
     @Override
@@ -487,6 +511,10 @@ public class ScaryMonstersMinion extends PathfinderMob implements EntityWithStan
         if (!getMainHandItem().isEmpty()) {
             spawnAtLocation(getMainHandItem());
             setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
+        }
+        if (!getItemBySlot(EquipmentSlot.CHEST).isEmpty()) {
+            spawnAtLocation(getItemBySlot(EquipmentSlot.CHEST));
+            setItemSlot(EquipmentSlot.CHEST, ItemStack.EMPTY);
         }
         spawnSource();
         discard();
