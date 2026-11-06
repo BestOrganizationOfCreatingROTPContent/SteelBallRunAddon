@@ -2,9 +2,9 @@ package com.bocrc.ripples_balls.init.power;
 
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.power.stands.*;
-import com.bocrc.ripples_balls.powersystem.standpower.type.*;
 import com.bocrc.ripples_balls.powersystem.standpower.act.ActedStandCommonConfig;
 import com.bocrc.ripples_balls.powersystem.standpower.act.ActedStandType;
+import com.bocrc.ripples_balls.powersystem.standpower.type.*;
 import com.github.standobyte.jojo.config.core.RegisterRotpConfigEvent;
 import com.github.standobyte.jojo.core.JojoRegistries;
 import com.github.standobyte.jojo.init.SimpleTagKey;
@@ -75,6 +75,12 @@ public class AddonStands {
     public static final DeferredHolder<StandType, WiredPowerType> WIRED = STANDS.register("wired", StandInitWired::create);
 
     public static final DeferredHolder<StandType, CivilWarPowerType> CIVIL_WAR = STANDS.register("civil_war", StandInitCivilWar::create);
+
+    public static final DeferredHolder<StandType, SugarMountainPowerType> SUGAR_MOUNTAIN = STANDS.register("sugar_mountain", StandInitSugarMountain::create);
+    public static final DeferredHolder<StandType, TattooYouPowerType> TATTOO_YOU = STANDS.register("tattoo_you", StandInitTattooYou::create);
+    public static final DeferredHolder<StandType, TubularBellsPowerType> TUBULAR_BELLS = STANDS.register("tubular_bells", StandInitTubularBells::create);
+    public static final DeferredHolder<StandType, D4CPowerType> D4C = STANDS.register("d4c", StandInitD4C::create);
+    public static final DeferredHolder<StandType, TicketToRidePowerType> TICKET_TO_RIDE = STANDS.register("ticket_to_ride", StandInitTicketToRide::create);
 
     public static final DeferredHolder<StandType, DebugPowerType> DEBUG_STAND = !FMLEnvironment.production
             ? STANDS.register("debug_stand", StandInitDebugStand::create)

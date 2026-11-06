@@ -57,7 +57,8 @@ public class AddonItemsCreativeTab extends CreativeModeTab implements CustomRend
 
         Stream<StandType> stands = StandType.getAllEnabledStands()
                 .filter(stand -> !ModStands.EXCLUDE_FROM_CREATIVE_TAB.contains(stand)
-                        && stand.getId().getNamespace().equals(RipplesAddon.MOD_ID));
+                        && stand.getId().getNamespace().equals(RipplesAddon.MOD_ID)
+                        && (!JojoMod.disableDevStuff() || !isExperimental(stand)));
 
         stands
                 .map(StandInstance::new)
@@ -75,6 +76,10 @@ public class AddonItemsCreativeTab extends CreativeModeTab implements CustomRend
         horseClothesRow = (tabItems.size() - 1) / ROWLEN + 1;
         rowBreak(tabItems, true);
         addHorseClothes(parameters, tabItems, searchItems);
+    }
+
+    private static boolean isExperimental(StandType stand) {
+        return stand.discCategoryPriority == 300;
     }
 
     private record Mount(TagKey<ClothesSet> tag, ItemStack icon, EntityType<?> type) {}

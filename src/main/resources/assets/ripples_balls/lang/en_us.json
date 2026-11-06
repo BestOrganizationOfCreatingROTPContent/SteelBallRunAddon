@@ -160,6 +160,16 @@
 
   "ripples_sbr.msg.cant_control_stand": "You cant control this Stand",
 
+  "stand.ripples_balls.sugar_mountain": "Sugar Mountain",
+  "stand.ripples_balls.sugar_mountain.desc": "A spring that returns more than you threw in, as long as you spend it all before sunset",
+  "stand.ripples_balls.tattoo_you": "Tattoo You!",
+  "stand.ripples_balls.tattoo_you.desc": "A tattoo shared by a group of users, letting them pass through each other's bodies",
+  "stand.ripples_balls.tubular_bells": "Tubular Bells",
+  "stand.ripples_balls.tubular_bells.desc": "Turns metal objects into balloon animals that come back as metal when they reach their target",
+  "stand.ripples_balls.d4c": "Dirty Deeds Done Dirt Cheap",
+  "stand.ripples_balls.d4c.desc": "Lets the user travel between parallel worlds when caught between two objects",
+  "stand.ripples_balls.ticket_to_ride": "Ticket to Ride",
+  "stand.ripples_balls.ticket_to_ride.desc": "A phenomenon around the Saint's Corpse that turns misfortune somewhere else",
   "stand.ripples_balls.debug_stand": "404",
   "stand.ripples_balls.debug_stand.desc": "Debug stand for SBR Team. Appears only in dev environment",
 
