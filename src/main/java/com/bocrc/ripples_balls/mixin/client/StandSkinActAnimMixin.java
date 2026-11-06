@@ -1,6 +1,7 @@
 package com.bocrc.ripples_balls.mixin.client;
 
 import com.bocrc.ripples_balls.powersystem.standpower.act.client.ClientActCache;
+import com.github.standobyte.jojo.client.entityanim.AnimVariantsList;
 import com.github.standobyte.jojo.client.entityanim.RotpAnimDefinition;
 import com.github.standobyte.jojo.client.entityrender.stand.StandEntityModel;
 import com.github.standobyte.jojo.client.entityrender.stand.StandEntityRenderer;
@@ -25,6 +26,18 @@ public class StandSkinActAnimMixin {
         RotpAnimDefinition anim = self.getAnimation(self.standTypeId.withSuffix("_act" + act), animId);
         if (anim != null) {
             cir.setReturnValue(anim);
+        }
+    }
+
+    @Inject(method = "getStandAnimations", at = @At("HEAD"), cancellable = true, remap = false)
+    private void ripples_balls$actStandAnimVariants(String name, CallbackInfoReturnable<AnimVariantsList> cir) {
+        int act = ripples_balls$currentAct();
+        if (act < 0) return;
+
+        StandSkin self = (StandSkin) (Object) this;
+        AnimVariantsList anims = self.getAnimations(self.standTypeId.withSuffix("_act" + act), name);
+        if (anims != null) {
+            cir.setReturnValue(anims);
         }
     }
 

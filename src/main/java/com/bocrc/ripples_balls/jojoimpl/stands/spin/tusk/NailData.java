@@ -46,7 +46,8 @@ public class NailData implements INBTSerializable<CompoundTag>, TickingEntityDat
         int index = 0;
         for (Tag nailTag : nailsTag.stream().toList()){
             CompoundTag nailCompoundTag = (CompoundTag) nailTag;
-            nails[index] = new Nail(nailCompoundTag.getInt("TicksUntilRegrowth"), nailCompoundTag.getInt("SpinCharge"), nailCompoundTag.getBoolean("IsGoldenRectangle"));
+            if (index >= nails.length) break;
+            nails[index++] = new Nail(nailCompoundTag.getInt("TicksUntilRegrowth"), nailCompoundTag.getInt("SpinCharge"), nailCompoundTag.getBoolean("IsGoldenRectangle"));
         }
     }
 
@@ -75,6 +76,15 @@ public class NailData implements INBTSerializable<CompoundTag>, TickingEntityDat
             if (nail == null) nail = new Nail(0, 0, false);
             nail.tick();
         }
+    }
+
+    public boolean hasNailToShoot() {
+        for (Nail nail : nails) {
+            if (nail.readyToShoot()) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public NailProjectile nailToShoot() {
@@ -158,7 +168,7 @@ public class NailData implements INBTSerializable<CompoundTag>, TickingEntityDat
 
         public CompoundTag toNBT() {
             CompoundTag tag = new CompoundTag();
-            tag.putInt("TicksUntilRegrowth", getSpinCharge());
+            tag.putInt("TicksUntilRegrowth", getTicksUntilRegrowth());
             tag.putInt("SpinCharge", getSpinCharge());
             tag.putBoolean("IsGoldenRectangle", isGoldenRectangle());
             return tag;

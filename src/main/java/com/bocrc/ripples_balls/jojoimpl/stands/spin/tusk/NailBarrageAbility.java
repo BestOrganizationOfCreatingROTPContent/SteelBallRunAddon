@@ -1,0 +1,53 @@
+package com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk;
+
+import com.github.standobyte.jojo.init.ModDamageTypes;
+import com.github.standobyte.jojo.powersystem.ability.AbilityId;
+import com.github.standobyte.jojo.powersystem.ability.AbilityType;
+import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
+import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
+import com.github.standobyte.jojo.powersystem.entityaction.LivingComponentAction;
+import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
+import com.github.standobyte.jojo.subsystems.target.ActionTarget;
+import com.github.standobyte.jojo.util.functions.DamageUtil;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
+
+public class NailBarrageAbility extends TuskAbility {
+    public NailBarrageAbility(AbilityType<?> abilityType, AbilityId abilityId) {
+        super(abilityType, abilityId, NailBarrage::new);
+        setButtonHoldPhase(ActionPhase.PERFORM);
+    }
+
+    @Override
+    public boolean notInAct4() {
+        return true;
+    }
+
+    public static class NailBarrage extends EntityActionInstance {
+        public NailBarrage(EntityActionType ability) {
+            super(ability);
+        }
+
+        @Override
+        public void actionTick() {
+            if (!level().isClientSide() && getPhase() == ActionPhase.PERFORM && getPhaseTick() >= 2 && (int) getPhaseTick() % 2 == 0) {
+                var targetFromAim = LivingComponentAction.getAim(performer).getTarget();
+                if (targetFromAim.getType() == ActionTarget.TargetType.ENTITY && !targetFromAim.isEmpty(level())
+                        && targetFromAim.getMainEntity() != getPowerUser()
+                        && targetFromAim.getMainEntity().distanceToSqr(getPowerUser()) <= 20.25) {
+                    Entity target = LivingComponentAction.getAim(performer).getTarget().getMainEntity();
+                    target.invulnerableTime = 0;
+                    target.hurt(new DamageSource(DamageUtil.type(level(), ModDamageTypes.STAND_ATTACK), getPowerUser()), 1f);
+                }
+            }
+        }
+
+        @Override
+        public void onButtonStopHold() {
+            if (getPhase() != ActionPhase.RECOVERY) {
+                setPhaseStart(ActionPhase.RECOVERY);
+                syncPhaseChanges();
+            }
+        }
+    }
+}

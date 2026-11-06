@@ -1,0 +1,47 @@
+package com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk;
+
+import com.github.standobyte.jojo.init.ModDamageTypes;
+import com.github.standobyte.jojo.powersystem.ability.AbilityId;
+import com.github.standobyte.jojo.powersystem.ability.AbilityType;
+import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
+import com.github.standobyte.jojo.powersystem.entityaction.LivingComponentAction;
+import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
+import com.github.standobyte.jojo.subsystems.target.ActionTarget;
+import com.github.standobyte.jojo.util.functions.DamageUtil;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
+
+public class NailScratchAbility extends TuskAbility {
+    public NailScratchAbility(AbilityType<?> abilityType, AbilityId abilityId) {
+        super(abilityType, abilityId, NailScratch::new);
+    }
+
+    @Override
+    public boolean notInAct4() {
+        return true;
+    }
+
+
+    public static class NailScratch extends EntityActionInstance {
+        public NailScratch(EntityActionType ability) {
+            super(ability);
+        }
+
+        @Override
+        public void actionPerformStart() {
+            getPowerUser().swing(InteractionHand.MAIN_HAND, true);
+            if (!level().isClientSide()) {
+                var targetFromAim = LivingComponentAction.getAim(performer).getTarget();
+                if (targetFromAim.getType() == ActionTarget.TargetType.ENTITY && !targetFromAim.isEmpty(level())
+                        && targetFromAim.getMainEntity() != getPowerUser()
+                        && targetFromAim.getMainEntity().distanceToSqr(getPowerUser()) <= 20.25) {
+                    Entity target = targetFromAim.getMainEntity();
+                    target.invulnerableTime = 0;
+                    target.hurt(new DamageSource(DamageUtil.type(level(), ModDamageTypes.STAND_ATTACK), getPowerUser()), 2.0F);
+                }
+            }
+        }
+    }
+
+}

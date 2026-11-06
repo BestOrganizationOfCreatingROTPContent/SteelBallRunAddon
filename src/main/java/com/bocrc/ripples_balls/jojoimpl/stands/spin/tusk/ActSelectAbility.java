@@ -8,6 +8,8 @@ import com.github.standobyte.jojo.powersystem.ability.condition.ConditionCheck;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
+import com.github.standobyte.jojo.powersystem.standpower.StandUtil;
+import com.github.standobyte.jojoimpl.stands._entitybase.StandEntityManualControlToggle;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.LivingEntity;
 
@@ -46,6 +48,9 @@ public class ActSelectAbility extends TuskAbility {
             if (actData != null && act <= actData.getMaxUnlockedAct()) {
                 actData.setCurrentAct(act);
                 actData.resync();
+                if (act != 3 && StandUtil.getSummonedStand(getPowerUser()) != null && StandUtil.getSummonedStand(getPowerUser()).isManuallyControlled()) {
+                    StandEntityManualControlToggle.off(level(), StandUtil.getSummonedStand(getPowerUser()), false);
+                }
             }
         }
     }

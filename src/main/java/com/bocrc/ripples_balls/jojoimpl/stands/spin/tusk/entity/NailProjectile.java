@@ -4,6 +4,7 @@ import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.ProjectileWithTracer;
+import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.InfiniteRotationBarrageAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.NailData;
 import com.bocrc.ripples_balls.powersystem.standpower.act.ActDataStandEffect;
 import com.bocrc.ripples_balls.util.AddonUtil;
@@ -11,6 +12,7 @@ import com.github.standobyte.jojo.customobjects.entity_projectile.ModdedProjecti
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.subsystems.target.ActionTarget;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
@@ -30,6 +32,9 @@ public class NailProjectile extends ModdedProjectileEntity implements Projectile
     private int hits;
 
     private boolean isGoldenRectangle;
+
+    public boolean infiniteRotation;
+    private boolean leftHole;
 
     public NailProjectile(EntityType<? extends NailProjectile> type, Level level) {
         super(type, level);
@@ -73,9 +78,40 @@ public class NailProjectile extends ModdedProjectileEntity implements Projectile
     }
 
     @Override
+    protected void onHitEntity(EntityHitResult entityRayTraceResult) {
+        if (infiniteRotation) {
+            if (!level().isClientSide() && getOwner() != null) {
+                InfiniteRotationBarrageAbility.unleash(getOwner(), entityRayTraceResult.getEntity(), null, getDeltaMovement());
+                discard();
+            }
+            return;
+        }
+        super.onHitEntity(entityRayTraceResult);
+    }
+
+    @Override
     protected void onHitBlock(BlockHitResult blockRayTraceResult) {
-        if (StandPower.get(getOwner()) != null && ActDataStandEffect.currentAct(StandPower.get(getOwner())) == 1) {
+        if (infiniteRotation) {
+            if (!level().isClientSide() && getOwner() != null) {
+                InfiniteRotationBarrageAbility.unleash(getOwner(), null, blockRayTraceResult.getBlockPos(), getDeltaMovement());
+                discard();
+            }
+            return;
+        }
+        if (!leftHole && getOwner() != null && ActDataStandEffect.currentAct(StandPower.get(getOwner())) == 2) {
             if (!level().isClientSide()) {
+                leftHole = true;
+                WormholeEntity wormhole = new WormholeEntity(getOwner(), blockRayTraceResult.getLocation().add(Vec3.atLowerCornerOf(blockRayTraceResult.getDirection().getNormal()).scale(0.02)), blockRayTraceResult.getDirection());
+                level().addFreshEntity(wormhole);
+                List<WormholeEntity> holes = WormholeEntity.holesOf(getOwner());
+                for (int i = 0; i < holes.size() - 2; i++) {
+                    holes.get(i).discard();
+                }
+            }
+        }
+        if (!leftHole && StandPower.get(getOwner()) != null && ActDataStandEffect.currentAct(StandPower.get(getOwner())) == 1) {
+            if (!level().isClientSide()) {
+                leftHole = true;
                 StandPower standPower = StandPower.get(getOwner());
 
                 VoidEntity voidEntity = new VoidEntity(getOwner(), level());
@@ -142,6 +178,7 @@ public class NailProjectile extends ModdedProjectileEntity implements Projectile
         buffer.writeVarInt(spinCharge);
         buffer.writeFloat(rotationDegrees);
         buffer.writeBoolean(isGoldenRectangle);
+        buffer.writeBoolean(infiniteRotation);
     }
 
     @Override
@@ -150,6 +187,7 @@ public class NailProjectile extends ModdedProjectileEntity implements Projectile
         this.spinCharge = additionalData.readVarInt();
         this.rotationDegrees = additionalData.readFloat();
         this.isGoldenRectangle = additionalData.readBoolean();
+        this.infiniteRotation = additionalData.readBoolean();
         this.hits = Math.round((float) spinCharge / 10);
         if (isGoldenRectangle) this.hits ++;
     }

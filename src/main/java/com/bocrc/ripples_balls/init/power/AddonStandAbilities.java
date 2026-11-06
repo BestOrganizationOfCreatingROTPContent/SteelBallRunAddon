@@ -1,7 +1,9 @@
 package com.bocrc.ripples_balls.init.power;
 
-import com.bocrc.ripples_balls.jojoimpl.body_parts.ZipUnzipAbility;
 import com.bocrc.ripples_balls.RipplesAddon;
+import com.bocrc.ripples_balls.powersystem.standpower.act.ActDataStandEffect;
+import com.github.standobyte.jojo.powersystem.standpower.StandPower;
+import com.bocrc.ripples_balls.jojoimpl.body_parts.ZipUnzipAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.abilities.BNRWKPlaceBombAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.abilities.BNRWKPlaceBombOnItemAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.abilities.BNRWKPlaceParticleBombAbility;
@@ -11,28 +13,29 @@ import com.bocrc.ripples_balls.jojoimpl.stands.chocolate_disco.ability.CSSelectG
 import com.bocrc.ripples_balls.jojoimpl.stands.civil_war.CivilWarGetGuiltAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.*;
 import com.bocrc.ripples_balls.jojoimpl.stands.mandom.abilities.TimeRewindAbility;
-import com.bocrc.ripples_balls.jojoimpl.stands.wired.ability.WiredAmbushAbility;
-import com.bocrc.ripples_balls.jojoimpl.stands.wired.ability.WiredHookAbility;
-import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ability.ScaryMonstersBarrageAbility;
-import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ability.ScaryMonstersCarryAbility;
-import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ability.ScaryMonstersMakeItemMinionAbility;
-import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ability.ScaryMonstersMakeMinionAbility;
-import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ability.ScaryMonstersRevertMinionAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ScaryMonstersFullSelfTransformEffect;
-import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ability.ScaryMonstersPlaceholderAbility;
-import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ability.ScaryMonstersPunchAbility;
-import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.ActSelectAbility;
-import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.ChargeNailSpinAbility;
-import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.ShootNailAbility;
-import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.*;
+import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ability.*;
+import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.*;
+import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.CancelEntityMagnetsAbility;
+import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.CancelMagnifyParticlesAbility;
+import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.EntityMagnetsAbility;
+import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.MagnifyParticlesAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.TwentyCenturyBoyDefensivePoseAction;
 import com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.test.GiveSpinAbility;
-import com.github.standobyte.jojo.entityattachment.custom_effect.EntityCustomEffectType;
+import com.bocrc.ripples_balls.jojoimpl.stands.wired.ability.WiredAmbushAbility;
+import com.bocrc.ripples_balls.jojoimpl.stands.wired.ability.WiredHookAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.ability.WiredSendAwayAbility;
 import com.github.standobyte.jojo.core.JojoRegistries;
 import com.github.standobyte.jojo.entityattachment.custom_effect.EntityCustomEffectType;
+import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
+import com.github.standobyte.jojoimpl.stands._entitybase.StandEntityBarrageAbility;
+import com.github.standobyte.jojoimpl.stands._entitybase.StandEntityGrabAbility;
+import com.github.standobyte.jojoimpl.stands._entitybase.StandEntityHeavyPunchAbility;
+import com.github.standobyte.jojoimpl.stands._entitybase.StandEntityHeavyPunchChargedAbility;
+import com.github.standobyte.jojoimpl.stands._entitybase.StandEntityManualControlToggle;
+import com.github.standobyte.jojoimpl.stands._entitybase.StandEntityPunchAbility;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -110,6 +113,61 @@ public final class AddonStandAbilities {
             "shoot_nail", key -> new AbilityType<>(key, ShootNailAbility::new));
     public static final DeferredHolder<AbilityType<?>, AbilityType<ChargeNailSpinAbility>> CHARGE_NAIL_SPIN = ABILITY_TYPES.register(
             "charge_nail_spin", key -> new AbilityType<>(key, ChargeNailSpinAbility::new));
+	public static final DeferredHolder<AbilityType<?>, AbilityType<ShootYourselfAbility>> SHOOT_YOURSELF = ABILITY_TYPES.register(
+			"shoot_yourself", key -> new AbilityType<>(key, ShootYourselfAbility::new));
+	public static final DeferredHolder<AbilityType<?>, AbilityType<NailScratchAbility>> NAIL_SCRATCH = ABILITY_TYPES.register(
+			"nail_scratch", key -> new AbilityType<>(key, NailScratchAbility::new));
+	public static final DeferredHolder<AbilityType<?>, AbilityType<NailBarrageAbility>> NAIL_BARRAGE = ABILITY_TYPES.register(
+			"nail_barrage", key -> new AbilityType<>(key, NailBarrageAbility::new));
+	public static final DeferredHolder<AbilityType<?>, AbilityType<ArmWormholeAbility>> ARM_WORMHOLE = ABILITY_TYPES.register(
+			"arm_wormhole", key -> new AbilityType<>(key, ArmWormholeAbility::new));
+	public static final DeferredHolder<AbilityType<?>, AbilityType<InfiniteRotationNailAbility>> INFINITE_ROTATION_NAIL = ABILITY_TYPES.register(
+			"infinite_rotation_nail", key -> new AbilityType<>(key, InfiniteRotationNailAbility::new));
+	public static final DeferredHolder<AbilityType<?>, AbilityType<InfiniteRotationBarrageAbility>> INFINITE_ROTATION_BARRAGE = ABILITY_TYPES.register(
+			"infinite_rotation_barrage", key -> new AbilityType<>(key, InfiniteRotationBarrageAbility::new));
+
+	public static final DeferredHolder<AbilityType<?>, AbilityType<StandEntityPunchAbility>> TUSK_PUNCH = ABILITY_TYPES.register(
+			"tusk_punch", key -> new AbilityType<>(key, (AbilityType<StandEntityPunchAbility> abilityType, AbilityId abilityId) -> new StandEntityPunchAbility(abilityType, abilityId) {
+				@Override
+				public boolean isAbilityAvailable(Power<?> context) {
+					return super.isAbilityAvailable(context) && ActDataStandEffect.currentAct(StandPower.get(context.getUser())) == 3;
+				}
+			}));
+	public static final DeferredHolder<AbilityType<?>, AbilityType<StandEntityBarrageAbility>> TUSK_BARRAGE = ABILITY_TYPES.register(
+			"tusk_barrage", key -> new AbilityType<>(key, (AbilityType<StandEntityBarrageAbility> abilityType, AbilityId abilityId) -> new StandEntityBarrageAbility(abilityType, abilityId) {
+				@Override
+				public boolean isAbilityAvailable(Power<?> context) {
+					return super.isAbilityAvailable(context) && ActDataStandEffect.currentAct(StandPower.get(context.getUser())) == 3;
+				}
+			}));
+	public static final DeferredHolder<AbilityType<?>, AbilityType<StandEntityHeavyPunchAbility>> TUSK_HEAVY_PUNCH = ABILITY_TYPES.register(
+			"tusk_heavy_punch", key -> new AbilityType<>(key, (AbilityType<StandEntityHeavyPunchAbility> abilityType, AbilityId abilityId) -> new StandEntityHeavyPunchAbility(abilityType, abilityId) {
+				@Override
+				public boolean isAbilityAvailable(Power<?> context) {
+					return super.isAbilityAvailable(context) && ActDataStandEffect.currentAct(StandPower.get(context.getUser())) == 3;
+				}
+			}));
+	public static final DeferredHolder<AbilityType<?>, AbilityType<StandEntityGrabAbility>> TUSK_GRAB = ABILITY_TYPES.register(
+			"tusk_grab", key -> new AbilityType<>(key, (AbilityType<StandEntityGrabAbility> abilityType, AbilityId abilityId) -> new StandEntityGrabAbility(abilityType, abilityId) {
+				@Override
+				public boolean isAbilityAvailable(Power<?> context) {
+					return super.isAbilityAvailable(context) && ActDataStandEffect.currentAct(StandPower.get(context.getUser())) == 3;
+				}
+			}));
+	public static final DeferredHolder<AbilityType<?>, AbilityType<StandEntityManualControlToggle>> TUSK_MANUAL_CONTROL = ABILITY_TYPES.register(
+			"tusk_manual_control", key -> new AbilityType<>(key, (AbilityType<StandEntityManualControlToggle> abilityType, AbilityId abilityId) -> new StandEntityManualControlToggle(abilityType, abilityId) {
+				@Override
+				public boolean isAbilityAvailable(Power<?> context) {
+					return super.isAbilityAvailable(context) && ActDataStandEffect.currentAct(StandPower.get(context.getUser())) == 3;
+				}
+			}));
+	public static final DeferredHolder<AbilityType<?>, AbilityType<StandEntityHeavyPunchChargedAbility>> TUSK_HEAVY_CHARGED = ABILITY_TYPES.register(
+			"tusk_heavy_charged", key -> new AbilityType<>(key, (AbilityType<StandEntityHeavyPunchChargedAbility> abilityType, AbilityId abilityId) -> new StandEntityHeavyPunchChargedAbility(abilityType, abilityId) {
+				@Override
+				public boolean isAbilityAvailable(Power<?> context) {
+					return super.isAbilityAvailable(context) && ActDataStandEffect.currentAct(StandPower.get(context.getUser())) == 3;
+				}
+			}));
 
     // <================================== Boku No Rhythm Wo Kiitekure ==================================>
     public static final DeferredHolder<AbilityType<?>, AbilityType<BNRWKPlaceBombAbility>> BNRWK_BOMB = ABILITY_TYPES.register(

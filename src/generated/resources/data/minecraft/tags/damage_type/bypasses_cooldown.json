@@ -1,6 +1,7 @@
 {
   "values": [
     "ripples_balls:stand_explosion",
-    "ripples_balls:explosion"
+    "ripples_balls:explosion",
+    "ripples_balls:infinite_rotation"
   ]
 }

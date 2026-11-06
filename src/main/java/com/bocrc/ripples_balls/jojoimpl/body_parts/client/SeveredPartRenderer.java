@@ -63,7 +63,8 @@ public class SeveredPartRenderer extends EntityRenderer<SeveredPartEntity> {
 		float centerZ = (minZ + maxZ) / 2;
 
 		boolean head = partType == BodyPartType.HEAD;
-		boolean lying = !head && !entity.isReturning() && !entity.isCarried();
+		boolean held = !head && entity.isPassenger() && !entity.isCarried();
+		boolean lying = !head && !held && !entity.isReturning() && !entity.isCarried();
 		float halfHeight = (lying ? maxZ - minZ : maxY - minY) / 32;
 
 		poseStack.pushPose();
@@ -71,7 +72,7 @@ public class SeveredPartRenderer extends EntityRenderer<SeveredPartEntity> {
 			float scale = owner.getScale();
 			poseStack.scale(scale, scale, scale);
 		}
-		float yRot = head
+		float yRot = head || held
 				? Mth.rotLerp(partialTicks, entity.yHeadRotO, entity.yHeadRot)
 				: Mth.rotLerp(partialTicks, entity.yBodyRotO, entity.yBodyRot);
 		poseStack.translate(0, halfHeight, 0);
@@ -80,6 +81,9 @@ public class SeveredPartRenderer extends EntityRenderer<SeveredPartEntity> {
 
 		if (head) {
 			poseStack.mulPose(Axis.XP.rotationDegrees(Mth.lerp(partialTicks, entity.xRotO, entity.getXRot())));
+		}
+		else if (held) {
+			poseStack.mulPose(Axis.XP.rotationDegrees(Mth.lerp(partialTicks, entity.xRotO, entity.getXRot()) - 90));
 		}
 		else if (lying) {
 			poseStack.mulPose(Axis.XP.rotationDegrees(90));

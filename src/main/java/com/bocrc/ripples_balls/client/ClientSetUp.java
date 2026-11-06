@@ -25,6 +25,7 @@ import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.client.entityrender.Tight
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.client.entityrender.IllusionRenderer;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.client.entityrender.SteelBallProjectileRenderer;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.client.entityrender.SteelBallShardShooterRenderer;
+import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.client.TuskBarrageArmsLayer;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.client.BNRWKBombEntityRenderer;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.client.BNRWKBombMarker;
 import com.bocrc.ripples_balls.jojoimpl.stands.chocolate_disco.client.CSSelectedEntityMarker;
@@ -142,7 +143,7 @@ public class ClientSetUp {
                 .initTexture(RipplesAddon.resLoc("textures/entity/wormhole.png"), true)
                 .setDefaultSkinId(AddonStands.TUSK.getId()));
         // todo separate model for the void
-        event.registerEntityRenderer(AddonEntityTypes.VOID.get(), ctx -> new SimpleEntityRenderer<>(ctx)
+        event.registerEntityRenderer(AddonEntityTypes.VOID.get(), ctx -> new WormholeEntityRenderer<>(ctx)
                 .initResourceModel(RipplesAddon.resLoc("wormhole"), SimpleEntityModel::new, true)
                 .initTexture(RipplesAddon.resLoc("textures/entity/wormhole.png"), true)
                 .setDefaultSkinId(AddonStands.TUSK.getId()));
@@ -195,5 +196,6 @@ public class ClientSetUp {
                 new HumanoidArmorModel<>(context.bakeLayer(ModelLayers.PLAYER_OUTER_ARMOR))));
         renderer.addLayer(new CTRLayer<>(renderer));
         renderer.addLayer(new WiredMouthLayer<>(renderer));
+        renderer.addLayer(new TuskBarrageArmsLayer<>(renderer));
     }
 }

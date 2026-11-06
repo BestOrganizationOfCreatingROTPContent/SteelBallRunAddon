@@ -5,6 +5,8 @@ import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.util.SpinUtil;
+import com.bocrc.ripples_balls.powersystem.standpower.act.ActDataStandEffect;
+import com.github.standobyte.jojo.init.ModStatusEffects;
 import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
@@ -12,6 +14,7 @@ import com.github.standobyte.jojo.powersystem.ability.condition.ConditionCheck;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.LivingComponentAction;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
+import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.subsystems.target.ActionTarget;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
@@ -65,6 +68,12 @@ public class GoldenRectangleAbility extends SpinActionAbility {
                     spinCharge.setGoldenRectangle(true);
                     offHandItem.set(AddonItemComponents.SPIN_CHARGE.get(), spinCharge);
                 }
+            }
+
+            if (!level().isClientSide() && performer.isPassenger() && performer.hasEffect(ModStatusEffects.RESOLVE)
+                    && ActDataStandEffect.get(StandPower.get(performer)) != null && !ActDataStandEffect.get(StandPower.get(performer)).infiniteRotationCharge) {
+                ActDataStandEffect.get(StandPower.get(performer)).infiniteRotationCharge = true;
+                ActDataStandEffect.get(StandPower.get(performer)).resync();
             }
         }
     }

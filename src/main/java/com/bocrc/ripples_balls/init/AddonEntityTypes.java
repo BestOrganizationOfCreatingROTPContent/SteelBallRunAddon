@@ -113,7 +113,7 @@ public final class AddonEntityTypes {
                     .build(createIDFor(key)));
 
 	public static final DeferredHolder<EntityType<?>, EntityType<WormholeEntity>> WORMHOLE = ENTITY_TYPES.register("wormhole", key ->
-			EntityType.Builder.of(WormholeEntity::new, MobCategory.MISC)
+			EntityType.Builder.<WormholeEntity>of(WormholeEntity::new, MobCategory.MISC)
 					.sized(0.8f, 0.1f)
 					.clientTrackingRange(4)
 					.updateInterval(5)
@@ -123,7 +123,7 @@ public final class AddonEntityTypes {
 			EntityType.Builder.<VoidEntity>of(VoidEntity::new, MobCategory.MISC)
 					.sized(0.4f, 0.05f)
 					.clientTrackingRange(4)
-					.updateInterval(5)
+					.updateInterval(1)
 					.build(createIDFor(key)));
 
     public static final DeferredHolder<EntityType<?>, EntityType<BlockBallProjectile>> BLOCK_BALL = ENTITY_TYPES.register("block_ball", key ->

@@ -1,6 +1,8 @@
 package com.bocrc.ripples_balls.mixin.client;
 
 import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ScaryMonstersStandSummon;
+import com.bocrc.ripples_balls.powersystem.standpower.act.ActDataStandEffect;
+import com.bocrc.ripples_balls.powersystem.standpower.act.ActedStandType;
 import com.github.standobyte.jojo.client.standskin.StandSkin;
 import com.github.standobyte.jojo.client.ui.hud_power.PowerHud;
 import com.github.standobyte.jojo.client.ui.utils.GuiIcon;
@@ -16,8 +18,13 @@ public class PowerHudMixin {
     @Redirect(method = "renderStandIcon(Lcom/github/standobyte/jojo/powersystem/standpower/StandPower;Lcom/mojang/blaze3d/vertex/PoseStack;FFI)V",
             at = @At(value = "INVOKE", target = "Lcom/github/standobyte/jojo/client/standskin/StandSkin;getStandIcon()Lcom/github/standobyte/jojo/client/ui/utils/GuiIcon;"),
             remap = false)
-    private static GuiIcon ripples_balls$scaryMonstersHybridIcon(StandSkin skin, StandPower standPower, PoseStack pose, float x, float y, int color) {
+    private static GuiIcon ripples_balls$textureByType(StandSkin skin, StandPower standPower, PoseStack pose, float x, float y, int color) {
         GuiIcon icon = skin.getStandIcon();
+        if (standPower.getPowerType() instanceof ActedStandType) {
+            int act = ActDataStandEffect.currentAct(standPower) + 1;
+            ResourceLocation actTex = skin.getTexture(skin.standTypeId.withPath("textures/ability/select_act_" + act + ".png"), icon.file);
+            return actTex.equals(icon.file) ? icon : new GuiIcon(actTex, 16, 16);
+        }
         if (!(standPower.getSummonedStand() instanceof ScaryMonstersStandSummon stand) || stand.isFullForm()) return icon;
 
         ResourceLocation hybridTex = skin.getTexture(skin.standTypeId.withPath("textures/stand_icon_hybrid.png"), icon.file);

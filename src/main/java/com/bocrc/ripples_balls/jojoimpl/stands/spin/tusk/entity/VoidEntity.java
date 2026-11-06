@@ -37,7 +37,7 @@ public class VoidEntity extends DamagingEntity {
         super.tick();
 
         this.huntTarget();
-        this.walk(); // <- the hell this moves choppy (todo fix me)
+        this.walk();
 
         if (ticksLifespan() < tickCount) {
             this.remove(RemovalReason.DISCARDED);

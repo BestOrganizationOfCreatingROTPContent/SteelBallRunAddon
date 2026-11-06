@@ -37,6 +37,17 @@ public class AddonDamageType {
             DamageTypeTags.PANIC_ENVIRONMENTAL_CAUSES,
             Tags.DamageTypes.IS_ENVIRONMENT);
 
+    public static final ResourceKey<DamageType> INFINITE_ROTATION = DAMAGE_TYPES.withTags(RipplesAddon.resLoc("infinite_rotation"),
+            ModDamageTypes.CAN_HURT_STANDS,
+            DamageTypeTags.BYPASSES_INVULNERABILITY,
+            DamageTypeTags.BYPASSES_ARMOR,
+            DamageTypeTags.BYPASSES_SHIELD,
+            DamageTypeTags.BYPASSES_COOLDOWN,
+            DamageTypeTags.BYPASSES_ENCHANTMENTS,
+            DamageTypeTags.BYPASSES_RESISTANCE,
+            DamageTypeTags.BYPASSES_EFFECTS,
+            DamageTypeTags.ALWAYS_HURTS_ENDER_DRAGONS);
+
     public static final ResourceKey<DamageType> SPIN = ResourceKey.create(Registries.DAMAGE_TYPE, RipplesAddon.resLoc("spin"));
 
     public static final ResourceKey<DamageType> GOLDEN_SPIN = ResourceKey.create(Registries.DAMAGE_TYPE, RipplesAddon.resLoc("golden_spin"));

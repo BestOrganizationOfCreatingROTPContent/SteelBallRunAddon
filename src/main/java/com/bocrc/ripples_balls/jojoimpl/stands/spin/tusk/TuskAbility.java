@@ -21,6 +21,10 @@ public class TuskAbility extends StandEntityAbility {
         return -1;
     }
 
+    public boolean notInAct4() {
+        return false;
+    }
+
     @Override
     public ActionAnimIdentifier getEntityAnim(EntityActionInstance action) {
         return null;
@@ -28,6 +32,9 @@ public class TuskAbility extends StandEntityAbility {
 
     @Override
     public boolean isAbilityAvailable(Power<?> context) {
+        if (notInAct4()) {
+            return super.isAbilityAvailable(context) && ActDataStandEffect.currentAct(StandPower.get(context.getUser())) < 3;
+        }
         if (requiredAct() == -1) return super.isAbilityAvailable(context);
 
         int currAct = ActDataStandEffect.currentAct(StandPower.get(context.getUser()));
