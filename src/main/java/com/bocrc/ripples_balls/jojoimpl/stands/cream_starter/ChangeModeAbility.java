@@ -13,6 +13,7 @@ import com.github.standobyte.jojo.powersystem.ability.controls.InputMethod;
 import com.github.standobyte.jojo.powersystem.ability.input.ActionInputBuffer;
 import com.github.standobyte.jojo.powersystem.entityaction.HeldInput;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
+import com.github.standobyte.jojo.client.standskin.text.StandSkinComponent;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.LivingEntity;
@@ -25,7 +26,6 @@ public class ChangeModeAbility extends CreamStarterAbility{
         super(abilityType, abilityId);
         this.usageGroup = AbilityUsageGroup.SPECIAL;
         setDefaultPhaseLength(ActionPhase.RECOVERY, 10);
-        this.nameless = Component.translatable("jojo_ripples.skill.cs_mode");
         this.damage = Component.translatable("ripples_balls.mode.damage");
         this.heal = Component.translatable("ripples_balls.mode.healing");
         this.healing = this.spriteName+"_heal";
@@ -52,7 +52,6 @@ public class ChangeModeAbility extends CreamStarterAbility{
     }
     
 
-    protected Component nameless;
     protected Component heal;
     protected Component damage;
 
@@ -64,11 +63,11 @@ public class ChangeModeAbility extends CreamStarterAbility{
             if(!stack.isEmpty()){
                 CreamStarterData data = stack.get(AddonItemComponents.CREAM_STARTER);
                 if(data != null){
-                    return Component.translatable("jojo_ripples.ability.cs_mode",data.isHealing()?heal:damage);
+                    return StandSkinComponent.translatable(context, "jojo_ripples.ability.cs_mode", data.isHealing() ? heal : damage);
                 }
             }
         }
-        return nameless;
+        return StandSkinComponent.translatable(context, "jojo_ripples.skill.cs_mode");
     }
 
     protected String healing;

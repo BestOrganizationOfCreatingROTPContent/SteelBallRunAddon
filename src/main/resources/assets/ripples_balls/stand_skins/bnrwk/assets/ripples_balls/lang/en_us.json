@@ -1,0 +1,9 @@
+{
+  "stand_skin.name": "",
+  "stand_skin.desc": "",
+  
+  "jojo_ripples.ability.place_particle_bomb": "Bomb Particle",
+  "jojo_ripples.skill.place_particle_bomb": "Bomb Particle",
+  "jojo_ripples.skill.place_particle_bomb.desc": "Plant a floating bomb into any particle you are looking at",
+  "jojo_ripples.skill.place_particle_bomb.controls": "Click Special"
+}

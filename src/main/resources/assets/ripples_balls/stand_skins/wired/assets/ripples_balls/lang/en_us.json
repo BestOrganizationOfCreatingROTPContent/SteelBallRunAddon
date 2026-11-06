@@ -1,0 +1,17 @@
+{
+  "stand_skin.name": "",
+  "stand_skin.desc": "",
+  
+  "jojo_ripples.ability.wired_hook": "Hook",
+  "jojo_ripples.skill.wired_hook": "Hook",
+  "jojo_ripples.skill.wired_hook.desc": "Shoot a hook and reel in whoever it catches",
+  "jojo_ripples.skill.wired_hook.controls": "\uEAFD",
+  "jojo_ripples.ability.wired_ambush": "Water Ambush",
+  "jojo_ripples.skill.wired_ambush": "Water Ambush",
+  "jojo_ripples.skill.wired_ambush.desc": "Send a hook through water to come out of a far away item you're holding too, and drag whoever stands next to it back",
+  "jojo_ripples.skill.wired_ambush.controls": "\uEAFE (aim at water, or a water bucket in the off hand)",
+  "jojo_ripples.ability.wired_send_away": "Send Away",
+  "jojo_ripples.skill.wired_send_away": "Send Away",
+  "jojo_ripples.skill.wired_send_away.desc": "Drag the entity you're looking at into the water and spit it out at the farthest matching item",
+  "jojo_ripples.skill.wired_send_away.controls": "Sneak + \uEAFE (look at entity)"
+}
