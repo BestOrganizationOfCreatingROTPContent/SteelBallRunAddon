@@ -42,6 +42,7 @@ public class CTRLayer <T extends LivingEntity, M extends HumanoidModel<T>> exten
             ResourceLocation texture = standSkin.getTexture(CATCH_THE_TEXTURE);
             standModelEntry.rendererInit(CTRModel::new);
             CTRModel model = standModelEntry.getModel(standSkin);
+            if (model == null) return;
 
             model.setAllVisible(true);
             parentModel.copyPropertiesTo(model);
