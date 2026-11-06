@@ -52,7 +52,9 @@ public class RainHealthEffect extends StandEffectInstance {
         LivingEntity user = getStandUser();
         if(user != null){
             if(!(user instanceof Player player && (player.isSpectator()||player.isSpectator()))){
-                user.kill();
+                // FIXME crash https://discord.com/channels/912347321633755156/1568340419215884459/1568340419215884459
+                // Stando maybe fixed that
+//                user.kill();
             }
         }
     }
