@@ -34,10 +34,10 @@ public class StandInitDaSilentWay {
 
                         .addHumanoidStandStuff()
 
-                        .addAbility("punch", ModStandAbilities.PUNCH)
-                        .addAbility("punch2", ModStandAbilities.PUNCH)
-                        .addAbility("punch3", ModStandAbilities.PUNCH)
-                        .addAbility("punch4", ModStandAbilities.PUNCH, punch -> {
+                        .addAbility("punch", AddonStandAbilities.SOUND_PUNCH)
+                        .addAbility("punch2", AddonStandAbilities.SOUND_PUNCH)
+                        .addAbility("punch3", AddonStandAbilities.SOUND_PUNCH)
+                        .addAbility("punch4", AddonStandAbilities.SOUND_PUNCH, punch -> {
                             punch.setDefaultPhaseLength(ActionPhase.WINDUP, 5);
                         })
 
@@ -47,7 +47,13 @@ public class StandInitDaSilentWay {
 
                         .addAbility("heavy_charged", ModStandAbilities.HEAVY_CHARGED)
 //				.addAbility("ground_slam", ModStandAbilities.HEAVY_PUNCH)
-
+                        .addAbility("grab",ModStandAbilities.GRAB)
+                        .addAbility("grab_punch", AddonStandAbilities.SOUND_PUNCH, punch -> {
+                            punch.initIsGrabVariation();
+                        })
+                        .addAbility("grab_barrage", AddonStandAbilities.SOUND_BARRAGE, punch -> {
+                            punch.initIsGrabVariation();
+                        })
 
                         .addAbility("wae_screen", AddonStandAbilities.SOUND_SCREEN)
                         .addAbility("wae_inventory",AddonStandAbilities.SOUND_INVENTORY)
@@ -61,6 +67,7 @@ public class StandInitDaSilentWay {
                         .bind("barrage", InputMethod.HOLD, InputKey.LMB)
                         .bind("heavy_punch", InputMethod.CLICK, InputKey.RMB)
                         .bind("heavy_charged", InputMethod.HOLD, InputKey.RMB)
+                        .bind("grab", InputMethod.CLICK, InputKey.RMB.withModifier(InputKey.Modifier.CONTROL))
 
                         .bind("wae_inventory",InputMethod.HOLD,InputKey.C)
                         .makeHotbar(0, USE_SPECIAL, SWITCH_SPECIAL)
@@ -78,6 +85,7 @@ public class StandInitDaSilentWay {
                         .addSkill(StandUnlockableSkill.unlockableAbility("leap", 250).setNotYetImplemented())
                         .addSkill(StandUnlockableSkill.startingAbility("ledge_grab").setNotYetImplemented())
                         .addSkill(StandUnlockableSkill.startingAbility("manual_control"))
+                        .addSkill(StandUnlockableSkill.startingAbility("grab"))
                         .addSkill(StandUnlockableSkill.startingAbility("wae_screen"))
                         .addSkill(new StandUnlockableSkill("item_use").setIsStartingSkill())
                         .addSkill(new StandUnlockableSkill("wae_inventory").setIsStartingSkill())

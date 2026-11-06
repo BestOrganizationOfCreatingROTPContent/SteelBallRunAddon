@@ -36,14 +36,6 @@ public class OwnSoundEffect extends StandEffectInstance {
                 this.remove();
             }
         }
-        storages.forEach(soundStorage -> {
-            if(soundStorage.getSoundsWae() == DaSilentUtil.DaSoundsWae.NONE){
-                soundStorage.setAmount(0);
-            }
-            if(soundStorage.getAmount() > 0){
-                RipplesAddon.getLogger().debug("SOUNDSTORAGE {}",soundStorage);
-            }
-        });
     }
 
     public Set<SoundStorage> getStorages() {

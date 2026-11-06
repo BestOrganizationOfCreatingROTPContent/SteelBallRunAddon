@@ -131,6 +131,8 @@ public final class AddonStandAbilities {
 	public static final DeferredHolder<AbilityType<?>, AbilityType<WiredSendAwayAbility>> WIRED_SEND_AWAY = ABILITY_TYPES.register(
 			"wired_send_away", key -> new AbilityType<>(key, WiredSendAwayAbility::new));
 	// <================================== In a Silent Way ==================================>
+	public static final DeferredHolder<AbilityType<?>, AbilityType<SoundPunchAbility>> SOUND_PUNCH = ABILITY_TYPES.register(
+			"da_wae_punch", key -> new AbilityType<>(key, SoundPunchAbility::new));
 
 	public static final DeferredHolder<AbilityType<?>, AbilityType<SoundBarrageAbility>> SOUND_BARRAGE = ABILITY_TYPES.register(
 			"da_wae_barrage", key -> new AbilityType<>(key, SoundBarrageAbility::new));
