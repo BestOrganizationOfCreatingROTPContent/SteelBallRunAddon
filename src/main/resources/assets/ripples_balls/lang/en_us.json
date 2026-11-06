@@ -13,6 +13,9 @@
   "attributes.ripples_balls.generic.superstition": "(WIP) Superstition",
   "attribute.name.jojo_ripples.sun_burn_damage": "Sun Burn Damage",
 
+  "stand.ripples_balls.ball_breaker": "Ball Breaker",
+  "stand.ripples_balls.ball_breaker.desc": "The ultimate form of the Spin, born from a perfect rotation",
+
   "stand.ripples_balls.bnrwk": "Boku no Rhythm wo Kiitekure",
   "stand.ripples_balls.bnrwk.desc": "A mid-ranged stand which can put bombs into any material he touches",
 
@@ -26,6 +29,9 @@
 
   "stand.ripples_balls.chocolate_disco": "Chocolate Disco",
   "stand.ripples_balls.chocolate_disco.desc": "An armlet Stand that projects a coordinate grid on the ground. By pressing buttons on the armlet, the user can instantly teleport any flying projectile or object to the cell, redirecting attacks with absolute precision",
+
+  "stand.ripples_balls.civil_war": "Civil War",
+  "stand.ripples_balls.civil_war.desc": "Brings back everything its victims have abandoned and feel guilty about, burying them under their own guilt",
 
   "stand.ripples_balls.cream_starter": "Cream Starter",
   "stand.ripples_balls.cream_starter.desc": "A power-type item Stand, this spray can can turn meat into a type of cream that allows its user to use it in the most convenient way. Unlike other stands it can be seen and used by no-Stand Users",
@@ -73,6 +79,9 @@
 
   "stand.ripples_balls.tubular_bells": "Tubular Bells",
   "stand.ripples_balls.tubular_bells.desc": "Turns metal objects into balloon animals that come back as metal when they reach their target",
+
+  "stand.ripples_balls.tusk": "Tusk",
+  "stand.ripples_balls.tusk.desc": "A Stand awakened by the Spin that grows through four Acts. It fires its user's fingernails as spinning bullets",
 
   "stand.ripples_balls.twenty_century_boy": "20th Century BOY",
   "stand.ripples_balls.twenty_century_boy.desc": "A Stand which deflects any kind of incoming damage to the ground, as long as the user is staying immobile on their knees.",

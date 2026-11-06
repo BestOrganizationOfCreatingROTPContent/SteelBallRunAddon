@@ -70,7 +70,7 @@ public class StandInitScaryMonsters {
 						.addSkill(StandUnlockableSkill.unlockableAbility("sm_carry", 50).prerequisiteSkill("full_form"))
 
 				, id)
-			.discTooltipWIP(false),
+			.discTooltipWIP(true),
 			stand -> {
 				stand.makeSummonedStandObj = ScaryMonstersStandSummon::new;
 				stand.skinUIType = SKIN_VIEW_TYPE;

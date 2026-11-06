@@ -44,7 +44,6 @@ public class StandInitTombOfTheBoom {
                         .addSkill(StandUnlockableSkill.unlockableAbility("projectile_magnets", 45))
                         .addHumanoidStandStuff()
                 , id)
-                .discTooltipWIP()
                 .init(stand -> stand.discStoryPartPriority = 15);
     }
 }

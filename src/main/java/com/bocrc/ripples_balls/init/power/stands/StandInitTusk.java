@@ -65,7 +65,6 @@ public class StandInitTusk {
                 // Act 4 unlocks ...
                 , AddonEntityTypes.ACTED_STAND.get(),
                 id)
-                .discTooltipExperimental()
                 .init(stand -> stand.discStoryPartPriority = 0 /* 26 */);
     }
 }

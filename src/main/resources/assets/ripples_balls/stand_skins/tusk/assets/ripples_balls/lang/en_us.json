@@ -1,0 +1,19 @@
+{
+  "stand_skin.name": "",
+  "stand_skin.desc": "",
+  
+  "jojo_ripples.ability.shoot_nail": "Nail Shot",
+  "jojo_ripples.ability.charge_nail_spin": "Charge Nail Spin",
+  "jojo_ripples.skill.act_1": "Act 1",
+  "jojo_ripples.skill.act_1.desc": "Shoot your fingernails as spinning bullets. Charge them with Spin to make them hit harder",
+  "jojo_ripples.skill.act_1.controls": "Hold Summon Stand to open the Act wheel",
+  "jojo_ripples.skill.act_2": "Act 2",
+  "jojo_ripples.skill.act_2.desc": "Nails fired with the Golden Spin leave a moving hole that keeps targeting the target",
+  "jojo_ripples.skill.act_2.controls": "Hold Summon Stand to open the Act wheel",
+  "jojo_ripples.skill.act_3": "Act 3",
+  "jojo_ripples.skill.act_3.desc": "Shoot yourself with your nails to hide in the hole they leave and travel through it",
+  "jojo_ripples.skill.act_3.controls": "Hold Summon Stand to open the Act wheel",
+  "jojo_ripples.skill.act_4": "Act 4",
+  "jojo_ripples.skill.act_4.desc": "The infinite rotation. Whatever it hits keeps spinning forever, even across dimensions",
+  "jojo_ripples.skill.act_4.controls": "Hold Summon Stand to open the Act wheel"
+}
