@@ -22,6 +22,7 @@ public class StandInitHeyYa {
 
                 new MovesetBuilder()
                     .addSkill(StandUnlockableSkill.startingAbility("hey_ya_luck"))
-                ,id);
+                ,id)
+                .init(stand -> stand.discStoryPartPriority = 9);
     }
 }

@@ -188,9 +188,9 @@ public class AddonItemsCreativeTab extends CreativeModeTab implements CustomRend
 
     public static Comparator<StandInstance> discsOrder(HolderLookup.Provider registries) {
         return Comparator
-                .comparingInt((StandInstance stand) -> stand.getStandType().discCategoryPriority)
-                .thenComparing((StandInstance stand) -> StoryPart.getStoryPart(stand, registries), StoryPart.COMPARATOR)
-                .thenComparingInt((StandInstance stand) -> stand.getStandType().discStoryPartPriority);
+                .comparing((StandInstance stand) -> StoryPart.getStoryPart(stand, registries), StoryPart.COMPARATOR)
+                .thenComparingInt((StandInstance stand) -> stand.getStandType().discStoryPartPriority)
+                .thenComparingInt((StandInstance stand) -> stand.getStandType().discCategoryPriority);
     }
 
 

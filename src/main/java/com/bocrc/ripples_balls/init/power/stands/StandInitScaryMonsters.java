@@ -74,6 +74,7 @@ public class StandInitScaryMonsters {
 			stand -> {
 				stand.makeSummonedStandObj = ScaryMonstersStandSummon::new;
 				stand.skinUIType = SKIN_VIEW_TYPE;
+				stand.discStoryPartPriority = 28;
 			});
 	}
 }

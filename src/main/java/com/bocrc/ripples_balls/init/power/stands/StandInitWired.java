@@ -30,6 +30,7 @@ public class StandInitWired {
                         .addSkill(StandUnlockableSkill.startingAbility("wired_hook"))
                         .addSkill(StandUnlockableSkill.unlockableAbility("wired_ambush", 150))
                         .addSkill(StandUnlockableSkill.unlockableAbility("wired_send_away", 200).prerequisiteSkill("wired_ambush"))
-                , id);
+                , id)
+                .init(stand -> stand.discStoryPartPriority = 26);
     }
 }
