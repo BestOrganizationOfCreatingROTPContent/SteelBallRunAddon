@@ -6,10 +6,12 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
+import java.util.WeakHashMap;
 
 import javax.annotation.Nullable;
 
 import com.bocrc.ripples_balls.RipplesAddon;
+import com.bocrc.ripples_balls.client.entityanim.SmoothAnimTransition;
 import com.bocrc.ripples_balls.init.power.AddonStands;
 import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.entity.minions.ScaryMonstersFlyableMinion;
 import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.entity.minions.ScaryMonstersMinion;
@@ -49,6 +51,7 @@ import net.minecraft.world.phys.Vec3;
 
 public class ScaryMonstersMinionRenderer<T extends ScaryMonstersMinion> extends EntityRenderer<T> {
 	private static final Map<String, ResourceLocation> PAINTED_TEXTURES = new HashMap<>();
+	private static final Map<ScaryMonstersMinion, SmoothAnimTransition> _anims = new WeakHashMap<>();
 
 	private final ResourceLocation modelPath;
 	private final ResourceLocation texturePath;
@@ -128,14 +131,13 @@ public class ScaryMonstersMinionRenderer<T extends ScaryMonstersMinion> extends 
 
 		RotpAnimDefinition attackAnim = skin.getAnimation(modelPath, ActionAnimIdentifier.getOrCreate(entity.attackAnim));
 		float sinceAttack = ticks - entity.attackStartTick;
-		if (attackAnim != null && sinceAttack < attackAnim.lengthInSeconds * 20) {
-			applyAnim(attackAnim, sinceAttack, entity, model, partialTick);
-			return;
-		}
-
 		boolean moving = entity.walkAnimation.speed(partialTick) > 0.1F;
 		String animName;
-		if (flyable) {
+		if (attackAnim != null && sinceAttack < attackAnim.lengthInSeconds * 20) {
+			animName = entity.attackAnim;
+			animTicks = sinceAttack;
+		}
+		else if (flyable) {
 			if (entity.onGround()) {
 				animName = moving ? "walk" : "idle";
 			}
@@ -159,10 +161,18 @@ public class ScaryMonstersMinionRenderer<T extends ScaryMonstersMinion> extends 
 			animName = "idle";
 		}
 
-		RotpAnimDefinition anim = skin.getAnimation(modelPath, ActionAnimIdentifier.getOrCreate(animName));
-		if (anim != null) {
-			applyAnim(anim, animTicks, entity, model, partialTick);
-		}
+		ActionAnimIdentifier animId = ActionAnimIdentifier.getOrCreate(animName);
+		RotpAnimDefinition anim = skin.getAnimation(modelPath, animId);
+		if (anim == null) return;
+
+		SmoothAnimTransition smoothAnim = _anims.computeIfAbsent(entity, __ -> new SmoothAnimTransition());
+		smoothAnim.transitionTicks = animName.equals(entity.attackAnim) ? 2 : 5;
+		smoothAnim.setAnim(entity, animId, anim, ticks, partialTick);
+		smoothAnim.animTicks = animTicks;
+		smoothAnim.swingProgress = 0;
+		AnimFramePose pose = new AnimFramePose();
+		smoothAnim.calcAnimPose(pose, 0, 1, AnimMolangVariables.extract(entity, partialTick), null);
+		RotpAnimDefinition.animate(model, pose);
 	}
 
 	private static void applyAnim(RotpAnimDefinition anim, float animTicks, ScaryMonstersMinion entity, SimpleEntityModel<?> model, float partialTick) {
