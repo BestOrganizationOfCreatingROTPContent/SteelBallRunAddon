@@ -62,6 +62,11 @@ import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.world.entity.LivingEntity;
+import com.bocrc.ripples_balls.powersystem.standpower.act.ActedStandType;
+import com.bocrc.ripples_balls.powersystem.standpower.act.client.ActedStandConfigScreen;
+import com.github.standobyte.jojo.config.client.ClientModSettingsScreen;
+import com.github.standobyte.jojo.config.client.ConfigGuiHelper;
+import com.github.standobyte.jojo.config.client.RegisterRotpConfigScreenTabEvent;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -95,6 +100,20 @@ public class ClientSetUp {
         StandSkinsScreen.skinViewTypes.put(StandInitTwentyCenturyBoy.SKIN_UI_TYPE, TwentyCenturyBoyStandSkinView::new);
 		StandSkinsScreen.skinViewTypes.put(StandInitScaryMonsters.SKIN_VIEW_TYPE, ScaryMonstersSkinView::new);
         PowerHud.abilityHUDInstance.addElement(new NailHudElement("nail_hud", 81, 36, 32, 32));
+    }
+
+    @SubscribeEvent
+    public static void registerConfigScreenTab(RegisterRotpConfigScreenTabEvent event) {
+        event.register(RipplesAddon.MOD_ID, (screen, tab, stand) -> {
+            if (tab != ClientModSettingsScreen.ConfigTabType.STANDS) return;
+            if (stand instanceof ActedStandType actedStand) {
+                ActedStandConfigScreen.populateUI(screen, RipplesAddon.MOD_ID, actedStand, ConfigGuiHelper.getStandConfig(stand));
+            }
+            else {
+                new ConfigGuiHelper(screen, RipplesAddon.MOD_ID).generateStandConfigUI(RipplesAddon.MOD_ID, stand, ConfigGuiHelper.getStandConfig(stand));
+            }
+        });
+        event.registerIcon(RipplesAddon.MOD_ID, RipplesAddon.resLoc("textures/gui/addon_icon.png"));
     }
 
     @SubscribeEvent

@@ -3,6 +3,7 @@ package com.bocrc.ripples_balls;
 import com.bocrc.ripples_balls.init.*;
 import com.bocrc.ripples_balls.init.power.*;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.BNRWKExplosion;
+import com.github.standobyte.jojo.config.core.RegisterRotpConfigEvent;
 import com.github.standobyte.jojo.init.ModCustomExplosions;
 import com.mojang.logging.LogUtils;
 import net.minecraft.resources.ResourceLocation;
@@ -51,6 +52,11 @@ public class RipplesAddon {
     }
 
     @SubscribeEvent
+    private void registerConfig(RegisterRotpConfigEvent event) {
+        AddonStands.addStandConfigs(event);
+    }
+
+    @SubscribeEvent
     private void registerNetwork(RegisterPayloadHandlersEvent event) {
         PacketsAddonRegister.register(event);
     }
@@ -63,5 +69,3 @@ public class RipplesAddon {
         return LOGGER;
     }
 }
-
-// Made with Bob

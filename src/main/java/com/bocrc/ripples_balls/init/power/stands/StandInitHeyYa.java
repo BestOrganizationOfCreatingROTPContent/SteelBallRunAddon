@@ -13,10 +13,10 @@ public class StandInitHeyYa {
     public static HeyYaPowerType create(ResourceLocation id) {
         return new HeyYaPowerType(
                 new StandStats.Builder()
-                        .power(0)
-                        .speed(10)
-                        .range(0,0)
-                        .durability(14)
+                        .power(1)
+                        .speed(1)
+                        .range(0,1)
+                        .durability(13)
                         .precision(5)
                         .build(),
 

@@ -3,6 +3,9 @@ package com.bocrc.ripples_balls.init.power;
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.power.stands.*;
 import com.bocrc.ripples_balls.powersystem.standpower.type.*;
+import com.bocrc.ripples_balls.powersystem.standpower.act.ActedStandCommonConfig;
+import com.bocrc.ripples_balls.powersystem.standpower.act.ActedStandType;
+import com.github.standobyte.jojo.config.core.RegisterRotpConfigEvent;
 import com.github.standobyte.jojo.core.JojoRegistries;
 import com.github.standobyte.jojo.init.SimpleTagKey;
 import com.github.standobyte.jojo.powersystem.standpower.type.StandType;
@@ -76,6 +79,17 @@ public class AddonStands {
     public static final DeferredHolder<StandType, DebugPowerType> DEBUG_STAND = !FMLEnvironment.production
             ? STANDS.register("debug_stand", StandInitDebugStand::create)
             : null;
+
+    public static void addStandConfigs(RegisterRotpConfigEvent event) {
+        for (var stand : STANDS.getEntries()) {
+            if (stand.get() instanceof ActedStandType actedStand) {
+                ActedStandCommonConfig.register(event, actedStand);
+            }
+            else {
+                event.generateStandConfig(stand.get());
+            }
+        }
+    }
 
     static {
         PLAYER_CAN_GET_FROM_CORPSE.add(CREAM_STARTER);

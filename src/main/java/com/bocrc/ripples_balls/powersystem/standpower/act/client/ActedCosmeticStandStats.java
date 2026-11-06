@@ -9,7 +9,7 @@ import net.minecraft.network.chat.Component;
 
 public class ActedCosmeticStandStats extends StandStatsRenderer.CosmeticStandStats {
     public float statConvertedValue(StandStatsRenderer.HexagonStandStat stat, StandPower standData, StandStats stats, float statLeveling) {
-        if (standData.getPowerType() instanceof ActedStandType actedStandType){
+        if (standData != null && standData.getPowerType() instanceof ActedStandType actedStandType){
             int act = ActDataStandEffect.currentAct(standData);
             StandStats actStats = actedStandType.getActStats(act);
             return super.statConvertedValue(stat, standData, actStats, statLeveling);

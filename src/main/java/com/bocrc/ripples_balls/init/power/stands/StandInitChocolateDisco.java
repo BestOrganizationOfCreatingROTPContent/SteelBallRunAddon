@@ -16,8 +16,8 @@ public class StandInitChocolateDisco {
                 new StandStats.Builder()
                         .power(0)
                         .speed(10)
-                        .range(0, 25)
-                        .durability(14)
+                        .range(0, 20)
+                        .durability(11)
                         .precision(14)
                         .build(),
 
