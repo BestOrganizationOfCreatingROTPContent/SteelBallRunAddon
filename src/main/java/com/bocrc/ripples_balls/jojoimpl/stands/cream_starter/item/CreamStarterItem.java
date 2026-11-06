@@ -9,6 +9,7 @@ import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile.MeatHarm
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile.MeatHealEntity;
 import com.github.standobyte.jojo.client.sound.ClientsideSoundsHelper;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
+import com.github.standobyte.jojo.subsystems.itemtracking.ItemTracking;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.stats.Stats;
 import net.minecraft.util.Mth;
@@ -115,7 +116,7 @@ public class CreamStarterItem extends Item {
                     Entity owner = ((ServerLevel) level).getEntity(data.getUser().get());
                     if(owner instanceof LivingEntity user && StandPower.get(user) != null && StandPower.get(user).hasPower()){
                         StandPower power = StandPower.get(user);
-                        if(!power.isSummoned() || !user.isAlive() || duplicate(user)){
+                        if(!power.isSummoned() || !user.isAlive() || !ItemTracking.hasTrackerId(stack, user.getData(AddonDataAttachmentTypes.CREAM_STARTER_TRACKER)) || duplicate(user)){
                             stack.setCount(0);
                         }
                     }

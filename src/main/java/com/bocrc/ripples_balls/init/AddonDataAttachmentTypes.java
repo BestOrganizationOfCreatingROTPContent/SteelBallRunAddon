@@ -29,6 +29,9 @@ public final class AddonDataAttachmentTypes {
 	public static final Supplier<AttachmentType<Integer>> MEAT = ATTACHMENT_TYPES.register("meat",
 			() -> AttachmentType.builder(() -> 100).serialize(Codec.INT).build());
 
+	public static final Supplier<AttachmentType<UUID>> CREAM_STARTER_TRACKER = ATTACHMENT_TYPES.register("cream_starter_tracker",
+			() -> AttachmentType.builder(() -> UUID.fromString("96c5cfec-3457-4a6a-aab2-b1d6e7f91ca6")).serialize(UUIDUtil.CODEC).build());
+
     public static final Supplier<AttachmentType<NailData>> NAILS = ATTACHMENT_TYPES.register("nails",
             () -> AttachmentType.serializable(obj -> obj instanceof LivingEntity entity ? new NailData(entity) : null).build());
 

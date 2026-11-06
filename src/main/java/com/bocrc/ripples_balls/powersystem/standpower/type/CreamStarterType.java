@@ -1,5 +1,7 @@
 package com.bocrc.ripples_balls.powersystem.standpower.type;
 
+import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
+import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.init.power.AddonStands;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.CreamStarterUtil;
 import com.github.standobyte.jojo.client.entityanim.pose.AnimFramePose;
@@ -18,6 +20,8 @@ import com.github.standobyte.jojo.powersystem.standpower.entity.EntityStandType;
 import com.github.standobyte.jojo.powersystem.standpower.type.StandCreationSource;
 import com.github.standobyte.jojo.powersystem.standpower.type.StandType;
 import com.github.standobyte.jojo.powersystem.standpower.type.SummonedStand;
+import com.github.standobyte.jojo.subsystems.itemtracking.ItemTracker;
+import com.github.standobyte.jojo.subsystems.itemtracking.ItemTracking;
 import com.github.standobyte.v1_21_4_stuff.renderstate.HumanoidRenderState;
 import com.github.standobyte.v1_21_4_stuff.renderstate.RenderStateCrutches;
 import com.mojang.blaze3d.platform.Lighting;
@@ -29,12 +33,15 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Zombie;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.joml.Quaternionf;
 
 import java.util.Optional;
+import java.util.UUID;
 
 public class CreamStarterType extends StandType {
     public CreamStarterType(StandStats stats, MovesetBuilder moveset, ResourceLocation id) {
@@ -44,8 +51,27 @@ public class CreamStarterType extends StandType {
 
     @Override
     public boolean summon(LivingEntity user, StandPower standPower) {
-        CreamStarterUtil.giveCreamStarter(user,standPower);
-        return super.summon(user, standPower);
+        boolean summoned = super.summon(user, standPower);
+        if(summoned){
+            CreamStarterUtil.giveCreamStarter(user,standPower);
+        }
+        return summoned;
+    }
+
+    @Override
+    public void forceUnsummon(LivingEntity user, StandPower standPower) {
+        super.forceUnsummon(user, standPower);
+        if(user != null && !user.level().isClientSide){
+            ItemTracker tracker = ItemTracking.getItemTracker(user.getData(AddonDataAttachmentTypes.CREAM_STARTER_TRACKER), user.level());
+            if(tracker != null){
+                ItemStack creamStarter = tracker.clearAndCopyItem((ServerLevel) user.level());
+                if(creamStarter != null && creamStarter.get(AddonItemComponents.CREAM_STARTER) != null){
+                    user.setData(AddonDataAttachmentTypes.MEAT, creamStarter.get(AddonItemComponents.CREAM_STARTER).getMeat());
+                }
+                ItemTracking.getItemTracking(user.level()).stopTracking(tracker.trackerId, (ServerLevel) user.level());
+            }
+            user.setData(AddonDataAttachmentTypes.CREAM_STARTER_TRACKER, UUID.fromString("c5ea3500-0000-4000-8000-000000000000"));
+        }
     }
 
     @Override

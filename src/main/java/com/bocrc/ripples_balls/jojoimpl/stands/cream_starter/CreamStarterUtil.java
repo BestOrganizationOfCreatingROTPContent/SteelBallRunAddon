@@ -7,9 +7,12 @@ import com.bocrc.ripples_balls.init.AddonItems;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.component.CreamStarterData;
 import com.github.standobyte.jojo.customobjects.entity_projectile.ModdedProjectileEntity;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
+import com.github.standobyte.jojo.subsystems.itemtracking.ItemTracker;
+import com.github.standobyte.jojo.subsystems.itemtracking.ItemTracking;
 import com.github.standobyte.jojo.util.functions.DamageUtil;
 import net.minecraft.Util;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.RandomSource;
@@ -20,6 +23,7 @@ import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.Fox;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.PotionContents;
@@ -32,14 +36,23 @@ import org.jetbrains.annotations.Nullable;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
+import java.util.UUID;
 import java.util.function.Predicate;
 
 public class CreamStarterUtil {
 
+    // TODO don't forget to use new Item Tracker from Stando in new beta (new item tracker supports multiply item trackers in one item)
     public static void giveCreamStarter(LivingEntity user, StandPower standPower){
         ItemStack creamStarter = new ItemStack(AddonItems.CREAM_STARTER.asItem());
         CreamStarterData data = new CreamStarterData(Optional.of(user.getUUID()),user.getData(AddonDataAttachmentTypes.MEAT),false,new ItemStack( Items.STRUCTURE_VOID),0,0);
         creamStarter.set(AddonItemComponents.CREAM_STARTER,data);
+        if(!user.level().isClientSide){
+            user.setData(AddonDataAttachmentTypes.CREAM_STARTER_TRACKER, UUID.randomUUID());
+            ItemTracker tracker = ItemTracking.getItemTracking(user.level()).startTracking(creamStarter, (ServerLevel) user.level(), user.getData(AddonDataAttachmentTypes.CREAM_STARTER_TRACKER));
+            if(user instanceof Player){
+                tracker.setTrackedByPlayer((Player) user);
+            }
+        }
 //        RipplesAddon.getLogger().debug("STack {} {} {}",creamStarter,data,user.level().isClientSide);
         if(!user.getItemInHand(InteractionHand.MAIN_HAND).isEmpty()){
             if(user.getItemInHand(InteractionHand.OFF_HAND).isEmpty()){
