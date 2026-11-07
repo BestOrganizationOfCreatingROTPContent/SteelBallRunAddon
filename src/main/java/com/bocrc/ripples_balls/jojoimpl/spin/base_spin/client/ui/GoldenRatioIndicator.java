@@ -45,7 +45,7 @@ public class GoldenRatioIndicator extends HudElement {
         if (hud.forContainerMenu.isTrue()) return false;
         SpinPowerType spin = AddonPlayerPowers.SPIN.get();
         Power<?> power = ClientPowerCache.getPower(spin.getPowerClass());
-        if (power == null) return false;
+        if (power == null || power.getPowerType() != spin) return false;
         ActionTarget aimTarget = ClientsideAim.cameraEntityAimTarget;
         return (SpinUtil.isBlockGoldenRatioExample(power.getUser().level(), aimTarget.getBlockPos())
                 || SpinUtil.isEntityGoldenRatioExample(aimTarget.getEntity()))
