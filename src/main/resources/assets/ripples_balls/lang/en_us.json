@@ -12,6 +12,7 @@
   "attributes.ripples_balls.generic.base_stand_stamina_cost": "Stand Stamina Cost",
   "attributes.ripples_balls.generic.superstition": "(WIP) Superstition",
   "attribute.name.jojo_ripples.sun_burn_damage": "Sun Burn Damage",
+  "jojo_ripples.species.dinosaur": "Dinosaur",
 
   "stand.ripples_balls.ball_breaker": "Ball Breaker",
   "stand.ripples_balls.ball_breaker.desc": "The ultimate form of the Spin, born from a perfect rotation",

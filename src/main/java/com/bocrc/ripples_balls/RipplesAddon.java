@@ -37,6 +37,7 @@ public class RipplesAddon {
         AddonDataAttachmentTypes.ATTACHMENT_TYPES.register(modEventBus);
         AddonItemComponents.DATA_COMPONENT_TYPES.register(modEventBus);
         // Powers
+        AddonSpecies.load();
         AddonStandAbilities.load();
         AddonStandAbilities.STAND_EFFECTS.register(modEventBus);
         AddonPlayerPowers.PLAYER_POWERS.register(modEventBus);
