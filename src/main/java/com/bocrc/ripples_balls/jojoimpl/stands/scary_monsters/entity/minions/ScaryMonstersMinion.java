@@ -649,6 +649,7 @@ public class ScaryMonstersMinion extends PathfinderMob implements EntityWithStan
         sourceBlock = nbt.contains("SourceBlock") ? NbtUtils.readBlockState(level().holderLookup(Registries.BLOCK), nbt.getCompound("SourceBlock")) : null;
         sourceBlockEntity = nbt.contains("SourceBlockEntity") ? nbt.getCompound("SourceBlockEntity") : null;
         sourceItem = ItemStack.parseOptional(registryAccess(), nbt.getCompound("SourceItem"));
+        _container = null;
         setFuse(nbt.contains("Fuse") ? nbt.getInt("Fuse") : -1);
     }
 

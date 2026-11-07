@@ -23,4 +23,28 @@ public interface ParticleAccessor {
 
     @Accessor("zd")
     double ripples_balls$zd();
+
+    @Accessor("xo")
+    void ripples_balls$setXo(double xo);
+
+    @Accessor("yo")
+    void ripples_balls$setYo(double yo);
+
+    @Accessor("zo")
+    void ripples_balls$setZo(double zo);
+
+    @Accessor("age")
+    int ripples_balls$age();
+
+    @Accessor("age")
+    void ripples_balls$setAge(int age);
+
+    @Accessor("alpha")
+    float ripples_balls$alpha();
+
+    @Accessor("alpha")
+    void ripples_balls$setAlpha(float alpha);
+
+    @Accessor("removed")
+    void ripples_balls$setRemoved(boolean removed);
 }

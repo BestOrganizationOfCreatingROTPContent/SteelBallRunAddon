@@ -1,20 +1,21 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.mandom.data;
 
 import net.minecraft.world.phys.Vec3;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.Deque;
 import java.util.Iterator;
+import java.util.List;
+import java.util.function.Predicate;
 
 public class EntityTimeline {
-    private final Deque<EntitySnapshot> snapshots = new ArrayDeque<>();
+    public final Deque<EntitySnapshot> snapshots = new ArrayDeque<>();
 
     public void recordSnapshot(EntitySnapshot snapshot, int minTick) {
-        EntitySnapshot lastSnapshot = snapshots.peekLast();
-        if (lastSnapshot != null
-                && lastSnapshot.tick() == snapshot.tick()
-                && lastSnapshot.removed() == snapshot.removed()) {
+        if (snapshots.peekLast() != null
+                && snapshots.peekLast().tick() == snapshot.tick()
+                && snapshots.peekLast().removed() == snapshot.removed()) {
             snapshots.removeLast();
         }
 
@@ -22,7 +23,7 @@ public class EntityTimeline {
         prune(minTick);
     }
 
-    @Nullable
+
     public EntitySnapshot snapshotAtOrBefore(int tick) {
         Iterator<EntitySnapshot> descending = snapshots.descendingIterator();
         while (descending.hasNext()) {
@@ -34,13 +35,42 @@ public class EntityTimeline {
         return null;
     }
 
-    public boolean hasSnapshotInRange(Vec3 center, double radiusSqr) {
+    public EntitySnapshot snapshotAtOrBeforeOrFirst(int tick) {
+        return snapshotAtOrBefore(tick) != null ? snapshotAtOrBefore(tick) : snapshots.peekFirst();
+    }
+
+    public EntitySnapshot restorePoint(int tick, int maxGap) {
+        EntitySnapshot point = snapshotAtOrBeforeOrFirst(tick);
+        if (point == null) return null;
+
+        EntitySnapshot previous = null;
         for (EntitySnapshot snapshot : snapshots) {
-            if (snapshot.position().distanceToSqr(center) <= radiusSqr) {
+            if (previous != null && snapshot.tick() > point.tick() && snapshot.tick() - previous.tick() > maxGap) {
+                point = snapshot;
+            }
+            previous = snapshot;
+        }
+        return point;
+    }
+
+
+    public boolean hasSnapshotSince(int tick, Predicate<Vec3> where) {
+        for (EntitySnapshot snapshot : snapshots) {
+            if (snapshot.tick() >= tick && where.test(snapshot.position())) {
                 return true;
             }
         }
         return false;
+    }
+
+    public List<Vec3> positionsSince(int tick) {
+        List<Vec3> positions = new ArrayList<>();
+        for (EntitySnapshot snapshot : snapshots) {
+            if (snapshot.tick() >= tick) {
+                positions.add(snapshot.position());
+            }
+        }
+        return positions;
     }
 
     public void discardSnapshotsAfter(int tick) {
@@ -55,12 +85,4 @@ public class EntityTimeline {
         }
     }
 
-    public boolean isEmpty() {
-        return snapshots.isEmpty();
-    }
-
-    public int oldestTick() {
-        EntitySnapshot first = snapshots.peekFirst();
-        return first == null ? 0 : first.tick();
-    }
 }

@@ -1,6 +1,7 @@
 package com.bocrc.ripples_balls.network.toClient;
 
 import com.bocrc.ripples_balls.PacketsAddonRegister;
+import com.bocrc.ripples_balls.jojoimpl.stands.mandom.client.MandomClientHandler;
 import com.github.standobyte.jojo.client.ClientProxy;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -9,6 +10,7 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 public record MandomResetDeathTimePacket(int entityId) implements CustomPacketPayload {
@@ -42,6 +44,10 @@ public record MandomResetDeathTimePacket(int entityId) implements CustomPacketPa
                     living.setHealth(0.0001F);
                 }
                 living.deathTime = 0;
+                if (living instanceof EnderDragon dragon) {
+                    dragon.dragonDeathTime = 0;
+                }
+                MandomClientHandler.onRevived(living);
             }
         }
 

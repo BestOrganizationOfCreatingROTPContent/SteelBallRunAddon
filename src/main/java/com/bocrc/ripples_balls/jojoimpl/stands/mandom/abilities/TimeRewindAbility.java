@@ -6,10 +6,10 @@ import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 import com.github.standobyte.jojo.powersystem.ability.AbilityUsageGroup;
 import com.github.standobyte.jojo.powersystem.ability.EntityActionAbility;
+import com.github.standobyte.jojo.powersystem.ability.cooldown.AbilityCooldownTracker;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.Entity;
 
 public class TimeRewindAbility extends EntityActionAbility {
     public TimeRewindAbility(AbilityType<?> abilityType, AbilityId abilityId) {
@@ -31,14 +31,13 @@ public class TimeRewindAbility extends EntityActionAbility {
 
         @Override
         public void actionTick() {
-            if (rewound || !(level() instanceof ServerLevel serverLevel)) {
-                return;
+            if (!rewound && !level().isClientSide) {
+                rewound = true;
+                if (RewindContext.get((ServerLevel) level()).rewind((ServerLevel) level(), getPowerUser())) {
+                    AbilityCooldownTracker.setCooldown(getPowerUser(), ability.getAbilityId(), 120);
+                    AddonAchievements.grant(getPowerUser(), "first_rewind");
+                }
             }
-
-            rewound = true;
-            Entity powerUser = getPowerUser();
-            RewindContext.get(serverLevel).rewind(serverLevel, powerUser);
-            AddonAchievements.grant(powerUser, "first_rewind");
         }
     }
 }

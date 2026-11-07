@@ -9,7 +9,9 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.DeathScreen;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -25,6 +27,14 @@ public final class MandomClientHandler {
 
     public static void triggerRewindEffect() {
         effectStartMillis = Util.getMillis();
+        MandomParticleRewind.start();
+    }
+
+    public static void onRevived(LivingEntity entity) {
+        Minecraft mc = Minecraft.getInstance();
+        if (entity == mc.player && mc.screen instanceof DeathScreen) {
+            mc.setScreen(null);
+        }
     }
 
     @SubscribeEvent
