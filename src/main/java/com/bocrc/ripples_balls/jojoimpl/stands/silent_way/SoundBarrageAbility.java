@@ -55,6 +55,10 @@ public class SoundBarrageAbility extends StandEntityBarrageAbility {
                     if(sound){
                         SoundCloudEffect soundCloudEffect = AddonStandEffects.SILENT_WAY.get().create(level).withSound(effect.getInnerSound());
                         power.userStandEffects.addEffect(soundCloudEffect.withTarget(target.getEntity()));
+                        effect.addAmount(effect.getInnerSound(),-1);
+                        if(!level.isClientSide && stand.getUser() instanceof ServerPlayer player){
+                            PacketDistributor.sendToPlayer(player,new UpdateAmountPacket(player.getId(), effect.getInnerSound(),effect.getAmount(effect.getInnerSound())));
+                        }
                     }
                 }
             }
@@ -107,6 +111,10 @@ public class SoundBarrageAbility extends StandEntityBarrageAbility {
                         if(!hasEffect.get()){
                             SoundCloudEffect soundCloudEffect = AddonStandEffects.SILENT_WAY.get().create(level).withSound(effect.getInnerSound()).withBlock(pos);
                             power.userStandEffects.addEffect(soundCloudEffect);
+                            effect.addAmount(effect.getInnerSound(),-1);
+                            if(!level.isClientSide && stand.getUser() instanceof ServerPlayer player){
+                                PacketDistributor.sendToPlayer(player,new UpdateAmountPacket(player.getId(), effect.getInnerSound(),effect.getAmount(effect.getInnerSound())));
+                            }
                         }
                     }
                 }
