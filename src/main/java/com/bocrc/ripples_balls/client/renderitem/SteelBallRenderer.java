@@ -16,6 +16,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.util.FastColor;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.HumanoidArm;
@@ -71,7 +72,7 @@ public class SteelBallRenderer extends CustomItemRenderer {
         poseStack.rotateAround(Axis.ZP.rotationDegrees(rotation), 0, 1.35F, 0);
         poseStack.pushPose();
         renderVisuals(spinCharge, poseStack, renderTypeBuffer, light, overlay);
-        doRender(itemStack, displayContext, poseStack, renderTypeBuffer, light, overlay, color != null ? color.rgb() : 0xFFFFFF);
+        doRender(itemStack, displayContext, poseStack, renderTypeBuffer, light, overlay, color != null ? FastColor.ARGB32.opaque(color.rgb()) : 0xFFFFFFFF);
     }
 
 
@@ -114,7 +115,7 @@ public class SteelBallRenderer extends CustomItemRenderer {
         if (spinCharge.isGoldenRectangle() && spinCharge.getSpinCharge() >= 25){
             light = 255;
             if (visualsModel.getModelRoot() != null) {
-                visualsModel.getModelRoot().render(poseStack, vertexBuilder, light, overlay, 0xFFFFFFF);
+                visualsModel.getModelRoot().render(poseStack, vertexBuilder, light, overlay, 0xFFFFFFFF);
             }
         }
     }

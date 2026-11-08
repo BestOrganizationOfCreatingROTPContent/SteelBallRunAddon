@@ -24,6 +24,7 @@ import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.FastColor;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -64,7 +65,7 @@ public class GyroHolsterBallsLayer<T extends LivingEntity, M extends HumanoidMod
                         for (int i = 0; i < balls.size() && i < HOLSTER_BONES.length; i++) {
                             ModelPart holster = clothesParts.jojo_ripples$getAnyDescendantWithName(HOLSTER_BONES[i]).orElse(null);
                             if (holster != null) {
-                                int color = balls.get(i).getOrDefault(DataComponents.DYED_COLOR, new DyedItemColor(0xFFFFFF, true)).rgb();
+                                int color = FastColor.ARGB32.opaque(balls.get(i).getOrDefault(DataComponents.DYED_COLOR, new DyedItemColor(0xFFFFFF, true)).rgb());
                                 poseStack.pushPose();
                                 if (((IHumanoidAnimModel) getParentModel()).jojo_rippes$isPlayingAnimation()) {
                                     for (ModelPartWithName part : ((ModelWithExtraFeatures) PlayerAnimRigLoad.getModel()).jojo_ripples$getPathToModelPart("torso_lower")) {
