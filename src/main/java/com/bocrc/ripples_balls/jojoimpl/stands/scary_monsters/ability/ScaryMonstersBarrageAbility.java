@@ -40,7 +40,7 @@ public class ScaryMonstersBarrageAbility extends EntityActionAbility {
 		public void actionTick() {
 			if (level().isClientSide() || getPhase() != ActionPhase.PERFORM || curPhaseTick % 3 != 0) return;
 			ScaryMonstersBarrageAbility barrage = (ScaryMonstersBarrageAbility) ability;
-			ScaryMonstersPunchAbility.hit(performer, barrage.damage, barrage.reach, true);
+			ScaryMonstersPunchAbility.hit(performer, null, barrage.damage, 0.5F, barrage.reach, true);
 		}
 
 		@Override

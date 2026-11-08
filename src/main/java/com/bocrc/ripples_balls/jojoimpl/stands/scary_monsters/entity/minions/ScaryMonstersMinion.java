@@ -7,11 +7,16 @@ import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.entity.minions.sou
 import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.entity.minions.source.MountSource;
 import com.github.standobyte.jojo.customobjects.EntityWithStandSkin;
 import com.github.standobyte.jojo.init.ModEntityAttributes;
+import com.github.standobyte.jojo.powersystem.ability.Ability;
+import com.github.standobyte.jojo.powersystem.ability.controls.InputMethod;
+import com.github.standobyte.jojo.powersystem.ability.input.AbilityInput;
+import com.github.standobyte.jojo.powersystem.entityaction.LivingComponentAction;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.util.functions.NBTUtil;
 import com.github.standobyte.jojo.util.functions_network.NetworkUtil;
 import com.bocrc.ripples_balls.mixin.LivingEntitySoundsInvoker;
 import com.bocrc.ripples_balls.mixin.MobAmbientSoundInvoker;
+import io.netty.buffer.Unpooled;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -21,6 +26,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.DoubleTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtUtils;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -452,43 +458,30 @@ public class ScaryMonstersMinion extends PathfinderMob implements EntityWithStan
         return super.isAlliedTo(entity);
     }
 
+    // todo better AI for minions
     @Override
     public boolean doHurtTarget(Entity target) {
+        if (LivingComponentAction.getCurEntityAction(this) != null) return false;
         int attack = random.nextInt(3);
         if (attack == 1 && getBites() >= 6) attack = 0;
         if (attack == 2 && (this instanceof ScaryMonstersFlyableMinion || getBites() >= 4)) attack = 0;
 
-        if (attack == 1) {
-            level().broadcastEntityEvent(this, (byte) 100);
-            boolean hit = super.doHurtTarget(target);
-            if (hit && target instanceof LivingEntity living) {
-                getSource().hitTarget(this, living);
-                if (this instanceof ScaryMonstersFlyableMinion) {
-                    living.knockback(1.2F, getX() - living.getX(), getZ() - living.getZ());
-                } else if (getBites() < 5) {
-                    living.invulnerableTime = 0;
-                    living.hurt(damageSources().mobAttack(this), (float) getAttributeValue(Attributes.ATTACK_DAMAGE) * 0.5F);
-                }
-            }
-            return hit;
-        } else if (attack == 2) {
-            level().broadcastEntityEvent(this, (byte) 101);
-            boolean hit = false;
-            for (LivingEntity living : level().getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(1.5 * getScale()), e -> e != this && e.isAlive() && !isAlliedTo(e))) {
-                if (living.hurt(damageSources().mobAttack(this), (float) getAttributeValue(Attributes.ATTACK_DAMAGE) * 0.7F)) {
-                    living.knockback(1.2F * (1 - getBites() * 0.25F), getX() - living.getX(), getZ() - living.getZ());
-                    getSource().hitTarget(this, living);
-                    hit = true;
-                }
-            }
-            if (hit) setLastHurtMob(target);
-            return hit;
-        } else {
-            level().broadcastEntityEvent(this, (byte) 4);
-            boolean hit = super.doHurtTarget(target);
-            if (hit && target instanceof LivingEntity living) getSource().hitTarget(this, living);
-            return hit;
-        }
+        return switch (attack) {
+            case 1 -> useStandAbility("sm_punch", target, (byte) 100);
+            case 2 -> useStandAbility("sm_tail_swipe", target, (byte) 101);
+            default -> useStandAbility("sm_bite", target, (byte) 4);
+        };
+    }
+
+    // mobs with powers hi
+    public boolean useStandAbility(String name, Entity target, byte animEvent) {
+        Ability ability = AddonStands.SCARY_MONSTERS.get().getMoveset().value.getAbility(name);
+        if (ability == null) return false;
+        FriendlyByteBuf buf = new FriendlyByteBuf(Unpooled.buffer());
+        buf.writeInt(target.getId());
+        level().broadcastEntityEvent(this, animEvent);
+        AbilityInput.keyPressMob(ability, this, buf, InputMethod.CLICK);
+        return true;
     }
 
     @Override

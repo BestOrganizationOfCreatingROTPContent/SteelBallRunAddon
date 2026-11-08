@@ -235,13 +235,19 @@ public final class AddonStandAbilities {
 	public static final DeferredHolder<AbilityType<?>, AbilityType<ScaryMonstersCarryAbility>> SM_CARRY = ABILITY_TYPES.register(
 			"sm_carry", key -> new AbilityType<>(key, ScaryMonstersCarryAbility::new));
 	public static final DeferredHolder<AbilityType<?>, AbilityType<ScaryMonstersPunchAbility>> SM_CLAW_SLASH = ABILITY_TYPES.register(
-			"sm_claw_slash", key -> new AbilityType<>(key, (AbilityType<ScaryMonstersPunchAbility> abilityType, AbilityId abilityId) -> new ScaryMonstersPunchAbility(abilityType, abilityId, false, 5, 3.5)));
+			"sm_claw_slash", key -> new AbilityType<>(key, (AbilityType<ScaryMonstersPunchAbility> abilityType, AbilityId abilityId) -> new ScaryMonstersPunchAbility(abilityType, abilityId, false, 5, 3.5, 1)));
 	public static final DeferredHolder<AbilityType<?>, AbilityType<ScaryMonstersBarrageAbility>> SM_CLAW_BARRAGE = ABILITY_TYPES.register(
 			"sm_claw_barrage", key -> new AbilityType<>(key, (AbilityType<ScaryMonstersBarrageAbility> abilityType, AbilityId abilityId) -> new ScaryMonstersBarrageAbility(abilityType, abilityId, false, 1.5F, 3.5)));
 	public static final DeferredHolder<AbilityType<?>, AbilityType<ScaryMonstersPunchAbility>> SM_PUNCH = ABILITY_TYPES.register(
-			"sm_punch", key -> new AbilityType<>(key, (AbilityType<ScaryMonstersPunchAbility> abilityType, AbilityId abilityId) -> new ScaryMonstersPunchAbility(abilityType, abilityId, true, 8, 4.5)));
+			"sm_punch", key -> new AbilityType<>(key, (AbilityType<ScaryMonstersPunchAbility> abilityType, AbilityId abilityId) -> new ScaryMonstersPunchAbility(abilityType, abilityId, true, 8, 4.5, 1.5F)));
 	public static final DeferredHolder<AbilityType<?>, AbilityType<ScaryMonstersBarrageAbility>> SM_BARRAGE = ABILITY_TYPES.register(
 			"sm_barrage", key -> new AbilityType<>(key, (AbilityType<ScaryMonstersBarrageAbility> abilityType, AbilityId abilityId) -> new ScaryMonstersBarrageAbility(abilityType, abilityId, true, 2.5F, 4.5)));
+	public static final DeferredHolder<AbilityType<?>, AbilityType<ScaryMonstersBiteAbility>> SM_BITE = ABILITY_TYPES.register(
+			"sm_bite", key -> new AbilityType<>(key, ScaryMonstersBiteAbility::new));
+	public static final DeferredHolder<AbilityType<?>, AbilityType<ScaryMonstersTailSwipeAbility>> SM_TAIL_SWIPE = ABILITY_TYPES.register(
+			"sm_tail_swipe", key -> new AbilityType<>(key, ScaryMonstersTailSwipeAbility::new));
+	public static final DeferredHolder<AbilityType<?>, AbilityType<ScaryMonstersClawStrikeAbility>> SM_CLAW_STRIKE = ABILITY_TYPES.register(
+			"sm_claw_strike", key -> new AbilityType<>(key, ScaryMonstersClawStrikeAbility::new));
 	public static final DeferredHolder<AbilityType<?>, AbilityType<ScaryMonstersMakeMinionAbility>> SM_MAKE_MINION = ABILITY_TYPES.register(
 			"sm_make_minion", key -> new AbilityType<>(key, ScaryMonstersMakeMinionAbility::new));
 	public static final DeferredHolder<AbilityType<?>, AbilityType<ScaryMonstersMakeItemMinionAbility>> SM_MAKE_ITEM_MINION = ABILITY_TYPES.register(

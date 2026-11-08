@@ -5,7 +5,7 @@ import com.bocrc.ripples_balls.client.entityanim.SmoothAnimTransition;
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.power.AddonStandAbilities;
 import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ScaryMonstersStandSummon;
-import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ability.ScaryMonstersBarrageAbility;
+import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ability.*;
 import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.entity.ScaryMonstersHitboxPart;
 import com.github.standobyte.jojo.client.entityanim.LivingAnimState;
 import com.github.standobyte.jojo.client.entityanim.RotpAnimDefinition;
@@ -25,6 +25,9 @@ import com.github.standobyte.jojo.event.client.ReplacePlayerModelEvent;
 import com.github.standobyte.jojo.event.client.RipplesCameraPostSetupEvent;
 import com.github.standobyte.jojo.event.client.RipplesFirstPersonRenderEarlyEvent;
 import com.github.standobyte.jojo.powersystem.entityaction.ActionAnimIdentifier;
+import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
+import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
+import com.github.standobyte.jojo.powersystem.entityaction.LivingComponentAction;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.powersystem.standpower.effect.StandEffectInstance;
 import com.github.standobyte.jojo.powersystem.standpower.effect.UserStandEffects;
@@ -111,6 +114,17 @@ public class ReplacePlayerModelWithDino {
 	public static ActionAnimIdentifier JUMP_WALK_B_ANIM = ActionAnimIdentifier.getOrCreate("jump_walk_b");
 	public static ActionAnimIdentifier JUMP_RUN_B_ANIM = ActionAnimIdentifier.getOrCreate("jump_run_b");
 	public static ActionAnimIdentifier CROUCH_JUMP_WALK_B_ANIM = ActionAnimIdentifier.getOrCreate("crouch_jump_walk_b");
+	public static ActionAnimIdentifier BITE_ANIM = ActionAnimIdentifier.getOrCreate("bite");
+	public static ActionAnimIdentifier CROUCH_BITE_ANIM = ActionAnimIdentifier.getOrCreate("crouch_bite");
+	public static ActionAnimIdentifier TAIL_SWIPE_ANIM = ActionAnimIdentifier.getOrCreate("tail_swipe_right");
+	public static ActionAnimIdentifier CLAW_STRIKE_ANIM = ActionAnimIdentifier.getOrCreate("claw_strike");
+	public static ActionAnimIdentifier BARRAGE_ANIM = ActionAnimIdentifier.getOrCreate("barrage");
+	public static ActionAnimIdentifier[] PUNCH_ANIMS = {
+			ActionAnimIdentifier.getOrCreate("punch1"),
+			ActionAnimIdentifier.getOrCreate("punch2"),
+			ActionAnimIdentifier.getOrCreate("punch3"),
+			ActionAnimIdentifier.getOrCreate("punch4")
+	};
 
 	// зря я сюда полез... насрали так насрали тут...
 	@SubscribeEvent(priority = EventPriority.LOWEST)
@@ -187,6 +201,11 @@ public class ReplacePlayerModelWithDino {
 					if (entity.hasPose(Pose.SLEEPING))
 						animToUse = SLEEP_ANIM;
 
+					boolean upright = !isFlatAnim(animToUse) && animToUse != SLEEP_ANIM && animToUse != CLIMB_ANIM && animToUse != CLIMB_IDLE_ANIM;
+					float biteTicks = ScaryMonstersBiteAbility.biteTicks(entity, partialTick);
+					if (biteTicks >= 0 && upright)
+						animToUse = crouching ? CROUCH_BITE_ANIM : BITE_ANIM;
+
 					boolean shooting = entity.hasPose(Pose.SHOOTING);
 					if (shooting)
 						animToUse = SHOOT_ANIM;
@@ -205,6 +224,7 @@ public class ReplacePlayerModelWithDino {
 						case "walk_back" -> smoothAnim.animTicks = entity.walkAnimation.position(partialTick) * 3.16F;
 						case "run" -> smoothAnim.animTicks = entity.walkAnimation.position(partialTick) * 0.77F;
 						case "land_soft", "land_hard" -> smoothAnim.animTicks = time - smoothAnim.landStart;
+						case "bite", "crouch_bite" -> smoothAnim.animTicks = biteTicks;
 						case "fall" -> {}
 						default -> {
 							if (inAir)
@@ -214,10 +234,7 @@ public class ReplacePlayerModelWithDino {
 
 					Consumer<AnimFramePose> standPose = null;
 					if (scaryMonstersUserPower.getSummonedStand() instanceof ScaryMonstersStandSummon stand) {
-						standPose = pose -> {
-							applyTailYaw(pose, stand.getTailYaw(partialTick));
-							applyBarrage(pose, ScaryMonstersBarrageAbility.barrageTime(entity, partialTick));
-						};
+						standPose = pose -> applyTailYaw(pose, stand.getTailYaw(partialTick));
 					}
 
 					smoothAnim.extraPose = standPose;
@@ -248,7 +265,7 @@ public class ReplacePlayerModelWithDino {
 					RotpAnimDefinition overlayAnim = null;
 					boolean overlayAims = false;
 					float overlayTicks = 0;
-					if (!isFlatAnim(animToUse) && animToUse != SLEEP_ANIM && animToUse != CLIMB_ANIM && animToUse != CLIMB_IDLE_ANIM) {
+					if (upright) {
 						String overlayName = null;
 						InteractionHand overlayHand = entity.getUsedItemHand();
 						if (entity.isUsingItem()) {
@@ -291,6 +308,15 @@ public class ReplacePlayerModelWithDino {
 						};
 					} else {
 						smoothAnim.overlayPose = null;
+					}
+					Consumer<AnimFramePose> actionPose = actionAddedPose(entity, scaryMonstersSkin, smoothAnim, partialTick);
+					if (actionPose != null && upright && layFlat == null) {
+						Consumer<AnimFramePose> prevOverlay = smoothAnim.overlayPose;
+						smoothAnim.overlayPose = pose -> {
+							if (prevOverlay != null)
+								prevOverlay.accept(pose);
+							actionPose.accept(pose);
+						};
 					}
 
 					event.setModel(model);
@@ -394,6 +420,56 @@ public class ReplacePlayerModelWithDino {
 		if (barrageTime >= 0) {
 			event.setAnimation(new ScaryMonstersBarrageAnim(barrageTime));
 		}
+	}
+
+	@Nullable
+	public static Consumer<AnimFramePose> actionAddedPose(LivingEntity entity, StandSkin skin, @Nullable SmoothAnimTransition smoothAnim, float partialTick) {
+		EntityActionInstance action = LivingComponentAction.getCurEntityAction(entity);
+		if (action == null || action.getPhase() == null) return null;
+		ActionAnimIdentifier animId = actionAddedAnim(action, smoothAnim, entity.tickCount + partialTick, partialTick);
+		if (animId == null) return null;
+		RotpAnimDefinition anim = skin.getAnimation(SM_DIOSAUR_ANIMS_PATH, animId);
+		if (anim == null) return null;
+
+		float phaseTicks = action.curPhaseTick + partialTick;
+		float ticks = action.calcFullTicks(action.getPhase(), phaseTicks);
+		float weight = 1;
+		if (action.ability instanceof ScaryMonstersBarrageAbility) {
+			ticks = phaseTicks % BARRAGE_LOOP_TICKS;
+			weight = action.getPhase() == ActionPhase.PERFORM ? Math.min(1, phaseTicks / 2) : Math.max(0, 1 - phaseTicks / 5);
+		}
+		float animTicks = ticks;
+		float animWeight = weight;
+		return pose -> SmoothAnimTransition.applyOverlay(pose, anim, animTicks, animWeight, true);
+	}
+
+	private static final float BARRAGE_LOOP_TICKS = 6;
+
+	@Nullable
+	private static ActionAnimIdentifier actionAddedAnim(EntityActionInstance action, @Nullable SmoothAnimTransition smoothAnim, float time, float partialTick) {
+        switch (action.ability) {
+            case ScaryMonstersTailSwipeAbility scaryMonstersTailSwipeAbility -> {
+                return TAIL_SWIPE_ANIM;
+            }
+            case ScaryMonstersClawStrikeAbility scaryMonstersClawStrikeAbility -> {
+                return CLAW_STRIKE_ANIM;
+            }
+            case ScaryMonstersBarrageAbility barrage -> {
+                return barrage.fullForm ? BARRAGE_ANIM : null;
+            }
+            default -> {
+            }
+        }
+        if (action.ability instanceof ScaryMonstersBiteAbility || !(action.ability instanceof ScaryMonstersPunchAbility punch) || !punch.fullForm)
+			return null;
+		if (smoothAnim == null) return PUNCH_ANIMS[0];
+
+		if (action != smoothAnim.punchAction && action.calcFullTicks(action.getPhase(), action.curPhaseTick + partialTick) < 2) {
+			smoothAnim.punchCombo = time - smoothAnim.punchLastTime < 12 ? (smoothAnim.punchCombo + 1) % PUNCH_ANIMS.length : 0;
+		}
+		smoothAnim.punchAction = action;
+		smoothAnim.punchLastTime = time;
+		return PUNCH_ANIMS[smoothAnim.punchCombo];
 	}
 
 	public static void applyBarrage(AnimFramePose pose, float barrageTime) {
@@ -563,12 +639,7 @@ public class ReplacePlayerModelWithDino {
 				InteractionHand hand = event.getHand();
 				ItemStack item = event.getItemStack();
 				ItemStack otherItem = living.getItemInHand(hand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND);
-				float barrageTime = ScaryMonstersBarrageAbility.barrageTime(living, event.getPartialTick());
-				
-				if (barrageTime >= 0 && item.isEmpty()) {
-					renderBarrageArm(event, living, barrageTime);
-				}
-				else if (hand == InteractionHand.OFF_HAND && item.isEmpty() && !(otherItem.getItem() instanceof MapItem)) {
+				if (hand == InteractionHand.OFF_HAND && item.isEmpty() && !(otherItem.getItem() instanceof MapItem)) {
 					FirstPersonRender.renderOnEvent(event, living);
 					event.setCanceled(true);
 				}
@@ -601,6 +672,18 @@ public class ReplacePlayerModelWithDino {
 
 				RotpAnimDefinition anim = replacement.standSkin.getAnimation(SM_DIOSAUR_ANIMS_PATH, IDLE_ANIM);
 				AnimFramePose pose = anim.calcAnimPose(null, null, 0, 1);
+				if (entity instanceof LivingEntity living) {
+					SmoothAnimTransition smooth = replacement.animation instanceof SmoothAnimTransition __ ? __ : null;
+					Consumer<AnimFramePose> actionPose = actionAddedPose(living, replacement.standSkin, smooth, ClientUtil.partialTick());
+					if (actionPose != null) {
+						AnimFramePose added = new AnimFramePose();
+						actionPose.accept(added);
+						actionPose.accept(pose);
+						Vector3f torsoTurn = added.getForModelPart("torso").rotationOffset;
+						pose.getForModelPart("left_arm").rotationOffset.add(torsoTurn);
+						pose.getForModelPart("right_arm").rotationOffset.add(torsoTurn);
+					}
+				}
 				RotpAnimDefinition.animate(model, pose);
 				
 				float yRot = (float) Math.PI / 6;

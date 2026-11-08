@@ -40,6 +40,9 @@ public class SmoothAnimTransition extends RotpAnimDefinition {
     public boolean instantSwap;
     public float swingProgress;
     public boolean swingRightArm = true;
+    public Object punchAction;
+    public int punchCombo;
+    public float punchLastTime = -1000;
     public float transitionStart = -1;
     public final AnimFramePose transitionFrom = new AnimFramePose();
     @Nullable

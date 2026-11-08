@@ -1,8 +1,10 @@
 package com.bocrc.ripples_balls.item;
 
+import com.bocrc.ripples_balls.init.AddonSpecies;
 import com.bocrc.ripples_balls.init.power.AddonStands;
 import com.bocrc.ripples_balls.jojoimpl.corpse.CorpseData;
 import com.bocrc.ripples_balls.jojoimpl.corpse.CorpseInventory;
+import com.github.standobyte.jojo.adventure.character.CharacterPersonData;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.powersystem.standpower.type.StandType;
 import net.minecraft.world.InteractionHand;
@@ -82,6 +84,12 @@ public class CorpsePartItem extends Item {
     /** {@link com.github.standobyte.jojo.mechanics.standarrow.StandArrowItem#pickStandToGive(LivingEntity entity)} */
     @Nullable
     public static StandType pickStandToGive(LivingEntity entity) {
+        StandType scaryMonsters = AddonStands.SCARY_MONSTERS.get();
+        if (scaryMonsters.isEnabled()) {
+            CharacterPersonData character = CharacterPersonData.get(entity);
+            if (character != null && character.getSpecies() == AddonSpecies.DINOSAUR) return scaryMonsters;
+            if (entity.getRandom().nextFloat() < 0.01F) return scaryMonsters;
+        }
         List<StandType> stands = getStandsForPlayer().toList();
         if (!stands.isEmpty()) {
             return stands.get(entity.getRandom().nextInt(stands.size()));
