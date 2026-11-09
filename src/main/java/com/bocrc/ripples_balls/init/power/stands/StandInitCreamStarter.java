@@ -2,6 +2,7 @@ package com.bocrc.ripples_balls.init.power.stands;
 
 import com.bocrc.ripples_balls.init.power.AddonStandAbilities;
 import com.bocrc.ripples_balls.powersystem.standpower.type.CreamStarterType;
+import com.github.standobyte.jojo.init.power.ModStands;
 import com.github.standobyte.jojo.powersystem.MovesetBuilder;
 import com.github.standobyte.jojo.powersystem.ability.controls.InputKey;
 import com.github.standobyte.jojo.powersystem.ability.controls.InputMethod;
@@ -39,7 +40,7 @@ public class StandInitCreamStarter {
                         .addAbility("cs_deform", AddonStandAbilities.CS_DEFORM)
                         .withBind(InputMethod.HOLD, InputKey.LMB.withModifier(InputKey.Modifier.CONTROL))
 
-                        .makeHotbar(0, InputKey.X, InputKey.C)
+                        .makeHotbar(0, ModStands.USE_SPECIAL, ModStands.SWITCH_SPECIAL)
 
 
 

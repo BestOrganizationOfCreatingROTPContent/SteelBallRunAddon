@@ -2,6 +2,7 @@ package com.bocrc.ripples_balls.jojoimpl.spin.base_spin;
 
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.abilities.*;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.skilltree.SpinUnlockableSkill;
+import com.github.standobyte.jojo.init.power.ModStands;
 import com.github.standobyte.jojo.powersystem.MovesetBuilder;
 import com.github.standobyte.jojo.powersystem.ability.Ability;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
@@ -90,7 +91,7 @@ public class SpinPowerType extends PlayerPowerType<SpinData> {
                     .addAbility("drop_shard_shooting_ball", DROP_SHARD_SHOOTING_BALL)
                     .addAbility("optical_illusions", OPTICAL_ILLUSIONS)
                     .makeControlScheme("keybinds")
-                    .makeHotbar(1, InputKey.LMB, InputKey.V)
+                    .makeHotbar(1, InputKey.LMB, ModStands.SWITCH_SPECIAL)
                     .addToHotbar("throw_projectile", 1, InputMethod.CLICK)
                     .addToHotbar("spin_push", 1, InputMethod.CLICK)
                     .addToHotbar("throw_disarming_ball", 1, InputMethod.CLICK)
