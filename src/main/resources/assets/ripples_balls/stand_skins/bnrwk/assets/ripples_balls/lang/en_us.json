@@ -15,5 +15,7 @@
   "jojo_ripples.ability.place_particle_bomb": "Place Bomb Particle",
   "jojo_ripples.skill.place_particle_bomb": "Place Bomb Particle",
   "jojo_ripples.skill.place_particle_bomb.desc": "Plant a bomb into any particle you are looking at",
-  "jojo_ripples.skill.place_particle_bomb.controls": "Click Special"
+  "jojo_ripples.skill.place_particle_bomb.controls": "Click Special",
+
+  "jojo_ripples.ability.place_inventory_item_bomb": "Place Item Bomb"
 }

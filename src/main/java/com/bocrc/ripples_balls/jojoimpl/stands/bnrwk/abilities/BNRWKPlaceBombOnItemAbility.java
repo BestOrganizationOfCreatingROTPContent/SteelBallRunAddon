@@ -24,6 +24,26 @@ public class BNRWKPlaceBombOnItemAbility extends StandEntityAbility {
     public BNRWKPlaceBombOnItemAbility(AbilityType<?> abilityType, AbilityId abilityId) {
         super(abilityType, abilityId, BNRWKPlaceBombOnItem::new);
     }
+
+    public static void plantBombOnStack(Player player, ItemStack stack) {
+        ItemTracking trackingSystem = ItemTracking.getItemTracking(player.level());
+        ItemTracker bombTracker = ItemTracking.isProbablyTracked(stack) ? trackingSystem.clComputeIfAbsent(stack.get(ModItemDataComponents.TRACKER_ID)) : trackingSystem.startTracking(stack, (ServerLevel) player.level(), Mth.createInsecureUUID());
+        bombTracker.context = "bnrwk_bomb";
+        bombTracker.setTrackedByPlayer(player);
+        BNRWKItemBombComponent bombComponent = getOrCreateStackBombComponent(stack, bombTracker.trackerId);
+        if (bombComponent.bombs.size() < 5) {
+            bombComponent.addBomb(player.getUUID());
+        }
+    }
+
+    private static BNRWKItemBombComponent getOrCreateStackBombComponent(ItemStack stack, UUID trackerUUID) {
+        BNRWKItemBombComponent stackSpinCharge = stack.get(AddonItemComponents.BNRWK_BOMBS.get());
+        if (stackSpinCharge == null && stack.getCount() == 1) {
+            stack.set(AddonItemComponents.BNRWK_BOMBS.get(), new BNRWKItemBombComponent(trackerUUID, new  ArrayList<>()));
+        }
+        return stack.get(AddonItemComponents.BNRWK_BOMBS.get());
+    }
+
     public static class BNRWKPlaceBombOnItem extends EntityActionInstance {
         public BNRWKPlaceBombOnItem(EntityActionType ability) {
             super(ability);
@@ -35,24 +55,9 @@ public class BNRWKPlaceBombOnItemAbility extends StandEntityAbility {
             ItemStack stack = getPowerUser().getItemInHand(InteractionHand.OFF_HAND);
             if (!stack.isEmpty() && stack.getCount() == 1 && getPowerUser() instanceof Player player) {
                 ItemStack stackCopy = stack.copyAndClear(); // yobani mojang
-                ItemTracking trackingSystem = ItemTracking.getItemTracking(level());
-                ItemTracker bombTracker = ItemTracking.isProbablyTracked(stackCopy) ? trackingSystem.clComputeIfAbsent(stackCopy.get(ModItemDataComponents.TRACKER_ID)) : trackingSystem.startTracking(stackCopy, (ServerLevel) level(), Mth.createInsecureUUID());
-                bombTracker.context = "bnrwk_bomb";
-                bombTracker.setTrackedByPlayer(player);
-                BNRWKItemBombComponent bombComponent = getOrCreateStackBombComponent(stackCopy, bombTracker.trackerId);
-                if (bombComponent.bombs.size() < 5) {
-                    bombComponent.addBomb(player.getUUID());
-                }
+                plantBombOnStack(player, stackCopy);
                 getPowerUser().setItemSlot(EquipmentSlot.OFFHAND, stackCopy);
             }
-        }
-
-        private BNRWKItemBombComponent getOrCreateStackBombComponent(ItemStack stack, UUID trackerUUID) {
-            BNRWKItemBombComponent stackSpinCharge = stack.get(AddonItemComponents.BNRWK_BOMBS.get());
-            if (stackSpinCharge == null && stack.getCount() == 1) {
-                stack.set(AddonItemComponents.BNRWK_BOMBS.get(), new BNRWKItemBombComponent(trackerUUID, new  ArrayList<>()));
-            }
-            return stack.get(AddonItemComponents.BNRWK_BOMBS.get());
         }
     }
 }

@@ -254,6 +254,7 @@
   "tooltip.ripples_balls.detonator_link": "Use it to link with detonative",
   "tooltip.ripples_balls.detonator_delay": "Current delay is %s ticks",
   "tooltip.ripples_balls.detonative_is_rigged": "Rigged",
+  "tooltip.ripples_balls.has_bombs": "Has bombs",
   "tip.ripples_balls.detonator_delay": "Set delay to %s",
 
   "item.ripples_balls.cigarette": "Cigarette",

@@ -5,6 +5,7 @@ import com.bocrc.ripples_balls.powersystem.standpower.act.ActDataStandEffect;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.bocrc.ripples_balls.jojoimpl.body_parts.ZipUnzipAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.abilities.BNRWKPlaceBombAbility;
+import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.abilities.BNRWKPlaceBombOnInventoryItemAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.abilities.BNRWKPlaceBombOnItemAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.abilities.BNRWKPlaceParticleBombAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.catchtr.*;
@@ -178,6 +179,9 @@ public final class AddonStandAbilities {
 
     public static final DeferredHolder<AbilityType<?>, AbilityType<BNRWKPlaceParticleBombAbility>> BNRWK_PARTICLE_BOMB = ABILITY_TYPES.register(
             "bnrwk_particle_bomb", key -> new AbilityType<>(key, BNRWKPlaceParticleBombAbility::new));
+
+    public static final DeferredHolder<AbilityType<?>, AbilityType<BNRWKPlaceBombOnInventoryItemAbility>> BNRWK_INVENTORY_ITEM_BOMB = ABILITY_TYPES.register(
+            "bnrwk_inventory_item_bomb", key -> new AbilityType<>(key, BNRWKPlaceBombOnInventoryItemAbility::new));
 
 	// <================================== CTR ==================================>
 	public static final DeferredHolder<AbilityType<?>, AbilityType<CatchTheBladeAbility>> RAIN_BLADE = ABILITY_TYPES.register(

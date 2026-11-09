@@ -77,7 +77,7 @@ public class BombUtil {
     public static void onItemTooltip(ItemTooltipEvent event){
         ItemStack stack = event.getItemStack();
         if (stack.has(AddonItemComponents.BNRWK_BOMBS.get())){
-            event.getToolTip().add(Component.translatable(RipplesAddon.MOD_ID + ".tooltip.has_bombs").withStyle(ChatFormatting.LIGHT_PURPLE));
+            event.getToolTip().add(Component.translatable("tooltip." + RipplesAddon.MOD_ID + ".has_bombs").withStyle(ChatFormatting.LIGHT_PURPLE));
         }
     }
 
