@@ -9,6 +9,8 @@ import com.bocrc.ripples_balls.network.toClient.MandomRewindEffectPacket;
 import com.bocrc.ripples_balls.network.toClient.StandSoundPacket;
 import com.bocrc.ripples_balls.network.toClient.SyncGuiltPacket;
 import com.bocrc.ripples_balls.network.toClient.SyncHadCorpsePacket;
+import com.bocrc.ripples_balls.network.toServer.BNRWKParticleAimPacket;
+import com.bocrc.ripples_balls.network.toServer.BNRWKParticleBombMovePacket;
 import com.bocrc.ripples_balls.network.toServer.BodyPartsModelTypesPacket;
 import com.bocrc.ripples_balls.network.toServer.CorpseScreenOpenPacket;
 import com.bocrc.ripples_balls.network.toServer.DeleteNonHumanoidModels;
@@ -48,6 +50,8 @@ public class PacketsAddonRegister {
         PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToServer, new ScaryMonstersMenuPacket.Handler(RipplesAddon.resLoc("scary_monsters_menu")));
         PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToServer, new ScaryMonstersHitboxSyncPacket.Handler(RipplesAddon.resLoc("scary_monsters_hitbox_sync")));
         PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToServer, new SelectActPacket.Handler(RipplesAddon.resLoc("select_act")));
+        PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToServer, new BNRWKParticleAimPacket.Handler(RipplesAddon.resLoc("bnrwk_particle_aim")));
+        PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToServer, new BNRWKParticleBombMovePacket.Handler(RipplesAddon.resLoc("bnrwk_particle_bomb_move")));
 
         PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToClient, new BombSyncPacket.Handler(RipplesAddon.resLoc("bomb_ticks")));
 

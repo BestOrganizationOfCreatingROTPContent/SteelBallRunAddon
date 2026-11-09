@@ -39,8 +39,6 @@ public class StandInitBNRWK {
                         .bind("punch", InputMethod.CLICK, InputKey.LMB)
                         .bind("place_bomb", InputMethod.CLICK, InputKey.RMB)
                         .bind("place_item_bomb", InputMethod.CLICK, InputKey.RMB.withModifier(InputKey.Modifier.CONTROL))
-                        .makeHotbar(0, ModStands.USE_SPECIAL, ModStands.SWITCH_SPECIAL)
-                        .addToHotbar("place_particle_bomb", 0, InputMethod.CLICK)
                         .finalizeControlScheme()
                 , id)
                 .discTooltipWIP()

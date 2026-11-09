@@ -93,6 +93,7 @@ public final class AddonEntityTypes {
             EntityType.Builder.<BNRWKBombEntity>of(BNRWKBombEntity::new, MobCategory.MISC)
 //			.noLootTable()
                     .sized(0.4F, 0.4F)
+					.updateInterval(1)
                     .build(createIDFor(key)));
 
 	public static final DeferredHolder<EntityType<?>, EntityType<CorpseEntity>> CORPSE = ENTITY_TYPES.register("corpse", key ->

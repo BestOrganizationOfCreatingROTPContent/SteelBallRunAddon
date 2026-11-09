@@ -3,6 +3,7 @@ package com.bocrc.ripples_balls.jojoimpl.stands.bnrwk;
 import com.bocrc.ripples_balls.client.particle.AddonParticleUtil;
 import com.bocrc.ripples_balls.init.AddonDamageType;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
+import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.client.BNRWKParticleAim;
 import com.bocrc.ripples_balls.network.BombSyncPacket;
 import com.github.standobyte.jojo.config.RotpConfig;
 import com.github.standobyte.jojo.core.JojoMod;
@@ -66,8 +67,26 @@ public class BNRWKBombEntity extends Entity implements IEntityWithComplexSpawn {
 
     private Direction jumpDirection = Direction.UP;
 
+    private int _followTicks;
+
     public void setFloating() {
         entityData.set(FLOATING, true);
+    }
+
+    public boolean isFloating() {
+        return entityData.get(FLOATING);
+    }
+
+    public void followParticle(Vec3 pos, Vec3 speed) {
+        setPos(pos);
+        setDeltaMovement(speed);
+        _followTicks = 2;
+    }
+
+    @Override
+    public void lerpTo(double x, double y, double z, float yRot, float xRot, int steps) {
+        if (_followTicks > 0) return;
+        super.lerpTo(x, y, z, yRot, xRot, steps);
     }
 
     public void setJumpDirection(Direction direction){
@@ -163,20 +182,25 @@ public class BNRWKBombEntity extends Entity implements IEntityWithComplexSpawn {
 //        this.noPhysics = isInWall();
 
         FluidType fluidType = this.getMaxHeightFluidType();
-        if (!fluidType.isAir() && !fluidType.isVanilla() && this.getFluidTypeHeight(fluidType) > 0.1F) this.setUnderwaterMovement();
-        else if (this.isInWater() && this.getFluidHeight(FluidTags.WATER) > 0.1F) this.setUnderwaterMovement();
-        else if (this.isInLava() && this.getFluidHeight(FluidTags.LAVA) > 0.1F) this.setUnderLavaMovement();
-        else this.applyGravity();
-
-        float f = 0.98F;
-        if (this.onGround()) {
-            BlockPos groundPos = getBlockPosBelowThatAffectsMyMovement();
-            f = this.level().getBlockState(groundPos).getFriction(level(), groundPos, this) * 0.98F;
+        if (_followTicks > 0) {
+            _followTicks--;
         }
+        else {
+            if (!fluidType.isAir() && !fluidType.isVanilla() && this.getFluidTypeHeight(fluidType) > 0.1F) this.setUnderwaterMovement();
+            else if (this.isInWater() && this.getFluidHeight(FluidTags.WATER) > 0.1F) this.setUnderwaterMovement();
+            else if (this.isInLava() && this.getFluidHeight(FluidTags.LAVA) > 0.1F) this.setUnderLavaMovement();
+            else this.applyGravity();
 
-        this.setDeltaMovement(this.getDeltaMovement().multiply((double)f, 0.98, (double)f));
+            float f = 0.98F;
+            if (this.onGround()) {
+                BlockPos groundPos = getBlockPosBelowThatAffectsMyMovement();
+                f = this.level().getBlockState(groundPos).getFriction(level(), groundPos, this) * 0.98F;
+            }
 
-        this.move(MoverType.SELF, this.getDeltaMovement());
+            this.setDeltaMovement(this.getDeltaMovement().multiply((double)f, 0.98, (double)f));
+
+            this.move(MoverType.SELF, this.getDeltaMovement());
+        }
 
         if (level().isClientSide()) return;
 
@@ -238,5 +262,6 @@ public class BNRWKBombEntity extends Entity implements IEntityWithComplexSpawn {
     public void readSpawnData(RegistryFriendlyByteBuf additionalData) {
         tickCount = additionalData.readVarInt();
         AddonParticleUtil.createBNRWKBombParticle(this);
+        BNRWKParticleAim.cl_onBombSpawned(this);
     }
 }

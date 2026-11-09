@@ -18,7 +18,7 @@ import java.util.Optional;
 public class BNRWKBombMarker extends MarkerRenderer {
 
     public BNRWKBombMarker(Minecraft mc) {
-        super("bnrwk_bomb", mc);
+        super("place_bomb", mc);
         renderThroughBlocks = true;
         useStandSkinColor = true;
     }

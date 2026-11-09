@@ -2,8 +2,18 @@
   "stand_skin.name": "",
   "stand_skin.desc": "",
   
-  "jojo_ripples.ability.place_particle_bomb": "Bomb Particle",
-  "jojo_ripples.skill.place_particle_bomb": "Bomb Particle",
-  "jojo_ripples.skill.place_particle_bomb.desc": "Plant a floating bomb into any particle you are looking at",
+  "jojo_ripples.ability.place_bomb": "Place Bomb",
+  "jojo_ripples.skill.place_bomb": "Place Bomb",
+  "jojo_ripples.ability.place_bomb.desc": "Place Bomb",
+  "jojo_ripples.ability.place_bomb.controls": "Click Special",
+
+  "jojo_ripples.ability.place_item_bomb": "Place Item Bomb",
+  "jojo_ripples.skill.place_item_bomb": "Place Item Bomb",
+  "jojo_ripples.ability.place_item_bomb.desc": "Place Item Bomb",
+  "jojo_ripples.ability.place_item_bomb.controls": "Click Special",
+
+  "jojo_ripples.ability.place_particle_bomb": "Place Bomb Particle",
+  "jojo_ripples.skill.place_particle_bomb": "Place Bomb Particle",
+  "jojo_ripples.skill.place_particle_bomb.desc": "Plant a bomb into any particle you are looking at",
   "jojo_ripples.skill.place_particle_bomb.controls": "Click Special"
 }
