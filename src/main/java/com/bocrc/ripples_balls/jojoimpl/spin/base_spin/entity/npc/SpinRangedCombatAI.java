@@ -51,6 +51,7 @@ public class SpinRangedCombatAI extends NpcCombatAiPrototype {
     public SpinRangedCombatAI(LivingEntity entity, SpinData spin) {
         super(entity);
         this.spin = spin;
+        this.followingTargetEvenIfNotSeen = true;
     }
 
     private final SpinData spin;

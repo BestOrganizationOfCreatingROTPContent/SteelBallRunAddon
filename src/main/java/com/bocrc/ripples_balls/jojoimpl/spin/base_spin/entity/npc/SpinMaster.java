@@ -54,6 +54,10 @@ public class SpinMaster extends PowerUserMobEntity {
         if (level().isClientSide()) {
             ItemSpinCharge.tick(getMainHandItem(), level());
             ItemSpinCharge.tick(getOffhandItem(), level());
+        } else {
+            if (getTarget() == null) {
+                setTarget(this.getLastHurtByMob());
+            }
         }
     }
 
