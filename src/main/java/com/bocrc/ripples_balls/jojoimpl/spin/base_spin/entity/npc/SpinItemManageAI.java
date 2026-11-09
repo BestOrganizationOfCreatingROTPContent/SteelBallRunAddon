@@ -27,7 +27,8 @@ public class SpinItemManageAI extends ItemManageAI {
     public ArrayList<ItemStack> findSuitableWeapons(Inventory inventory) {
         NonNullList<ItemStack> innerStorage = ((InventoryAccessor) inventory).getCompartments().getFirst();
         ArrayList<ItemStack> suitableItems = new ArrayList<>();
-        for (ItemStack itemStack : innerStorage) {
+        for (int i = 1; i < innerStorage.size(); i++) {
+            ItemStack itemStack = innerStorage.get(i);
             if (itemStack.getItem() instanceof ProjectileItem) {
                 suitableItems.add(itemStack);
             }
