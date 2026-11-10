@@ -83,7 +83,12 @@ public class AddonItemComponents {
                     .persistent(Codec.LONG)
                     .networkSynchronized(ByteBufCodecs.VAR_LONG));
 
-    public static final Supplier<DataComponentType<Integer>> GUN_RELOAD_TICKS = DATA_COMPONENT_TYPES.registerComponentType("gun_reload_ticks",
+    public static final Supplier<DataComponentType<Long>> GUN_RELOAD_START_TICK = DATA_COMPONENT_TYPES.registerComponentType("gun_reload_start_tick",
+            builder -> builder
+                    .persistent(Codec.LONG)
+                    .networkSynchronized(ByteBufCodecs.VAR_LONG));
+
+    public static final Supplier<DataComponentType<Integer>> GUN_RELOAD_TICKS =DATA_COMPONENT_TYPES.registerComponentType("gun_reload_ticks",
             builder -> builder
                     .persistent(Codec.INT)
                     .networkSynchronized(ByteBufCodecs.VAR_INT));

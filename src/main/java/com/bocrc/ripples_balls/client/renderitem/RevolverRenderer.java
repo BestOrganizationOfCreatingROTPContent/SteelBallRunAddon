@@ -1,6 +1,7 @@
 package com.bocrc.ripples_balls.client.renderitem;
 
 import com.bocrc.ripples_balls.RipplesAddon;
+import com.bocrc.ripples_balls.client.entityanim.GunPlayerAnim;
 import com.bocrc.ripples_balls.item.guns.GunItem;
 import com.github.standobyte.jojo.client.entityanim.AnimationLoader;
 import com.github.standobyte.jojo.client.entityanim.AnimationSet;
@@ -34,6 +35,7 @@ public class RevolverRenderer extends CustomItemRenderer {
     }
 
     private static final ActionAnimIdentifier RELOAD_ANIM = ActionAnimIdentifier.getOrCreate("reload");
+    private static final ActionAnimIdentifier EQUIP_ANIM = ActionAnimIdentifier.getOrCreate("equip");
 
     // todo: better animation handler
     @Override
@@ -59,7 +61,7 @@ public class RevolverRenderer extends CustomItemRenderer {
         RotpAnimDefinition anim = anims != null ? anims.getNamedAnim(RELOAD_ANIM) : null;
         if (anim != null && GunItem.isReloading(itemStack)) {
             GunItem.ReloadTiming timing = gun.getReloadTiming();
-            float seconds = gun.reloadAnimSeconds(itemStack, partialTick);
+            float seconds = gun.reloadAnimSeconds(itemStack, Minecraft.getInstance().level, partialTick);
             AnimFramePose pose = anim.calcAnimPose(seconds, 1, null, null);
             pose.getForModelPart("revolver").apply(revolver);
             pose.getForModelPart("cylinder").apply(cylinder);
@@ -88,6 +90,16 @@ public class RevolverRenderer extends CustomItemRenderer {
             float turnSeconds = 0.1f;
             float turn = Math.min(GunItem.secondsSinceShot(itemStack, Minecraft.getInstance().level, partialTick) / turnSeconds, 1);
             cylinder.zRot = (spent - 1 + turn) * chamberAngle;
+
+            float equipSeconds = GunPlayerAnim.equipSeconds(itemStack);
+            float equipSpinSeconds = 0.65f; // 67 67 67? 🫴🫴
+            float equipSpin = 1 - Math.min(equipSeconds / equipSpinSeconds, 1);
+            cylinder.zRot += equipSpin * equipSpin * Mth.TWO_PI * 3;
+
+            RotpAnimDefinition equip = anims != null ? anims.getNamedAnim(EQUIP_ANIM) : null;
+            if (equip != null && equipSeconds < equip.lengthInSeconds) {
+                equip.calcAnimPose(equipSeconds, 1, null, null).getForModelPart("hammer").apply(hammer);
+            }
         }
 
         for (int i = 0; i < gun.getMaxAmmo(); i++) {

@@ -25,6 +25,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.EventPriority;
@@ -38,6 +39,7 @@ import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
 import java.util.HashMap;
+import java.util.Map;
 
 @EventBusSubscriber(modid = RipplesAddon.MOD_ID, value = Dist.CLIENT)
 public class GunPlayerAnim extends RotpAnimDefinition {
@@ -72,13 +74,19 @@ public class GunPlayerAnim extends RotpAnimDefinition {
         RotpAnimDefinition reload = getNamedAnim(anims, prefix + "reload");
         float sinceShot = GunItem.secondsSinceShot(stack, player.level(), event.partialTick);
 
+        RotpAnimDefinition equip = getNamedAnim(anims, prefix + "equip");
+        float sinceEquip = secondsSinceEquip(player, stack, event.partialTick);
+
         curSeconds = 0;
         if (GunItem.isReloading(stack) && reload != null) {
             curAnim = reload;
-            curSeconds = gun.reloadAnimSeconds(stack, event.partialTick);
+            curSeconds = gun.reloadAnimSeconds(stack, player.level(), event.partialTick);
         } else if (shot != null && sinceShot < shot.lengthInSeconds) {
             curAnim = shot;
             curSeconds = sinceShot;
+        } else if (equip != null && sinceEquip < equip.lengthInSeconds) {
+            curAnim = equip;
+            curSeconds = sinceEquip;
         } else {
             curAnim = getNamedAnim(anims, prefix + "hold");
         }
@@ -91,6 +99,37 @@ public class GunPlayerAnim extends RotpAnimDefinition {
         event.animation = ANIM_CRUTCH;
     }
     
+    private static class Equip {
+        Item item;
+        int slot;
+        long startTick;
+        long lastSeenTick;
+    }
+
+    private static final Map<Integer, Equip> _equips = new HashMap<>();
+    private static ItemStack _equipStack;
+    private static float _equipSeconds;
+
+    private static float secondsSinceEquip(Player player, ItemStack stack, float partialTick) {
+        long time = player.level().getGameTime();
+        int slot = player.getInventory().selected;
+        Equip equip = _equips.computeIfAbsent(player.getId(), __ -> new Equip());
+        if (equip.item != stack.getItem() || equip.slot != slot || time - equip.lastSeenTick > 2) {
+            equip.item = stack.getItem();
+            equip.slot = slot;
+            equip.startTick = time;
+        }
+        equip.lastSeenTick = time;
+
+        _equipStack = stack;
+        _equipSeconds = Math.max(time - equip.startTick + partialTick, 0) / 20;
+        return _equipSeconds;
+    }
+
+    public static float equipSeconds(ItemStack stack) {
+        return stack == _equipStack ? _equipSeconds : Float.MAX_VALUE;
+    }
+
     private static RotpAnimDefinition getNamedAnim(AnimationSet anims, String name) {
         return anims.getNamedAnim(ActionAnimIdentifier.getOrCreate(name));
     }
@@ -148,7 +187,7 @@ public class GunPlayerAnim extends RotpAnimDefinition {
 
     @Override
     public void calcAnimPose(AnimFramePose dest, float seconds, float animSpeed, AnimMolangVariables animVariables, AnimFramePose prevPunchPose) {
-        curAnim.calcAnimPose(dest, seconds, animSpeed, animVariables, prevPunchPose);
+        curAnim.calcAnimPose(dest, seconds, animSpeed, animVariables, null);
         if (curAimAmount > 0 && curAimAnim != null && curHoldAnim != null) {
             addAimPose(dest, animVariables);
         }

@@ -167,10 +167,10 @@ public abstract class GunItem extends Item {
         return Math.round((timing.introSeconds() + rounds * timing.roundSeconds() + timing.outroSeconds()) * 20);
     }
 
-    public float reloadAnimSeconds(ItemStack gun, float partialTick) {
+    public float reloadAnimSeconds(ItemStack gun, Level level, float partialTick) {
         ReloadTiming timing = getReloadTiming();
-        int ticksLeft = gun.getOrDefault(AddonItemComponents.GUN_RELOAD_TICKS, 0);
-        float seconds = Math.max(getReloadTicks(gun) - ticksLeft + partialTick, 0) / 20;
+        long startTick = gun.getOrDefault(AddonItemComponents.GUN_RELOAD_START_TICK, level.getGameTime());
+        float seconds = Mth.clamp(level.getGameTime() - startTick + 1 + partialTick, 0, getReloadTicks(gun)) / 20;
         if (seconds < timing.introSeconds()) {
             return seconds;
         }
@@ -304,6 +304,7 @@ public abstract class GunItem extends Item {
             return false;
         }
 
+        gun.set(AddonItemComponents.GUN_RELOAD_START_TICK, player.level().getGameTime());
         if (isServer) {
             gun.set(AddonItemComponents.GUN_RELOAD_TICKS, getReloadTicks(gun));
         }

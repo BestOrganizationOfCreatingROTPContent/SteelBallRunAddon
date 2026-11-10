@@ -1,6 +1,7 @@
 package com.bocrc.ripples_balls.client.renderitem;
 
 import com.bocrc.ripples_balls.RipplesAddon;
+import com.bocrc.ripples_balls.client.entityanim.GunPlayerAnim;
 import com.bocrc.ripples_balls.item.guns.GunItem;
 import com.github.standobyte.jojo.client.entityanim.AnimationLoader;
 import com.github.standobyte.jojo.client.entityanim.AnimationSet;
@@ -34,6 +35,7 @@ public class WinchesterRenderer extends CustomItemRenderer {
 
     private static final ActionAnimIdentifier SHOT_ANIM = ActionAnimIdentifier.getOrCreate("shot");
     private static final ActionAnimIdentifier RELOAD_ANIM = ActionAnimIdentifier.getOrCreate("reload");
+    private static final ActionAnimIdentifier EQUIP_ANIM = ActionAnimIdentifier.getOrCreate("equip");
 
     @Override
     protected void doRender(ItemStack itemStack, ItemDisplayContext displayContext, PoseStack poseStack, MultiBufferSource renderTypeBuffer, int light, int overlay) {
@@ -66,13 +68,19 @@ public class WinchesterRenderer extends CustomItemRenderer {
             RotpAnimDefinition anim = anims.getNamedAnim(RELOAD_ANIM);
             if (anim == null) return null;
 
-            return anim.calcAnimPose(gun.reloadAnimSeconds(itemStack, ClientUtil.partialTick()), 1, null, null);
+            return anim.calcAnimPose(gun.reloadAnimSeconds(itemStack, Minecraft.getInstance().level, ClientUtil.partialTick()), 1, null, null);
         }
 
         RotpAnimDefinition anim = anims.getNamedAnim(SHOT_ANIM);
         if (anim == null) return null;
 
         float seconds = GunItem.secondsSinceShot(itemStack, Minecraft.getInstance().level, ClientUtil.partialTick());
-        return seconds < anim.lengthInSeconds ? anim.calcAnimPose(seconds, 1, null, null) : null;
+        if (seconds < anim.lengthInSeconds) {
+            return anim.calcAnimPose(seconds, 1, null, null);
+        }
+
+        RotpAnimDefinition equip = anims.getNamedAnim(EQUIP_ANIM);
+        float equipSeconds = GunPlayerAnim.equipSeconds(itemStack);
+        return equip != null && equipSeconds < equip.lengthInSeconds ? equip.calcAnimPose(equipSeconds, 1, null, null) : null;
     }
 }

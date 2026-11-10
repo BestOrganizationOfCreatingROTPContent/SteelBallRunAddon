@@ -24,7 +24,7 @@ public class ShotgunItem extends GunItem {
 
     @Override
     public ReloadTiming getReloadTiming() {
-        return new ReloadTiming(0.5f, 0.36f, 0.54f, 6);
+        return new ReloadTiming(0.5f, 0.5f, 0.5f, 2);
     }
 
     @Override
