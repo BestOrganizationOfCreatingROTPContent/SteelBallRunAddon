@@ -60,7 +60,7 @@ public class DevilPalmEntity extends StructureEntity {
             player.displayClientMessage(Component.literal("the Devil's Palm made your stand stronger"), true);
             return;
         }
-        StandType stand = CorpsePartItem.pickStandToGive(player);
+        StandType stand = CorpsePartItem.pickStandToGive(player, null);
         if (stand == null) return;
         power.setStand(stand);
         player.displayClientMessage(Component.literal("the Devil's Palm awakened something in you"), true);

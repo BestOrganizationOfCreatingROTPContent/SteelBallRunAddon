@@ -1,12 +1,20 @@
 package com.bocrc.ripples_balls.item;
 
-import com.bocrc.ripples_balls.init.AddonSpecies;
+import com.bocrc.ripples_balls.init.AddonItemsCreativeTab;
 import com.bocrc.ripples_balls.init.power.AddonStands;
 import com.bocrc.ripples_balls.jojoimpl.corpse.CorpseData;
 import com.bocrc.ripples_balls.jojoimpl.corpse.CorpseInventory;
-import com.github.standobyte.jojo.adventure.character.CharacterPersonData;
+import com.github.standobyte.jojo.client.ClientProxy;
+import com.github.standobyte.jojo.client.standskin.StandSkin;
+import com.github.standobyte.jojo.client.standskin.StandSkinsLoader;
+import com.github.standobyte.jojo.powersystem.standpower.StandInstance;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.powersystem.standpower.type.StandType;
+import com.github.standobyte.jojo.subsystems.StoryPart;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.Holder;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
@@ -14,11 +22,11 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
-import java.util.stream.Stream;
 
 public class CorpsePartItem extends Item {
     protected final CorpseInventory.CorpseParts partType;
@@ -41,7 +49,7 @@ public class CorpsePartItem extends Item {
 
             if (standPower != null) {
                 if (!standPower.hasPower()) {
-                    StandType pickedStand = pickStandToGive(player);
+                    StandType pickedStand = pickStandToGive(player, partType);
                     if (pickedStand != null) {
                         standPower.setStand(pickedStand);
                     }
@@ -76,24 +84,67 @@ public class CorpsePartItem extends Item {
         return InteractionResultHolder.success(stack);
     }
 
-    /** {@link com.github.standobyte.jojo.mechanics.standarrow.StandArrowItem#getStandsForPlayer()} */
-    public static Stream<StandType> getStandsForPlayer() {
-        return StandType.getAllEnabledStands().filter(AddonStands.PLAYER_CAN_GET_FROM_CORPSE::contains);
+    @Override
+    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
+        Player player = ClientProxy.getClientPlayer();
+        if (player != null) {
+            addStandNamesToTooltip(player, partType, tooltipComponents, context);
+        }
+        super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
+    }
+
+    private static void addStandNamesToTooltip(Player player, CorpseInventory.CorpseParts part, List<Component> tooltipComponents, TooltipContext context) {
+        List<AddonStands.CorpseStand> enabled = getEnabledStands();
+        for (AddonStands.CorpseStand corpseStand : enabled) {
+            if (!corpseStand.guaranteed.test(player, part)) continue;
+            float chance = corpseStand.chance.apply(player);
+            MutableComponent name = standName(corpseStand.stand.get(), context);
+            if (chance < 1) {
+                name.append(Component.literal(" (" + Math.round(chance * 100) + "%)").withStyle(ChatFormatting.DARK_GRAY));
+            }
+            tooltipComponents.add(name);
+            if (chance >= 1) return;
+        }
+        for (AddonStands.CorpseStand corpseStand : enabled) {
+            if (corpseStand.condition.test(player, part)) {
+                tooltipComponents.add(standName(corpseStand.stand.get(), context));
+            }
+        }
+    }
+
+    private static MutableComponent standName(StandType stand, TooltipContext context) {
+        StandInstance standInstance = new StandInstance(stand);
+        MutableComponent standName = standInstance.getStandName().plainCopy().withStyle(ChatFormatting.GRAY);
+        StandSkin defaultSkin = StandSkinsLoader.getInstance().getSkin(standInstance);
+        if (defaultSkin != null) {
+            Holder<StoryPart> storyPart = defaultSkin.getStoryPart(context.registries());
+            if (storyPart != null) {
+                return storyPart.value().getPartIconAsText().copy().append(standName);
+            }
+        }
+        return standName;
+    }
+
+    private static List<AddonStands.CorpseStand> getEnabledStands() {
+        return AddonStands.STANDS_FROM_CORPSE.stream()
+                .filter(corpseStand -> corpseStand.stand.get().isEnabled() && !AddonItemsCreativeTab.isExperimental(corpseStand.stand.get())).toList();
     }
 
     /** {@link com.github.standobyte.jojo.mechanics.standarrow.StandArrowItem#pickStandToGive(LivingEntity entity)} */
     @Nullable
-    public static StandType pickStandToGive(LivingEntity entity) {
-        StandType scaryMonsters = AddonStands.SCARY_MONSTERS.get();
-        if (scaryMonsters.isEnabled()) {
-            CharacterPersonData character = CharacterPersonData.get(entity);
-            if (character != null && character.getSpecies() == AddonSpecies.DINOSAUR) return scaryMonsters;
-            if (entity.getRandom().nextFloat() < 0.01F) return scaryMonsters;
+    public static StandType pickStandToGive(LivingEntity entity, @Nullable CorpseInventory.CorpseParts part) {
+        List<AddonStands.CorpseStand> enabled = getEnabledStands();
+        for (AddonStands.CorpseStand corpseStand : enabled) {
+            if (corpseStand.guaranteed.test(entity, part) && entity.getRandom().nextFloat() < corpseStand.chance.apply(entity)) {
+                return corpseStand.stand.get();
+            }
         }
-        List<StandType> stands = getStandsForPlayer().toList();
-        if (!stands.isEmpty()) {
-            return stands.get(entity.getRandom().nextInt(stands.size()));
+        List<StandType> stands = enabled.stream()
+                .filter(corpseStand -> corpseStand.condition.test(entity, part))
+                .<StandType>map(corpseStand -> corpseStand.stand.get()).toList();
+        if (stands.isEmpty()) {
+            return null;
         }
-        return null;
+        return stands.get(entity.getRandom().nextInt(stands.size()));
     }
 }

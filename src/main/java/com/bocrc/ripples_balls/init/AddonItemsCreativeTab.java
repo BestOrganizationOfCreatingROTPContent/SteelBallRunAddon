@@ -78,7 +78,7 @@ public class AddonItemsCreativeTab extends CreativeModeTab implements CustomRend
         addHorseClothes(parameters, tabItems, searchItems);
     }
 
-    private static boolean isExperimental(StandType stand) {
+    public static boolean isExperimental(StandType stand) {
         return stand.discCategoryPriority == 300;
     }
 
