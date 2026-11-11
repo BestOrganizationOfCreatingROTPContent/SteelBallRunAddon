@@ -70,6 +70,7 @@ public class AddonStands {
     public static final DeferredHolder<StandType, CreamStarterType> CREAM_STARTER = STANDS.register("cream_starter", StandInitCreamStarter::create);
     public static final DeferredHolder<StandType, MandomPowerType> MANDOM = STANDS.register("mandom", StandInitMandom::create);
     public static final DeferredHolder<StandType, CatchTheRainboType> CTR = STANDS.register("catch_tr",StandInitCatchTheRainBow::create);
+    public static final DeferredHolder<StandType, EntityStandType> SILENT_WAE = STANDS.register("silent_way", StandInitDaSilentWay::create);
     public static final DeferredHolder<StandType, SugarMountainPowerType> SUGAR_MOUNTAIN = STANDS.register("sugar_mountain", StandInitSugarMountain::create);
     public static final DeferredHolder<StandType, TattooYouPowerType> TATTOO_YOU = STANDS.register("tattoo_you", StandInitTattooYou::create);
     public static final DeferredHolder<StandType, TubularBellsPowerType> TUBULAR_BELLS = STANDS.register("tubular_bells", StandInitTubularBells::create);
@@ -79,7 +80,6 @@ public class AddonStands {
     public static final DeferredHolder<StandType, ChocolateDiscoPowerType> CHOCOLATE_DISCO = STANDS.register("chocolate_disco", StandInitChocolateDisco::create);
     public static final DeferredHolder<StandType, TicketToRidePowerType> TICKET_TO_RIDE = STANDS.register("ticket_to_ride", StandInitTicketToRide::create);
     public static final DeferredHolder<StandType, BallBreakerPowerType> BALL_BREAKER = STANDS.register("ball_breaker", StandInitBallBreaker::create);
-    public static final DeferredHolder<StandType, EntityStandType> SILENT_WAE = STANDS.register("silent_way", StandInitDaSilentWay::create);
 
     public static final DeferredHolder<StandType, DebugPowerType> DEBUG_STAND = !FMLEnvironment.production
             ? STANDS.register("debug_stand", StandInitDebugStand::create)
@@ -145,6 +145,7 @@ public class AddonStands {
         fromCorpse(CREAM_STARTER);
         fromCorpse(MANDOM);
         fromCorpse(CTR);
+        fromCorpse(SILENT_WAE);
         fromCorpse(TATTOO_YOU);
         fromCorpse(TUBULAR_BELLS);
         fromCorpse(TWENTY_CENTURY_BOY);

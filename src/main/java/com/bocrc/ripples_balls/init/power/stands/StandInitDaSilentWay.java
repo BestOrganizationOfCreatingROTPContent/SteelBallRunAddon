@@ -93,7 +93,7 @@ public class StandInitDaSilentWay {
 
                 , id)
                 .discTooltipWIP()
-                .init(stand -> stand.discStoryPartPriority = 44);
+                .init(stand -> stand.discStoryPartPriority = 43);
     }
 
 
