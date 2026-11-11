@@ -16,6 +16,9 @@ public class AddonTags {
 
         public static final TagKey<EntityType<?>> GOLDEN_RATIO_REFERENCE = TagKey.create(Registries.ENTITY_TYPE,
                 ResourceLocation.fromNamespaceAndPath(RipplesAddon.MOD_ID,"golden_ratio_reference"));
+
+        public static final TagKey<EntityType<?>> WIND_CHARGE = TagKey.create(Registries.ENTITY_TYPE,
+                ResourceLocation.fromNamespaceAndPath(RipplesAddon.MOD_ID,"wind_charge"));
     }
 
     public static class Clothes {

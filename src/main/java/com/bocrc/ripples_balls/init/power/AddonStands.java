@@ -11,6 +11,7 @@ import com.github.standobyte.jojo.adventure.character.CharacterPersonData;
 import com.github.standobyte.jojo.config.core.RegisterRotpConfigEvent;
 import com.github.standobyte.jojo.powersystem.playerpower.PlayerPower;
 import com.github.standobyte.jojo.core.JojoRegistries;
+import com.github.standobyte.jojo.powersystem.standpower.entity.EntityStandType;
 import com.github.standobyte.jojo.powersystem.standpower.type.StandType;
 import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.fml.loading.FMLEnvironment;
@@ -78,6 +79,7 @@ public class AddonStands {
     public static final DeferredHolder<StandType, ChocolateDiscoPowerType> CHOCOLATE_DISCO = STANDS.register("chocolate_disco", StandInitChocolateDisco::create);
     public static final DeferredHolder<StandType, TicketToRidePowerType> TICKET_TO_RIDE = STANDS.register("ticket_to_ride", StandInitTicketToRide::create);
     public static final DeferredHolder<StandType, BallBreakerPowerType> BALL_BREAKER = STANDS.register("ball_breaker", StandInitBallBreaker::create);
+    public static final DeferredHolder<StandType, EntityStandType> SILENT_WAE = STANDS.register("silent_way", StandInitDaSilentWay::create);
 
     public static final DeferredHolder<StandType, DebugPowerType> DEBUG_STAND = !FMLEnvironment.production
             ? STANDS.register("debug_stand", StandInitDebugStand::create)

@@ -5,6 +5,7 @@ import com.bocrc.ripples_balls.jojoimpl.body_parts.LivingBodyPartsData;
 import com.bocrc.ripples_balls.jojoimpl.corpse.CorpseData;
 import com.bocrc.ripples_balls.jojoimpl.horse_clothes.HorseClothesInventory;
 import com.bocrc.ripples_balls.jojoimpl.stands.civil_war.guilt.GuiltData;
+import com.bocrc.ripples_balls.jojoimpl.stands.silent_way.core.SoundInfo;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.NailData;
 import com.bocrc.ripples_balls.jojoimpl.corpse.CorpseData;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.attachments.BlockTransparencyTracker;
@@ -74,4 +75,8 @@ public final class AddonDataAttachmentTypes {
 
 	public static final Supplier<AttachmentType<Vec3>> OPTICAL_ILLUSION_OFFSET = ATTACHMENT_TYPES.register("optical_illusion_offset",
 			() -> AttachmentType.builder(() -> Vec3.ZERO).serialize(Vec3.CODEC).build());
+
+	public static final Supplier<AttachmentType<SoundInfo>> SOUNDS_WAE = ATTACHMENT_TYPES.register("sound_wae",()->
+			AttachmentType.builder(SoundInfo::new).serialize(SoundInfo.CODEC).build());
+
 }

@@ -1,0 +1,12 @@
+{  
+	"stand_type": "ripples_balls:silent_way",
+	"color" : {
+		"primary": "#184f57",
+		"text": "#29dfeb",
+		"text_white_bg": "#184f57",
+		"stats": "#009295",
+		"aura": "#29dfeb",
+		"disc": "#40576c"
+	},
+	"story_part": "jojo_ripples:p7"
+}

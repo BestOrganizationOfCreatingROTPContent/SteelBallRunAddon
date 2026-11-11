@@ -38,6 +38,7 @@ import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.client.renderer.Mea
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.client.renderer.MeatHealRender;
 import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.client.TotBEntityMagnetsMarker;
 import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.client.TotBMagnifyParticlesMarker;
+import com.bocrc.ripples_balls.jojoimpl.stands.silent_way.client.SoundMarker;
 import com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.client.TwentyCenturyBoyStandSkinView;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.client.renderer.WiredHookRenderer;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.client.renderer.WiredMouthLayer;
@@ -164,6 +165,7 @@ public class ClientSetUp {
         MarkerRenderer.registerMarkerRenderer(new TotBMagnifyParticlesMarker(mc));
         MarkerRenderer.registerMarkerRenderer(new TotBEntityMagnetsMarker(mc));
         MarkerRenderer.registerMarkerRenderer(new CSSelectedEntityMarker(mc));
+        MarkerRenderer.registerMarkerRenderer(new SoundMarker(mc));
     }
 
     @SubscribeEvent

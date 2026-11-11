@@ -96,6 +96,8 @@
   "jojo_ripples.ability.wired.no_target": "Look at an entity to send away",
   "jojo_ripples.ability.wired.no_water_near": "No water nearby to use as a portal",
 
+  "stand.ripples_balls.silent_way": "In a Silent Way",
+  "stand.ripples_balls.silent_way.desc":"An humanoid Stand type with the ability to store sound and create sound constructs that can be used as hazards",
   "stand.ripples_balls.debug_stand": "404",
   "stand.ripples_balls.debug_stand.desc": "Debug stand for SBR Team. Appears only in dev environment (and yeah be careful with that)",
   "jojo_ripples.ability.test_zip_unzip": "Zip / Unzip",
@@ -256,6 +258,7 @@
   "tooltip.ripples_balls.detonative_is_rigged": "Rigged",
   "tooltip.ripples_balls.has_bombs": "Has bombs",
   "tip.ripples_balls.detonator_delay": "Set delay to %s",
+  "ripples_balls.screen.sound_selection_wheel": "Select Sound",
 
   "item.ripples_balls.cigarette": "Cigarette",
   "item.ripples_balls.cigarette_pack": "Pack of Cigarettes",
@@ -325,5 +328,20 @@
   "advancements.ripples_balls.first_rewind.description": "Rewind time with Mandom for the first time",
   "advancements.ripples_balls.spin.title": "Rotation energy",
   "advancements.ripples_balls.spin.description": "Obtain the Spin",
-  "item.ripples_balls.achievement_icon": "Achievement Icon"
+  "item.ripples_balls.achievement_icon": "Achievement Icon",
+
+  "ripples_balls.wae.sounds.none": "None",
+  "ripples_balls.wae.sounds.burn": "Burn",
+  "ripples_balls.wae.sounds.cutting": "Cut",
+  "ripples_balls.wae.sounds.elder_guardian": "Elder Guardian",
+  "ripples_balls.wae.sounds.shrieker": "Shrieker",
+  "ripples_balls.wae.sounds.freeze": "Freeze",
+  "ripples_balls.wae.sounds.wind_charge": "Wind Charge",
+  "ripples_balls.wae.sounds.mace": "Mace",
+  "ripples_balls.wae.sounds.explosion": "Explosion",
+  "ripples_balls.wae.sounds.lightning": "Lightning",
+  "ripples_balls.wae.sounds.grind_stone": "Grind Stone",
+  "ripples_balls.sound_amount": "Amount: %s",
+
+  "jojo.message.action_condition.balls.summon": "You need to summon at least once your stand"
 }

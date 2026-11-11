@@ -20,6 +20,7 @@ import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.*;
 import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.CancelEntityMagnetsAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.CancelMagnifyParticlesAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.EntityMagnetsAbility;
+import com.bocrc.ripples_balls.jojoimpl.stands.silent_way.*;
 import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.MagnifyParticlesAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.TwentyCenturyBoyDefensivePoseAction;
 import com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.test.GiveSpinAbility;
@@ -259,6 +260,22 @@ public final class AddonStandAbilities {
 	public static final DeferredHolder<AbilityType<?>, AbilityType<ScaryMonstersRevertMinionAbility>> SM_REVERT_MINION = ABILITY_TYPES.register(
 			"sm_revert_minion", key -> new AbilityType<>(key, ScaryMonstersRevertMinionAbility::new));
 
+	// <================================== In a Silent Way ==================================>
+	public static final DeferredHolder<AbilityType<?>, AbilityType<SoundPunchAbility>> SOUND_PUNCH = ABILITY_TYPES.register(
+			"da_wae_punch", key -> new AbilityType<>(key, SoundPunchAbility::new));
+
+	public static final DeferredHolder<AbilityType<?>, AbilityType<SoundBarrageAbility>> SOUND_BARRAGE = ABILITY_TYPES.register(
+			"da_wae_barrage", key -> new AbilityType<>(key, SoundBarrageAbility::new));
+	public static final DeferredHolder<AbilityType<?>, AbilityType<OpenSoundScreenAbility>> SOUND_SCREEN = ABILITY_TYPES.register(
+			"da_wae_screen", key -> new AbilityType<>(key, OpenSoundScreenAbility::new));
+
+	public static final DeferredHolder<AbilityType<?>, AbilityType<InventorySoundStorageAbility>> SOUND_INVENTORY = ABILITY_TYPES.register(
+			"da_wae_inventory", key -> new AbilityType<>(key, InventorySoundStorageAbility::new));
+	public static final DeferredHolder<AbilityType<?>, AbilityType<OffHandSoundStorageAbility>> SOUND_OFFHAND = ABILITY_TYPES.register(
+			"da_wae_offhand", key -> new AbilityType<>(key, OffHandSoundStorageAbility::new));
+
+	public static final DeferredHolder<AbilityType<?>, AbilityType<DeleteSoundsEffects>> SOUND_REMOVE = ABILITY_TYPES.register(
+			"da_wae_remove", key -> new AbilityType<>(key, DeleteSoundsEffects::new));
 
     // <================================== Other ==================================>
 
