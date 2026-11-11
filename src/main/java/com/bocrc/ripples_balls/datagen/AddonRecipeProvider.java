@@ -2,6 +2,7 @@ package com.bocrc.ripples_balls.datagen;
 
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonItems;
+import com.bocrc.ripples_balls.jojoimpl.horse_clothes.NumberPlateDyeRecipe;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
@@ -70,5 +71,15 @@ public class AddonRecipeProvider extends RecipeProvider implements IConditionBui
                 .requires(Items.RED_DYE)
                 .unlockedBy("has_cigarette", has(AddonItems.CIGARETTE))
                 .save(recipeOutput, RipplesAddon.resLoc("cigarette_pack"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AddonItems.NUMBER_PLATE)
+                .pattern(" P ")
+                .pattern("WWW")
+                .define('P', Items.PAPER)
+                .define('W', ItemTags.WOOL_CARPETS)
+                .unlockedBy("has_saddle", has(Items.SADDLE))
+                .save(recipeOutput, RipplesAddon.resLoc("number_plate"));
+        SpecialRecipeBuilder.special(NumberPlateDyeRecipe::new)
+                .save(recipeOutput, RipplesAddon.resLoc("number_plate_dye"));
     }
 }

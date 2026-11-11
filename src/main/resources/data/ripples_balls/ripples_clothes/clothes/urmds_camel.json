@@ -1,13 +1,5 @@
 {
     "character": "ripples_balls:urmds_camel",
     "story_part": "jojo_ripples:p7",
-    "pieces": {
-        "chest": {
-            "asset_id": "ripples_balls:camel/urmds_camel",
-            "item_model": "ripples_balls:urmds_camel_chest",
-            "item_name": {
-                "translate": "item.ripples_balls.urmds_camel_chest"
-            }
-        }
-    }
+    "pieces": {}
 }

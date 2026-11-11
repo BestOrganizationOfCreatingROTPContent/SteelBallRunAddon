@@ -3,7 +3,7 @@
 	"minecraft:geometry": [
 		{
 			"description": {
-				"identifier": "geometry.pig_333",
+				"identifier": "geometry.horse_number_plate",
 				"texture_width": 64,
 				"texture_height": 64
 			},
@@ -13,35 +13,30 @@
 					"pivot": [
 						0,
 						13,
-						2
-					],
-					"rotation": [
-						90,
-						0,
-						0
+						5
 					],
 					"cubes": [
 						{
 							"origin": [
 								-5,
-								7,
-								-5
+								11,
+								-8
 							],
 							"size": [
 								10,
-								13,
-								8
+								10,
+								17
 							],
-							"inflate": 0.2,
+							"inflate": 0.3,
 							"uv": {
-								"south": {
+								"up": {
 									"uv": [
 										0,
 										0
 									],
 									"uv_size": [
 										10,
-										13
+										17
 									]
 								},
 								"west": {
@@ -50,18 +45,18 @@
 										0
 									],
 									"uv_size": [
-										8,
-										13
+										17,
+										10
 									]
 								},
 								"east": {
 									"uv": [
-										18,
+										27,
 										0
 									],
 									"uv_size": [
-										8,
-										13
+										17,
+										10
 									]
 								}
 							}

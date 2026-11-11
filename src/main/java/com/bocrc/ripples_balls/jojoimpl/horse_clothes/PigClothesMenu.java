@@ -22,6 +22,9 @@ public class PigClothesMenu extends AbstractContainerMenu {
             slot.shown = true;
             addSlot(slot);
         }
+        HorseClothesSlot plateSlot = new HorseClothesSlot(clothes, 152, 54);
+        plateSlot.shown = true;
+        addSlot(plateSlot);
         for (int row = 0; row < 3; row++) {
             for (int column = 0; column < 9; column++) {
                 addSlot(new Slot(inventory, column + row * 9 + 9, 8 + column * 18, 84 + row * 18));
@@ -38,7 +41,7 @@ public class PigClothesMenu extends AbstractContainerMenu {
         if (!slot.hasItem()) return ItemStack.EMPTY;
         ItemStack item = slot.getItem();
         ItemStack moved = item.copy();
-        int clothesSlots = HorseClothesInventory.SLOTS.size();
+        int clothesSlots = HorseClothesInventory.SIZE;
         boolean didMove = false;
         if (index < clothesSlots) {
             didMove = moveItemStackTo(item, clothesSlots, slots.size(), true);

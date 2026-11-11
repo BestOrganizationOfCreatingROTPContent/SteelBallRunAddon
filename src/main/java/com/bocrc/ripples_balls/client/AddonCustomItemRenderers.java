@@ -8,6 +8,7 @@ import com.bocrc.ripples_balls.client.renderitem.WinchesterRenderer;
 import com.bocrc.ripples_balls.client.renderitem.RingoClockRenderer;
 import com.bocrc.ripples_balls.client.renderitem.SteelBallRenderer;
 import com.bocrc.ripples_balls.init.AddonItems;
+import com.bocrc.ripples_balls.jojoimpl.horse_clothes.client.NumberPlateItemRenderer;
 import com.bocrc.ripples_balls.item.DetonatorItem;
 import com.github.standobyte.jojo.client.itemrender.custommodel.BakedCustomModel;
 import com.github.standobyte.jojo.client.itemrender.custommodel.CustomItemRenderer;
@@ -61,6 +62,14 @@ public class AddonCustomItemRenderers {
                 return renderer;
             }
         }, AddonItems.ACHIEVEMENT_ICON);
+        event.registerItem(new IClientItemExtensions() {
+            private final NumberPlateItemRenderer renderer = new NumberPlateItemRenderer();
+
+            @Override
+            public BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                return renderer;
+            }
+        }, AddonItems.NUMBER_PLATE);
 
         ItemProperties.register(AddonItems.CIGARETTE_PACK.get(), RipplesAddon.resLoc("count"), (itemStack, clientLevel, livingEntity, seed) ->
                 itemStack.getOrDefault(AddonItemComponents.CIGARETTE_COUNT.get(), 0));

@@ -28,6 +28,7 @@ public class RipplesAddon {
         AddonBlocks.BLOCKS.register(modEventBus);
         AddonItems.ATTRIBUTES.register(modEventBus);
         AddonItems.ITEMS.register(modEventBus);
+        AddonItems.RECIPE_SERIALIZERS.register(modEventBus);
         AddonItems.CREATIVE_MODE_TABS.register(modEventBus);
         AddonEntityTypes.ENTITY_TYPES.register(modEventBus);
         AddonSoundEvents.SOUNDS.register(modEventBus);

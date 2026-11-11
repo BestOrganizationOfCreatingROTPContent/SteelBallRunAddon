@@ -2,8 +2,6 @@ package com.bocrc.ripples_balls.jojoimpl.horse_clothes.client;
 
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.jojoimpl.horse_clothes.HorseClothesInventory;
-import com.github.standobyte.jojo.client.entityrender.parsemodel.loader.RotpGeckoModelLoader;
-import com.github.standobyte.jojo.mechanics.clothes.itemdata.ClothesPiece;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.PigModel;
@@ -28,13 +26,12 @@ public class PigClothesLayer extends RenderLayer<Pig, PigModel<Pig>> {
         int overlay = LivingEntityRenderer.getOverlayCoords(pig, 0);
 
         for (int slot = 0; slot < clothes.getSlots(); slot++) {
-            ClothesPiece piece = HorseClothesLayer.getPiece(clothes.getStackInSlot(slot));
-            if (piece == null) continue;
-            ModelPart root = RotpGeckoModelLoader.getInstance().getModelContainer(piece.modelId.location()).getModelRoot();
-            if (root == null) continue;
+            HorseClothesLayer.ClothesModel model = HorseClothesLayer.getModel(clothes.getStackInSlot(slot), pig);
+            if (model == null) continue;
+            ModelPart root = model.root();
 
-            VertexConsumer vertices = buffer.getBuffer(RenderType.entityCutoutNoCull(piece.textureActualPath));
-            switch (HorseClothesInventory.SLOTS.get(slot)) {
+            VertexConsumer vertices = buffer.getBuffer(RenderType.entityCutoutNoCull(model.texture()));
+            switch (HorseClothesInventory.bodyPartOf(slot)) {
                 case HEAD -> HorseClothesLayer.renderPart(root, "head", parent.head, poseStack, vertices, packedLight, overlay);
                 case CHEST -> {
                     if (root.hasChild("body") && root.getChild("body").hasChild("saddle")) {

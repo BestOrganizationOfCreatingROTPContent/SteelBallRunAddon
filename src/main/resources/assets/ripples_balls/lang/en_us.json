@@ -273,8 +273,6 @@
   "character.ripples_balls.silver_bullet.short": "Silver Bullet",
   "character.ripples_balls.urmds_camel": "Urmd's Camel",
   "character.ripples_balls.urmds_camel.short": "Urmd's Camel",
-  "character.ripples_balls.pig_333": "Pig 333",
-  "character.ripples_balls.pig_333.short": "Pig 333",
 
   "clothes.ripples_balls.hot_pants_race": "Hot Pants's race clothes",
   "clothes.ripples_balls.gyro_zeppeli": "Gyro Zeppeli's clothes",
@@ -282,7 +280,6 @@
   "clothes.ripples_balls.slow_dancer": "Slow Dancer's horse clothes",
   "clothes.ripples_balls.silver_bullet": "Silver Bullet's horse clothes",
   "clothes.ripples_balls.urmds_camel": "Urmd's Camel's clothes",
-  "clothes.ripples_balls.pig_333": "Pig 333's clothes",
 
   "item.ripples_balls.hot_pants_head": "Hot Pants's hat",
   "item.ripples_balls.hot_pants_chest": "Hot Pant's long blouse",
@@ -303,13 +300,18 @@
   "item.ripples_balls.silver_bullet_head": "Silver Bullet's Bridle",
   "item.ripples_balls.silver_bullet_chest": "Silver Bullet's Blanket",
   "item.ripples_balls.silver_bullet_legs": "Silver Bullet's Leg Wraps",
-  "item.ripples_balls.urmds_camel_chest": "Urmd's Camel's Number Plate",
-  "item.ripples_balls.pig_333_chest": "Pig 333's Number Plate",
+  "item.ripples_balls.number_plate": "Number Plate",
+  "item.ripples_balls.number_plate.valkyrie": "Valkyrie's Number Plate",
+  "item.ripples_balls.number_plate.slow_dancer": "Slow Dancer's Number Plate",
+  "item.ripples_balls.number_plate.silver_bullet": "Silver Bullet's Number Plate",
+  "item.ripples_balls.number_plate.urmds_camel": "Urmd's Camel's Number Plate",
+  "tooltip.ripples_balls.number_plate": "Number %s",
 
   "ripples_balls.menu.mount.clothes": "Mount Clothes",
   "ripples_balls.menu.mount.clothes.head": "Head",
   "ripples_balls.menu.mount.clothes.chest": "Body",
   "ripples_balls.menu.mount.clothes.legs": "Legs",
+  "ripples_balls.menu.mount.clothes.plate": "Plate",
 
   "filled_map.ripples_balls.villager_camp": "Camp Map",
   "filled_map.ripples_balls.village": "Village Map",

@@ -37,6 +37,7 @@ public abstract class HorseInventoryMenuMixin extends AbstractContainerMenu {
             addSlot(clothesSlot);
             if (firstClothesSlot == null) firstClothesSlot = clothesSlot;
         }
+        addSlot(new HorseClothesSlot(clothes, 152, 54));
         for (int i = 0; i < slots.size(); i++) {
             Slot slot = slots.get(i);
             if (slot.getClass() == Slot.class && slot.container == horseContainer) {
@@ -64,13 +65,13 @@ public abstract class HorseInventoryMenuMixin extends AbstractContainerMenu {
         if (slot instanceof HorseClothesSlot) {
             if (item.isEmpty()) return;
             ItemStack moved = item.copy();
-            int clothesStart = slots.size() - HorseClothesInventory.SLOTS.size();
+            int clothesStart = slots.size() - HorseClothesInventory.SIZE;
             cir.setReturnValue(moveItemStackTo(item, 2, clothesStart, true) ? moved : ItemStack.EMPTY);
             if (item.isEmpty()) slot.setByPlayer(ItemStack.EMPTY);
             return;
         }
 
-        if (!AddonItems.isHorseClothes(item)) return;
+        if (!AddonItems.isHorseClothes(item) && !item.is(AddonItems.NUMBER_PLATE)) return;
         for (Slot target : slots) {
             if (target instanceof HorseClothesSlot clothesSlot && clothesSlot.shown && clothesSlot.mayPlace(item) && !clothesSlot.hasItem()) {
                 ItemStack moved = item.copy();

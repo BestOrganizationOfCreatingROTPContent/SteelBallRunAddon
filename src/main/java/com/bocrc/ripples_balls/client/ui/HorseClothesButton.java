@@ -71,7 +71,14 @@ public class HorseClothesButton {
             int x = screen.getGuiLeft() + slot.x;
             int y = screen.getGuiTop() + slot.y;
             graphics.blitSprite(SLOTS_SPRITE, 90, 54, 0, 0, x - 1, y - 1, 18, 18);
-            graphics.drawString(Minecraft.getInstance().font, Component.translatable("ripples_balls.menu.mount.clothes." + clothesSlot.type.getSerializedName()), x + 20, y + 4, 0x404040, false);
+            Font font = Minecraft.getInstance().font;
+            if (clothesSlot.type == null) {
+                Component label = Component.translatable("ripples_balls.menu.mount.clothes.plate");
+                graphics.drawString(font, label, x - 3 - font.width(label), y + 4, 0x404040, false);
+            }
+            else {
+                graphics.drawString(font, Component.translatable("ripples_balls.menu.mount.clothes." + clothesSlot.type.getSerializedName()), x + 20, y + 4, 0x404040, false);
+            }
         }
     }
 
@@ -96,7 +103,7 @@ public class HorseClothesButton {
     private static Holder<ClothesSet> getShownClothesSet(AbstractContainerMenu menu, Mob mount) {
         Holder<ClothesSet> clothesSet = null;
         for (Slot slot : menu.slots) {
-            if (!(slot instanceof HorseClothesSlot) || !slot.hasItem()) continue;
+            if (!(slot instanceof HorseClothesSlot) || !slot.getItem().has(ModItemDataComponents.CLOTHES_PIECE)) continue;
             Holder<ClothesSet> pieceSet = slot.getItem().get(ModItemDataComponents.CLOTHES_PIECE).getClothesSet();
             if (HorseClothesLayer.getCoat(mount, pieceSet) == null) continue;
             if (clothesSet != null && !clothesSet.value().getCharacter().is(pieceSet.value().getCharacter())) return null;

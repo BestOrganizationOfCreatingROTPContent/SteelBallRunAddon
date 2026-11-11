@@ -1,7 +1,9 @@
 package com.bocrc.ripples_balls.jojoimpl.horse_clothes.client;
 
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
+import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.jojoimpl.horse_clothes.HorseClothesInventory;
+import com.bocrc.ripples_balls.jojoimpl.horse_clothes.NumberPlate;
 import com.bocrc.ripples_balls.jojoimpl.horse_clothes.StoryCharacterJpName;
 import com.github.standobyte.jojo.client.entityrender.parsemodel.loader.RotpGeckoModelLoader;
 import com.github.standobyte.jojo.core.JojoRegistries;
@@ -28,6 +30,8 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.animal.horse.AbstractHorse;
 import net.minecraft.world.item.ItemStack;
 
+import javax.annotation.Nullable;
+
 public class HorseClothesLayer<T extends AbstractHorse, M extends HorseModel<T>> extends RenderLayer<T, M> {
     public HorseClothesLayer(RenderLayerParent<T, M> renderer) {
         super(renderer);
@@ -41,13 +45,12 @@ public class HorseClothesLayer<T extends AbstractHorse, M extends HorseModel<T>>
         int overlay = LivingEntityRenderer.getOverlayCoords(horse, 0);
 
         for (int slot = 0; slot < clothes.getSlots(); slot++) {
-            ClothesPiece piece = getPiece(clothes.getStackInSlot(slot));
-            if (piece == null) continue;
-            ModelPart root = RotpGeckoModelLoader.getInstance().getModelContainer(piece.modelId.location()).getModelRoot();
-            if (root == null) continue;
+            ClothesModel model = getModel(clothes.getStackInSlot(slot), horse);
+            if (model == null) continue;
+            ModelPart root = model.root();
 
-            VertexConsumer vertices = buffer.getBuffer(RenderType.entityCutoutNoCull(piece.textureActualPath));
-            switch (HorseClothesInventory.SLOTS.get(slot)) {
+            VertexConsumer vertices = buffer.getBuffer(RenderType.entityCutoutNoCull(model.texture()));
+            switch (HorseClothesInventory.bodyPartOf(slot)) {
                 case HEAD -> {
                     renderPart(root, "head_parts", parent.headParts, poseStack, vertices, packedLight, overlay);
                 }
@@ -73,6 +76,22 @@ public class HorseClothesLayer<T extends AbstractHorse, M extends HorseModel<T>>
         ModelPart part = root.getChild(name);
         part.copyFrom(vanillaPart);
         part.render(poseStack, vertices, packedLight, overlay);
+    }
+
+    public record ClothesModel(ModelPart root, ResourceLocation texture) {}
+
+    @Nullable
+    public static ClothesModel getModel(ItemStack item, Mob mount) {
+        if (item.isEmpty()) return null;
+        NumberPlate plate = item.get(AddonItemComponents.NUMBER_PLATE);
+        if (plate != null) {
+            ModelPart root = RotpGeckoModelLoader.getInstance().getModelContainer(NumberPlateTexture.getModelId(mount)).getModelRoot();
+            return root != null ? new ClothesModel(root, NumberPlateTexture.getTexture(mount, plate)) : null;
+        }
+        ClothesPiece piece = getPiece(item);
+        if (piece == null) return null;
+        ModelPart root = RotpGeckoModelLoader.getInstance().getModelContainer(piece.modelId.location()).getModelRoot();
+        return root != null ? new ClothesModel(root, piece.textureActualPath) : null;
     }
 
     public static ClothesPiece getPiece(ItemStack item) {

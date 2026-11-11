@@ -9,6 +9,9 @@ import com.bocrc.ripples_balls.item.guns.RevolverGunItem;
 import com.bocrc.ripples_balls.item.guns.ShotgunItem;
 import com.bocrc.ripples_balls.item.guns.WinchesterRifleItem;
 import com.bocrc.ripples_balls.jojoimpl.corpse.CorpseInventory;
+import com.bocrc.ripples_balls.jojoimpl.horse_clothes.NumberPlate;
+import com.bocrc.ripples_balls.jojoimpl.horse_clothes.NumberPlateDyeRecipe;
+import com.bocrc.ripples_balls.jojoimpl.horse_clothes.NumberPlateItem;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
 import com.bocrc.ripples_balls.jojoimpl.stands.catchtr.core.RainBladeItem;
@@ -35,6 +38,8 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.DyedItemColor;
+import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -54,6 +59,7 @@ import java.util.UUID;
 public final class AddonItems {
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, RipplesAddon.MOD_ID);
 	public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(RipplesAddon.MOD_ID);
+    public static final DeferredRegister<RecipeSerializer<?>> RECIPE_SERIALIZERS = DeferredRegister.create(Registries.RECIPE_SERIALIZER, RipplesAddon.MOD_ID);
 
 	public static final DeferredItem<Item> CREAM_STARTER = ITEMS.registerItem("cream_starter", CreamStarterItem::new, new Item.Properties().stacksTo(1));
   public static final DeferredItem<Item> MEAT_MASK = ITEMS.registerItem("meat_mask", MeatMaskItem::new, new Item.Properties().stacksTo(1));
@@ -167,6 +173,14 @@ public final class AddonItems {
             () -> new WinchesterRifleItem(new Item.Properties()
                     .component(ModItemDataComponents.GUN_AMMO, WinchesterRifleItem.MAX_AMMO)
                     .stacksTo(1)));
+
+    public static final DeferredItem<Item> NUMBER_PLATE = ITEMS.register("number_plate",
+            () -> new NumberPlateItem(new Item.Properties()
+                    .component(AddonItemComponents.NUMBER_PLATE, NumberPlate.DEFAULT)
+                    .stacksTo(1)));
+
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<NumberPlateDyeRecipe>> NUMBER_PLATE_DYE = RECIPE_SERIALIZERS.register("number_plate_dye",
+            () -> new SimpleCraftingRecipeSerializer<>(NumberPlateDyeRecipe::new));
 
     public static final DeferredItem<Item> KUMA_CHAN = ITEMS.register("kuma_chan",
             () -> new Item(new Item.Properties().stacksTo(1)) {

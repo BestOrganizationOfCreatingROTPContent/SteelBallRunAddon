@@ -1,6 +1,8 @@
 package com.bocrc.ripples_balls.init;
 
 import com.bocrc.ripples_balls.RipplesAddon;
+import com.bocrc.ripples_balls.jojoimpl.horse_clothes.NumberPlate;
+import com.bocrc.ripples_balls.jojoimpl.horse_clothes.NumberPlateItem;
 import com.github.standobyte.jojo.client.CustomRenderCreativeTab;
 import com.github.standobyte.jojo.client.ui.utils.BlitFloat;
 import com.github.standobyte.jojo.core.JojoMod;
@@ -107,6 +109,16 @@ public class AddonItemsCreativeTab extends CreativeModeTab implements CustomRend
                         .forEach(setHolder -> addHorseSet(setHolder, mount, clothesFactory, tabItems, searchItems));
             }
         });
+
+        rowBreak(tabItems, false);
+        List<ItemStack> plates = List.of(
+                AddonItems.NUMBER_PLATE.toStack(),
+                NumberPlateItem.canon("valkyrie", new NumberPlate("636", 0x3DA39F, 0x3DA39F, 0x1D4A78)),
+                NumberPlateItem.canon("slow_dancer", new NumberPlate("939", 0x62B6DC, 0xF4F1E6, 0x2B2F3D)),
+                NumberPlateItem.canon("silver_bullet", new NumberPlate("001", 0x62B6DC, 0xF4F1E6, 0x2B2F3D)),
+                NumberPlateItem.canon("urmds_camel", new NumberPlate("017", 0x62B6DC, 0xF4F1E6, 0x2B2F3D)));
+        tabItems.addAll(plates);
+        searchItems.addAll(plates);
     }
 
     private void addHorseSet(Holder<ClothesSet> setHolder, Mount mount, ClothesItem clothesFactory, Collection<ItemStack> tabItems, Collection<ItemStack> searchItems) {

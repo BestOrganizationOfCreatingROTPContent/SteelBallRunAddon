@@ -4,6 +4,7 @@ import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.item.component.AchievementIconComponent;
 import com.bocrc.ripples_balls.item.component.DetonativeItemComponent;
 import com.bocrc.ripples_balls.item.component.DetonatorItemComponent;
+import com.bocrc.ripples_balls.jojoimpl.horse_clothes.NumberPlate;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.BNRWKItemBombComponent;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.component.CreamStarterData;
@@ -48,6 +49,11 @@ public class AddonItemComponents {
             builder -> builder
                     .persistent(EntityWithStandSkin.StandSkinPath.CODEC)
                     .networkSynchronized(EntityWithStandSkin.StandSkinPath.STREAM_CODEC));
+
+    public static final Supplier<DataComponentType<NumberPlate>> NUMBER_PLATE = DATA_COMPONENT_TYPES.registerComponentType("number_plate",
+            builder -> builder
+                    .persistent(NumberPlate.CODEC)
+                    .networkSynchronized(NumberPlate.STREAM_CODEC));
 
     public static final Supplier<DataComponentType<ItemSpinCharge>> SPIN_CHARGE = DATA_COMPONENT_TYPES.register("item_spin_charge",
             () -> DataComponentType.<ItemSpinCharge>builder()

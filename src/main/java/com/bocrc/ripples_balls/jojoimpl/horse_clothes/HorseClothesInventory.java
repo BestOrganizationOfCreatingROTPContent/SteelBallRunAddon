@@ -36,6 +36,8 @@ import java.util.List;
 @EventBusSubscriber(modid = RipplesAddon.MOD_ID)
 public class HorseClothesInventory extends ItemStackHandler {
     public static final List<ClothesSlotType> SLOTS = List.of(ClothesSlotType.HEAD, ClothesSlotType.CHEST, ClothesSlotType.LEGS);
+    public static final int PLATE_SLOT = SLOTS.size();
+    public static final int SIZE = PLATE_SLOT + 1;
     private final Mob mount;
 
     public static TagKey<ClothesSet> getClothesTag(Mob mount) {
@@ -47,12 +49,24 @@ public class HorseClothesInventory extends ItemStackHandler {
     }
 
     public HorseClothesInventory(Mob mount) {
-        super(SLOTS.size());
+        super(SIZE);
         this.mount = mount;
+    }
+
+    public static ClothesSlotType bodyPartOf(int slot) {
+        return slot == PLATE_SLOT ? ClothesSlotType.CHEST : SLOTS.get(slot);
+    }
+
+    @Override
+    public void setSize(int size) {
+        super.setSize(Math.max(size, SIZE));
     }
 
     @Override
     public boolean isItemValid(int slot, ItemStack stack) {
+        if (slot == PLATE_SLOT) {
+            return stack.is(AddonItems.NUMBER_PLATE) && getClothesTag(mount) != null;
+        }
         if (!AddonItems.isHorseClothes(stack)) return false;
         ClothesDataComponent piece = stack.get(ModItemDataComponents.CLOTHES_PIECE);
         return piece.getClothesSet().is(getClothesTag(mount)) && piece.getSlot().ordinal() == slot;
