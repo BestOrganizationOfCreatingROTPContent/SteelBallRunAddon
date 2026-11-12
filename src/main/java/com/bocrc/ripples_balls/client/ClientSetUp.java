@@ -198,6 +198,7 @@ public class ClientSetUp {
                 new HumanoidArmorModel<>(context.bakeLayer(ModelLayers.PLAYER_OUTER_ARMOR))));
         renderer.addLayer(new CTRLayer<>(renderer));
         renderer.addLayer(new WiredMouthLayer<>(renderer));
-        renderer.addLayer(new TuskBarrageArmsLayer<>(renderer));
+        renderer.addLayer(new TuskBarrageArmsLayer<>(renderer,
+                new HumanoidArmorModel<>(context.bakeLayer(ModelLayers.PLAYER_OUTER_ARMOR))));
     }
 }

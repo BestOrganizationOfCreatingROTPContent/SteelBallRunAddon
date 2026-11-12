@@ -21,6 +21,8 @@ import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.FastColor;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
@@ -42,7 +44,7 @@ public class TuskNailsLayer<T extends LivingEntity, M extends HumanoidModel<T>> 
             for (HumanoidArm side : HumanoidArm.values()) {
                 poseStack.pushPose();
                 getParentModel().translateToHand(side, poseStack);
-                renderHand(poseStack, buffer, entity, stand, side, ageInTicks, packedLight);
+                renderHand(nailsModel, poseStack, buffer, entity, stand, side, ageInTicks, packedLight, 0xFFFFFFFF);
                 poseStack.popPose();
             }
         }
@@ -59,12 +61,12 @@ public class TuskNailsLayer<T extends LivingEntity, M extends HumanoidModel<T>> 
             if (ModelUtil.isSlimModel(entity)) {
                 poseStack.translate((side == HumanoidArm.RIGHT ? 0.5F : -0.5F) / 16, 0, 0);
             }
-            renderHand(poseStack, buffer, entity, stand, side, entity.tickCount + partialTick, light);
+            renderHand(nailsModel, poseStack, buffer, entity, stand, side, entity.tickCount + partialTick, light, 0xFFFFFFFF);
             poseStack.popPose();
         }
     }
 
-    private void renderHand(PoseStack poseStack, MultiBufferSource buffer, LivingEntity entity, StandPower stand, HumanoidArm side, float ticks, int light) {
+    static void renderHand(ResourceModelEntry nailsModel, PoseStack poseStack, MultiBufferSource buffer, LivingEntity entity, StandPower stand, HumanoidArm side, float ticks, int light, int color) {
         StandSkin skin = StandSkinsLoader.getInstance().getSkin(stand);
         SimpleEntityModel<?> model = nailsModel.getModel(skin);
         if (model == null) return;
@@ -80,7 +82,8 @@ public class TuskNailsLayer<T extends LivingEntity, M extends HumanoidModel<T>> 
             float spin = 0.3F + 0.7F * Math.min((float) nail.getSpinCharge() / NailData.NAIL_MAX_SPIN_CHARGE, 1);
             nailPart.yRot = (side == HumanoidArm.RIGHT ? 1 : -1) * ticks * spinDegPerTick * spin % 360 * Mth.DEG_TO_RAD;
         }
-        hand.render(poseStack, buffer.getBuffer(RenderType.entityCutoutNoCull(skin.getTexture(RipplesAddon.resLoc("textures/entity/finger_nails.png")))),
-                light, OverlayTexture.NO_OVERLAY);
+        ResourceLocation texture = skin.getTexture(RipplesAddon.resLoc("textures/entity/finger_nails.png"));
+        RenderType renderType = FastColor.ARGB32.alpha(color) == 255 ? RenderType.entityCutoutNoCull(texture) : RenderType.entityTranslucent(texture);
+        hand.render(poseStack, buffer.getBuffer(renderType), light, OverlayTexture.NO_OVERLAY, color);
     }
 }
