@@ -28,6 +28,7 @@ import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Optional;
+import java.util.UUID;
 
 public class InventorySoundStorageAbility extends StandEntityAbility {
 
@@ -90,18 +91,21 @@ public class InventorySoundStorageAbility extends StandEntityAbility {
                 if(soundStack != null && !soundStack.isEmpty()){
                     if(getPowerUser() instanceof Player player){
                         ServerLevel serverLevel = (ServerLevel) level();
-                        ItemTracking trackingSystem = ItemTracking.getItemTracking(level);
-                        ItemStack newStack = soundStack.copyWithCount(1);
-                        soundStack.shrink(1);
-                        ItemTracker tracker = trackingSystem.startTracking(newStack, serverLevel);
-                        tracker.context = "silent_wae";
+                        ItemTracker tracker = ItemTracking.getItemTracker(soundStack, level);
+                        if(tracker == null){
+                            ItemStack newStack = soundStack.copyWithCount(1);
+                            soundStack.shrink(1);
+                            tracker = ItemTracking.getItemTracking(level).startTracking(newStack, serverLevel);
+                            tracker.context = SoundCloudEffect.TRACKER_CONTEXT;
+                            ItemUtil.giveItemTo(player,newStack,true);
+                        }
                         tracker.setTrackedByPlayer(player);
-                        ItemUtil.giveItemTo(player,newStack,true);
+                        UUID trackerId = tracker.trackerId;
                         StandPower power = StandPower.get(player);
                         if(power != null){
                             power.userStandEffects.getEffectOfType(AddonStandEffects.OWN_SOUND.get()).ifPresent(effect -> {
                                 SoundCloudEffect newEffect = AddonStandEffects.SILENT_WAY.get().create(level);
-                                power.userStandEffects.addEffect(newEffect.withTracker(tracker.trackerId).withSound(effect.getInnerSound()));
+                                power.userStandEffects.addEffect(newEffect.withTracker(trackerId).withSound(effect.getInnerSound()));
                             });
                             power.addExp(0.02f);
                         }

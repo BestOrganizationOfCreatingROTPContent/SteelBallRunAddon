@@ -41,7 +41,6 @@ import java.util.function.Predicate;
 
 public class CreamStarterUtil {
 
-    // TODO don't forget to use new Item Tracker from Stando in new beta (new item tracker supports multiply item trackers in one item)
     public static void giveCreamStarter(LivingEntity user, StandPower standPower){
         ItemStack creamStarter = new ItemStack(AddonItems.CREAM_STARTER.asItem());
         CreamStarterData data = new CreamStarterData(Optional.of(user.getUUID()),user.getData(AddonDataAttachmentTypes.MEAT),false,new ItemStack( Items.STRUCTURE_VOID),0,0);

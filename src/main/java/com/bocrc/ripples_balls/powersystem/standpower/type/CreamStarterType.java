@@ -52,7 +52,7 @@ public class CreamStarterType extends StandType {
     @Override
     public boolean summon(LivingEntity user, StandPower standPower) {
         boolean summoned = super.summon(user, standPower);
-        if(summoned){
+        if(summoned && !user.level().isClientSide){
             CreamStarterUtil.giveCreamStarter(user,standPower);
         }
         return summoned;

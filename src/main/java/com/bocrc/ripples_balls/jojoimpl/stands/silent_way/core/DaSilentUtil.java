@@ -287,7 +287,7 @@ public class DaSilentUtil {
                 ItemTracking allTrackers = ItemTracking.getItemTracking(level);
                 for (ItemTracker tracker : allTrackers.values()) {
                     if(tracker.getItem() == event.getTo()){
-                        Player userPlayer = tracker.getTrackingPlayer(level);
+                        Player userPlayer = getTrackingPlayer(level, tracker);
                         if(userPlayer != null){
                             StandPower power = StandPower.get(userPlayer);
                             if(power != null){
@@ -296,7 +296,7 @@ public class DaSilentUtil {
                                         if(soundCloudEffect.getItemTracker().equals(tracker.trackerId)){
                                             doDaSound(entity,soundCloudEffect.getSoundsWae(),userPlayer.getUUID(),userPlayer,tracker.getPos(level,1));
                                             consumeStamina(power,soundCloudEffect.getSoundsWae());
-                                            allTrackers.stopTracking(tracker.trackerId,level);
+                                            SoundCloudEffect.stopOwnTracker(tracker.trackerId,level);
                                         }
                                     }
                                 });
@@ -314,7 +314,7 @@ public class DaSilentUtil {
         ItemStack stack = event.getItemStack();
         ItemTracker tracker = ItemTracking.getItemTracker(stack,event.getLevel(),false);
         if(tracker != null && !event.getLevel().isClientSide && stack.getItem() instanceof BlockItem blockItem){
-            Player player = tracker.getTrackingPlayer((ServerLevel) event.getLevel());
+            Player player = getTrackingPlayer((ServerLevel) event.getLevel(), tracker);
             if(player != null){
                 StandPower power = StandPower.get(player);
                 if(power != null && event.getFace() != null){
@@ -371,7 +371,7 @@ public class DaSilentUtil {
         for (ItemTracker tracker : allTrackers.values()){
             Entity check = tracker.getAtEntity(level);
             if(check == trackEntity){
-                Player userPlayer = tracker.getTrackingPlayer(level);
+                Player userPlayer = getTrackingPlayer(level, tracker);
                 if(userPlayer != null){
                     StandPower power = StandPower.get(userPlayer);
                     if(power != null){
@@ -389,6 +389,17 @@ public class DaSilentUtil {
                 return;
             }
         }
+    }
+
+    private static Player getTrackingPlayer(ServerLevel level, ItemTracker tracker){
+        for(Player player : level.players()){
+            StandPower power = StandPower.get(player);
+            if(power != null && power.userStandEffects.getEffectsOfType(AddonStandEffects.SILENT_WAY.get())
+                            .anyMatch(effect -> tracker.trackerId.equals(effect.getItemTracker()))) {
+                return player;
+            }
+        }
+        return null;
     }
 
     private static int getFullExperienceAmount(ItemStack item) {

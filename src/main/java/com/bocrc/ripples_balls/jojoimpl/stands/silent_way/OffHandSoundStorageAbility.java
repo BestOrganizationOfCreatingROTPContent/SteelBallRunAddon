@@ -23,6 +23,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.network.PacketDistributor;
 
+import java.util.UUID;
+
 public class OffHandSoundStorageAbility extends SilentAbility {
 
     public OffHandSoundStorageAbility(AbilityType<?> abilityType, AbilityId abilityId) {
@@ -67,18 +69,25 @@ public class OffHandSoundStorageAbility extends SilentAbility {
                 if(!soundStack.isEmpty()){
                     if(getPowerUser() instanceof Player player){
                         ServerLevel serverLevel = (ServerLevel) level();
-                        ItemTracking trackingSystem = ItemTracking.getItemTracking(level);
-                        ItemStack newStack = soundStack.copyWithCount(1);
-                        soundStack.shrink(1);
-                        ItemTracker tracker = trackingSystem.startTracking(newStack, serverLevel);
-                        tracker.context = "silent_wae";
+                        ItemTracker tracker = ItemTracking.getItemTracker(soundStack, level);
+                        if(tracker == null){
+                            ItemStack newStack = soundStack.copyWithCount(1);
+                            soundStack.shrink(1);
+                            tracker = ItemTracking.getItemTracking(level).startTracking(newStack, serverLevel);
+                            tracker.context = SoundCloudEffect.TRACKER_CONTEXT;
+                            performer.setItemSlot(EquipmentSlot.OFFHAND,newStack);
+                        }
+                        else {
+                            performer.setItemSlot(EquipmentSlot.MAINHAND,ItemStack.EMPTY);
+                            performer.setItemSlot(EquipmentSlot.OFFHAND,soundStack);
+                        }
                         tracker.setTrackedByPlayer(player);
-                        performer.setItemSlot(EquipmentSlot.OFFHAND,newStack);
+                        UUID trackerId = tracker.trackerId;
                         StandPower power = StandPower.get(player);
                         if(power != null){
                             power.userStandEffects.getEffectOfType(AddonStandEffects.OWN_SOUND.get()).ifPresent(effect -> {
                                 SoundCloudEffect newEffect = AddonStandEffects.SILENT_WAY.get().create(level);
-                                power.userStandEffects.addEffect(newEffect.withTracker(tracker.trackerId).withSound(effect.getInnerSound()));
+                                power.userStandEffects.addEffect(newEffect.withTracker(trackerId).withSound(effect.getInnerSound()));
                                 effect.addAmount(effect.getInnerSound(),-1);
                                 if(player instanceof ServerPlayer serverPlayer){
                                     PacketDistributor.sendToPlayer(serverPlayer,new UpdateAmountPacket(player.getId(),effect.getInnerSound(),effect.getAmount(effect.getInnerSound())));

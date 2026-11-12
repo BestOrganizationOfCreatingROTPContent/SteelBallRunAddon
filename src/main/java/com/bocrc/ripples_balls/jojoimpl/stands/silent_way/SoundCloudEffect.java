@@ -11,6 +11,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.AABB;
@@ -24,6 +25,7 @@ import static com.github.standobyte.jojo.client.ui.marker.MarkerRenderer.blockMa
 import static com.github.standobyte.jojo.client.ui.marker.MarkerRenderer.entityMarkerPos;
 
 public class SoundCloudEffect extends StandEffectInstance {
+    public static final String TRACKER_CONTEXT = "silent_wae";
     private TargetType targetType= TargetType.NONE;
     private BlockPos pos;
     private UUID itemTracker;
@@ -120,8 +122,7 @@ public class SoundCloudEffect extends StandEffectInstance {
         if(targetType != null){
             switch (targetType){
                 case ITEM -> {
-                    ItemTracking allTrackers = ItemTracking.getItemTracking(level);
-                    allTrackers.stopTracking(itemTracker,level.isClientSide?null:(ServerLevel) level);
+                    stopOwnTracker(itemTracker,level);
                 }
                 case ENTITY -> {
                     Entity target = getTarget();
@@ -162,6 +163,12 @@ public class SoundCloudEffect extends StandEffectInstance {
 
     public DaSilentUtil.DaSoundsWae getSoundsWae() {
         return soundsWae;
+    }
+
+    public static void stopOwnTracker(UUID trackerId, Level level){
+        ItemTracker tracker = ItemTracking.getItemTracker(trackerId, level);
+        if(tracker == null || !TRACKER_CONTEXT.equals(tracker.context)) return;
+        ItemTracking.getItemTracking(level).stopTracking(trackerId,level.isClientSide?null:(ServerLevel) level);
     }
 
     public UUID getItemTracker(){
