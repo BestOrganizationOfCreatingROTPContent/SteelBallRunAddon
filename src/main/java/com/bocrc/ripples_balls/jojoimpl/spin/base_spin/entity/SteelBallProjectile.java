@@ -388,6 +388,10 @@ public class SteelBallProjectile extends ModdedProjectileEntity implements ItemS
         if (nbt.contains("Item")) ItemStack.parse(registryAccess(), nbt.getCompound("Item")).ifPresent(ball -> entityData.set(DATA_BALL, ball));
         if (nbt.contains("BallThrow")) ballThrow = BallThrow.valueOf(nbt.getString("BallThrow"));
         isReturning = nbt.getBoolean("Returning");
+        if (!level().isClientSide() && isAddedToLevel()) {
+            PacketDistributor.sendToPlayersTrackingEntityAndSelf(this, new SteelBallProjectileSyncPacket(getId(), isReturning));
+            hurtMarked = true;
+        }
     }
 
     public boolean isReturning() {

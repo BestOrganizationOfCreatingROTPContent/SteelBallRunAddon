@@ -7,6 +7,7 @@ import com.github.standobyte.jojo.client.standskin.StandSkinsScreen;
 import com.github.standobyte.jojo.mechanics.clothes.mannequin.MannequinEntity;
 import com.github.standobyte.jojo.powersystem.MovesetBuilder;
 import com.github.standobyte.jojo.powersystem.PowerClass;
+import com.github.standobyte.jojo.powersystem.ability.cooldown.AbilityCooldownTracker;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.powersystem.standpower.StandStats;
 import com.github.standobyte.jojo.powersystem.standpower.type.StandCreationSource;
@@ -20,6 +21,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.LivingEntity;
 import org.joml.Quaternionf;
 
 import java.util.Optional;
@@ -27,6 +29,15 @@ import java.util.Optional;
 public class MandomPowerType extends StandType {
     public MandomPowerType(StandStats stats, MovesetBuilder moveset, ResourceLocation id) {
         super(stats, moveset, id);
+    }
+
+    @Override
+    public boolean summon(LivingEntity user, StandPower standPower) {
+        boolean summoned = super.summon(user, standPower);
+        if (summoned && !user.level().isClientSide()) {
+            AbilityCooldownTracker.setCooldown(user, getMoveset().value.getAbility("time_rewind").getAbilityId(), 120);
+        }
+        return summoned;
     }
 
     @Override

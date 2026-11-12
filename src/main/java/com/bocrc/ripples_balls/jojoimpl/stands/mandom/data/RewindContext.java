@@ -6,6 +6,7 @@ import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.jojoimpl.body_parts.LivingBodyPartsData;
 import com.bocrc.ripples_balls.jojoimpl.corpse.CorpseData;
 import com.bocrc.ripples_balls.jojoimpl.horse_clothes.HorseClothesInventory;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.SteelBallOnGround;
 import com.bocrc.ripples_balls.mixin.AbstractHorseAccessor;
 import com.bocrc.ripples_balls.mixin.EndDragonFightAccessor;
 import com.bocrc.ripples_balls.mixin.LivingEntityAccessor;
@@ -554,7 +555,7 @@ public class RewindContext {
         return entity instanceof LivingEntity || entity instanceof ItemEntity || entity instanceof Projectile
                 || entity instanceof ExperienceOrb || entity instanceof BlockAttachedEntity || entity instanceof VehicleEntity
                 || entity instanceof FallingBlockEntity || entity instanceof PrimedTnt || entity instanceof EndCrystal
-                || entity instanceof EyeOfEnder;
+                || entity instanceof EyeOfEnder || entity instanceof SteelBallOnGround;
     }
 
 
