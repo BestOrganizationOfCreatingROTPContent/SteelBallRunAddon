@@ -7,6 +7,7 @@ import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.ChargeNailSpinAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.NailBarrageAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.NailScratchAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.ShootNailAbility;
+import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.TuskAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.ShootYourselfAbility;
 import com.bocrc.ripples_balls.powersystem.standpower.act.ActDataStandEffect;
 import com.bocrc.ripples_balls.powersystem.standpower.type.TuskPowerType;
@@ -70,7 +71,7 @@ public class TuskPlayerAnim extends RotpAnimDefinition {
         if (player.isSleeping() || player.isFallFlying() || player.isVisuallySwimming() || player.isSpectator() || player.isUsingItem()) return;
         if (!LivingBodyPartsData.hasPart(player, BodyPartType.fromArm(player.getMainArm()))) return;
 
-        if (StandPower.get(player) == null || !(StandPower.get(player).getPowerType() instanceof TuskPowerType) || ActDataStandEffect.currentAct(StandPower.get(player)) >= 3) return;
+        if (StandPower.get(player) == null || !(StandPower.get(player).getPowerType() instanceof TuskPowerType) || ActDataStandEffect.currentAct(StandPower.get(player)) >= 3 && !TuskAbility.isAct4ShootMode(player)) return;
         if (StandPower.get(player).getSummonedStandEntity() == null) return;
 
         EntityActionInstance action = LivingComponentAction.getCurEntityAction(StandPower.get(player).getSummonedStandEntity());

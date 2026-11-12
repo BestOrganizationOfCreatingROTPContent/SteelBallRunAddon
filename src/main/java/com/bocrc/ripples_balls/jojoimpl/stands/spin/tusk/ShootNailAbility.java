@@ -18,7 +18,7 @@ public class ShootNailAbility extends TuskAbility {
     }
 
     @Override
-    public boolean notInAct4() {
+    public boolean isNailAttack() {
         return true;
     }
 

@@ -25,6 +25,7 @@ import java.util.Optional;
 public class ActDataStandEffect extends StandEffectInstance {
     private int currentAct = 0;
     public boolean infiniteRotationCharge = false;
+    public boolean act4ShootMode = false;
 
     @Nullable
     public static ActDataStandEffect get(StandPower standPower) {
@@ -131,6 +132,7 @@ public class ActDataStandEffect extends StandEffectInstance {
         super.writeAdditionalPacketData(buf, sendingToUser);
         buf.writeInt(getCurrentAct());
         buf.writeBoolean(infiniteRotationCharge);
+        buf.writeBoolean(act4ShootMode);
     }
 
     @Override
@@ -138,6 +140,7 @@ public class ActDataStandEffect extends StandEffectInstance {
         super.readAdditionalPacketData(buf, clientIsUser);
         int act = buf.readInt();
         this.infiniteRotationCharge = buf.readBoolean();
+        this.act4ShootMode = buf.readBoolean();
         this.setCurrentAct(act);
         this.updateTarget(entity.level());
     }
@@ -147,6 +150,7 @@ public class ActDataStandEffect extends StandEffectInstance {
         super.writeAdditionalSaveData(nbt, registries);
         nbt.putInt("CurrentAct", currentAct);
         nbt.putBoolean("InfiniteRotationCharge", infiniteRotationCharge);
+        nbt.putBoolean("Act4ShootMode", act4ShootMode);
     }
 
     @Override
@@ -154,5 +158,6 @@ public class ActDataStandEffect extends StandEffectInstance {
         super.readAdditionalSaveData(nbt, registries);
         this.currentAct = nbt.getInt("CurrentAct");
         this.infiniteRotationCharge = nbt.getBoolean("InfiniteRotationCharge");
+        this.act4ShootMode = nbt.getBoolean("Act4ShootMode");
     }
 }

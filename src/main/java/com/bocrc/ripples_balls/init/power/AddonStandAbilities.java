@@ -125,6 +125,8 @@ public final class AddonStandAbilities {
 			"arm_wormhole", key -> new AbilityType<>(key, ArmWormholeAbility::new));
 	public static final DeferredHolder<AbilityType<?>, AbilityType<InfiniteRotationNailAbility>> INFINITE_ROTATION_NAIL = ABILITY_TYPES.register(
 			"infinite_rotation_nail", key -> new AbilityType<>(key, InfiniteRotationNailAbility::new));
+	public static final DeferredHolder<AbilityType<?>, AbilityType<Act4ModeAbility>> ACT4_MODE = ABILITY_TYPES.register(
+			"act4_mode", key -> new AbilityType<>(key, Act4ModeAbility::new));
 	public static final DeferredHolder<AbilityType<?>, AbilityType<InfiniteRotationBarrageAbility>> INFINITE_ROTATION_BARRAGE = ABILITY_TYPES.register(
 			"infinite_rotation_barrage", key -> new AbilityType<>(key, InfiniteRotationBarrageAbility::new));
 
@@ -132,28 +134,28 @@ public final class AddonStandAbilities {
 			"tusk_punch", key -> new AbilityType<>(key, (AbilityType<StandEntityPunchAbility> abilityType, AbilityId abilityId) -> new StandEntityPunchAbility(abilityType, abilityId) {
 				@Override
 				public boolean isAbilityAvailable(Power<?> context) {
-					return super.isAbilityAvailable(context) && ActDataStandEffect.currentAct(StandPower.get(context.getUser())) == 3;
+					return super.isAbilityAvailable(context) && ActDataStandEffect.currentAct(StandPower.get(context.getUser())) == 3 && !TuskAbility.isAct4ShootMode(context.getUser());
 				}
 			}));
 	public static final DeferredHolder<AbilityType<?>, AbilityType<StandEntityBarrageAbility>> TUSK_BARRAGE = ABILITY_TYPES.register(
 			"tusk_barrage", key -> new AbilityType<>(key, (AbilityType<StandEntityBarrageAbility> abilityType, AbilityId abilityId) -> new StandEntityBarrageAbility(abilityType, abilityId) {
 				@Override
 				public boolean isAbilityAvailable(Power<?> context) {
-					return super.isAbilityAvailable(context) && ActDataStandEffect.currentAct(StandPower.get(context.getUser())) == 3;
+					return super.isAbilityAvailable(context) && ActDataStandEffect.currentAct(StandPower.get(context.getUser())) == 3 && !TuskAbility.isAct4ShootMode(context.getUser());
 				}
 			}));
 	public static final DeferredHolder<AbilityType<?>, AbilityType<StandEntityHeavyPunchAbility>> TUSK_HEAVY_PUNCH = ABILITY_TYPES.register(
 			"tusk_heavy_punch", key -> new AbilityType<>(key, (AbilityType<StandEntityHeavyPunchAbility> abilityType, AbilityId abilityId) -> new StandEntityHeavyPunchAbility(abilityType, abilityId) {
 				@Override
 				public boolean isAbilityAvailable(Power<?> context) {
-					return super.isAbilityAvailable(context) && ActDataStandEffect.currentAct(StandPower.get(context.getUser())) == 3;
+					return super.isAbilityAvailable(context) && ActDataStandEffect.currentAct(StandPower.get(context.getUser())) == 3 && !TuskAbility.isAct4ShootMode(context.getUser());
 				}
 			}));
 	public static final DeferredHolder<AbilityType<?>, AbilityType<StandEntityGrabAbility>> TUSK_GRAB = ABILITY_TYPES.register(
 			"tusk_grab", key -> new AbilityType<>(key, (AbilityType<StandEntityGrabAbility> abilityType, AbilityId abilityId) -> new StandEntityGrabAbility(abilityType, abilityId) {
 				@Override
 				public boolean isAbilityAvailable(Power<?> context) {
-					return super.isAbilityAvailable(context) && ActDataStandEffect.currentAct(StandPower.get(context.getUser())) == 3;
+					return super.isAbilityAvailable(context) && ActDataStandEffect.currentAct(StandPower.get(context.getUser())) == 3 && !TuskAbility.isAct4ShootMode(context.getUser());
 				}
 			}));
 	public static final DeferredHolder<AbilityType<?>, AbilityType<StandEntityManualControlToggle>> TUSK_MANUAL_CONTROL = ABILITY_TYPES.register(
@@ -167,7 +169,7 @@ public final class AddonStandAbilities {
 			"tusk_heavy_charged", key -> new AbilityType<>(key, (AbilityType<StandEntityHeavyPunchChargedAbility> abilityType, AbilityId abilityId) -> new StandEntityHeavyPunchChargedAbility(abilityType, abilityId) {
 				@Override
 				public boolean isAbilityAvailable(Power<?> context) {
-					return super.isAbilityAvailable(context) && ActDataStandEffect.currentAct(StandPower.get(context.getUser())) == 3;
+					return super.isAbilityAvailable(context) && ActDataStandEffect.currentAct(StandPower.get(context.getUser())) == 3 && !TuskAbility.isAct4ShootMode(context.getUser());
 				}
 			}));
 

@@ -60,6 +60,7 @@ public class StandInitTusk {
                 .addAbility("heavy_punch", AddonStandAbilities.TUSK_HEAVY_PUNCH)
                 .addAbility("heavy_charged", AddonStandAbilities.TUSK_HEAVY_CHARGED)
                 .addAbility("manual_control", AddonStandAbilities.TUSK_MANUAL_CONTROL)
+                .addAbility("act4_mode", AddonStandAbilities.ACT4_MODE)
                 .addAbility("grab", AddonStandAbilities.TUSK_GRAB)
                 .addAbility("grab_punch", AddonStandAbilities.TUSK_PUNCH, punch -> {
                     punch.initIsGrabVariation();
@@ -88,6 +89,8 @@ public class StandInitTusk {
                 .bind("heavy_punch", InputMethod.CLICK, InputKey.RMB)
                 .bind("heavy_charged", InputMethod.HOLD, InputKey.RMB)
                 .bind("grab", InputMethod.CLICK, InputKey.RMB.withModifier(InputKey.Modifier.CONTROL))
+//                .bind("guard", InputMethod.CLICK, InputKey.MMB)
+                .bind("act4_mode", InputMethod.CLICK, InputKey.MMB.withModifier(InputKey.Modifier.CONTROL))
                 .makeHotbar(0, ModStands.USE_SPECIAL, ModStands.SWITCH_SPECIAL)
                 .addToHotbar("shoot_yourself", 0, InputMethod.CLICK)
                 .addToHotbar("arm_wormhole", 0, InputMethod.CLICK)
