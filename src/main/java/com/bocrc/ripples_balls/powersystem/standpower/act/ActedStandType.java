@@ -12,6 +12,7 @@ import com.google.gson.JsonObject;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 
 import java.util.Optional;
 
@@ -32,6 +33,10 @@ public class ActedStandType extends EntityStandType {
 
     public StandStats getActStats(int act){
         return actStats[act];
+    }
+
+    public boolean canChangeAct(LivingEntity user) {
+        return true;
     }
 
     @Override

@@ -102,7 +102,7 @@ public class ActSelectionWheel extends Screen implements ScreenLetsUseWASD {
         hoveredIndex = checkIsIgnoringMouse(mouseX, mouseY) ? -1 : getIndexAt(mouseX, mouseY);
 
         int currentAct = ActDataStandEffect.currentAct(standPower);
-        int maxUnlockedAct = ActDataStandEffect.maxUnlockedAct(standPower);
+        int maxUnlockedAct = ActDataStandEffect.canChangeAct(standPower) ? ActDataStandEffect.maxUnlockedAct(standPower) : 0;
         int n = acts.size();
         float angle0 = 0;
         float fill = 1f / n;
@@ -230,7 +230,7 @@ public class ActSelectionWheel extends Screen implements ScreenLetsUseWASD {
 
     protected void selectAct(ActSelectAbility ability) {
         int act = ability.getAct();
-        if (act > ActDataStandEffect.maxUnlockedAct(standPower) || act == ActDataStandEffect.currentAct(standPower)) return;
+        if (act > ActDataStandEffect.maxUnlockedAct(standPower) || act == ActDataStandEffect.currentAct(standPower) || !ActDataStandEffect.canChangeAct(standPower)) return;
 
         PacketDistributor.sendToServer(new SelectActPacket(act));
     }

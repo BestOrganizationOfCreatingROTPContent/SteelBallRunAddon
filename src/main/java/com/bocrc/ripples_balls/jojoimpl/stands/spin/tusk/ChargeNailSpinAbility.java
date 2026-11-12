@@ -1,14 +1,15 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk;
 
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
-import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.SpinPowerType;
+import com.bocrc.ripples_balls.powersystem.standpower.type.TuskPowerType;
 import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
+import com.github.standobyte.jojo.powersystem.ability.condition.ConditionCheck;
 import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
-import com.github.standobyte.jojo.powersystem.playerpower.PlayerPower;
+import net.minecraft.network.chat.Component;
 
 public class ChargeNailSpinAbility extends TuskAbility {
     public ChargeNailSpinAbility(AbilityType<?> abilityType, AbilityId abilityId) {
@@ -22,9 +23,11 @@ public class ChargeNailSpinAbility extends TuskAbility {
     }
 
     @Override
-    public boolean isAbilityAvailable(Power<?> context) {
-        return super.isAbilityAvailable(context) && PlayerPower.get(context.getUser()) != null
-                && PlayerPower.get(context.getUser()).getPowerType() instanceof SpinPowerType;
+    public ConditionCheck checkSpecificConditions(Power<?> context) {
+        if (context.getUser() == null || !TuskPowerType.hasSpin(context.getUser())) {
+            return ConditionCheck.createNegative(Component.translatable("ripples_balls.message.need_spin"));
+        }
+        return super.checkSpecificConditions(context);
     }
 
 

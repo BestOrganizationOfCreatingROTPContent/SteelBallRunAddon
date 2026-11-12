@@ -1,6 +1,7 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk;
 
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.entity.NailProjectile;
+import com.bocrc.ripples_balls.powersystem.standpower.type.TuskPowerType;
 import com.github.standobyte.jojo.entityattachment.SynchronizablePlayerData;
 import com.github.standobyte.jojo.entityattachment.TickingEntityData;
 import net.minecraft.core.HolderLookup;
@@ -72,9 +73,13 @@ public class NailData implements INBTSerializable<CompoundTag>, TickingEntityDat
 
     @Override
     public void tick() {
+        boolean hasSpin = TuskPowerType.hasSpin(thisLivingEntity);
         for (Nail nail : nails) {
             if (nail == null) nail = new Nail(0, 0, false);
             nail.tick();
+            if (!hasSpin) {
+                nail.setSpinCharge(0);
+            }
         }
     }
 

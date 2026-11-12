@@ -34,7 +34,7 @@ public record SelectActPacket(int act) implements CustomPacketPayload {
             if (actData == null) return;
 
             int act = payload.act;
-            if (act < 0 || act > actData.getMaxUnlockedAct() || act == actData.getCurrentAct()) return;
+            if (act < 0 || act > actData.getMaxUnlockedAct() || act == actData.getCurrentAct() || !ActDataStandEffect.canChangeAct(power)) return;
 
             StandEntity standEntity = power.getSummonedStandEntity();
             if (standEntity instanceof ActedStandEntity actedStand) {

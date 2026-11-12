@@ -10,6 +10,7 @@ import com.github.standobyte.jojo.powersystem.standpower.StandStats;
 import com.github.standobyte.jojo.powersystem.standpower.type.StandTypePersistentData;
 import com.github.standobyte.jojo.powersystem.standpower.effect.StandEffectInstance;
 import com.github.standobyte.jojo.util.functions.AttributeUtil;
+import com.github.standobyte.jojoimpl.stands._entitybase.StandEntityManualControlToggle;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
@@ -42,6 +43,11 @@ public class ActDataStandEffect extends StandEffectInstance {
     public static int currentAct(StandPower standPower) {
         ActDataStandEffect actData = get(standPower);
         return actData != null ? actData.getCurrentAct() : 0;
+    }
+
+    public static boolean canChangeAct(StandPower standPower) {
+        return standPower != null && standPower.getUser() != null
+                && standPower.getPowerType() instanceof ActedStandType actedStandType && actedStandType.canChangeAct(standPower.getUser());
     }
 
     public static int maxUnlockedAct(StandPower standPower) {
@@ -83,6 +89,18 @@ public class ActDataStandEffect extends StandEffectInstance {
     @Override
     protected void tick() {
         if (!level.isClientSide() && userPower != null && userPower.getPowerType() instanceof ActedStandType && userPower.getUser() != null) {
+            if (currentAct != 0 && !canChangeAct(userPower)) {
+                if (userPower.getSummonedStandEntity() instanceof ActedStandEntity actedStand) {
+                    if (actedStand.isManuallyControlled()) {
+                        StandEntityManualControlToggle.off(level, actedStand, false);
+                    }
+                    actedStand.setAct(0);
+                }
+                else {
+                    setCurrentAct(0);
+                }
+                resync();
+            }
             StandStats stats = ((ActedStandType) userPower.getPowerType()).getActStats(Math.min(currentAct, ((ActedStandType) userPower.getPowerType()).getMaxAct()));
             AttributeUtil.setBaseValue(userPower.getUser().getAttributes(), ModEntityAttributes.STAND_STRENGTH, stats.power());
             AttributeUtil.setBaseValue(userPower.getUser().getAttributes(), ModEntityAttributes.STAND_SPEED, stats.speed());
