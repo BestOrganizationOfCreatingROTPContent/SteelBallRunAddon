@@ -1,6 +1,7 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.entity;
 
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
+import com.bocrc.ripples_balls.init.AddonSoundEvents;
 import com.bocrc.ripples_balls.init.power.AddonStands;
 import com.github.standobyte.jojo.customobjects.entity_projectile.DamagingEntity;
 import net.minecraft.world.entity.EntityType;
@@ -42,6 +43,14 @@ public class VoidEntity extends DamagingEntity {
         if (ticksLifespan() < tickCount) {
             this.remove(RemovalReason.DISCARDED);
         }
+    }
+
+    @Override
+    public void remove(RemovalReason reason) {
+        if (!level().isClientSide() && reason.shouldDestroy()) {
+            level().playSound(null, getX(), getY(), getZ(), AddonSoundEvents.TUSK_WORMHOLE_CLOSE.get(), getSoundSource(), 1, 1);
+        }
+        super.remove(reason);
     }
 
     protected void huntTarget() {

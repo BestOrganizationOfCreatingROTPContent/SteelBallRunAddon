@@ -20,5 +20,43 @@
   "twenty_redirect_projectile": {
     "subtitle": "ripples_balls.subtitle.twenty_redirect",
     "sounds": [ "ripples_balls:twenty_century_boy/redirect_projectile1", "ripples_balls:twenty_century_boy/redirect_projectile2", "ripples_balls:twenty_century_boy/redirect_projectile3","ripples_balls:twenty_century_boy/redirect_projectile4", "ripples_balls:twenty_century_boy/redirect_projectile5" ]
+  },
+  "tusk_shot": {
+    "subtitle": "ripples_balls.subtitle.tusk_shot",
+    "sounds": [ "ripples_balls:tusk/shot" ]
+  },
+  "tusk_charge": {
+    "subtitle": "ripples_balls.subtitle.tusk_charge",
+    "sounds": [ "ripples_balls:tusk/charge" ]
+  },
+  "tusk_charge_loop": {
+    "subtitle": "ripples_balls.subtitle.tusk_charge",
+    "sounds": [ "ripples_balls:tusk/charge_loop" ]
+  },
+  "tusk_act1_summon": {
+    "sounds": [ "ripples_balls:tusk/act1_summon" ]
+  },
+  "tusk_act1_unsummon": {
+    "sounds": [ "ripples_balls:tusk/act1_unsummon" ]
+  },
+  "tusk_cry": {
+    "subtitle": "ripples_balls.subtitle.tusk_cry",
+    "sounds": [ "ripples_balls:tusk/chimimi" ]
+  },
+  "tusk_cry_act1": {
+    "subtitle": "ripples_balls.subtitle.tusk_cry",
+    "sounds": [ "ripples_balls:tusk/chumin_act1" ]
+  },
+  "tusk_scratch": {
+    "subtitle": "ripples_balls.subtitle.tusk_scratch",
+    "sounds": [ "ripples_balls:tusk/scratch1", "ripples_balls:tusk/scratch2" ]
+  },
+  "tusk_wormhole_open": {
+    "subtitle": "ripples_balls.subtitle.tusk_wormhole_open",
+    "sounds": [ "ripples_balls:tusk/wormhole_open" ]
+  },
+  "tusk_wormhole_close": {
+    "subtitle": "ripples_balls.subtitle.tusk_wormhole_close",
+    "sounds": [ "ripples_balls:tusk/wormhole_close" ]
   }
 }

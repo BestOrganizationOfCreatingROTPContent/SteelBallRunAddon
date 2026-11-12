@@ -1,5 +1,6 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.entity;
 
+import com.bocrc.ripples_balls.init.AddonSoundEvents;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.init.power.AddonStands;
 import com.bocrc.ripples_balls.jojoimpl.body_parts.LivingBodyPartsData;
@@ -112,6 +113,9 @@ public class WormholeEntity extends Entity implements EntityWithStandSkin {
 
     @Override
     public void remove(RemovalReason reason) {
+        if (!level().isClientSide() && reason.shouldDestroy()) {
+            level().playSound(null, getX(), getY(), getZ(), AddonSoundEvents.TUSK_WORMHOLE_CLOSE.get(), getSoundSource(), 1, 1);
+        }
         if (!level().isClientSide() && getFirstPassenger() instanceof SeveredPartEntity) {
             SeveredPartEntity arm = (SeveredPartEntity) getFirstPassenger();
             if (entityData.get(OWNER).isPresent() && level().getServer().getPlayerList().getPlayer(entityData.get(OWNER).get()) != null) {

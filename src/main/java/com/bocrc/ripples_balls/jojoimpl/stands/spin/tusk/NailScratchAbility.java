@@ -1,5 +1,6 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk;
 
+import com.bocrc.ripples_balls.init.AddonSoundEvents;
 import com.github.standobyte.jojo.init.ModDamageTypes;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
@@ -32,6 +33,8 @@ public class NailScratchAbility extends TuskAbility {
         public void actionPerformStart() {
             getPowerUser().swing(InteractionHand.MAIN_HAND, true);
             if (!level().isClientSide()) {
+                level().playSound(null, getPowerUser().getX(), getPowerUser().getEyeY(), getPowerUser().getZ(),
+                        AddonSoundEvents.TUSK_SCRATCH.get(), getPowerUser().getSoundSource(), 1, 0.9F + getPowerUser().getRandom().nextFloat() * 0.2F);
                 var targetFromAim = LivingComponentAction.getAim(performer).getTarget();
                 if (targetFromAim.getType() == ActionTarget.TargetType.ENTITY && !targetFromAim.isEmpty(level())
                         && targetFromAim.getMainEntity() != getPowerUser()

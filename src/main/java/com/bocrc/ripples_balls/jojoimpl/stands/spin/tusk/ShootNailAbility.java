@@ -1,5 +1,6 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk;
 
+import com.bocrc.ripples_balls.init.AddonSoundEvents;
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.entity.NailProjectile;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.entity.WormholeEntity;
@@ -43,6 +44,8 @@ public class ShootNailAbility extends TuskAbility {
                     nail.shootFromRotation(getPowerUser(), 1, act == 0 ? 2 : act == 1 ? 1F : .5F);
                 }
                 level().addFreshEntity(nail);
+                level().playSound(null, getPowerUser().getX(), getPowerUser().getEyeY(), getPowerUser().getZ(),
+                        AddonSoundEvents.TUSK_SHOT.get(), getPowerUser().getSoundSource(), 1, 0.95F + getPowerUser().getRandom().nextFloat() * 0.1F);
             }
         }
     }

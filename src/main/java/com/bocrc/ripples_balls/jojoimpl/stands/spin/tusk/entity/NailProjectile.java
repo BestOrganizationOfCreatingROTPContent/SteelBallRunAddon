@@ -1,5 +1,6 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.entity;
 
+import com.bocrc.ripples_balls.init.AddonSoundEvents;
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
@@ -103,6 +104,7 @@ public class NailProjectile extends ModdedProjectileEntity implements Projectile
                 leftHole = true;
                 WormholeEntity wormhole = new WormholeEntity(getOwner(), blockRayTraceResult.getLocation().add(Vec3.atLowerCornerOf(blockRayTraceResult.getDirection().getNormal()).scale(0.02)), blockRayTraceResult.getDirection());
                 level().addFreshEntity(wormhole);
+                level().playSound(null, wormhole.getX(), wormhole.getY(), wormhole.getZ(), AddonSoundEvents.TUSK_WORMHOLE_OPEN.get(), wormhole.getSoundSource(), 1, 1);
                 List<WormholeEntity> holes = WormholeEntity.holesOf(getOwner());
                 for (int i = 0; i < holes.size() - 2; i++) {
                     holes.get(i).discard();
@@ -121,6 +123,7 @@ public class NailProjectile extends ModdedProjectileEntity implements Projectile
                 System.out.println(voidEntity.getDamageFactor());
 
                 level().addFreshEntity(voidEntity);
+                level().playSound(null, voidEntity.getX(), voidEntity.getY(), voidEntity.getZ(), AddonSoundEvents.TUSK_WORMHOLE_OPEN.get(), voidEntity.getSoundSource(), 1, 1);
             }
         }
 

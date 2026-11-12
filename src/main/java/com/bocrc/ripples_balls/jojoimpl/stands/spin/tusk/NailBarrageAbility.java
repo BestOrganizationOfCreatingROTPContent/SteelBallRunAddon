@@ -1,5 +1,6 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk;
 
+import com.bocrc.ripples_balls.init.AddonSoundEvents;
 import com.github.standobyte.jojo.init.ModDamageTypes;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
@@ -31,6 +32,8 @@ public class NailBarrageAbility extends TuskAbility {
         @Override
         public void actionTick() {
             if (!level().isClientSide() && getPhase() == ActionPhase.PERFORM && getPhaseTick() >= 2 && (int) getPhaseTick() % 2 == 0) {
+                level().playSound(null, getPowerUser().getX(), getPowerUser().getEyeY(), getPowerUser().getZ(),
+                        AddonSoundEvents.TUSK_SCRATCH.get(), getPowerUser().getSoundSource(), 0.7F, 0.9F + getPowerUser().getRandom().nextFloat() * 0.3F);
                 var targetFromAim = LivingComponentAction.getAim(performer).getTarget();
                 if (targetFromAim.getType() == ActionTarget.TargetType.ENTITY && !targetFromAim.isEmpty(level())
                         && targetFromAim.getMainEntity() != getPowerUser()

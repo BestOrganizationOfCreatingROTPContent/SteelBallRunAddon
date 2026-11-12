@@ -1,0 +1,26 @@
+{
+  "stand_summon": {
+    "replace": true,
+    "sounds": [ "ripples_balls:tusk/summon" ]
+  },
+  "stand_unsummon": {
+    "replace": true,
+    "sounds": [ "ripples_balls:tusk/unsummon" ]
+  },
+  "stand_punch_light": {
+    "replace": true,
+    "sounds": [ "ripples_balls:tusk/light_punch" ]
+  },
+  "stand_punch_barrage": {
+    "replace": true,
+    "sounds": [ "ripples_balls:tusk/light_punch" ]
+  },
+  "stand_punch_heavy": {
+    "replace": true,
+    "sounds": [ "ripples_balls:tusk/heavy_punch" ]
+  },
+  "stand_punch_heavy_charged": {
+    "replace": true,
+    "sounds": [ "ripples_balls:tusk/heavy_punch" ]
+  }
+}
