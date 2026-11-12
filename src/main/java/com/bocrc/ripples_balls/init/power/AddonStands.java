@@ -49,11 +49,11 @@ public class AddonStands {
      * Mandom = 34
      * Catch the Rainbow = 36
      * In a Silent Way = 43
-     * Sugar Mountain = 45
+     * Sugar Mountain (Structure) = 45
      * Tatoo you = 46
      * Tubular Bells = 48
      * 20th century boy = 52
-     * Civil War = 56
+     * Civil War (Encounter) = 56
      * D4C = 62 & 78 (for love train)
      * Chocolate Disco = 65
      * Ticket to Ride = 71
