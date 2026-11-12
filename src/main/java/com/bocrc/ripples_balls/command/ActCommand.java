@@ -5,6 +5,7 @@ import com.bocrc.ripples_balls.powersystem.standpower.act.ActDataStandEffect;
 import com.bocrc.ripples_balls.powersystem.standpower.act.ActedStandType;
 import com.github.standobyte.jojo.command.MultipleTargetsCommandResult;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
+import com.github.standobyte.jojo.powersystem.standpower.type.StandTypePersistentData;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.commands.CommandSourceStack;
@@ -98,7 +99,12 @@ public class ActCommand {
 
             int maxAct = actData.getMaxAct();
             int unlocked = act != 1337 ? Mth.clamp(act - 1, 0, maxAct) : maxAct;
-            actData.setMaxUnlockedAct(unlocked);
+            StandTypePersistentData skills = power.getCurTypeData();
+            if (skills == null) continue;
+            for (int skillAct = 1; skillAct <= maxAct; skillAct++) {
+                skills._setSkillUnlocked("act_" + (skillAct + 1), skillAct <= unlocked);
+            }
+            skills.syncUnlockedSkills(power.getUser());
             if (actData.getCurrentAct() > unlocked) {
                 actData.setCurrentAct(unlocked);
             }

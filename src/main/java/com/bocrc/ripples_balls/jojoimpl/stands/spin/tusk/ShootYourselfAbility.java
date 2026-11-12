@@ -55,7 +55,6 @@ public class ShootYourselfAbility extends TuskAbility {
                 }
                 ActDataStandEffect actData = ActDataStandEffect.get(StandPower.get(getPowerUser()));
                 if (actData != null) {
-                    actData.setMaxUnlockedAct(Math.max(actData.getMaxUnlockedAct(), 2));
                     actData.setCurrentAct(2);
                     actData.resync();
                 }

@@ -8,7 +8,6 @@
     "AbilityCooldownTrackerMixin",
     "AbstractHorseAccessor",
     "ActedStandUnlockAct",
-    "ActedStandUnlockActByUnlockingAllSkills",
     "BlockEntityMixin",
     "BlockCollisionsMixin",
     "ClothesDispenseMixin",

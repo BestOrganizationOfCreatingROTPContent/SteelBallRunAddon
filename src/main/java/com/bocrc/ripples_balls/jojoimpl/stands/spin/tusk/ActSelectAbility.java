@@ -27,9 +27,8 @@ public class ActSelectAbility extends TuskAbility {
     @Override
     public ConditionCheck checkSpecificConditions(Power<?> context) {
         LivingEntity user = context.getUser();
-        ActDataStandEffect actData = user != null ? ActDataStandEffect.get(StandPower.get(user)) : null;
-        if (actData == null) return ConditionCheck.NEGATIVE;
-        if (act > actData.getMaxUnlockedAct()) {
+        if (user == null) return ConditionCheck.NEGATIVE;
+        if (act > ActDataStandEffect.maxUnlockedAct(StandPower.get(user))) {
             return ConditionCheck.createNegative(Component.translatable("ripples_balls.message.act_locked"));
         }
         return super.checkSpecificConditions(context);

@@ -7,6 +7,7 @@ import com.github.standobyte.jojo.entityattachment.custom_effect.TrEntityCustomE
 import com.github.standobyte.jojo.init.ModEntityAttributes;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.powersystem.standpower.StandStats;
+import com.github.standobyte.jojo.powersystem.standpower.type.StandTypePersistentData;
 import com.github.standobyte.jojo.powersystem.standpower.effect.StandEffectInstance;
 import com.github.standobyte.jojo.util.functions.AttributeUtil;
 import net.minecraft.core.HolderLookup;
@@ -22,7 +23,6 @@ import java.util.Optional;
 
 public class ActDataStandEffect extends StandEffectInstance {
     private int currentAct = 0;
-    private int maxUnlockedAct = 0;
     public boolean infiniteRotationCharge = false;
 
     @Nullable
@@ -45,8 +45,16 @@ public class ActDataStandEffect extends StandEffectInstance {
     }
 
     public static int maxUnlockedAct(StandPower standPower) {
-        ActDataStandEffect actData = get(standPower);
-        return actData != null ? actData.getMaxUnlockedAct() : 0;
+        if (standPower == null || !(standPower.getPowerType() instanceof ActedStandType actedStandType)) return 0;
+        StandTypePersistentData skills = standPower.getCurTypeData();
+        if (skills != null){
+            for (int act = actedStandType.getMaxAct(); act > 0; act--) {
+                if (skills.isSkillUnlocked("act_" + (act + 1))) {
+                    return act;
+                }
+            }
+        }
+        return 0;
     }
 
 
@@ -58,13 +66,8 @@ public class ActDataStandEffect extends StandEffectInstance {
         this.currentAct = act;
     }
 
-    public void setMaxUnlockedAct(int act){
-        this.maxUnlockedAct = act;
-        resync(); // should be as intended there, I suppose
-    }
-
     public int getMaxUnlockedAct(){
-        return maxUnlockedAct;
+        return maxUnlockedAct(userPower);
     }
 
     public int getMaxAct(){
@@ -109,7 +112,6 @@ public class ActDataStandEffect extends StandEffectInstance {
     public void writeAdditionalPacketData(FriendlyByteBuf buf, boolean sendingToUser) {
         super.writeAdditionalPacketData(buf, sendingToUser);
         buf.writeInt(getCurrentAct());
-        buf.writeInt(getMaxUnlockedAct());
         buf.writeBoolean(infiniteRotationCharge);
     }
 
@@ -117,10 +119,8 @@ public class ActDataStandEffect extends StandEffectInstance {
     public void readAdditionalPacketData(FriendlyByteBuf buf, boolean clientIsUser) {
         super.readAdditionalPacketData(buf, clientIsUser);
         int act = buf.readInt();
-        int maxUnlockedAct = buf.readInt();
         this.infiniteRotationCharge = buf.readBoolean();
         this.setCurrentAct(act);
-        this.setMaxUnlockedAct(maxUnlockedAct);
         this.updateTarget(entity.level());
     }
 
@@ -128,7 +128,6 @@ public class ActDataStandEffect extends StandEffectInstance {
     protected void writeAdditionalSaveData(CompoundTag nbt, HolderLookup.Provider registries) {
         super.writeAdditionalSaveData(nbt, registries);
         nbt.putInt("CurrentAct", currentAct);
-        nbt.putInt("MaxUnlockedAct", maxUnlockedAct);
         nbt.putBoolean("InfiniteRotationCharge", infiniteRotationCharge);
     }
 
@@ -136,7 +135,6 @@ public class ActDataStandEffect extends StandEffectInstance {
     protected void readAdditionalSaveData(CompoundTag nbt, HolderLookup.Provider registries) {
         super.readAdditionalSaveData(nbt, registries);
         this.currentAct = nbt.getInt("CurrentAct");
-        this.maxUnlockedAct = nbt.getInt("MaxUnlockedAct");
         this.infiniteRotationCharge = nbt.getBoolean("InfiniteRotationCharge");
     }
 }
