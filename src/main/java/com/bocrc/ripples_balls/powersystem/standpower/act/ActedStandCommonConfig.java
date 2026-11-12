@@ -74,8 +74,8 @@ public class ActedStandCommonConfig extends StandCommonConfig {
     }
 
     @Override
-    protected void applyJson(JsonObject configJson) {
-        super.applyJson(configJson);
+    protected void applyJson(JsonObject configJson, boolean doReset) {
+        super.applyJson(configJson, doReset);
         for (var actEntry : actStatConfigs.entrySet()) {
             JsonObject actJson = JSONUtil.asObject(configJson.get(actEntry.getKey()));
             if (actJson == null) continue;
