@@ -1,5 +1,7 @@
 package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.npc;
 
+import com.bocrc.ripples_balls.init.AddonTags;
+import com.bocrc.ripples_balls.item.guns.GunItem;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.SpinData;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.abilities.ChargeSpinAbility;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.abilities.TightenSkinAbility;
@@ -20,7 +22,6 @@ import com.github.standobyte.jojo.powersystem.playerpower.PlayerPower;
 import com.github.standobyte.jojoimpl.stands.theworld.timestop.TimeStopEffect;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
@@ -339,10 +340,8 @@ public class SpinRangedCombatAI extends NpcCombatAiPrototype {
         return CrossbowItem.isCharged(target.getMainHandItem()) || CrossbowItem.isCharged(target.getOffhandItem());
     }
 
-    // TODO better implementation
     public static boolean isGun(ItemStack stack) {
-        return BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath().contains("gun") || BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath().contains("revolver")
-                || BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath().contains("rifle") || BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath().contains("pistol");
+        return (stack.getItem() instanceof GunItem) || stack.is(AddonTags.Items.GUN);
     }
 
     public static boolean hasRangedWeapon(LivingEntity target) {
@@ -350,7 +349,7 @@ public class SpinRangedCombatAI extends NpcCombatAiPrototype {
         return target instanceof RangedAttackMob
                 || target.getMainHandItem().getItem() instanceof ProjectileWeaponItem || target.getOffhandItem().getItem() instanceof ProjectileWeaponItem
                 || target.getMainHandItem().getItem() instanceof TridentItem || target.getOffhandItem().getItem() instanceof TridentItem
-                || isGun(target.getMainHandItem()) || isGun(target.getOffhandItem()) // TODO better implementation
+                || isGun(target.getMainHandItem()) || isGun(target.getOffhandItem())
                 || target.getMainHandItem().getItem() instanceof ProjectileItem && !(target.getMainHandItem().getItem() instanceof SteelBallItem);
     }
 

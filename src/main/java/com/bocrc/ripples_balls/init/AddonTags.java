@@ -7,41 +7,47 @@ import net.minecraft.tags.TagKey;
 import com.github.standobyte.jojo.core.JojoRegistries;
 import com.github.standobyte.jojo.mechanics.clothes.itemdata.ClothesSet;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 
 public class AddonTags {
     public static class EntityTypes {
         public static final TagKey<EntityType<?>> NO_MEAT = TagKey.create(Registries.ENTITY_TYPE,
-                ResourceLocation.fromNamespaceAndPath(RipplesAddon.MOD_ID,"no_meat"));
+                RipplesAddon.resLoc("no_meat"));
 
         public static final TagKey<EntityType<?>> GOLDEN_RATIO_REFERENCE = TagKey.create(Registries.ENTITY_TYPE,
-                ResourceLocation.fromNamespaceAndPath(RipplesAddon.MOD_ID,"golden_ratio_reference"));
+                RipplesAddon.resLoc("golden_ratio_reference"));
 
         public static final TagKey<EntityType<?>> WIND_CHARGE = TagKey.create(Registries.ENTITY_TYPE,
-                ResourceLocation.fromNamespaceAndPath(RipplesAddon.MOD_ID,"wind_charge"));
+                RipplesAddon.resLoc("wind_charge"));
     }
 
     public static class Clothes {
         public static final TagKey<ClothesSet> HORSE = TagKey.create(JojoRegistries.CLOTHES_SETS_REG_KEY,
-                ResourceLocation.fromNamespaceAndPath(RipplesAddon.MOD_ID,"horse"));
+                RipplesAddon.resLoc("horse"));
         public static final TagKey<ClothesSet> MULE = TagKey.create(JojoRegistries.CLOTHES_SETS_REG_KEY,
-                ResourceLocation.fromNamespaceAndPath(RipplesAddon.MOD_ID,"mule"));
+                RipplesAddon.resLoc("mule"));
         public static final TagKey<ClothesSet> CAMEL = TagKey.create(JojoRegistries.CLOTHES_SETS_REG_KEY,
-                ResourceLocation.fromNamespaceAndPath(RipplesAddon.MOD_ID,"camel"));
+                RipplesAddon.resLoc("camel"));
         public static final TagKey<ClothesSet> PIG = TagKey.create(JojoRegistries.CLOTHES_SETS_REG_KEY,
-                ResourceLocation.fromNamespaceAndPath(RipplesAddon.MOD_ID,"pig"));
+                RipplesAddon.resLoc("pig"));
     }
 
     public static class Blocks{
 
         public static final TagKey<Block> CS_HORIZONTAL = TagKey.create(Registries.BLOCK ,
-                ResourceLocation.fromNamespaceAndPath(RipplesAddon.MOD_ID,"horizontal"));
+                RipplesAddon.resLoc("horizontal"));
 
         public static final TagKey<Block> CS_VERTICAL = TagKey.create(Registries.BLOCK ,
-                ResourceLocation.fromNamespaceAndPath(RipplesAddon.MOD_ID,"vertical"));
+                RipplesAddon.resLoc("vertical"));
 
         public static final TagKey<Block> GOLDEN_RATIO_REFERENCE = TagKey.create(Registries.BLOCK ,
-                ResourceLocation.fromNamespaceAndPath(RipplesAddon.MOD_ID,"golden_ratio_reference"));
+                RipplesAddon.resLoc("golden_ratio_reference"));
 
+    }
+    
+    public static class Items {
+        public static final TagKey<Item> GUN = TagKey.create(Registries.ITEM,
+                RipplesAddon.resLoc("gun"));
     }
 }
