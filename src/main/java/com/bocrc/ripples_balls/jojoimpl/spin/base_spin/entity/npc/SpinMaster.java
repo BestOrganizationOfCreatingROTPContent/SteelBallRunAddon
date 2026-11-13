@@ -1,5 +1,6 @@
 package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.npc;
 
+import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.init.power.AddonPlayerPowers;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
@@ -10,6 +11,7 @@ import com.github.standobyte.jojo.init.ModItems;
 import com.github.standobyte.jojo.powersystem.PowerClass;
 import com.github.standobyte.jojo.powersystem.playerpower.PlayerPower;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -86,12 +88,28 @@ public class SpinMaster extends PowerUserMobEntity {
         return super.canAttack(target);
     }
 
+    public boolean teaches(String skill) {
+        return true;
+    }
+
     @Override
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
         if (player instanceof ServerPlayer serverPlayer && !player.isHolding(ModItems.CHARACTER_TEST.get())) {
-            PacketDistributor.sendToPlayer(serverPlayer, new SpinMasterInteractionPacket());
+            PacketDistributor.sendToPlayer(serverPlayer, new SpinMasterInteractionPacket(getId()));
         }
         return super.mobInteract(player, hand);
+    }
+
+    public static boolean canTeachASkill(LivingEntity student, String skill) {
+        return !student.level().getEntitiesOfClass(SpinMaster.class, student.getBoundingBox().inflate(8),
+                master -> master.isAlive() && master.getTarget() != student && master.teaches(skill)).isEmpty();
+    }
+
+    public ResourceLocation getModelLocation() {
+        return RipplesAddon.resLoc("executioner_model");
+    }
+    public ResourceLocation getTextureLocation() {
+        return RipplesAddon.resLoc("textures/entity/executioner_master.png");
     }
 
     @Override

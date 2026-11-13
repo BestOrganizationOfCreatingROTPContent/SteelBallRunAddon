@@ -49,7 +49,6 @@ import com.bocrc.ripples_balls.powersystem.standpower.act.client.ActedCosmeticSt
 import com.bocrc.ripples_balls.powersystem.standpower.act.client.ActedStandRenderer;
 import com.github.standobyte.jojo.adventure.npc.client.CharacterMobRenderer;
 import com.github.standobyte.jojo.client.entityrender.entities.SimpleEntityModel;
-import com.github.standobyte.jojo.client.entityrender.entities.SimpleEntityRenderer;
 import com.github.standobyte.jojo.client.standskin.StandSkinsScreen;
 import com.github.standobyte.jojo.client.ui.StandStatsRenderer;
 import com.github.standobyte.jojo.client.ui.hud_power.PowerHud;
@@ -157,6 +156,10 @@ public class ClientSetUp {
         event.registerEntityRenderer(AddonEntityTypes.SCARY_MONSTERS_SWIMMABLE_MINION.get(), ctx -> new ScaryMonstersMinionRenderer<>(ctx, "swimmable", 0.35F));
         AddonEntityTypes.STRUCTURES.forEach(type -> event.registerEntityRenderer(type.get(), NoopRenderer::new));
         event.registerEntityRenderer(AddonEntityTypes.SPIN_MASTER.get(), CharacterMobRenderer::new);
+        event.registerEntityRenderer(AddonEntityTypes.EXECUTIONER_STUDENT.get(), CharacterMobRenderer::new);
+        event.registerEntityRenderer(AddonEntityTypes.EXECUTIONER_MASTER.get(), CharacterMobRenderer::new);
+        event.registerEntityRenderer(AddonEntityTypes.ROYAL_GUARD_STUDENT.get(), CharacterMobRenderer::new);
+        event.registerEntityRenderer(AddonEntityTypes.ROYAL_GUARD_MASTER.get(), CharacterMobRenderer::new);
         event.registerEntityRenderer(AddonEntityTypes.ILLUSION.get(), IllusionRenderer::new);
     }
 

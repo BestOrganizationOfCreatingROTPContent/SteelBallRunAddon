@@ -131,6 +131,8 @@
   "ripples_balls.commands.act.set.failed.single": "%s has no Stand with acts",
   "ripples_balls.commands.act.set.failed.multiple": "None of the %s players have a Stand with acts",
   "ripples_balls.commands.act.query": "%s: Act %s, unlocked up to Act %s of %s",
+  "ripples_balls.commands.spinskills.mastery": "%s: %s Spin Mastery",
+  "ripples_balls.commands.spinskills.mastery.failed": "None of the targets have Spin",
 
   "power.ripples_balls.spin": "Spin",
   "item.ripples_balls.steel_ball": "Steel Ball",
@@ -168,6 +170,7 @@
   "ripples_balls.spin.menu.mastery_cost": "Mastery Required: %s",
   "ripples_balls.spin.menu.ability": "Ability: %s",
   "ripples_balls.spin.menu.show_desc": "Hold ALT to see description",
+  "ripples_balls.spin.menu.not_taught": "Can't be learned from this teacher",
 
   "jojo_ripples.skill.charge_spin": "Charge Spin",
   "jojo_ripples.skill.charge_spin.desc": "Build Spin in your body or steel balls.",
@@ -237,6 +240,10 @@
   "ripples_balls.menu.player.left_leg": "Left Leg",
 
   "entity.ripples_balls.severed_part": "Severed Body Part",
+  "entity.ripples_balls.executioner_student": "Executioner Student",
+  "entity.ripples_balls.executioner_master": "Executioner Master",
+  "entity.ripples_balls.royal_guard_student": "Royal Guard Student",
+  "entity.ripples_balls.royal_guard_master": "Royal Guard Master",
   "ripples_balls.body_part.hint.release": "Press %s to put %s down",
   "ripples_balls.body_part.cant_pickup.no_arm": "You can't pick this up without an arm to hold it!",
   "ripples_balls.body_part.carry.offhand": "You need to free your off-hand to carry %s",

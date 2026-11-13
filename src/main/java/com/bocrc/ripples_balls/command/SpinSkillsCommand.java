@@ -51,8 +51,16 @@ public class SpinSkillsCommand {
 //                                                                )
 //                                                )))
 
-                                .then(
-                                        Commands.literal("unlock_all").then(
+                                .then(Commands.literal("lock").then(
+                                                Commands.argument("targets", EntityArgument.entities())
+                                                        .executes(
+                                                                ctx -> lockAllSkills(
+                                                                        ctx.getSource(),
+                                                                        EntityArgument.getEntities(ctx, "targets")
+                                                                )
+                                                        )
+                                        )).then(
+                                                Commands.literal("unlock_all").then(
                                                 Commands.argument("targets", EntityArgument.entities())
                                                         .executes(
                                                                 ctx -> unlockAllSkills(
@@ -110,6 +118,25 @@ public class SpinSkillsCommand {
         }
 
         return UNLOCK_MSG.trySend(source, true, targets, i, skill);
+    }
+
+    private static int lockAllSkills(CommandSourceStack source, Collection<? extends Entity> targets) throws CommandSyntaxException {
+        int i = 0;
+        for (Entity entity : targets) {
+            if (!(entity instanceof LivingEntity livingEntity)) continue;
+
+            PlayerPower power = PlayerPower.get(livingEntity);
+            if (power == null
+                    || power.getPowerType() != AddonPlayerPowers.SPIN.get()) continue;
+
+            PowerData spinData = power.getCurTypeData();
+            if (spinData == null) continue;
+            spinData.getAllSkills().keySet().forEach(skill -> spinData._setSkillUnlocked(skill, false));
+            spinData.syncUnlockedSkills(livingEntity); // ???
+            i++;
+        }
+
+        return UNLOCK_ALL_MSG.trySend(source, true, targets, i);
     }
 
     private static int unlockAllSkills(CommandSourceStack source, Collection<? extends Entity> targets) throws CommandSyntaxException {

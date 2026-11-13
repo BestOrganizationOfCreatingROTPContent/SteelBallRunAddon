@@ -1,6 +1,7 @@
 package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.skilltree;
 
 import com.bocrc.ripples_balls.init.power.AddonPlayerPowers;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.npc.SpinMaster;
 import com.github.standobyte.jojo.client.input.InputHandler;
 import com.github.standobyte.jojo.client.ui.utils.BlitFloat;
 import com.github.standobyte.jojo.powersystem.PowerClass;
@@ -24,8 +25,18 @@ public class SpinMasterScreen extends Screen {
     public static final int DEFAULT_WIDTH = 230;
     public static final int DEFAULT_HEIGHT = 227;
 
-    public SpinMasterScreen() {
+    public final SpinMaster master;
+
+    public SpinMasterScreen(SpinMaster master) {
         super(Component.empty());
+        this.master = master;
+    }
+
+    @Override
+    public void tick() {
+        if (!master.isAlive() || master.distanceTo(minecraft.player) > 8) {
+            onClose();
+        }
     }
 
     protected String selected = "charge_spin";
@@ -42,7 +53,7 @@ public class SpinMasterScreen extends Screen {
 
     protected void renderScreen(GuiGraphics graphics, int mouseX, int mouseY) {
         renderPaper(graphics);
-        heading(graphics, "ripples_balls.spin.menu.skills.title", "ripples_balls.spin.menu.skills.subtitle");
+        heading(graphics, master.getName(), "ripples_balls.spin.menu.skills.subtitle");
         int x = getWindowX(this), y = getWindowY(this);
         int treeX = x + 13, treeY = y + 47, treeRight = x + 217, treeBottom = y + 212;
         graphics.fill(treeX, treeY, treeRight, treeBottom, 0x44B8A887);
@@ -72,20 +83,26 @@ public class SpinMasterScreen extends Screen {
         for (SpinSkillWidget node : nodes) {
             int nodeX = treeX + node.worldX, nodeY = treeY + node.worldY;
             boolean learned = data != null && data.isSkillUnlocked(node.skill.skillName);
-            boolean available = data != null && node.skill.prerequisiteSkills.stream().allMatch(data::isSkillUnlocked);
+            boolean available = data != null && master.teaches(node.skill.skillName) && node.skill.prerequisiteSkills.stream().allMatch(data::isSkillUnlocked);
             node.draw(graphics, nodeX, nodeY, learned, available, selected.equals(node.skill.skillName));
             if (mouseX >= treeX && mouseX < treeRight && mouseY >= treeY && mouseY < treeBottom
                     && node.contains(mouseX, mouseY, nodeX, nodeY)) hovered = node;
         }
         graphics.disableScissor();
         boolean altHeld = InputHandler.getInstance().getCurModifier() == KeyModifier.ALT;
-        if (hovered != null) graphics.renderComponentTooltip(font, hovered.skillDetails(spinData(), altHeld), mouseX, mouseY);
+        if (hovered != null) {
+            List<Component> lines = hovered.skillDetails(spinData(), altHeld);
+            if (!master.teaches(hovered.skill.skillName) && !data.isSkillUnlocked(hovered.skill.skillName)) {
+                lines.add(1, Component.translatable("ripples_balls.spin.menu.not_taught").withColor(MUTED));
+            }
+            graphics.renderComponentTooltip(font, lines, mouseX, mouseY);
+        }
     }
 
-    protected void heading(GuiGraphics graphics, String key, String subtitle) {
+    protected void heading(GuiGraphics graphics, Component title, String subtitle) {
         int x = getWindowX(this);
         int y = getWindowY(this);
-        drawCenteredString(graphics, Minecraft.getInstance().font, Component.translatable(key), x + 115, y + 14, INK, false);
+        drawCenteredString(graphics, Minecraft.getInstance().font, title, x + 115, y + 14, INK, false);
         drawCenteredString(graphics, Minecraft.getInstance().font, Component.translatable(subtitle), x + 115, y + 27, MUTED, false);
         graphics.fill(x, y + 39, x + 230, y + 40, 0xFFB8A887);
     }
@@ -108,7 +125,7 @@ public class SpinMasterScreen extends Screen {
                 if (node.contains((int) mouseX, (int) mouseY,
                         getWindowX(this) + 13 + node.worldX,
                         getWindowY(this) + 47 + node.worldY )) {
-                    if (selected.equals(node.skill.skillName) && spinData().getSpinMastery() >= node.skill.spinMasteryToUnlock) {
+                    if (selected.equals(node.skill.skillName) && master.teaches(selected) && spinData().getSpinMastery() >= node.skill.spinMasteryToUnlock) {
                         PacketDistributor.sendToServer(ClLearnSkillPacket.learnSkill(
                                 PowerClass.PLAYER_POWER, AddonPlayerPowers.SPIN.get().getId(), selected));
                     }

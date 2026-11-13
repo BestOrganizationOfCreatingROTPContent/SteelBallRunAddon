@@ -10,6 +10,10 @@ import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.BlockBallProjectil
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.SteelBallProjectile;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.*;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.npc.SpinMaster;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.npc.executioners.ExecutionerMasterSpinUser;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.npc.executioners.ExecutionerStudentSpinUser;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.npc.royal_guards.RoyalGuardMasterSpinUser;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.npc.royal_guards.RoyalGuardStudentSpinUser;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.BNRWKBombEntity;
 import com.bocrc.ripples_balls.jojoimpl.stands.catchtr.core.RainBladeEntity;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile.MeatDeformEntity;
@@ -39,6 +43,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 import java.util.function.Supplier;
 
 @EventBusSubscriber(modid = RipplesAddon.MOD_ID)
@@ -204,6 +209,41 @@ public final class AddonEntityTypes {
 					.updateInterval(2)
 					.build(createIDFor(key)));
 
+	public static final DeferredHolder<EntityType<?>, EntityType<ExecutionerStudentSpinUser>> EXECUTIONER_STUDENT = ENTITY_TYPES.register("executioner_student", key ->
+			EntityType.Builder.<ExecutionerStudentSpinUser>of(ExecutionerStudentSpinUser::new, MobCategory.MISC)
+					.sized(0.6F, 1.8F)
+					.eyeHeight(1.62F)
+					.vehicleAttachment(Player.DEFAULT_VEHICLE_ATTACHMENT)
+					.clientTrackingRange(32)
+					.updateInterval(2)
+					.build(createIDFor(key)));
+	public static final DeferredHolder<EntityType<?>, EntityType<ExecutionerMasterSpinUser>> EXECUTIONER_MASTER = ENTITY_TYPES.register("executioner_master", key ->
+			EntityType.Builder.<ExecutionerMasterSpinUser>of(ExecutionerMasterSpinUser::new, MobCategory.MISC)
+					.sized(0.6F, 1.8F)
+					.eyeHeight(1.62F)
+					.vehicleAttachment(Player.DEFAULT_VEHICLE_ATTACHMENT)
+					.clientTrackingRange(32)
+					.updateInterval(2)
+					.build(createIDFor(key)));;
+
+
+	public static final DeferredHolder<EntityType<?>, EntityType<RoyalGuardStudentSpinUser>> ROYAL_GUARD_STUDENT = ENTITY_TYPES.register("royal_guard_student", key ->
+			EntityType.Builder.<RoyalGuardStudentSpinUser>of(RoyalGuardStudentSpinUser::new, MobCategory.MISC)
+					.sized(0.6F, 1.8F)
+					.eyeHeight(1.62F)
+					.vehicleAttachment(Player.DEFAULT_VEHICLE_ATTACHMENT)
+					.clientTrackingRange(32)
+					.updateInterval(2)
+					.build(createIDFor(key)));
+	public static final DeferredHolder<EntityType<?>, EntityType<RoyalGuardMasterSpinUser>> ROYAL_GUARD_MASTER = ENTITY_TYPES.register("royal_guard_master", key ->
+			EntityType.Builder.<RoyalGuardMasterSpinUser>of(RoyalGuardMasterSpinUser::new, MobCategory.MISC)
+					.sized(0.6F, 1.8F)
+					.eyeHeight(1.62F)
+					.vehicleAttachment(Player.DEFAULT_VEHICLE_ATTACHMENT)
+					.clientTrackingRange(32)
+					.updateInterval(2)
+					.build(createIDFor(key)));;
+
 	public static final DeferredHolder<EntityType<?>, EntityType<IllusionEntity>> ILLUSION = ENTITY_TYPES.register("illusion", key ->
 			EntityType.Builder.<IllusionEntity>of(IllusionEntity::new, MobCategory.MISC)
 					.sized(0.1F, 0.1F)
@@ -216,6 +256,10 @@ public final class AddonEntityTypes {
 	public static void registerAttributes(EntityAttributeCreationEvent event) {
 		event.put(ACTED_STAND.get(), StandEntity.createAttributes().build());
 		event.put(SPIN_MASTER.get(), PowerUserMobEntity.createAttributes().build());
+		event.put(EXECUTIONER_STUDENT.get(), PowerUserMobEntity.createAttributes().build());
+		event.put(EXECUTIONER_MASTER.get(), PowerUserMobEntity.createAttributes().build());
+		event.put(ROYAL_GUARD_STUDENT.get(), PowerUserMobEntity.createAttributes().build());
+		event.put(ROYAL_GUARD_MASTER.get(), PowerUserMobEntity.createAttributes().build());
 		event.put(ILLUSION.get(), IllusionEntity.createLivingAttributes().build());
 		event.put(SEVERED_PART.get(), SeveredPartEntity.createAttributes().build());
 

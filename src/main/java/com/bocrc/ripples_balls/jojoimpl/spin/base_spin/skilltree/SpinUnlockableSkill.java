@@ -1,12 +1,14 @@
 package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.skilltree;
 
 import com.bocrc.ripples_balls.RipplesAddon;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.SpinData;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.npc.SpinMaster;
+import com.github.standobyte.jojo.powersystem.Power;
+import com.github.standobyte.jojo.powersystem.PowerData;
+import com.github.standobyte.jojo.powersystem.ability.condition.ConditionCheck;
 import com.github.standobyte.jojo.powersystem.unlockableskill.UnlockableSkill;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import org.spongepowered.asm.mixin.Overwrite;
-
-import java.util.Collections;
 
 public class SpinUnlockableSkill extends UnlockableSkill {
     public SpinUnlockableSkill(String name) {
@@ -42,6 +44,15 @@ public class SpinUnlockableSkill extends UnlockableSkill {
     public SpinUnlockableSkill prerequisiteSkill(String name, String... other) {
         super.prerequisiteSkill(name, other);
         return this;
+    }
+
+    @Override
+    public ConditionCheck canUnlockFromMenu(Power<?> userPower, PowerData data) {
+        ConditionCheck check = super.canUnlockFromMenu(userPower, data);
+        if (!check.positive()) return check;
+        if (!(data instanceof SpinData spinData) || spinData.getSpinMastery() < spinMasteryToUnlock) return ConditionCheck.NEGATIVE;
+        if (!SpinMaster.canTeachASkill(userPower.getUser(), skillName)) return ConditionCheck.NEGATIVE;
+        return ConditionCheck.POSITIVE;
     }
 
     public Component getDescription() {
