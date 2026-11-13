@@ -8,6 +8,9 @@ import com.github.standobyte.jojo.powersystem.playerpower.PlayerPowerData;
 import com.github.standobyte.jojo.util.objects_java.Lerp;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
 
 public class SpinData extends PlayerPowerData {
 
@@ -51,8 +54,11 @@ public class SpinData extends PlayerPowerData {
         return maxSpinCharge;
     }
 
-    public void addSpinMastery(float spinMastery){
+    public void addSpinMastery(Entity user, float spinMastery){
         this.spinMastery.set(this.spinMastery.get() + spinMastery, true);
+        if (user instanceof ServerPlayer player) {
+            syncToPlayer(player);
+        }
         RipplesAddon.getLogger().info("{}", this.spinMastery.get());
     }
 
@@ -71,6 +77,22 @@ public class SpinData extends PlayerPowerData {
 
     public float getMaxSpinMasteryPossible() {
         return 5000;
+    }
+
+    @Override
+    public void toBuf(FriendlyByteBuf buf, boolean isSentToTracking) {
+        super.toBuf(buf, isSentToTracking);
+        if (!isSentToTracking) {
+            buf.writeFloat(spinMastery.get());
+        }
+    }
+
+    @Override
+    public void fromBuf(FriendlyByteBuf buf, boolean isSentToTracking) {
+        super.fromBuf(buf, isSentToTracking);
+        if (!isSentToTracking) {
+            spinMastery.set(buf.readFloat(), true);
+        }
     }
 
     @Override

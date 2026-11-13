@@ -11,6 +11,7 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -60,6 +61,33 @@ public class SpinSkillsCommand {
                                                                 )
                                                         )
                                         ))
+
+                                .then(
+                                        Commands.literal("mastery")
+                                                .then(Commands.literal("set").then(
+                                                        Commands.argument("targets", EntityArgument.entities()).then(
+                                                                Commands.argument("mastery", IntegerArgumentType.integer(0))
+                                                                        .executes(ctx -> changeSpinMastery(
+                                                                                ctx.getSource(),
+                                                                                EntityArgument.getEntities(ctx, "targets"),
+                                                                                IntegerArgumentType.getInteger(ctx, "mastery"),
+                                                                                false)))))
+                                                .then(Commands.literal("add").then(
+                                                        Commands.argument("targets", EntityArgument.entities()).then(
+                                                                Commands.argument("mastery", IntegerArgumentType.integer())
+                                                                        .executes(ctx -> changeSpinMastery(
+                                                                                ctx.getSource(),
+                                                                                EntityArgument.getEntities(ctx, "targets"),
+                                                                                IntegerArgumentType.getInteger(ctx, "mastery"),
+                                                                                true)))))
+                                                .then(Commands.literal("query").then(
+                                                        Commands.argument("targets", EntityArgument.entities())
+                                                                .executes(ctx -> changeSpinMastery(
+                                                                        ctx.getSource(),
+                                                                        EntityArgument.getEntities(ctx, "targets"),
+                                                                        0,
+                                                                        true))))
+                                )
                 ));
 
 
@@ -103,7 +131,7 @@ public class SpinSkillsCommand {
         return UNLOCK_ALL_MSG.trySend(source, true, targets, i);
     }
 
-    private static int setSpinMastery(CommandSourceStack source, Collection<? extends Entity> targets, int mastery) throws CommandSyntaxException {
+    private static int changeSpinMastery(CommandSourceStack source, Collection<? extends Entity> targets, int mastery, boolean add) {
         int i = 0;
         for (Entity entity : targets) {
             if (!(entity instanceof LivingEntity livingEntity)) continue;
@@ -114,10 +142,16 @@ public class SpinSkillsCommand {
 
             SpinData spinData = power.getCurTypeData(AddonPlayerPowers.SPIN).orElse(null);
             if (spinData == null) continue;
-            spinData.setSpinMastery(mastery);
+            spinData.setSpinMastery(add ? spinData.getSpinMastery() + mastery : mastery);
+            spinData.syncOnUpdate(livingEntity);
+            source.sendSuccess(() -> Component.translatable("ripples_balls.commands.spinskills.mastery",
+                    entity.getDisplayName(), (int) spinData.getSpinMastery()), false);
             i++;
         }
 
-        return UNLOCK_ALL_MSG.trySend(source, true, targets, i);
+        if (i == 0) {
+            source.sendFailure(Component.translatable("ripples_balls.commands.spinskills.mastery.failed"));
+        }
+        return i;
     }
 }

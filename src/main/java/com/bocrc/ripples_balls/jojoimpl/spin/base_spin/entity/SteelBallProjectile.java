@@ -217,7 +217,7 @@ public class SteelBallProjectile extends ModdedProjectileEntity implements ItemS
             if (PlayerPower.get(getOwner()) == null) return;
             SpinData data = PlayerPower.get(getOwner()).getCurTypeData(AddonPlayerPowers.SPIN).orElse(null);
             if (data == null) return;
-            data.addSpinMastery(1f);
+            data.addSpinMastery(getOwner(), 1f);
             switch (ballThrow) {
                 case DISARMING_THROW:
                     hitLivingEntity.stopUsingItem();
@@ -283,7 +283,7 @@ public class SteelBallProjectile extends ModdedProjectileEntity implements ItemS
         if (blockDestroyed) {
             SpinData data = PlayerPower.get(getOwner()).getCurTypeData(AddonPlayerPowers.SPIN).orElse(null);
             if (data == null) return;
-            data.addSpinMastery(1f);
+            data.addSpinMastery(getOwner(), 1f);
         }
     }
 
