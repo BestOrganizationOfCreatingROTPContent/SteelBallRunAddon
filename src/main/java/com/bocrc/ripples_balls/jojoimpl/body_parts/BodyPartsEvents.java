@@ -1,6 +1,7 @@
 package com.bocrc.ripples_balls.jojoimpl.body_parts;
 
 import com.bocrc.ripples_balls.RipplesAddon;
+import com.github.standobyte.jojo.subsystems.entity_playerwrapper.EntityAsPlayerWrapper;
 
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityDimensions;
@@ -10,9 +11,11 @@ import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.ICancellableEvent;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.common.util.TriState;
 import net.neoforged.neoforge.event.entity.EntityEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEvent;
 import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
+import net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 @EventBusSubscriber(modid = RipplesAddon.MOD_ID)
@@ -51,6 +54,14 @@ public class BodyPartsEvents {
 		LivingBodyPartsData data = LivingBodyPartsData.getExisting(player);
 		if (data != null && data.isHandBlocked(hand)) {
 			event.setCanceled(true);
+		}
+	}
+
+	@SubscribeEvent
+	public static void onPseudoPlayerItemPickup(ItemEntityPickupEvent.Pre event) {
+		if (event.getPlayer() instanceof EntityAsPlayerWrapper wrapper && wrapper.getEntity() instanceof LivingEntity mob
+				&& !LivingBodyPartsData.hasHand(mob, InteractionHand.MAIN_HAND)) {
+			event.setCanPickup(TriState.FALSE);
 		}
 	}
 

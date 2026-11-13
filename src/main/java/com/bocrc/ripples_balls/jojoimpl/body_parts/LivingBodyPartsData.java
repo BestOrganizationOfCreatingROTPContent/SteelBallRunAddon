@@ -1,20 +1,12 @@
 package com.bocrc.ripples_balls.jojoimpl.body_parts;
 
-import java.util.EnumMap;
-import java.util.EnumSet;
-import java.util.Map;
-import java.util.Set;
-import java.util.UUID;
-
-import javax.annotation.Nullable;
-
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.jojoimpl.body_parts.client.BodyPartsModelParser;
 import com.bocrc.ripples_balls.network.toClient.BodyPartsSyncPacket;
+import com.github.standobyte.jojo.adventure.npc.PowerUserMobEntity;
 import com.github.standobyte.jojo.entityattachment.SynchronizableEntityData;
 import com.github.standobyte.jojo.entityattachment.TickingEntityData;
 import com.github.standobyte.jojo.util.functions.ItemUtil;
-
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
@@ -35,6 +27,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.util.INBTSerializable;
 import net.neoforged.neoforge.network.PacketDistributor;
+
+import javax.annotation.Nullable;
+import java.util.*;
 
 public class LivingBodyPartsData implements SynchronizableEntityData, TickingEntityData, INBTSerializable<CompoundTag> {
 	private final LivingEntity _entity;
@@ -192,6 +187,9 @@ public class LivingBodyPartsData implements SynchronizableEntityData, TickingEnt
 			if (stack.isEmpty()) continue;
 
 			_entity.setItemInHand(hand, ItemStack.EMPTY);
+			if (_entity instanceof PowerUserMobEntity mob && mob.playerWrapper != null) {
+				mob.asPlayer().getInventory().removeItem(stack);
+			}
 			ItemEntity item = ItemUtil.dropItem(_entity, stack, true, true);
 			if (item != null) _entity.level().addFreshEntity(item);
 		}
@@ -294,6 +292,11 @@ public class LivingBodyPartsData implements SynchronizableEntityData, TickingEnt
 	public static boolean hasPart(LivingEntity entity, BodyPartType part) {
 		LivingBodyPartsData data = getExisting(entity);
 		return data == null || data.hasPart(part);
+	}
+
+	public static boolean hasHand(LivingEntity entity, InteractionHand hand) {
+		LivingBodyPartsData data = getExisting(entity);
+		return data == null || !data.isHandBlocked(hand);
 	}
 
 	@Nullable

@@ -1,5 +1,6 @@
 package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.npc;
 
+import com.bocrc.ripples_balls.jojoimpl.body_parts.LivingBodyPartsData;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.SteelBallOnGround;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
 import com.github.standobyte.jojo.adventure.npc.ai.inventory.ItemManageAI;
@@ -64,7 +65,7 @@ public class SpinItemManageAI extends ItemManageAI {
     protected void takeSteelBallsInHands(Mob mob, Player playerWrapper) {
         Inventory inventory = playerWrapper.getInventory();
         for (InteractionHand hand : InteractionHand.values()) {
-            if (!isJunkInHand(mob.getItemInHand(hand))) continue;
+            if (!LivingBodyPartsData.hasHand(mob, hand) || !isJunkInHand(mob.getItemInHand(hand))) continue;
             int ballSlot = findSteelBallSlot(inventory);
             if (ballSlot < 0) return;
             putBallInHand(mob, playerWrapper, hand, inventory.items.get(ballSlot).split(1));
@@ -77,7 +78,7 @@ public class SpinItemManageAI extends ItemManageAI {
         takeSteelBallsInHands(mob, playerWrapper);
         ArrayList<ItemStack> throwables = findSuitableWeapons(playerWrapper.getInventory());
         for (InteractionHand hand : InteractionHand.values()) {
-            if (throwables.isEmpty()) continue;
+            if (throwables.isEmpty() || !LivingBodyPartsData.hasHand(mob, hand)) continue;
             if (mob.getItemInHand(hand).isEmpty()) {
                 ItemStack stack = throwables.getFirst();
                 if (hand == InteractionHand.OFF_HAND) playerWrapper.getInventory().offhand.set(0, stack.copy());
@@ -89,6 +90,7 @@ public class SpinItemManageAI extends ItemManageAI {
 
         InteractionHand freeHand = null;
         for (InteractionHand hand : InteractionHand.values()) {
+            if (!LivingBodyPartsData.hasHand(mob, hand)) continue;
             ItemStack inHand = mob.getItemInHand(hand);
             if (inHand.isEmpty() || isJunkInHand(inHand)) freeHand = hand;
         }
