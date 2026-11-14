@@ -1,5 +1,6 @@
 package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.npc;
 
+import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.init.AddonTags;
 import com.bocrc.ripples_balls.item.guns.GunItem;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.SpinData;
@@ -237,6 +238,12 @@ public class SpinRangedCombatAI extends NpcCombatAiPrototype {
         return entity.getMainHandItem().getItem() instanceof SteelBallItem || entity.getOffhandItem().getItem() instanceof SteelBallItem;
     }
 
+    public static boolean isBallToThrowCharged(LivingEntity entity) {
+        ItemStack ball = entity.getMainHandItem().getItem() instanceof SteelBallItem ? entity.getMainHandItem() : entity.getOffhandItem();
+        ItemSpinCharge charge = ball.get(AddonItemComponents.SPIN_CHARGE.get());
+        return charge != null && charge.getSpinCharge() >= charge.getMaxSpinCharge() / 2;
+    }
+
     public static boolean hasSword(LivingEntity entity) {
         return entity.getMainHandItem().getItem() instanceof SwordItem;
     }
@@ -436,6 +443,7 @@ public class SpinRangedCombatAI extends NpcCombatAiPrototype {
                     && isUnderRangedThreat(this.entity, target)) {
                 return;
             }
+            if (hasBall(this.entity) && !isBallToThrowCharged(this.entity)) return;
             for (SpinMaster other : this.entity.level().getEntitiesOfClass(SpinMaster.class, this.entity.getBoundingBox().inflate(32), other -> other != this.entity)) {
                 if (other.getTarget() == target && this.entity.level().getGameTime() - other.lastThrowTick < 10) {
                     return;
@@ -478,7 +486,7 @@ public class SpinRangedCombatAI extends NpcCombatAiPrototype {
     protected void checkAndPerformSpinRecharge(LivingEntity target) {
         if (entity instanceof SpinMaster spinMaster) {
             if (target != null && !entity.level().getEntitiesOfClass(SteelBallProjectile.class, entity.getBoundingBox().inflate(64), ball -> ball.getOwner() == entity).isEmpty()
-                    && (entity.getMainHandItem().getItem() instanceof SteelBallItem || entity.getOffhandItem().getItem() instanceof SteelBallItem)) {
+                    && hasBall(entity) && isBallToThrowCharged(entity)) {
                 if (heldAbility != null && heldAbility.action instanceof ChargeSpinAbility.ChargeSpin) {
                     AbilityInput.keyRelease(heldAbility.keyId, entity);
                 }

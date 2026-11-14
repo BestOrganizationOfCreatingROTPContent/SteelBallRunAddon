@@ -2,6 +2,7 @@ package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.npc;
 
 import com.bocrc.ripples_balls.jojoimpl.body_parts.LivingBodyPartsData;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.SteelBallOnGround;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.SteelBallProjectile;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
 import com.github.standobyte.jojo.adventure.npc.ai.inventory.ItemManageAI;
 import com.github.standobyte.jojo.mixin.entity_like_player.npc.InventoryAccessor;
@@ -78,9 +79,16 @@ public class SpinItemManageAI extends ItemManageAI {
         super.customServerAiStep(mob, playerWrapper);
         takeSteelBallsInHands(mob, playerWrapper);
         ArrayList<ItemStack> throwables = findSuitableWeapons(playerWrapper.getInventory());
+        if (mob.getMainHandItem().isEmpty()) mainHandEmptyTicks++;
+        else mainHandEmptyTicks = 0;
+        if (mob.getOffhandItem().isEmpty()) offHandEmptyTicks++;
+        else offHandEmptyTicks = 0;
+        boolean ballIsOut = !mob.level().getEntitiesOfClass(SteelBallProjectile.class, mob.getBoundingBox().inflate(64), ball -> ball.getOwner() == mob).isEmpty()
+                || !mob.level().getEntitiesOfClass(SteelBallOnGround.class, mob.getBoundingBox().inflate(64), ball -> ball.getOwner() == mob).isEmpty();
         for (InteractionHand hand : InteractionHand.values()) {
             if (throwables.isEmpty() || !LivingBodyPartsData.hasHand(mob, hand)) continue;
             if (mob.getItemInHand(hand).isEmpty()) {
+                if (ballIsOut && (hand == InteractionHand.MAIN_HAND ? mainHandEmptyTicks : offHandEmptyTicks) < 300) continue;
                 ItemStack stack = throwables.getFirst();
                 if (hand == InteractionHand.OFF_HAND) playerWrapper.getInventory().offhand.set(0, stack.copy());
                 else playerWrapper.getInventory().items.set(0, stack.copy());
@@ -104,6 +112,8 @@ public class SpinItemManageAI extends ItemManageAI {
         pickUpLostBall(mob, playerWrapper, freeHand);
     }
 
+    private int mainHandEmptyTicks = 0;
+    private int offHandEmptyTicks = 0;
     public Entity lostBall = null;
     public boolean ballUnderAttack = false;
     private int ticksUntilNextBallSearch = 0;
