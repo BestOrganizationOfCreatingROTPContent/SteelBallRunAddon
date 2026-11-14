@@ -18,6 +18,8 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.network.PacketDistributor;
 
@@ -39,15 +41,36 @@ public class SpinMaster extends PowerUserMobEntity {
         PlayerPower.get(this).setPowerType(AddonPlayerPowers.SPIN.get());
         if (!level().isClientSide()) {
             PlayerPower.get(this).getCurTypeData(AddonPlayerPowers.SPIN).ifPresent(spinData -> {
-                spinData.getAllSkills().keySet().forEach(skill -> spinData._setSkillUnlocked(skill, true));
+                spinData.getAllSkills().keySet().forEach(skill -> spinData._setSkillUnlocked(skill, knows(skill)));
                 spinData.syncUnlockedSkills(this);
             });
         }
         if (!level().isClientSide() && !gotStartingBalls) {
             gotStartingBalls = true;
-            this.setItemInHand(InteractionHand.MAIN_HAND, SteelBallItem.withSpinChargeAndColor(50, 0x74E400));
-            this.setItemInHand(InteractionHand.OFF_HAND, SteelBallItem.withSpinChargeAndColor(50, 0x74E400));
+            giveStartingItems();
         }
+    }
+
+    protected boolean knows(String skill) {
+        return teaches(skill) || skill.equals("charge_spin") || skill.equals("projectile_spin");
+    }
+
+    protected void giveStartingItems() {
+        this.setItemInHand(InteractionHand.MAIN_HAND, SteelBallItem.withSpinChargeAndColor(50, 0x74E400));
+        this.setItemInHand(InteractionHand.OFF_HAND, SteelBallItem.withSpinChargeAndColor(50, 0x74E400));
+    }
+
+    protected void giveSwordAndBall() {
+        this.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_SWORD));
+        this.setItemInHand(InteractionHand.OFF_HAND, SteelBallItem.withSpinChargeAndColor(50, 0x74E400));
+    }
+
+    public String pickThrow(LivingEntity target) {
+        return "throw_ball";
+    }
+
+    public boolean shouldTightenSkin(SpinRangedCombatAI ai, LivingEntity target) {
+        return SpinRangedCombatAI.hasBall(this) && SpinRangedCombatAI.isUnderRangedThreat(this, target);
     }
 
     @Override

@@ -94,6 +94,13 @@ public final class AddonEntityTypes {
                     .updateInterval(10)
                     .build(createIDFor(key)));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<WreckingBallSatellite>> WRECKING_BALL_SATELLITE = ENTITY_TYPES.register("wrecking_ball_satellite", key ->
+            EntityType.Builder.<WreckingBallSatellite>of(WreckingBallSatellite::new, MobCategory.MISC)
+                    .sized(0.15F, 0.15F)
+                    .clientTrackingRange(4)
+                    .updateInterval(10)
+                    .build(createIDFor(key)));
+
     public static final DeferredHolder<EntityType<?>, EntityType<BNRWKBombEntity>> BNRWK_BOMB = ENTITY_TYPES.register("bnrwk_bomb", key ->
             EntityType.Builder.<BNRWKBombEntity>of(BNRWKBombEntity::new, MobCategory.MISC)
 //			.noLootTable()

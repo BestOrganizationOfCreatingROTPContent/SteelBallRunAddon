@@ -16,6 +16,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FastColor;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
@@ -31,8 +32,12 @@ public class SteelBallRenderer extends CustomItemRenderer {
     private ResourceModelEntry visualsModel;
 
     public SteelBallRenderer(Minecraft mc) {
-        super(mc, RipplesAddon.resLoc("steel_ball_no_visuals"), RipplesAddon.resLoc("textures/item/steel_ball_uncolored.png"));
-        this.visualsModel = RotpGeckoModelLoader.getInstance().getModelContainer(RipplesAddon.resLoc("steel_ball_visuals"));
+        this(mc, RipplesAddon.resLoc("steel_ball_no_visuals"), RipplesAddon.resLoc("steel_ball_visuals"), RipplesAddon.resLoc("textures/item/steel_ball_uncolored.png"));
+    }
+
+    protected SteelBallRenderer(Minecraft mc, ResourceLocation model, ResourceLocation visualsModel, ResourceLocation texture) {
+        super(mc, model, texture);
+        this.visualsModel = RotpGeckoModelLoader.getInstance().getModelContainer(visualsModel);
         this.rotation = 0;
     }
 

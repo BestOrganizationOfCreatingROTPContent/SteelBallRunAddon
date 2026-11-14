@@ -53,6 +53,7 @@ public class AttackRedirectCustomEffect extends EntityCustomEffect {
     public static void redirectDamage(LivingDamageEvent.Pre event) {
         Entity attacker = event.getSource().getEntity();
         if (attacker instanceof LivingEntity livingAttacker){
+            if (event.getEntity() == livingAttacker) return;
             if (getActualAttackRedirectEffect(livingAttacker, false) != null) {
                 livingAttacker.hurt(event.getSource(), event.getOriginalDamage());
                 if (event.getEntity() != livingAttacker) event.setNewDamage(0);

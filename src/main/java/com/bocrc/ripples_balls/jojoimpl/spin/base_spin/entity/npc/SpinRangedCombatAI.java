@@ -9,6 +9,7 @@ import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.SteelBallProjectil
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.util.SpinUtil;
+import com.github.standobyte.jojo.adventure.npc.NpcPlayerActions;
 import com.github.standobyte.jojo.adventure.npc.ai.NpcCombatAiPrototype;
 import com.github.standobyte.jojo.adventure.npc.ai.player_crutch._MobAIVanillaClassesHelper;
 import com.github.standobyte.jojo.powersystem.ability.Ability;
@@ -37,6 +38,7 @@ import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ProjectileItem;
 import net.minecraft.world.item.ProjectileWeaponItem;
+import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.TridentItem;
 import net.minecraft.world.level.pathfinder.Node;
 import net.minecraft.world.level.pathfinder.NodeEvaluator;
@@ -99,7 +101,7 @@ public class SpinRangedCombatAI extends NpcCombatAiPrototype {
 
         boolean tighteningSkin = false;
         if (this.entity instanceof SpinMaster spinMaster) {
-            if ((this.entity.getMainHandItem().getItem() instanceof SteelBallItem || this.entity.getOffhandItem().getItem() instanceof SteelBallItem) && isUnderRangedThreat(this.entity, mainTarget)) {
+            if (spinMaster.shouldTightenSkin(this, mainTarget)) {
                 this.ticksWithoutRangedThreat = 0;
                 if (heldAbility != null && heldAbility.action instanceof ChargeSpinAbility.ChargeSpin) {
                     AbilityInput.keyRelease(heldAbility.keyId, entity);
@@ -115,7 +117,7 @@ public class SpinRangedCombatAI extends NpcCombatAiPrototype {
                 tighteningSkin = true;
             } else if (heldTightenSkin != null) {
                 this.ticksWithoutRangedThreat++;
-                if (this.ticksWithoutRangedThreat < 10) {
+                if (this.ticksWithoutRangedThreat < 10 && !this.isTimeToAttack()) {
                     tighteningSkin = true;
                 } else {
                     if (LivingComponentAction.getCurEntityAction(this.entity) instanceof TightenSkinAbility.TightenSkin) {
@@ -137,6 +139,7 @@ public class SpinRangedCombatAI extends NpcCombatAiPrototype {
         Sensing sensing = _MobAIVanillaClassesHelper.getSensing(entity, _entityAsMob);
         lookControl.setLookAt(target, 30.0F, 30.0F);
         boolean goingForLostBall = this.entity instanceof SpinMaster spinMaster && spinMaster.ballManager.lostBall != null && !spinMaster.ballManager.ballUnderAttack;
+        boolean rushing = isRushingWithSword(target, sensing);
         this.ticksUntilNextPathRecalculation = Math.max(this.ticksUntilNextPathRecalculation - 1, 0);
         if (!goingForLostBall
                 && (this.followingTargetEvenIfNotSeen || sensing.hasLineOfSight(target))
@@ -172,7 +175,7 @@ public class SpinRangedCombatAI extends NpcCombatAiPrototype {
 
             boolean stayInPlace = isWithinRangedAttackRange(entity, target);
             if (stayInPlace) {
-                if (this.runAwayPos == null && this.entity.getVehicle() == null) {
+                if (this.runAwayPos == null && this.entity.getVehicle() == null && !rushing) {
                     navigation.moveTo((Path) null, this.speedModifier);
                 }
             } else if (!navigation.moveTo(target, this.speedModifier)) {
@@ -184,7 +187,14 @@ public class SpinRangedCombatAI extends NpcCombatAiPrototype {
                 && !(LivingComponentAction.getCurEntityAction(this.entity) instanceof TightenSkinAbility.TightenSkin)) {
             boolean dodging = !(this.entity.getMainHandItem().getItem() instanceof SteelBallItem || this.entity.getOffhandItem().getItem() instanceof SteelBallItem)
                     && isUnderRangedThreat(this.entity, target) || hasRangedWeapon(target);
-            if (this.retreatTicks > 0 || this.entity.distanceToSqr(target) < (this.entity.getHealth() < this.entity.getMaxHealth() * 0.35F ? 10 * 10 : 6 * 6)) {
+            if (rushing) {
+                this.runAwayPos = null;
+                this.strafingTime = 0;
+                PathNavigation navigation = _MobAIVanillaClassesHelper.getNavigation(entity, _entityAsMob);
+                if (navigation.isDone() || this.entity.tickCount % 5 == 0) {
+                    navigation.moveTo(target, 1.3);
+                }
+            } else if (this.retreatTicks > 0 || this.entity.distanceToSqr(target) < (this.entity.getHealth() < this.entity.getMaxHealth() * 0.35F ? 10 * 10 : 6 * 6)) {
                 this.runAway(target, dodging);
             } else {
                 if (this.entity.getVehicle() == null) _MobAIVanillaClassesHelper.getNavigation(entity, _entityAsMob).stop();
@@ -214,12 +224,41 @@ public class SpinRangedCombatAI extends NpcCombatAiPrototype {
         }
 
         this.ticksUntilNextAttack = Math.max(this.ticksUntilNextAttack - 1, 0);
-        boolean tooClose = this.entity.distanceToSqr(target) < 4 * 4;
-        if (!(this.entity.getMainHandItem().getItem() instanceof SteelBallItem || this.entity.getOffhandItem().getItem() instanceof SteelBallItem) && isAimingRanged(this.entity, target)) {
-            this.checkAndPerformDefence(target);
+        boolean sword = hasSword(this.entity);
+        boolean tooClose = this.entity.distanceToSqr(target) < (sword ? 6 * 6 : 4 * 4);
+        if (tooClose || !hasBall(this.entity) && isAimingRanged(this.entity, target)) {
+            if (sword) this.checkAndPerformSwordAttack(target);
+            else this.checkAndPerformDefence(target);
         }
-        else if (tooClose) this.checkAndPerformDefence(target);
         else if (isWithinRangedAttackRange(entity, target)) this.checkAndPerformRangedAttack(target);
+    }
+
+    public static boolean hasBall(LivingEntity entity) {
+        return entity.getMainHandItem().getItem() instanceof SteelBallItem || entity.getOffhandItem().getItem() instanceof SteelBallItem;
+    }
+
+    public static boolean hasSword(LivingEntity entity) {
+        return entity.getMainHandItem().getItem() instanceof SwordItem;
+    }
+
+    public boolean betweenAttacks() {
+        return this.ticksUntilNextAttack > 0;
+    }
+
+    protected boolean isRushingWithSword(LivingEntity target, Sensing sensing) {
+        return hasSword(this.entity) && this.isTimeToAttack() && this.retreatTicks <= 0
+                && this.entity.getHealth() >= this.entity.getMaxHealth() * 0.35F
+                && this.entity.distanceToSqr(target) < 6 * 6 && sensing.hasLineOfSight(target);
+    }
+
+    protected void checkAndPerformSwordAttack(LivingEntity target) {
+        if (this.canPerformAttack(target)) {
+            this.resetAttackCooldown();
+            this.entity.swing(InteractionHand.MAIN_HAND);
+            NpcPlayerActions.emulatePlayerAttack(this.entity, target);
+            this.retreatTicks = 20;
+            this.runAwayPos = null;
+        }
     }
 
     private boolean strafingClockwise;
@@ -407,7 +446,7 @@ public class SpinRangedCombatAI extends NpcCombatAiPrototype {
             }
             this.resetAttackCooldown();
             spinMaster.lastThrowTick = this.entity.level().getGameTime();
-            Ability ballThrow = PlayerPower.get(spinMaster).getAbility("throw_ball");
+            Ability ballThrow = PlayerPower.get(spinMaster).getAbility(spinMaster.pickThrow(target));
             Ability projectileThrow = PlayerPower.get(spinMaster).getAbility("throw_projectile");
 
             if (canUseAbility(ballThrow, target)) {
@@ -448,7 +487,7 @@ public class SpinRangedCombatAI extends NpcCombatAiPrototype {
             ChargeSpinAbility chargeSpin = (ChargeSpinAbility) PlayerPower.get(spinMaster).getAbility("charge_spin");
             ItemStack mainHandBall = entity.getItemInHand(InteractionHand.MAIN_HAND);
             ItemStack offHandBall = entity.getItemInHand(InteractionHand.OFF_HAND);
-            ItemSpinCharge mainHandBallSpinCharge = SpinUtil.getOrCreateStackSpinCharge(mainHandBall);
+            ItemSpinCharge mainHandBallSpinCharge = hasSword(entity) ? null : SpinUtil.getOrCreateStackSpinCharge(mainHandBall);
             ItemSpinCharge offHandBallSpinCharge = SpinUtil.getOrCreateStackSpinCharge(offHandBall);
             if (shouldKeepCharging(target, mainHandBallSpinCharge, offHandBallSpinCharge)) {
                 EntityActionInputState.HeldInputEntry heldAbility =

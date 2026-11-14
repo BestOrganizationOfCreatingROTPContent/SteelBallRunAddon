@@ -8,8 +8,10 @@ import com.bocrc.ripples_balls.init.power.AddonPlayerPowers;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.SpinData;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.attachments.BlockTransparencyTracker;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.effects.AttackRedirectCustomEffect;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.effects.HemispatialNeglectEffect;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.WreckingBallItem;
 import com.bocrc.ripples_balls.network.toClient.BlockTransparencySyncPacket;
 import com.bocrc.ripples_balls.network.toClient.SteelBallProjectileSyncPacket;
 import com.github.standobyte.jojo.customobjects.DamageSourceModified;
@@ -57,6 +59,7 @@ import static com.bocrc.ripples_balls.jojoimpl.spin.base_spin.effects.AttackRedi
 
 public class SteelBallProjectile extends ModdedProjectileEntity implements ItemSupplier, ProjectileWithTracer {
     private static final EntityDataAccessor<ItemStack> DATA_BALL = SynchedEntityData.defineId(SteelBallProjectile.class, EntityDataSerializers.ITEM_STACK);
+    private static final EntityDataAccessor<Boolean> DATA_SATELLITES_RELEASED = SynchedEntityData.defineId(SteelBallProjectile.class, EntityDataSerializers.BOOLEAN);
 
     private boolean isReturning;
     private boolean isBreakingBlock;
@@ -95,6 +98,7 @@ public class SteelBallProjectile extends ModdedProjectileEntity implements ItemS
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(DATA_BALL, ItemStack.EMPTY);
+        builder.define(DATA_SATELLITES_RELEASED, false);
     }
 
 
@@ -214,6 +218,9 @@ public class SteelBallProjectile extends ModdedProjectileEntity implements ItemS
         super.onHitEntity(entityRayTraceResult);
         Entity hitEntity = entityRayTraceResult.getEntity();
         if (hitEntity instanceof LivingEntity hitLivingEntity) {
+            if (!level().isClientSide() && getItem().getItem() instanceof WreckingBallItem) {
+                HemispatialNeglectEffect.apply(hitLivingEntity);
+            }
             if (PlayerPower.get(getOwner()) == null) return;
             SpinData data = PlayerPower.get(getOwner()).getCurTypeData(AddonPlayerPowers.SPIN).orElse(null);
             if (data == null) return;
@@ -302,6 +309,10 @@ public class SteelBallProjectile extends ModdedProjectileEntity implements ItemS
         }
         super.tick();
         if (isRemoved()) return;
+        // вообще это бы переделать, что визуально, что механически, но ради тестов я решил что-то вот такое прикинуть
+        if (!level().isClientSide() && !isSatellitesReleased() && !isReturning() && tickCount >= 4 && getItem().getItem() instanceof WreckingBallItem) {
+            releaseSatellites();
+        }
         if (level().isClientSide()) {
             ItemSpinCharge spinCharge = getItem().get(AddonItemComponents.SPIN_CHARGE.get());
             if (spinCharge != null) spinCharge.cl_updateRotation(level().getGameTime());
@@ -316,6 +327,26 @@ public class SteelBallProjectile extends ModdedProjectileEntity implements ItemS
                     dropTheBall();
                 }
             }
+        }
+    }
+
+    public boolean isSatellitesReleased() {
+        return entityData.get(DATA_SATELLITES_RELEASED);
+    }
+
+    private void releaseSatellites() {
+        LivingEntity owner = getOwner();
+        Vec3 motion = getDeltaMovement();
+        double speed = motion.length();
+        if (owner == null || speed < 0.1 || getSpinCharge() <= 0) return;
+        entityData.set(DATA_SATELLITES_RELEASED, true);
+        Vec3 direction = motion.scale(1 / speed);
+        for (int i = 0; i < 6; i++) {
+            WreckingBallSatellite satellite = new WreckingBallSatellite(owner, level());
+            satellite.setPos(position());
+            Vec3 spread = new Vec3(random.nextGaussian(), random.nextGaussian(), random.nextGaussian()).scale(0.25);
+            satellite.setDeltaMovement(direction.add(spread).normalize().scale(speed));
+            level().addFreshEntity(satellite);
         }
     }
 
@@ -380,6 +411,7 @@ public class SteelBallProjectile extends ModdedProjectileEntity implements ItemS
         if (!getItem().isEmpty()) nbt.put("Item", getItem().save(registryAccess()));
         nbt.putString("BallThrow", ballThrow.name());
         nbt.putBoolean("Returning", isReturning);
+        nbt.putBoolean("SatellitesReleased", isSatellitesReleased());
     }
 
     @Override
@@ -388,6 +420,7 @@ public class SteelBallProjectile extends ModdedProjectileEntity implements ItemS
         if (nbt.contains("Item")) ItemStack.parse(registryAccess(), nbt.getCompound("Item")).ifPresent(ball -> entityData.set(DATA_BALL, ball));
         if (nbt.contains("BallThrow")) ballThrow = BallThrow.valueOf(nbt.getString("BallThrow"));
         isReturning = nbt.getBoolean("Returning");
+        entityData.set(DATA_SATELLITES_RELEASED, nbt.getBoolean("SatellitesReleased"));
         if (!level().isClientSide() && isAddedToLevel()) {
             PacketDistributor.sendToPlayersTrackingEntityAndSelf(this, new SteelBallProjectileSyncPacket(getId(), isReturning));
             hurtMarked = true;

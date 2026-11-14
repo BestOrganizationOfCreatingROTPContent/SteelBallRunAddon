@@ -1,10 +1,10 @@
 package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.client.entityrender;
 
 import com.bocrc.ripples_balls.client.projectiletracer.TrailRenderer;
+import com.bocrc.ripples_balls.client.renderitem.WreckingBallRenderer;
 import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.SteelBallProjectile;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
-import com.github.standobyte.jojo.client.itemrender.custommodel.CustomItemRenderer;
 import com.github.standobyte.jojo.client.util.functions.ClientUtil;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -16,15 +16,13 @@ import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FastColor;
 import net.minecraft.world.item.ItemDisplayContext;
+import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 
 public class SteelBallProjectileRenderer extends EntityRenderer<SteelBallProjectile> {
-    private final CustomItemRenderer itemRenderer;
-
     private final TrailRenderer trailRenderer;
 
-    public SteelBallProjectileRenderer(EntityRendererProvider.Context context, CustomItemRenderer steelBallRenderer) {
+    public SteelBallProjectileRenderer(EntityRendererProvider.Context context) {
         super(context);
-        this.itemRenderer = steelBallRenderer;
         this.trailRenderer = new TrailRenderer();
     }
 
@@ -40,7 +38,9 @@ public class SteelBallProjectileRenderer extends EntityRenderer<SteelBallProject
             poseStack.pushPose();
             poseStack.mulPose(this.entityRenderDispatcher.cameraOrientation());
 
-            this.itemRenderer.renderByItem(entity.getItem(), ItemDisplayContext.GROUND, poseStack, buffer, packedLight, OverlayTexture.NO_OVERLAY);
+            WreckingBallRenderer._hideSatellites = entity.isSatellitesReleased();
+            IClientItemExtensions.of(entity.getItem()).getCustomRenderer().renderByItem(entity.getItem(), ItemDisplayContext.GROUND, poseStack, buffer, packedLight, OverlayTexture.NO_OVERLAY);
+            WreckingBallRenderer._hideSatellites = false;
             poseStack.popPose();
             poseStack.translate(0, 1.35F, 0);
             poseStack.rotateAround(Axis.ZP.rotationDegrees(-rotation-spinCharge), 0, 0, 0);

@@ -63,6 +63,7 @@
     "client.HumanoidModelMixin",
     "client.ItemInHandLayerMixin",
     "client.LevelRendererMixin",
+      "client.HemispatialNeglectSoundEngineMixin",
     "client.LivingEntityRendererMixin",
     "client.MarkerOffsetMixin",
     "client.ParticleEngineMixin",

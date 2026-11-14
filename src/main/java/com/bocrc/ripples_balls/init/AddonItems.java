@@ -14,6 +14,7 @@ import com.bocrc.ripples_balls.jojoimpl.horse_clothes.NumberPlateDyeRecipe;
 import com.bocrc.ripples_balls.jojoimpl.horse_clothes.NumberPlateItem;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.WreckingBallItem;
 import com.bocrc.ripples_balls.jojoimpl.stands.catchtr.core.RainBladeItem;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.CreamStarterItem;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.MeatMaskItem;
@@ -62,9 +63,15 @@ public final class AddonItems {
     public static final DeferredRegister<RecipeSerializer<?>> RECIPE_SERIALIZERS = DeferredRegister.create(Registries.RECIPE_SERIALIZER, RipplesAddon.MOD_ID);
 
 	public static final DeferredItem<Item> CREAM_STARTER = ITEMS.registerItem("cream_starter", CreamStarterItem::new, new Item.Properties().stacksTo(1));
-  public static final DeferredItem<Item> MEAT_MASK = ITEMS.registerItem("meat_mask", MeatMaskItem::new, new Item.Properties().stacksTo(1));
+    public static final DeferredItem<Item> MEAT_MASK = ITEMS.registerItem("meat_mask", MeatMaskItem::new, new Item.Properties().stacksTo(1));
 
 	public static final DeferredItem<Item> STEEL_BALL = ITEMS.register("steel_ball", () -> new SteelBallItem(new SteelBallItem.Properties()
+            .component(AddonItemComponents.SPIN_CHARGE, new ItemSpinCharge(UUID.fromString("00000000-0000-0000-0000-000000000000"), 10, 0, false, false, 100))
+            .component(DataComponents.DYED_COLOR, new DyedItemColor(0xFFFFFF, true))
+            .stacksTo(1)));
+
+
+    public static final DeferredItem<Item> WRECKING_BALL = ITEMS.register("wrecking_ball", () -> new WreckingBallItem(new WreckingBallItem.Properties()
             .component(AddonItemComponents.SPIN_CHARGE, new ItemSpinCharge(UUID.fromString("00000000-0000-0000-0000-000000000000"), 10, 0, false, false, 100))
             .component(DataComponents.DYED_COLOR, new DyedItemColor(0xFFFFFF, true))
             .stacksTo(1)));
@@ -301,6 +308,7 @@ public final class AddonItems {
                 output.accept(SAINTS_RIGHT_LEG);
                 output.accept(SAINTS_LEFT_LEG);
                 output.accept(STEEL_BALL.get().getDefaultInstance());
+                output.accept(WRECKING_BALL.get().getDefaultInstance());
 //                output.accept(RINGOS_WATCH);
                 output.accept(EXPLOSIVE);
                 output.accept(KAMIKAZE_BELT);

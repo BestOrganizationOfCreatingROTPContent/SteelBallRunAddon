@@ -136,6 +136,9 @@
 
   "power.ripples_balls.spin": "Spin",
   "item.ripples_balls.steel_ball": "Steel Ball",
+  "item.ripples_balls.wrecking_ball": "Wrecking Ball",
+  "entity.ripples_balls.wrecking_ball_satellite": "Wrecking Ball Satellite",
+  "effect.ripples_balls.hemispatial_neglect": "Hemispatial Neglect",
   "ripples_balls.spin.introduction": "Introduction",
   "ripples_balls.spin.skills": "Skills",
   "ripples_balls.warning.no_golden_ratio_reference": "Find a golden ratio reference",

@@ -7,6 +7,7 @@ import com.bocrc.ripples_balls.client.renderitem.ShotgunRenderer;
 import com.bocrc.ripples_balls.client.renderitem.WinchesterRenderer;
 import com.bocrc.ripples_balls.client.renderitem.RingoClockRenderer;
 import com.bocrc.ripples_balls.client.renderitem.SteelBallRenderer;
+import com.bocrc.ripples_balls.client.renderitem.WreckingBallRenderer;
 import com.bocrc.ripples_balls.init.AddonItems;
 import com.bocrc.ripples_balls.jojoimpl.horse_clothes.client.NumberPlateItemRenderer;
 import com.bocrc.ripples_balls.item.DetonatorItem;
@@ -45,6 +46,7 @@ public class AddonCustomItemRenderers {
     public static void registerItemRenderers(RegisterClientExtensionsEvent event) {
         Minecraft mc = Minecraft.getInstance();
         event.registerItem(new ItemRendererProvider(() -> new SteelBallRenderer(mc)), AddonItems.STEEL_BALL);
+        event.registerItem(new ItemRendererProvider(() -> new WreckingBallRenderer(mc)), AddonItems.WRECKING_BALL);
 
         ItemProperties.register(AddonItems.SAINTS_EYE.get(), RipplesAddon.resLoc("count"), (itemStack, clientWorld, livingEntity, seed) ->
                 livingEntity != null? itemStack.getCount(): 1);
@@ -104,6 +106,7 @@ public class AddonCustomItemRenderers {
     public static void setItemModelsAsCustom(ModelEvent.ModifyBakingResult event) {
         Map<ModelResourceLocation, BakedModel> registry = event.getModels();
         AddonCustomItemRenderers.registerCustomBakedModel(AddonItems.STEEL_BALL.getId(), registry, BakedCustomModel::new);
+        AddonCustomItemRenderers.registerCustomBakedModel(AddonItems.WRECKING_BALL.getId(), registry, BakedCustomModel::new);
         AddonCustomItemRenderers.registerCustomBakedModel(AddonItems.RINGOS_WATCH.getId(), registry, BakedCustomModel::new);
         AddonCustomItemRenderers.registerCustomBakedModel(AddonItems.REVOLVER.getId(), registry, BakedCustomModel::new);
         AddonCustomItemRenderers.registerCustomBakedModel(AddonItems.SHOTGUN.getId(), registry, BakedCustomModel::new);

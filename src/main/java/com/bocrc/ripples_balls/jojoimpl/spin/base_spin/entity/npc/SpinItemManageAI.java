@@ -14,6 +14,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ProjectileItem;
+import net.minecraft.world.item.SwordItem;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -51,7 +52,7 @@ public class SpinItemManageAI extends ItemManageAI {
     }
 
     public static boolean isJunkInHand(ItemStack inHand) {
-        return !inHand.isEmpty() && !(inHand.getItem() instanceof ProjectileItem);
+        return !inHand.isEmpty() && !(inHand.getItem() instanceof ProjectileItem) && !(inHand.getItem() instanceof SwordItem);
     }
 
     protected void putBallInHand(Mob mob, Player playerWrapper, InteractionHand hand, ItemStack ball) {

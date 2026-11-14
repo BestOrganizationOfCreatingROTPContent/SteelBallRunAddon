@@ -128,7 +128,8 @@ public class ClientSetUp {
 
         event.registerEntityRenderer(AddonEntityTypes.ACTED_STAND.get(), ActedStandRenderer::new);
         event.registerEntityRenderer(AddonEntityTypes.BNRWK_BOMB.get(), BNRWKBombEntityRenderer::new);
-        event.registerEntityRenderer(AddonEntityTypes.STEEL_BALL.get(), ctx -> new SteelBallProjectileRenderer(ctx, new SteelBallRenderer(mc)));
+        event.registerEntityRenderer(AddonEntityTypes.STEEL_BALL.get(), SteelBallProjectileRenderer::new);
+        event.registerEntityRenderer(AddonEntityTypes.WRECKING_BALL_SATELLITE.get(), ctx -> new ThrownItemRenderer<>(ctx, 0.5F, false));
         event.registerEntityRenderer(AddonEntityTypes.STEEL_BALL_ON_GROUND.get(), ctx -> new SteelBallShardShooterRenderer(ctx, new SteelBallRenderer(mc)));
         event.registerEntityRenderer(AddonEntityTypes.CORPSE.get(), CorpseRenderer::new);
         event.registerEntityRenderer(AddonEntityTypes.MEAT_HARM.get(), MeatHarmRenderer::new);
