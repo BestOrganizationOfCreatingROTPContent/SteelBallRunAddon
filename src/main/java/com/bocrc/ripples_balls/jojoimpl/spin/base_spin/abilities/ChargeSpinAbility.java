@@ -3,6 +3,7 @@ package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.abilities;
 import com.bocrc.ripples_balls.init.power.AddonPlayerPowers;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.SpinData;
 import com.bocrc.ripples_balls.init.AddonItemComponents;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.npc.SpinMaster;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.util.SpinUtil;
@@ -23,6 +24,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.SwordItem;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 import javax.annotation.Nullable;
@@ -114,8 +116,8 @@ public class ChargeSpinAbility extends SpinActionAbility {
                 SpinData spin = PlayerPower.getPowerData(performer, AddonPlayerPowers.SPIN).orElse(null);
                 ItemStack mainHandBall = performer.getItemInHand(InteractionHand.MAIN_HAND);
                 ItemStack offHandBall = performer.getItemInHand(InteractionHand.OFF_HAND);
-                ItemSpinCharge mainHandBallSpinCharge = SpinUtil.getOrCreateStackSpinCharge(mainHandBall);
-                ItemSpinCharge offHandBallSpinCharge = SpinUtil.getOrCreateStackSpinCharge(offHandBall);
+                ItemSpinCharge mainHandBallSpinCharge = canSpinItem(mainHandBall) ? SpinUtil.getOrCreateStackSpinCharge(mainHandBall) : null;
+                ItemSpinCharge offHandBallSpinCharge = canSpinItem(offHandBall) ? SpinUtil.getOrCreateStackSpinCharge(offHandBall) : null;
                 if (!level().isClientSide) {
                     if (mainHandBallSpinCharge != null && offHandBallSpinCharge != null) {
                         PacketDistributor.sendToPlayersTrackingEntityAndSelf(performer, new AnimIDPacket(performer.getId(), 3));
@@ -150,6 +152,11 @@ public class ChargeSpinAbility extends SpinActionAbility {
         @Override
         public void onButtonStopHold() {
             startRecovery();
+        }
+
+        // может стоит и для игроков это сделать?
+        private boolean canSpinItem(ItemStack stack) {
+            return !(performer instanceof SpinMaster && stack.getItem() instanceof SwordItem);
         }
     }
 }

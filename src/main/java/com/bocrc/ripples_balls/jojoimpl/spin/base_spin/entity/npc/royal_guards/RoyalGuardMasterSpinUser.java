@@ -30,7 +30,7 @@ public class RoyalGuardMasterSpinUser extends RoyalGuardStudentSpinUser {
 
     @Override
     protected void giveStartingItems() {
-        this.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_SWORD)); // todo our sword
+        setMainHand(new ItemStack(Items.IRON_SWORD)); // todo our sword
         this.setItemInHand(InteractionHand.OFF_HAND, WreckingBallItem.withSpinCharge(50));
     }
 

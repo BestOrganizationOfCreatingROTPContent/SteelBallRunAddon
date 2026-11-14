@@ -17,6 +17,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -56,13 +57,19 @@ public class SpinMaster extends PowerUserMobEntity {
     }
 
     protected void giveStartingItems() {
-        this.setItemInHand(InteractionHand.MAIN_HAND, SteelBallItem.withSpinChargeAndColor(50, 0x74E400));
+        setMainHand(SteelBallItem.withSpinChargeAndColor(50, 0x74E400));
         this.setItemInHand(InteractionHand.OFF_HAND, SteelBallItem.withSpinChargeAndColor(50, 0x74E400));
     }
 
     protected void giveSwordAndBall() {
-        this.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_SWORD));
+        setMainHand(new ItemStack(Items.IRON_SWORD));
         this.setItemInHand(InteractionHand.OFF_HAND, SteelBallItem.withSpinChargeAndColor(50, 0x74E400));
+    }
+
+    protected void setMainHand(ItemStack stack) {
+        Inventory inventory = playerWrapper.asPlayer().getInventory();
+        inventory.setItem(inventory.selected, stack);
+        this.setItemInHand(InteractionHand.MAIN_HAND, stack);
     }
 
     public String pickThrow(LivingEntity target) {
