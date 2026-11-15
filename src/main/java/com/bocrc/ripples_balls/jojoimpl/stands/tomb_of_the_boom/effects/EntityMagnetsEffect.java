@@ -1,4 +1,4 @@
-package com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom;
+package com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.effects;
 
 import com.github.standobyte.jojo.entityattachment.custom_effect.EntityCustomEffectType;
 import com.github.standobyte.jojo.powersystem.standpower.effect.StandEffectInstance;

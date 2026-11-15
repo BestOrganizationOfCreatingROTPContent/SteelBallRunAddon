@@ -1,6 +1,7 @@
-package com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom;
+package com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.abilities;
 
 import com.bocrc.ripples_balls.init.power.AddonStandEffects;
+import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.effects.EntityMagnetsEffect;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;

@@ -2,7 +2,7 @@ package com.bocrc.ripples_balls.mixin;
 
 import com.bocrc.ripples_balls.init.power.AddonStandEffects;
 import com.bocrc.ripples_balls.init.power.AddonStands;
-import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.EntityMagnetsEffect;
+import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.effects.EntityMagnetsEffect;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;

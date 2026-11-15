@@ -17,11 +17,11 @@ import com.bocrc.ripples_balls.jojoimpl.stands.mandom.abilities.TimeRewindAbilit
 import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ScaryMonstersFullSelfTransformEffect;
 import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ability.*;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.*;
-import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.CancelEntityMagnetsAbility;
-import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.CancelMagnifyParticlesAbility;
-import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.EntityMagnetsAbility;
+import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.abilities.CancelEntityMagnetsAbility;
+import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.abilities.CancelMagnifyParticlesAbility;
+import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.abilities.EntityMagnetsAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.silent_way.*;
-import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.MagnifyParticlesAbility;
+import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.abilities.MagnifyParticlesAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.TwentyCenturyBoyDefensivePoseAction;
 import com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.test.GiveSpinAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.ability.WiredAmbushAbility;
