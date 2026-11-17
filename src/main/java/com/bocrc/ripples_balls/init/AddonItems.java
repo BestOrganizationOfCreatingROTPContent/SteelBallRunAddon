@@ -76,6 +76,8 @@ public final class AddonItems {
             .component(DataComponents.DYED_COLOR, new DyedItemColor(0xFFFFFF, true))
             .stacksTo(1)));
 
+    public static final DeferredItem<BlockItem> CHOCO_SPIKE = ITEMS.registerSimpleBlockItem(AddonBlocks.CHOCO_SPIKE);
+
     public static final DeferredItem<Item> RINGO_CLOCK = ITEMS.registerItem("ringo_clock", RingosWatchItem::new, new RingosWatchItem.Properties()
             .stacksTo(1));
 
@@ -313,6 +315,7 @@ public final class AddonItems {
                 output.accept(EXPLOSIVE);
                 output.accept(KAMIKAZE_BELT);
                 output.accept(DETONATOR);
+                output.accept(CHOCO_SPIKE);
                 output.accept(CIGARETTE);
                 output.accept(CIGARETTE_PACK);
                 output.accept(Util.make(CIGARETTE_PACK.toStack(), pack -> pack.set(AddonItemComponents.CIGARETTE_COUNT.get(), 16)));

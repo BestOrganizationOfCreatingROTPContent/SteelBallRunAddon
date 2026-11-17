@@ -1,0 +1,24 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.choco_spike_needle",
+				"texture_width": 16,
+				"texture_height": 16,
+				"visible_bounds_width": 2,
+				"visible_bounds_height": 2,
+				"visible_bounds_offset": [0, 1, 0]
+			},
+			"bones": [
+				{
+					"name": "choco_spike_needle",
+					"pivot": [0, 24, 0],
+					"cubes": [
+						{"origin": [-0.5, 23.5, -3], "size": [1, 1, 6], "uv": [0, 0]}
+					]
+				}
+			]
+		}
+	]
+}

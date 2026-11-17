@@ -1,6 +1,7 @@
 package com.bocrc.ripples_balls.init;
 
 import com.bocrc.ripples_balls.RipplesAddon;
+import com.bocrc.ripples_balls.entity.projectile.ChocoSpikeNeedleEntity;
 import com.bocrc.ripples_balls.entity.CorpseEntity;
 import com.bocrc.ripples_balls.entity.structure.StructureEntity;
 import com.bocrc.ripples_balls.entity.projectile.ExplosiveProjectile;
@@ -192,6 +193,14 @@ public final class AddonEntityTypes {
 					.updateInterval(3)
 					.build(createIDFor(key)));
 
+
+	public static final DeferredHolder<EntityType<?>, EntityType<ChocoSpikeNeedleEntity>> CHOCO_SPIKE_NEEDLE = ENTITY_TYPES.register("choco_spike_needle", key ->
+			EntityType.Builder.<ChocoSpikeNeedleEntity>of(ChocoSpikeNeedleEntity::new, MobCategory.MISC)
+					.noSave()
+					.sized(0.2F, 0.2F)
+					.clientTrackingRange(8)
+					.updateInterval(1)
+					.build(createIDFor(key)));
 
 	public static final DeferredHolder<EntityType<?>, EntityType<RainBladeEntity>> RAIN_KNIFE = ENTITY_TYPES.register("rain_knife", key ->
 			EntityType.Builder.<RainBladeEntity>of(RainBladeEntity::new, MobCategory.MISC)

@@ -242,6 +242,8 @@
   "ripples_balls.menu.player.right_leg": "Right Leg",
   "ripples_balls.menu.player.left_leg": "Left Leg",
 
+  "block.ripples_balls.choco_spike": "Choco Spike",
+  "entity.ripples_balls.choco_spike_needle": "Choco Spike Needle",
   "entity.ripples_balls.severed_part": "Severed Body Part",
   "entity.ripples_balls.executioner_student": "Executioner Student",
   "entity.ripples_balls.executioner_master": "Executioner Master",
