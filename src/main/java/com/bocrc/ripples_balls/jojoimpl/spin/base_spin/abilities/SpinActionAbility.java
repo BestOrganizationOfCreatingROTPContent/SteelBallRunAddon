@@ -33,7 +33,7 @@ public class SpinActionAbility extends EntityActionAbility {
         return false;
     }
 
-    protected void gainSpinMastery(LivingEntity owner, float spinMastery) {
+    public void gainSpinMastery(LivingEntity owner, float spinMastery) {
         SpinData data = PlayerPower.get(owner).getCurTypeData(AddonPlayerPowers.SPIN).orElse(null);
         if (data == null) return;
         data.addSpinMastery(owner, spinMastery);

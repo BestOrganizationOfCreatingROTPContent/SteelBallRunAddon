@@ -1,4 +1,4 @@
-package com.bocrc.ripples_balls.util;
+package com.bocrc.ripples_balls.client;
 
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonItems;
@@ -15,8 +15,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.InputEvent;
 
-@OnlyIn(Dist.CLIENT)
-@EventBusSubscriber(modid = RipplesAddon.MOD_ID)
+@EventBusSubscriber(modid = RipplesAddon.MOD_ID, value = Dist.CLIENT)
 public class ClientEventHandler {
     @SubscribeEvent
     public static void handleMouseScrolling(InputEvent.MouseScrollingEvent event) {

@@ -1,20 +1,16 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.silent_way.core;
 
-import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.power.AddonStandEffects;
 import com.bocrc.ripples_balls.jojoimpl.stands.silent_way.SoundCloudEffect;
-import com.bocrc.ripples_balls.jojoimpl.stands.silent_way.core.SoundInfo;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.subsystems.itemtracking.ItemTracker;
 import com.github.standobyte.jojo.subsystems.itemtracking.ItemTracking;
 import com.github.standobyte.jojo.util.functions.DamageUtil;
-import com.github.standobyte.jojoimpl.stands.crazydiamond.CrazyDRepairItemAbility;
 import com.mojang.serialization.Codec;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.protocol.game.ClientboundGameEventPacket;
@@ -49,7 +45,6 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent;
-import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
 import net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent;
 import net.neoforged.neoforge.event.entity.player.UseItemOnBlockEvent;
 import org.jetbrains.annotations.NotNull;
@@ -57,8 +52,6 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
 import java.util.function.Function;
-
-import static com.github.standobyte.jojoimpl.stands.crazydiamond.CrazyDRepairItemAbility.dropExperience;
 
 @EventBusSubscriber
 public class DaSilentUtil {
@@ -233,10 +226,6 @@ public class DaSilentUtil {
             }
         }
         return tacker;
-    }
-
-    public static void renderSprite(GuiGraphics guiGraphics,DaSoundsWae soundsWae, int x, int y){
-        guiGraphics.renderFakeItem(new ItemStack(getSpriteItem(soundsWae)),x,y);
     }
 
     public static Item getSpriteItem(DaSoundsWae soundsWae){
