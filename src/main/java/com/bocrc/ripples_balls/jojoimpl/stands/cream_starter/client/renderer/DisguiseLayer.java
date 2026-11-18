@@ -62,17 +62,15 @@ public class DisguiseLayer<T extends LivingEntity, M extends HumanoidModel<T>> e
         if (t.isInvisible()) {
             return;
         }
-        GameProfile hkprofile = new GameProfile(UUID.fromString("6c507332-efe6-4d74-a099-21f3f1143550"), "HK47bot");
         ItemStack stack = t.getItemBySlot(EquipmentSlot.HEAD);
         MeatMaskComponent data = stack.get(AddonItemComponents.MEAT_MASK);
-        ResolvableProfile profile = new ResolvableProfile(hkprofile)/*stack.get(DataComponents.PROFILE)*/;
+        ResolvableProfile profile = stack.get(DataComponents.PROFILE);
         Minecraft mc = Minecraft.getInstance();
         EntityRenderDispatcher entityRendererManager = mc.getEntityRenderDispatcher();
         M parentModel = getParentModel();
 
         if (profile != null) {
             boolean slim = isSkinSlim(profile.gameProfile());
-            System.out.println(slim);
             EntityModelSet modelSet = mc.getEntityModels();
             PlayerModel<LivingEntity> model = new PlayerModel<>(modelSet.bakeLayer(slim ? ModelLayers.PLAYER_SLIM : ModelLayers.PLAYER), slim);
             model.prepareMobModel(t, limbSwing, limbSwingAmount, packedLight);
@@ -128,35 +126,5 @@ public class DisguiseLayer<T extends LivingEntity, M extends HumanoidModel<T>> e
 
     public static boolean isSkinSlim(GameProfile profile) {
         return DefaultPlayerSkin.get(profile).model().id().equals("slim");
-    }
-
-    private static final JsonParser PARSER = new JsonParser();
-
-    public boolean isSlimSkin(GameProfile profile) {
-        Property textures = profile.getProperties().get("textures").stream().findFirst().orElse(null);
-        if (textures == null) {
-            return DefaultPlayerSkin.get(profile.getId()).texture().toString().contains("slim");
-        }
-        try {
-            String json = new String(Base64.getDecoder().decode(textures.value()));
-            JsonObject jsonObject = PARSER.parse(json).getAsJsonObject();
-            RipplesAddon.getLogger().debug("Not Default fail {}", jsonObject);
-
-            if (jsonObject.has("textures")) {
-                JsonObject texturesObj = jsonObject.getAsJsonObject("textures");
-                if (texturesObj.has("SKIN")) {
-                    JsonObject skin = texturesObj.getAsJsonObject("SKIN");
-                    if (skin.has("metadata")) {
-                        JsonObject metadata = skin.getAsJsonObject("metadata");
-                        if (metadata.has("model")) {
-                            return metadata.get("model").getAsString().equals("slim");
-                        }
-                    }
-                }
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        return false;
     }
 }
