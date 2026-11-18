@@ -20,9 +20,5 @@
   "jojo_ripples.skill.disguise": "Disguise",
   "jojo_ripples.skill.disguise.controls": "Special ability\nRequires iron armor",
   "jojo_ripples.skill.disguise.desc": "Changes your appearance to trick your enemies.",
-  "jojo_ripples.ability.disguise": "Disguise",
-
-  "ripples_balls.screen.totb_player_disguise": "Disguise",
-  "ripples_balls.gui.totb_disguise.search_box_hint": "Search for a player's skin",
-  "ripples_balls.gui.totb_disguise.confirm": "Confirm"
+  "jojo_ripples.ability.disguise": "Disguise"
 }

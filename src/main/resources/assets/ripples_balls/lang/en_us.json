@@ -360,5 +360,9 @@
   "ripples_balls.wae.sounds.grind_stone": "Grind Stone",
   "ripples_balls.sound_amount": "Amount: %s",
 
-  "jojo.message.action_condition.balls.summon": "You need to summon at least once your stand"
+  "jojo.message.action_condition.balls.summon": "You need to summon at least once your stand",
+
+  "ripples_balls.screen.totb_player_disguise": "Disguise",
+  "ripples_balls.gui.totb_disguise.search_box_hint": "Search for a player's skin",
+  "ripples_balls.gui.totb_disguise.confirm": "Confirm"
 }
