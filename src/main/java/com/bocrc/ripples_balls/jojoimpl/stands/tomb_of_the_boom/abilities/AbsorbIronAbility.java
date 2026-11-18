@@ -1,5 +1,6 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.abilities;
 
+import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.IronUtil;
 import com.github.standobyte.jojo.mechanics.JojoDefinitions;
 import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
@@ -13,6 +14,7 @@ import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntityAbili
 import com.github.standobyte.jojo.subsystems.target.ActionTarget;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.block.state.BlockState;
 
 public class AbsorbIronAbility extends StandEntityAbility {
     public AbsorbIronAbility(AbilityType<?> abilityType, AbilityId abilityId) {
@@ -45,6 +47,12 @@ public class AbsorbIronAbility extends StandEntityAbility {
                         && JojoDefinitions.canBleed(livingTarget) && curPhaseTick % 3 == 0) {
                     standPower.consumeStamina(-15, true);
                     livingTarget.hurt(performer.damageSources().magic(), 1.0f);
+                }
+                else if (aimTarget.getBlockPos() != null) {
+                    BlockState blockState = level().getBlockState(aimTarget.getBlockPos());
+                    if (IronUtil.blockContainsIron(blockState)) {
+                        standPower.consumeStamina(-3, true);
+                    }
                 }
             }
         }
