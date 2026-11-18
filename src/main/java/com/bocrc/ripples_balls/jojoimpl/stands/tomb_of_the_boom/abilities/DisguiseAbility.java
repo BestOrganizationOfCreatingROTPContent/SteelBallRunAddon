@@ -1,5 +1,6 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.abilities;
 
+import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.client.ui.PlayerDisguiseScreen;
 import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
@@ -7,6 +8,7 @@ import com.github.standobyte.jojo.powersystem.ability.condition.ConditionCheck;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntityAbility;
+import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ArmorItem;
@@ -32,7 +34,9 @@ public class DisguiseAbility extends StandEntityAbility {
 
         @Override
         public void actionPerformStart() {
-
+            if (this.level().isClientSide()) {
+                Minecraft.getInstance().setScreen(new PlayerDisguiseScreen());
+            }
         }
     }
 }

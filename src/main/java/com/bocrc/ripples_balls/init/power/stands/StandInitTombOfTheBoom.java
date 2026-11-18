@@ -30,6 +30,7 @@ public class StandInitTombOfTheBoom {
                         .addAbility("cancel_magnify_particles", AddonStandAbilities.CANCEL_MAGNIFY_PARTICLES)
                         .addAbility("entity_magnets", AddonStandAbilities.ENTITY_MAGNETS)
                         .addAbility("cancel_entity_magnets", AddonStandAbilities.CANCEL_ENTITY_MAGNETS)
+                        .addAbility("disguise", AddonStandAbilities.DISGUISE)
 
                         .makeControlScheme("hotbar")
                         .makeHotbar(0, USE_SPECIAL, SWITCH_SPECIAL)
@@ -37,11 +38,13 @@ public class StandInitTombOfTheBoom {
                         .addHotbarSlotVariation("cancel_magnify_particles", "magnify_particles", InputKey.Modifier.CONTROL, InputMethod.CLICK)
                         .addToHotbar("entity_magnets", 0, InputMethod.CLICK)
                         .addHotbarSlotVariation("cancel_entity_magnets", "entity_magnets", InputKey.Modifier.CONTROL, InputMethod.CLICK)
+                        .addToHotbar("disguise", 0, InputMethod.CLICK)
                         .finalizeControlScheme()
 
                         .addSkill(StandUnlockableSkill.unlockableAbility("magnify_particles", 75).withAbility("cancel_magnify_particles"))
                         .addSkill(StandUnlockableSkill.unlockableAbility("entity_magnets", 90).withAbility("cancel_entity_magnets"))
-                        .addSkill(StandUnlockableSkill.unlockableAbility("projectile_magnets", 45))
+                        .addSkill(StandUnlockableSkill.unlockableAbility("projectile_magnets", 45).prerequisiteSkill("entity_magnets"))
+                        .addSkill(StandUnlockableSkill.unlockableAbility("disguise", 50))
                         .addHumanoidStandStuff()
                 , id)
                 .init(stand -> stand.discStoryPartPriority = 15);
