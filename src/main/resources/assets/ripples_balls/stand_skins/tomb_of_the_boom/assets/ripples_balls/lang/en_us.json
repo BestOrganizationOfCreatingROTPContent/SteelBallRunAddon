@@ -14,6 +14,9 @@
   "jojo_ripples.ability.entity_magnets": "Entity Magnetism",
   "jojo_ripples.skill.cancel_entity_magnets": "Cancel Entity Magnetism",
   "jojo_ripples.ability.cancel_entity_magnets": "Cancel Entity Magnetism",
+  "jojo_ripples.skill.projectile_magnets": "Projectile Magnetism",
+  "jojo_ripples.skill.projectile_magnets.controls": "Automatically adds magnetism to projectiles",
+  "jojo_ripples.skill.projectile_magnets.desc": "Magnifies projectiles to entities and vise versa to immobilize them.",
 
   "ripples_balls.screen.totb_player_disguise": "Disguise",
   "ripples_balls.gui.totb_disguise.search_box_hint": "Search for a player's skin",
