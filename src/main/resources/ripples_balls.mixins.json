@@ -9,6 +9,8 @@
     "AbstractHorseAccessor",
     "ActedStandUnlockAct",
     "BlockEntityMixin",
+    "BlockStateRandomTickMixin",
+    "BoundTickingBlockEntityMixin",
     "BlockCollisionsMixin",
     "ClothesDispenseMixin",
     "ClothesItemMixin",

@@ -1,0 +1,48 @@
+{
+  "type": "minecraft:archaeology",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "ripples_balls:saints_eye"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ripples_balls:saints_skull"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ripples_balls:saints_body"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ripples_balls:saints_spine"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ripples_balls:saints_heart"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ripples_balls:saints_right_arm"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ripples_balls:saints_left_arm"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ripples_balls:saints_right_leg"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ripples_balls:saints_left_leg"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "ripples_balls:archaeology/devil_palm"
+}
