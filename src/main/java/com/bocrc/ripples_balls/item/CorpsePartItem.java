@@ -42,6 +42,7 @@ public class CorpsePartItem extends Item {
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand usedHand) {
+        int slot = partType == CorpseInventory.CorpseParts.ANY ? CorpseData.get(player).getInventory().getFreeSlot() : CorpseData.get(player).getInventory().getSlot(partType);
         InteractionResultHolder<ItemStack> interactionResult = putPart(player, usedHand);
 
         if (interactionResult.getResult().equals(InteractionResult.SUCCESS)) {
@@ -52,6 +53,8 @@ public class CorpsePartItem extends Item {
                     StandType pickedStand = pickStandToGive(player, partType);
                     if (pickedStand != null) {
                         standPower.setStand(pickedStand);
+                        CorpseData.get(player).tempStand = pickedStand.getId().toString();
+                        CorpseData.get(player).tempStandSlot = slot;
                     }
                 }
             }

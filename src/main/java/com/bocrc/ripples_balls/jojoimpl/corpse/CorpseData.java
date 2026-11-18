@@ -20,6 +20,8 @@ public class CorpseData implements INBTSerializable<CompoundTag>, Synchronizable
 
     private final CorpseInventory corpseInventory = new CorpseInventory(this, CorpseInventory.CorpseParts.values().length - 1);
     private boolean hadCorpse;
+    public String tempStand = "";
+    public int tempStandSlot = -1;
 
     public CorpseData(Player player) {
         this.player = player;
@@ -44,6 +46,8 @@ public class CorpseData implements INBTSerializable<CompoundTag>, Synchronizable
 
         if (wasDeath) newData.getInventory().copyFrom(this.corpseInventory);
         newData.setHadCorpse(this.hadCorpse);
+        newData.tempStand = this.tempStand;
+        newData.tempStandSlot = this.tempStandSlot;
     }
 
     @Override
@@ -65,6 +69,8 @@ public class CorpseData implements INBTSerializable<CompoundTag>, Synchronizable
 
         nbt.put("Inventory", this.corpseInventory.serializeNBT(provider));
         nbt.putBoolean("HadCorpse", this.hadCorpse);
+        nbt.putString("TempStand", this.tempStand);
+        nbt.putInt("TempStandSlot", this.tempStandSlot);
 
         return nbt;
     }
@@ -72,6 +78,8 @@ public class CorpseData implements INBTSerializable<CompoundTag>, Synchronizable
     @Override
     public void deserializeNBT(HolderLookup.Provider provider, CompoundTag compoundTag) {
         this.hadCorpse = compoundTag.getBoolean("HadCorpse");
+        this.tempStand = compoundTag.getString("TempStand");
+        this.tempStandSlot = compoundTag.getInt("TempStandSlot");
         this.corpseInventory.deserializeNBT(provider, compoundTag.getCompound("Inventory"));
 
         updateAttributes();

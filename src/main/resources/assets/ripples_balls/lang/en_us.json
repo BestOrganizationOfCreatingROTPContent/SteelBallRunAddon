@@ -119,6 +119,7 @@
   "ripples_balls.message.no_nails": "No nails left",
   "ripples_balls.message.no_wormholes": "No wormholes",
   "ripples_balls.message.no_infinite_rotation": "No Infinite Rotation charge",
+  "ripples_balls.message.corpse_stand_lost": "Your stand left along with the Corpse part",
   "death.attack.ripples_balls.infinite_rotation": "%s was spin into nothing",
   "death.attack.ripples_balls.infinite_rotation.player": "%s was spin into nothing by %s",
 
