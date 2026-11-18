@@ -118,6 +118,7 @@ public class DevilPalmEntity extends StructureEntity {
             if (power != null) {
                 if (power.hasPower() && power.getPowerType().getId().toString().equals(CorpseData.get(player).tempStand)) {
                     CorpseData.get(player).tempStand = "";
+                    CorpseData.get(player).syncToPlayer(player);
                     player.displayClientMessage(Component.translatable("ripples_balls.message.devil_palm.bound"), true);
                 } else if (power.hasPower()) {
                     power.addExp(100);

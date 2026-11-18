@@ -15,6 +15,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
@@ -55,6 +56,9 @@ public class CorpsePartItem extends Item {
                         standPower.setStand(pickedStand);
                         CorpseData.get(player).tempStand = pickedStand.getId().toString();
                         CorpseData.get(player).tempStandSlot = slot;
+                        if (player instanceof ServerPlayer serverPlayer) {
+                            CorpseData.get(player).syncToPlayer(serverPlayer);
+                        }
                     }
                 }
             }

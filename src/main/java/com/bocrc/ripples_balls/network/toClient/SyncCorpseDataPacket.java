@@ -12,33 +12,36 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
-public record SyncHadCorpsePacket(int entityId, boolean hadCorpse) implements CustomPacketPayload {
-    private static CustomPacketPayload.Type<SyncHadCorpsePacket> type;
+public record SyncCorpseDataPacket(int entityId, boolean hadCorpse, String tempStand) implements CustomPacketPayload {
+    private static CustomPacketPayload.Type<SyncCorpseDataPacket> type;
 
-    public static class Handler implements PacketsAddonRegister.PacketCodecHandler<SyncHadCorpsePacket> {
+    public static class Handler implements PacketsAddonRegister.PacketCodecHandler<SyncCorpseDataPacket> {
 
         public Handler(ResourceLocation packetId) { type = new CustomPacketPayload.Type<>(packetId); }
 
         @Override
-        public Type<SyncHadCorpsePacket> type() {
+        public Type<SyncCorpseDataPacket> type() {
             return type;
         }
 
         @Override
-        public StreamCodec<? super RegistryFriendlyByteBuf, SyncHadCorpsePacket> reader() {
+        public StreamCodec<? super RegistryFriendlyByteBuf, SyncCorpseDataPacket> reader() {
             return STREAM_CODEC;
         }
 
-        public static final StreamCodec<RegistryFriendlyByteBuf, SyncHadCorpsePacket> STREAM_CODEC = StreamCodec.composite(
-                ByteBufCodecs.INT, SyncHadCorpsePacket::entityId,
-                ByteBufCodecs.BOOL, SyncHadCorpsePacket::hadCorpse,
-            SyncHadCorpsePacket::new);
+        public static final StreamCodec<RegistryFriendlyByteBuf, SyncCorpseDataPacket> STREAM_CODEC = StreamCodec.composite(
+                ByteBufCodecs.INT, SyncCorpseDataPacket::entityId,
+                ByteBufCodecs.BOOL, SyncCorpseDataPacket::hadCorpse,
+                ByteBufCodecs.STRING_UTF8, SyncCorpseDataPacket::tempStand,
+            SyncCorpseDataPacket::new);
 
         @Override
-        public void handle(SyncHadCorpsePacket payload, IPayloadContext context) {
+        public void handle(SyncCorpseDataPacket payload, IPayloadContext context) {
             Entity entity = ClientProxy.getEntityById(payload.entityId());
             if (entity instanceof Player player) {
-                CorpseData.get(player).setHadCorpse(payload.hadCorpse());
+                CorpseData data = CorpseData.get(player);
+                data.setHadCorpse(payload.hadCorpse());
+                data.tempStand = payload.tempStand();
             }
         }
     }

@@ -8,6 +8,7 @@ import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -89,6 +90,9 @@ public class CorpseInventory extends ItemStackHandler implements IItemHandlerMod
                 }
             } else {
                 data.tempStand = "";
+            }
+            if (data.player instanceof ServerPlayer serverPlayer) {
+                data.syncToPlayer(serverPlayer);
             }
         }
     }
