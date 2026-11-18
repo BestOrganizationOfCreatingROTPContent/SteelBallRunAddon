@@ -1,11 +1,10 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom;
 
-import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
 
 public class IronUtil {
-    public static boolean blockContainsIron(Level level, BlockPos pos) {
+    public static boolean blockContainsIron(BlockState state) {
         return false;
     }
 

@@ -3,22 +3,30 @@ package com.bocrc.ripples_balls.jojoimpl.spin.base_spin;
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.init.power.AddonPlayerPowers;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.abilities.TightenSkinAbility;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.IllusionEntity;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
+import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
+import com.github.standobyte.jojo.powersystem.entityaction.LivingComponentAction;
 import com.github.standobyte.jojo.powersystem.playerpower.PlayerPower;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.ProjectileDeflection;
 import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.phys.HitResult;
 import net.neoforged.bus.api.ICancellableEvent;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
 import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 import java.util.Optional;
@@ -81,6 +89,29 @@ public class SpinGameplayEventHandler {
     @SubscribeEvent
     public static void createSteelBallOnRClick(PlayerInteractEvent.RightClickItem event){
         steelBallCreation(event);
+    }
+
+    @SubscribeEvent
+    public static void reduceDamage(LivingDamageEvent.Pre event) {
+        LivingEntity performer = event.getEntity();
+        if (LivingComponentAction.getCurEntityAction(performer) instanceof TightenSkinAbility.TightenSkin tightenSkin && tightenSkin.getPhase() != ActionPhase.RECOVERY) {
+            event.setNewDamage(event.getOriginalDamage() * 0.25F);
+        }
+
+    }
+    @SubscribeEvent
+    public static void ricochetProjectile(ProjectileImpactEvent event) {
+        HitResult result = event.getRayTraceResult();
+        if (result.getType() == HitResult.Type.ENTITY){
+            EntityHitResult entityHitResult = (EntityHitResult) result;
+            if (entityHitResult.getEntity() instanceof LivingEntity performer){
+                if (LivingComponentAction.getCurEntityAction(performer) instanceof TightenSkinAbility.TightenSkin tightenSkin && tightenSkin.getPhase() != ActionPhase.RECOVERY) {
+                    event.setCanceled(true);
+                    event.getProjectile().deflect(ProjectileDeflection.REVERSE, performer, event.getProjectile().getOwner(), true);
+                    ((TightenSkinAbility) tightenSkin.ability).gainSpinMastery(performer, 1f);
+                }
+            }
+        }
     }
 
 }

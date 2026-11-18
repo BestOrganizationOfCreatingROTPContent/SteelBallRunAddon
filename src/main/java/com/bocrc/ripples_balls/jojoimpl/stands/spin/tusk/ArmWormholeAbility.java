@@ -17,7 +17,6 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 
-@EventBusSubscriber(modid = RipplesAddon.MOD_ID)
 public class ArmWormholeAbility extends TuskAbility {
     public ArmWormholeAbility(AbilityType<?> abilityType, AbilityId abilityId) {
         super(abilityType, abilityId, ArmWormhole::new);
@@ -38,14 +37,6 @@ public class ArmWormholeAbility extends TuskAbility {
         }
         return super.checkSpecificConditions(context);
     }
-
-    @SubscribeEvent
-    public static void returnArmOnLogout(PlayerEvent.PlayerLoggedOutEvent event) {
-        if (WormholeEntity.armOf(event.getEntity()) != null) {
-            WormholeEntity.armOf(event.getEntity()).discard();
-        }
-    }
-
 
     public static class ArmWormhole extends EntityActionInstance {
         public ArmWormhole(EntityActionType ability) {
