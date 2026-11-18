@@ -54,9 +54,13 @@ public class EntityMagnetsEffect extends StandEffectInstance {
 
     }
 
+    /**
+     * Moves entity towards effect target entity
+     */
     private void moveTowards(Entity entity) {
         double distanceToOwner = MathUtil.getAABBDistance(this.userPower.getUser().getBoundingBox(), getTarget().getBoundingBox());
         float effectStrength;
+        double sizeRatio = this.getTarget().getBoundingBox().getSize() / entity.getBoundingBox().getSize();
         double rangeEffective = userPower.getPowerType().getStandStats().rangeEffective() * RANGE_MULTIPLIER;
         double rangeMax = userPower.getPowerType().getStandStats().rangeMax() * RANGE_MULTIPLIER;
         if (distanceToOwner <= rangeMax) {
@@ -74,7 +78,7 @@ public class EntityMagnetsEffect extends StandEffectInstance {
                 .subtract(entity.position())
                 .normalize()
                 .scale(1 / distanceToEntity / 10);
-        deltaMovement = deltaMovement.scale(effectStrength);
+        deltaMovement = deltaMovement.scale(effectStrength * Math.clamp(sizeRatio, 0.0, 1.0));
 
         entity.addDeltaMovement(deltaMovement);
         }
