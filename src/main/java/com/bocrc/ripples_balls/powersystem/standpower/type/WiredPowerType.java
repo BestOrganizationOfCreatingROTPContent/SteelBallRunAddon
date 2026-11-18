@@ -1,5 +1,8 @@
 package com.bocrc.ripples_balls.powersystem.standpower.type;
 
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
+
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.client.renderer.util.WiredRenderUtil;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.entity.WiredHookEntity;
@@ -27,6 +30,7 @@ public class WiredPowerType extends StandType {
     }
 
     @Override
+    @OnlyIn(Dist.CLIENT)
     public StandSkinsScreen.SkinView makeSkinUIElement(StandSkin skin, StandSkinsScreen screen, int x, int y, int standY, int row, int column, boolean isBottomRow) {
         return new StandSkinsScreen.SkinView(this, skin, screen, x, y, standY, row, column, isBottomRow) {
             private WiredHookEntity hook;

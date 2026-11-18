@@ -79,4 +79,7 @@ public final class AddonDataAttachmentTypes {
 	public static final Supplier<AttachmentType<SoundInfo>> SOUNDS_WAE = ATTACHMENT_TYPES.register("sound_wae",()->
 			AttachmentType.builder(SoundInfo::new).serialize(SoundInfo.CODEC).build());
 
+	public static final Supplier<AttachmentType<UUID>> PLAYER_DISGUISE_UUID = ATTACHMENT_TYPES.register("player_disguise_uuid",
+			() -> AttachmentType.builder(() -> UUID.fromString("681a5650-b715-4b39-b1b5-86b399dbba69")).serialize(UUIDUtil.CODEC).build());
+
 }

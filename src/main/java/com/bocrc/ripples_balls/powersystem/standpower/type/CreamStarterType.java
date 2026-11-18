@@ -37,6 +37,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.joml.Quaternionf;
 
@@ -75,6 +77,7 @@ public class CreamStarterType extends StandType {
     }
 
     @Override
+    @OnlyIn(Dist.CLIENT)
     public StandSkinsScreen.SkinView makeSkinUIElement(StandSkin skin, StandSkinsScreen screen, int x, int y, int standY, int row, int column, boolean isBottomRow) {
         return new StandSkinsScreen.SkinView(this, skin, screen, x, y, standY, row, column, isBottomRow) {
 
@@ -97,6 +100,7 @@ public class CreamStarterType extends StandType {
     }
 
 
+    @OnlyIn(Dist.CLIENT)
     private void renderArmoredMannequin(GuiGraphics gui, StandSkin skin, float posX, float posY,
                                         float scale, float scaleZoom, float yRot, float xRot,
                                         float xOffsetRatio, float yOffsetRatio, float ticks) {

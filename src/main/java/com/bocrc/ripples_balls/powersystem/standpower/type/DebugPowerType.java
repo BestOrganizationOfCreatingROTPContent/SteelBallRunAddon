@@ -1,5 +1,8 @@
 package com.bocrc.ripples_balls.powersystem.standpower.type;
 
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
+
 import com.github.standobyte.jojo.client.standskin.StandSkin;
 import com.github.standobyte.jojo.client.standskin.StandSkinsScreen;
 import com.github.standobyte.jojo.powersystem.MovesetBuilder;
@@ -24,6 +27,7 @@ public class DebugPowerType extends EntityStandType {
     }
 
     @Override
+    @OnlyIn(Dist.CLIENT)
     public StandSkinsScreen.SkinView makeSkinUIElement(StandSkin skin, StandSkinsScreen screen, int x, int y, int standY, int row, int column, boolean isBottomRow) {
         return new StandSkinsScreen.SkinView(this, skin, screen, x, y, standY, row, column, isBottomRow) {
             @Override

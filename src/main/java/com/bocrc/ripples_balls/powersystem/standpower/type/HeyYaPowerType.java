@@ -1,5 +1,8 @@
 package com.bocrc.ripples_balls.powersystem.standpower.type;
 
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
+
 import com.bocrc.ripples_balls.init.power.AddonStands;
 import com.github.standobyte.jojo.client.entityanim.pose.AnimFramePose;
 import com.github.standobyte.jojo.client.entityrender.ModelUtil;
@@ -34,6 +37,7 @@ public class HeyYaPowerType extends StandType {
     }
 
     @Override
+    @OnlyIn(Dist.CLIENT)
     public StandSkinsScreen.SkinView makeSkinUIElement(StandSkin skin, StandSkinsScreen screen, int x, int y, int standY, int row, int column, boolean isBottomRow) {
         return new StandSkinsScreen.SkinView(this, skin, screen, x, y, standY, row, column, isBottomRow) {
             @Override

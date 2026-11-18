@@ -30,7 +30,6 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import org.jetbrains.annotations.Nullable;
 
-@EventBusSubscriber(modid = RipplesAddon.MOD_ID)
 public class InfiniteRotationBarrageAbility extends TuskAbility {
     public InfiniteRotationBarrageAbility(AbilityType<?> abilityType, AbilityId abilityId) {
         super(abilityType, abilityId, InfiniteRotationBarrage::new);
@@ -67,14 +66,6 @@ public class InfiniteRotationBarrageAbility extends TuskAbility {
         stand.setDeltaMovement(Vec3.ZERO);
         barrage.placeStand(stand);
         LivingComponentAction.getComponent(stand).setAction(barrage, user, SyncType.TRACKING_AND_SELF);
-    }
-
-    @SubscribeEvent
-    public static void keepStandAtTarget(EntityTickEvent.Post event) {
-        if (event.getEntity() instanceof StandEntity && !event.getEntity().level().isClientSide()
-                && ((StandEntity) event.getEntity()).getCurStandAction() instanceof InfiniteRotationBarrage) {
-            ((InfiniteRotationBarrage) ((StandEntity) event.getEntity()).getCurStandAction()).placeStand((StandEntity) event.getEntity());
-        }
     }
 
     public static class InfiniteRotationBarrage extends EntityActionInstance {

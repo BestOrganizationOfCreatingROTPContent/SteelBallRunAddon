@@ -4,7 +4,6 @@ import com.bocrc.ripples_balls.PacketsAddonRegister;
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.attachments.BlockTransparencyTracker;
 import com.google.common.collect.Maps;
-import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -32,7 +31,7 @@ public record BlockTransparencySyncPacket(Map<BlockPos, BlockTransparencyTracker
 
         @Override
         public void handle(BlockTransparencySyncPacket payload, IPayloadContext context) {
-            Level level = Minecraft.getInstance().level;
+            Level level = context.player().level();
             BlockTransparencyTracker transparencyTracker = level.getData(AddonDataAttachmentTypes.SCAN);
             transparencyTracker.transparentBlocks = payload.transparentBlocks;
         }

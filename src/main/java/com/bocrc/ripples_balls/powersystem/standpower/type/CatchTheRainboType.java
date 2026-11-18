@@ -1,5 +1,8 @@
 package com.bocrc.ripples_balls.powersystem.standpower.type;
 
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
+
 import com.bocrc.ripples_balls.init.power.AddonStands;
 import com.github.standobyte.jojo.client.entityanim.pose.AnimFramePose;
 import com.github.standobyte.jojo.client.entityrender.ModelUtil;
@@ -35,6 +38,7 @@ public class CatchTheRainboType extends StandType {
 
 
     @Override
+    @OnlyIn(Dist.CLIENT)
     public StandSkinsScreen.SkinView makeSkinUIElement(StandSkin skin, StandSkinsScreen screen, int x, int y, int standY, int row, int column, boolean isBottomRow) {
         return new StandSkinsScreen.SkinView(this, skin, screen, x, y, standY, row, column, isBottomRow){
 
@@ -59,6 +63,7 @@ public class CatchTheRainboType extends StandType {
         };
     }
 
+    @OnlyIn(Dist.CLIENT)
     private void renderArmoredMannequin(GuiGraphics gui, StandSkin skin, float posX, float posY,
                                         float scale, float scaleZoom, float yRot, float xRot,
                                         float xOffsetRatio, float yOffsetRatio, float ticks) {

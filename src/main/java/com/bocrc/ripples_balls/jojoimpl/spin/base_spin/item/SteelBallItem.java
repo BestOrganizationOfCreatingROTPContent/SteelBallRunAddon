@@ -29,7 +29,6 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
-import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.common.IShearable;
 import net.neoforged.neoforge.common.ItemAbilities;
 
@@ -38,7 +37,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-public class SteelBallItem extends Item implements ProjectileItem, IClientItemExtensions {
+public class SteelBallItem extends Item implements ProjectileItem {
 
     public SteelBallItem(Item.Properties properties) {
         super(properties);
@@ -249,8 +248,4 @@ public class SteelBallItem extends Item implements ProjectileItem, IClientItemEx
         return Math.round((float)spinCharge.getSpinCharge() * 12 / (float)spinCharge.getMaxSpinCharge());
     }
 
-    @Override
-    public int getDefaultDyeColor(ItemStack stack) {
-        return 0xFFFFFFFF;
-    }
 }

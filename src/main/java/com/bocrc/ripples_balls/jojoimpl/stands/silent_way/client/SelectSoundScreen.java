@@ -27,6 +27,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.Nullable;
 import org.lwjgl.glfw.GLFW;
@@ -145,7 +146,8 @@ public class SelectSoundScreen extends Screen implements ScreenLetsUseWASD {
                 pose.popPose();
             }
             int[] iconPos = posAtSector(i, n, 75);
-            DaSilentUtil.renderSprite(guiGraphics,soundsWae,iconPos[0], iconPos[1]);
+
+            guiGraphics.renderFakeItem(new ItemStack(DaSilentUtil.getSpriteItem(soundsWae)),iconPos[0], iconPos[1]);
         }
         RenderSystem.disableBlend();
         renderHoveredSound(guiGraphics,mouseX,mouseY);
