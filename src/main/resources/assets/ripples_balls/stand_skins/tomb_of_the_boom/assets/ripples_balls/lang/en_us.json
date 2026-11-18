@@ -13,5 +13,9 @@
   "jojo_ripples.skill.entity_magnets.desc": "Magnifies entities to each other to immobilize them.",
   "jojo_ripples.ability.entity_magnets": "Entity Magnetism",
   "jojo_ripples.skill.cancel_entity_magnets": "Cancel Entity Magnetism",
-  "jojo_ripples.ability.cancel_entity_magnets": "Cancel Entity Magnetism"
+  "jojo_ripples.ability.cancel_entity_magnets": "Cancel Entity Magnetism",
+
+  "ripples_balls.screen.totb_player_disguise": "Disguise",
+  "ripples_balls.gui.totb_disguise.search_box_hint": "Search for a player's skin",
+  "ripples_balls.gui.totb_disguise.confirm": "Confirm"
 }

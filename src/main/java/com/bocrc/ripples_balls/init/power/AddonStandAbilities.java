@@ -1,8 +1,6 @@
 package com.bocrc.ripples_balls.init.power;
 
 import com.bocrc.ripples_balls.RipplesAddon;
-import com.bocrc.ripples_balls.powersystem.standpower.act.ActDataStandEffect;
-import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.bocrc.ripples_balls.jojoimpl.body_parts.ZipUnzipAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.abilities.BNRWKPlaceBombAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.abilities.BNRWKPlaceBombOnInventoryItemAbility;
@@ -16,28 +14,22 @@ import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.*;
 import com.bocrc.ripples_balls.jojoimpl.stands.mandom.abilities.TimeRewindAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ScaryMonstersFullSelfTransformEffect;
 import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ability.*;
-import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.*;
-import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.abilities.CancelEntityMagnetsAbility;
-import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.abilities.CancelMagnifyParticlesAbility;
-import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.abilities.EntityMagnetsAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.silent_way.*;
-import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.abilities.MagnifyParticlesAbility;
+import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.*;
+import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.abilities.*;
 import com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.TwentyCenturyBoyDefensivePoseAction;
 import com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.test.GiveSpinAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.ability.WiredAmbushAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.ability.WiredHookAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.ability.WiredSendAwayAbility;
+import com.bocrc.ripples_balls.powersystem.standpower.act.ActDataStandEffect;
 import com.github.standobyte.jojo.core.JojoRegistries;
 import com.github.standobyte.jojo.entityattachment.custom_effect.EntityCustomEffectType;
 import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
-import com.github.standobyte.jojoimpl.stands._entitybase.StandEntityBarrageAbility;
-import com.github.standobyte.jojoimpl.stands._entitybase.StandEntityGrabAbility;
-import com.github.standobyte.jojoimpl.stands._entitybase.StandEntityHeavyPunchAbility;
-import com.github.standobyte.jojoimpl.stands._entitybase.StandEntityHeavyPunchChargedAbility;
-import com.github.standobyte.jojoimpl.stands._entitybase.StandEntityManualControlToggle;
-import com.github.standobyte.jojoimpl.stands._entitybase.StandEntityPunchAbility;
+import com.github.standobyte.jojo.powersystem.standpower.StandPower;
+import com.github.standobyte.jojoimpl.stands._entitybase.*;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -95,6 +87,9 @@ public final class AddonStandAbilities {
 			"totb_entity_magnets", key -> new AbilityType<>(key, EntityMagnetsAbility::new));
 	public static final DeferredHolder<AbilityType<?>, AbilityType<CancelEntityMagnetsAbility>> CANCEL_ENTITY_MAGNETS = ABILITY_TYPES.register(
 			"totb_cancel_entity_magnets", key -> new AbilityType<>(key, CancelEntityMagnetsAbility::new));
+
+	public static final DeferredHolder<AbilityType<?>, AbilityType<DisguiseAbility>> DISGUISE = ABILITY_TYPES.register(
+			"totb_disguise", key -> new AbilityType<>(key, DisguiseAbility::new));
 
     // <================================== Chocolate Disco ==================================>
 	public static final DeferredHolder<AbilityType<?>, AbilityType<CSSelectGrid>> CS_SELECT_GRID = ABILITY_TYPES.register("cs_select_grid", key -> new AbilityType<>(key, CSSelectGrid::new));

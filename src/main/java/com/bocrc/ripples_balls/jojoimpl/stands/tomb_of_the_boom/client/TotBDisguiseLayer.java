@@ -5,15 +5,13 @@ import com.github.standobyte.jojo.client.firstperson.FirstPersonModelLayer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.player.AbstractClientPlayer;
-import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.player.RemotePlayer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
 
 import java.util.UUID;
 
@@ -24,11 +22,23 @@ public class TotBDisguiseLayer <T extends LivingEntity, M extends HumanoidModel<
 
     @Override
     public void render(PoseStack poseStack, MultiBufferSource buffer, int packedLight, T entity, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
-        UUID disguiseId = entity.getData(AddonDataAttachmentTypes.PLAYER_DISGUISE_UUID);
+        UUID disguiseId = getDisguiseId(entity);
         if (!disguiseId.toString().equals("681a5650-b715-4b39-b1b5-86b399dbba69")) {
-            AbstractClientPlayer disguise = (AbstractClientPlayer) entity.level().getPlayerByUUID(disguiseId);
+            AbstractClientPlayer disguise = getDisguise(entity);
             disguise.getSkin();
         }
+    }
+
+    public static UUID getDisguiseId(Entity entity) {
+        return entity.getData(AddonDataAttachmentTypes.PLAYER_DISGUISE_UUID);
+    }
+
+    public static AbstractClientPlayer getDisguise(Entity entity) {
+        return (AbstractClientPlayer) entity.level().getPlayerByUUID(getDisguiseId(entity));
+    }
+
+    public static void setDisguise(Entity entity, UUID disguiseId) {
+        entity.setData(AddonDataAttachmentTypes.PLAYER_DISGUISE_UUID, disguiseId);
     }
 
     @Override
