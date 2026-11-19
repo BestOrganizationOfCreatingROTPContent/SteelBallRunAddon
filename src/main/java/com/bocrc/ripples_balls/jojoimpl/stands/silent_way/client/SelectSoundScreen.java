@@ -1,8 +1,8 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.silent_way.client;
 
 import com.bocrc.ripples_balls.init.power.AddonStandEffects;
-import com.bocrc.ripples_balls.jojoimpl.stands.silent_way.core.DaSilentUtil;
 import com.bocrc.ripples_balls.jojoimpl.stands.silent_way.OwnSoundEffect;
+import com.bocrc.ripples_balls.jojoimpl.stands.silent_way.core.DaSilentUtil;
 import com.bocrc.ripples_balls.network.toServer.SelectOwnSoundScreenPacket;
 import com.bocrc.ripples_balls.powersystem.standpower.type.DaWaeEntityStandType;
 import com.github.standobyte.jojo.client.ClientPowerCache;
@@ -12,12 +12,12 @@ import com.github.standobyte.jojo.client.standskin.StandSkinsLoader;
 import com.github.standobyte.jojo.client.ui.ScreenLetsUseWASD;
 import com.github.standobyte.jojo.client.ui.utils.BlitFloat;
 import com.github.standobyte.jojo.client.ui.utils.tooltip.TooltipParams;
+import com.github.standobyte.jojo.client.util.functions.ClientUtil;
 import com.github.standobyte.jojo.core.JojoMod;
 import com.github.standobyte.jojo.powersystem.PowerClass;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.v1_21_4_stuff.missingmethods.ARGB;
 import com.mojang.blaze3d.platform.InputConstants;
-import com.mojang.blaze3d.platform.Window;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.ChatFormatting;
@@ -46,7 +46,7 @@ public class SelectSoundScreen extends Screen implements ScreenLetsUseWASD {
     protected StandSkin standSkin;
 
     protected static final boolean COUNTER_CLOCKWISE = true;
-    protected int hoveredSlotIndex;
+    protected int hoveredSlotIndex = -1;
 
     @Nullable
     protected int[] mouseIgnorePos = null;
@@ -59,7 +59,7 @@ public class SelectSoundScreen extends Screen implements ScreenLetsUseWASD {
         Minecraft mc = Minecraft.getInstance();
         if (mc.screen != null) return;
         StandPower standPower = ClientPowerCache.getPower(PowerClass.STAND);
-        if(standPower == null){
+        if (standPower == null) {
             standPower = StandPower.get(mc.player);
         }
         if (standPower == null || !(standPower.getPowerType() instanceof DaWaeEntityStandType)) return;
@@ -69,7 +69,7 @@ public class SelectSoundScreen extends Screen implements ScreenLetsUseWASD {
     @Override
     protected void init() {
         standPower = ClientPowerCache.getPower(PowerClass.STAND);
-        if(standPower == null){
+        if (standPower == null) {
             Minecraft mc = Minecraft.getInstance();
             standPower = StandPower.get(mc.player);
         }
@@ -79,19 +79,14 @@ public class SelectSoundScreen extends Screen implements ScreenLetsUseWASD {
             if (standSkin != null) {
                 texture = standSkin.getTexture(DEFAULT_TEXTURE);
             }
-            Optional<OwnSoundEffect> optional = standPower.userStandEffects.getEffectOfType(AddonStandEffects.OWN_SOUND.get());
-            hoveredSlotIndex = optional.map(ownSoundEffect -> ownSoundEffect.getInnerSound().ordinal()).orElse(-1);
-
-        }else {
-            hoveredSlotIndex = -1;
         }
         if (texture == null) {
             texture = DEFAULT_TEXTURE;
         }
 
+        mouseIgnorePos = new int[]{ClientUtil.getScreenMouseX(), ClientUtil.getScreenMouseY()};
 
         sounds.clear();
-        // AM I GONNA ADD A FILTER FOR "BROKEN SOUNDS"??!!
         sounds.addAll(Arrays.stream(DaSilentUtil.DaSoundsWae.values()).toList());
     }
 
@@ -106,20 +101,18 @@ public class SelectSoundScreen extends Screen implements ScreenLetsUseWASD {
             return;
         }
         super.render(guiGraphics, mouseX, mouseY, partialTick);
-        float width = 256;
-        float height = 256;
-        float x = (this.width - width) / 2f;
-        float y = (this.height - height) / 2f;
+
+        float wheelSize = Math.min(320, this.height * 0.9f);
+        float x = (this.width - wheelSize) / 2f;
+        float y = (this.height - wheelSize) / 2f;
         PoseStack pose = guiGraphics.pose();
-        ResourceLocation texture = DEFAULT_TEXTURE;
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
-        int textColor = standSkin != null ? standSkin.getColors().secondary(): 0xFFFFFFFF;
-        boolean ignoreMouse = checkIsIgnoringMouse(mouseX, mouseY);
+
+        hoveredSlotIndex = checkIsIgnoringMouse(mouseX, mouseY) ? -1 : getSlotIndexAt(mouseX, mouseY);
 
         Optional<OwnSoundEffect> optional = standPower.userStandEffects.getEffectOfType(AddonStandEffects.OWN_SOUND.get());
-        int slotIndex = optional.map(ownSoundEffect -> ownSoundEffect.getInnerSound().ordinal()).orElse(-1);
-        hoveredSlotIndex = ignoreMouse ? slotIndex : getSlotIndexAt(mouseX, mouseY);
+        int currentSound = optional.map(ownSoundEffect -> ownSoundEffect.getInnerSound().ordinal()).orElse(-1);
         int n = sounds.size();
         float angle0 = 0;
         float fill = 1f / n;
@@ -128,35 +121,47 @@ public class SelectSoundScreen extends Screen implements ScreenLetsUseWASD {
             angleStep = -angleStep;
             fill = -fill;
         }
-        for (int i = 0; i < n; i++){
-            DaSilentUtil.DaSoundsWae soundsWae = sounds.get(i);
+
+        for (int i = 0; i < n; i++) {
             boolean highlight = i == hoveredSlotIndex;
-            float alpha =  highlight ? 0.5f : 0.05f;
+            float alpha = highlight ? 0.5f : 0.25f;
+            int sectorTint = i == currentSound ? ARGB.color(alpha, 0xFF7DFF7D) : ARGB.white(alpha);
+
             if (highlight) {
                 pose.pushPose();
-                pose.translate((float) this.width / 2, (float) this.height / 2, 0);
+                pose.translate(this.width / 2f, this.height / 2f, 0);
                 pose.scale(1.1f, 1.1f, 1);
-                pose.translate((float) -this.width / 2, (float) -this.height / 2, 10);
+                pose.translate(-this.width / 2f, -this.height / 2f, 10);
             }
             BlitFloat.blitRadial(pose, Minecraft.getInstance(), texture,
-                    x, y, width, height, 0,
-                    angle0, fill, ARGB.color(alpha,textColor));
+                    x, y, wheelSize, wheelSize, 0,
+                    angle0, fill, sectorTint);
             angle0 += angleStep;
             if (highlight) {
                 pose.popPose();
             }
-            int[] iconPos = posAtSector(i, n, 75);
-
-            guiGraphics.renderFakeItem(new ItemStack(DaSilentUtil.getSpriteItem(soundsWae)),iconPos[0], iconPos[1]);
         }
         RenderSystem.disableBlend();
-        renderHoveredSound(guiGraphics,mouseX,mouseY);
 
+        for (int i = 0; i < n; i++) {
+            DaSilentUtil.DaSoundsWae soundsWae = sounds.get(i);
+            int[] iconPos = posAtSector(i, n, wheelSize * 0.3f);
+            if (i == hoveredSlotIndex) {
+                pose.pushPose();
+                pose.translate(iconPos[0], iconPos[1], 0);
+                pose.scale(1.15f, 1.15f, 1);
+                pose.translate(-iconPos[0], -iconPos[1], 0);
+                guiGraphics.renderFakeItem(new ItemStack(DaSilentUtil.getSpriteItem(soundsWae)), iconPos[0] - 8, iconPos[1] - 8);
+                pose.popPose();
+            } else {
+                guiGraphics.renderFakeItem(new ItemStack(DaSilentUtil.getSpriteItem(soundsWae)), iconPos[0] - 8, iconPos[1] - 8);
+            }
+        }
 
+        renderHoveredSound(guiGraphics, mouseX, mouseY);
     }
 
     public boolean checkIsIgnoringMouse(int mouseX, int mouseY) {
-//		long window = minecraft.getWindow().getWindow();
         if (mouseIgnorePos != null && (mouseIgnorePos[0] != mouseX || mouseIgnorePos[1] != mouseY)) {
             mouseIgnorePos = null;
         }
@@ -164,14 +169,12 @@ public class SelectSoundScreen extends Screen implements ScreenLetsUseWASD {
     }
 
     public int getSlotIndexAt(int mouseX, int mouseY) {
-        int xCenter = this.width / 2;
-        int yCenter = this.height / 2;
-        if (xCenter == mouseX && yCenter == mouseY) {
-            return -1;
-        }
-        int xOffs = mouseX - xCenter;
-        int yOffs = mouseY - yCenter;
-        double angle = Mth.atan2(xOffs, -yOffs); // [0; 2*PI)
+        if (sounds.isEmpty()) return -1;
+        int xOffs = mouseX - this.width / 2;
+        int yOffs = mouseY - this.height / 2;
+        if (xOffs == 0 && yOffs == 0) return -1;
+
+        double angle = Mth.atan2(xOffs, -yOffs);
         if (COUNTER_CLOCKWISE) {
             angle = 2 * Math.PI - angle;
         }
@@ -181,28 +184,25 @@ public class SelectSoundScreen extends Screen implements ScreenLetsUseWASD {
     }
 
     protected int[] posAtSector(int index, int count, double distFromCenter) {
-        Window window = minecraft.getWindow();
         double angle = (index + 0.5) * 2 * Math.PI / count;
         if (COUNTER_CLOCKWISE) {
             angle = 2 * Math.PI - angle;
         }
-        double width = window.getGuiScaledWidth();
-        double height = window.getGuiScaledHeight();
-        double xpos = width / 2 + Math.sin(angle) * distFromCenter;
-        double ypos = height / 2 - Math.cos(angle) * distFromCenter;
-        return new int[] { (int) xpos-7, (int) ypos-7 };
+        double xpos = this.width / 2d + Math.sin(angle) * distFromCenter;
+        double ypos = this.height / 2d - Math.cos(angle) * distFromCenter;
+        return new int[]{(int) xpos, (int) ypos};
     }
 
-    protected void renderHoveredSound(GuiGraphics guiGraphics, int mouseX, int mouseY){
+    protected void renderHoveredSound(GuiGraphics guiGraphics, int mouseX, int mouseY) {
         tooltip.clear();
-        if (hoveredSlotIndex < 0) return;
+        if (hoveredSlotIndex < 0 || hoveredSlotIndex >= sounds.size()) return;
         DaSilentUtil.DaSoundsWae soundsWae = sounds.get(hoveredSlotIndex);
         String component = "ripples_balls.wae.sounds.";
         component = component.concat(soundsWae.name().toLowerCase());
         tooltip.add(Component.translatable(component).withStyle(ChatFormatting.BLACK));
         standPower.userStandEffects.getEffectOfType(AddonStandEffects.OWN_SOUND.get()).ifPresent(effect -> {
             String amount = "ripples_balls.sound_amount";
-            tooltip.add(Component.translatable(amount,effect.getAmount(soundsWae)).withStyle(ChatFormatting.GRAY));
+            tooltip.add(Component.translatable(amount, effect.getAmount(soundsWae)).withStyle(ChatFormatting.GRAY));
         });
         TooltipParams.set(TooltipParams.paperStyle());
         guiGraphics.renderComponentTooltip(font, tooltip, mouseX, mouseY);
@@ -227,10 +227,10 @@ public class SelectSoundScreen extends Screen implements ScreenLetsUseWASD {
         return false;
     }
 
-    public void confirmSelection(){
-        if(hoveredSlotIndex >= 0 && hoveredSlotIndex<sounds.size()){
+    public void confirmSelection() {
+        if (hoveredSlotIndex >= 0 && hoveredSlotIndex < sounds.size()) {
             StandPower standPower = ClientPowerCache.getPower(PowerClass.STAND);
-            if(standPower != null){
+            if (standPower != null) {
                 standPower.userStandEffects.getEffectOfType(AddonStandEffects.OWN_SOUND.get()).ifPresent(ownSoundEffect -> ownSoundEffect.setInnerSound(sounds.get(hoveredSlotIndex)));
                 PacketDistributor.sendToServer(new SelectOwnSoundScreenPacket(sounds.get(hoveredSlotIndex)));
             }
@@ -258,6 +258,6 @@ public class SelectSoundScreen extends Screen implements ScreenLetsUseWASD {
     }
 
     @Override
-    public void renderBackground(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {}
-
+    public void renderBackground(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
+    }
 }
