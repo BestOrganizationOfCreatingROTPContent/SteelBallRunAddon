@@ -24,9 +24,10 @@ public class OwnSoundEffect extends StandEffectInstance {
     protected void start() {
         this.innerSound = DaSilentUtil.DaSoundsWae.NONE;
         for (DaSilentUtil.DaSoundsWae value : DaSilentUtil.DaSoundsWae.values()) {
-            storages.add(new SoundStorage(value,0));
+            if (value != DaSilentUtil.DaSoundsWae.NONE) {
+                storages.add(new SoundStorage(value, 0));
+            }
         }
-
     }
 
     @Override
@@ -42,28 +43,41 @@ public class OwnSoundEffect extends StandEffectInstance {
         return storages;
     }
 
-    public SoundStorage getSoundOfType(DaSilentUtil.DaSoundsWae soundsWae){
-        for (SoundStorage soundStorage: storages){
-            if(soundStorage.getSoundsWae() == soundsWae){
+    public SoundStorage getSoundOfType(DaSilentUtil.DaSoundsWae soundsWae) {
+        for (SoundStorage soundStorage : storages) {
+            if (soundStorage.getSoundsWae() == soundsWae) {
                 return soundStorage;
             }
         }
-        return new SoundStorage(soundsWae,0);
+        SoundStorage soundStorage = new SoundStorage(soundsWae, 0);
+        if (soundsWae != DaSilentUtil.DaSoundsWae.NONE) {
+            storages.add(soundStorage);
+        }
+        return soundStorage;
     }
 
-    public int getAmount(DaSilentUtil.DaSoundsWae soundsWae){
+    public int getAmount(DaSilentUtil.DaSoundsWae soundsWae) {
+        if (soundsWae == DaSilentUtil.DaSoundsWae.NONE) {
+            return 0;
+        }
         return getSoundOfType(soundsWae).getAmount();
     }
 
-    public void addAmount(DaSilentUtil.DaSoundsWae soundsWae, int amount){
+    public void addAmount(DaSilentUtil.DaSoundsWae soundsWae, int amount) {
+        if (soundsWae == DaSilentUtil.DaSoundsWae.NONE) {
+            return;
+        }
         getSoundOfType(soundsWae).addAmount(amount);
     }
 
-    public void setAmount(DaSilentUtil.DaSoundsWae soundsWae, int amount){
+    public void setAmount(DaSilentUtil.DaSoundsWae soundsWae, int amount) {
+        if (soundsWae == DaSilentUtil.DaSoundsWae.NONE) {
+            return;
+        }
         getSoundOfType(soundsWae).setAmount(amount);
     }
 
-    public int getCurrAmount(){
+    public int getCurrAmount() {
         return getAmount(innerSound);
     }
 
@@ -82,10 +96,12 @@ public class OwnSoundEffect extends StandEffectInstance {
     @Override
     protected void readAdditionalSaveData(CompoundTag nbt) {
         super.readAdditionalSaveData(nbt);
-        this.innerSound = DaSilentUtil.DaSoundsWae.valueOf(nbt.getString("sound"));
-        for (DaSilentUtil.DaSoundsWae soundsWae: DaSilentUtil.DaSoundsWae.values()){
-            if(nbt.contains(soundsWae.name())){
-                storages.add(new SoundStorage(soundsWae,nbt.getInt(soundsWae.name())));
+        if (nbt.contains("sound")) {
+            this.innerSound = DaSilentUtil.DaSoundsWae.valueOf(nbt.getString("sound"));
+        }
+        for (DaSilentUtil.DaSoundsWae soundsWae : DaSilentUtil.DaSoundsWae.values()) {
+            if (soundsWae != DaSilentUtil.DaSoundsWae.NONE && nbt.contains(soundsWae.name())) {
+                setAmount(soundsWae, nbt.getInt(soundsWae.name()));
             }
         }
     }
@@ -93,15 +109,23 @@ public class OwnSoundEffect extends StandEffectInstance {
     @Override
     protected void writeAdditionalSaveData(CompoundTag nbt) {
         super.writeAdditionalSaveData(nbt);
-        nbt.putString("sound",innerSound.name());
+        nbt.putString("sound", innerSound.name());
+        for (SoundStorage soundStorage : storages) {
+            if (soundStorage.getSoundsWae() != DaSilentUtil.DaSoundsWae.NONE) {
+                nbt.putInt(soundStorage.getSoundsWae().name(), soundStorage.getAmount());
+            }
+        }
     }
 
     @Override
     public void readAdditionalPacketData(FriendlyByteBuf buf, boolean clientIsUser) {
         super.readAdditionalPacketData(buf, clientIsUser);
         this.innerSound = buf.readEnum(DaSilentUtil.DaSoundsWae.class);
-        for(int i =0;i<buf.readInt();i++){
-            storages.add(new SoundStorage(buf.readEnum(DaSilentUtil.DaSoundsWae.class),buf.readInt()));
+        int count = buf.readInt();
+        for (int i = 0; i < count; i++) {
+            DaSilentUtil.DaSoundsWae sound = buf.readEnum(DaSilentUtil.DaSoundsWae.class);
+            int amount = buf.readInt();
+            setAmount(sound, amount);
         }
     }
 
@@ -110,7 +134,7 @@ public class OwnSoundEffect extends StandEffectInstance {
         super.writeAdditionalPacketData(buf, sendingToUser);
         buf.writeEnum(this.innerSound);
         buf.writeInt(storages.size());
-        for (SoundStorage storage:storages) {
+        for (SoundStorage storage : storages) {
             buf.writeEnum(storage.getSoundsWae());
             buf.writeInt(storage.getAmount());
         }

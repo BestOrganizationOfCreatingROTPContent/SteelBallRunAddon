@@ -200,10 +200,12 @@ public class SelectSoundScreen extends Screen implements ScreenLetsUseWASD {
         String component = "ripples_balls.wae.sounds.";
         component = component.concat(soundsWae.name().toLowerCase());
         tooltip.add(Component.translatable(component).withStyle(ChatFormatting.BLACK));
-        standPower.userStandEffects.getEffectOfType(AddonStandEffects.OWN_SOUND.get()).ifPresent(effect -> {
-            String amount = "ripples_balls.sound_amount";
-            tooltip.add(Component.translatable(amount, effect.getAmount(soundsWae)).withStyle(ChatFormatting.GRAY));
-        });
+        if (soundsWae != DaSilentUtil.DaSoundsWae.NONE) {
+            standPower.userStandEffects.getEffectOfType(AddonStandEffects.OWN_SOUND.get()).ifPresent(effect -> {
+                String amount = "ripples_balls.sound_amount";
+                tooltip.add(Component.translatable(amount, effect.getAmount(soundsWae)).withStyle(ChatFormatting.GRAY));
+            });
+        }
         TooltipParams.set(TooltipParams.paperStyle());
         guiGraphics.renderComponentTooltip(font, tooltip, mouseX, mouseY);
     }
