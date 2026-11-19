@@ -4,17 +4,17 @@ import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.jojoimpl.body_parts.LivingBodyPartsData;
 import com.bocrc.ripples_balls.jojoimpl.corpse.CorpseData;
 import com.bocrc.ripples_balls.jojoimpl.horse_clothes.HorseClothesInventory;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.attachments.BlockTransparencyTracker;
 import com.bocrc.ripples_balls.jojoimpl.stands.civil_war.guilt.GuiltData;
 import com.bocrc.ripples_balls.jojoimpl.stands.silent_way.core.SoundInfo;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.NailData;
-import com.bocrc.ripples_balls.jojoimpl.corpse.CorpseData;
-import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.attachments.BlockTransparencyTracker;
 import com.mojang.serialization.Codec;
-import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.core.UUIDUtil;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.attachment.AttachmentType;
@@ -82,4 +82,6 @@ public final class AddonDataAttachmentTypes {
 	public static final Supplier<AttachmentType<UUID>> PLAYER_DISGUISE_UUID = ATTACHMENT_TYPES.register("player_disguise_uuid",
 			() -> AttachmentType.builder(() -> UUID.fromString("681a5650-b715-4b39-b1b5-86b399dbba69")).serialize(UUIDUtil.CODEC).build());
 
+	public static final Supplier<AttachmentType<Boolean>> PROJECTILE_SHARE_MAGNETISM = ATTACHMENT_TYPES.register("projectile_share_magnetism",
+			() -> AttachmentType.builder(obj -> obj instanceof Projectile? false: null).build());
 }

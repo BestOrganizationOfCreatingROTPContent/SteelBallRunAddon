@@ -44,6 +44,8 @@ public class StandInitTombOfTheBoom {
                         .addSkill(StandUnlockableSkill.unlockableAbility("magnify_particles", 75).withAbility("cancel_magnify_particles"))
                         .addSkill(StandUnlockableSkill.unlockableAbility("entity_magnets", 90).withAbility("cancel_entity_magnets"))
                         .addSkill(StandUnlockableSkill.unlockableAbility("projectile_magnets", 45).prerequisiteSkill("entity_magnets"))
+                        .addSkill(StandUnlockableSkill.unlockableAbility("projectile_share_magnetism", 80).prerequisiteSkill("entity_magnets"))
+                        .addSkill(StandUnlockableSkill.unlockableAbility("sand_spikes", 60).prerequisiteSkill("projectile_share_magnetism"))
                         .addSkill(StandUnlockableSkill.unlockableAbility("disguise", 50))
                         .addHumanoidStandStuff()
                 , id)

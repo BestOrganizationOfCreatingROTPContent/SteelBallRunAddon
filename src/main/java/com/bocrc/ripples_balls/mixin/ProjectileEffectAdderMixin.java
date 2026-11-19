@@ -1,5 +1,6 @@
 package com.bocrc.ripples_balls.mixin;
 
+import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.power.AddonStandEffects;
 import com.bocrc.ripples_balls.init.power.AddonStands;
 import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.effects.EntityMagnetsEffect;
@@ -20,13 +21,16 @@ public abstract class ProjectileEffectAdderMixin {
             Entity shooter = projectile.getOwner();
             if (shooter instanceof LivingEntity living) {
                 StandPower stand = StandPower.get(living);
-                if (stand != null &&
-                    stand.getPowerType() == AddonStands.TOMB_OF_THE_BOOM.get() &&
-                    stand.getCurTypeData().isSkillUnlocked("projectile_magnets")) {
-                    var effect = new EntityMagnetsEffect(AddonStandEffects.EFFECT_ENTITY_MAGNETS.get());
-                    stand.userStandEffects.addEffect(effect);
-                    effect.setTargetEntity(projectile);
-                    effect.withStand(stand);
+                if (stand != null && stand.getPowerType() == AddonStands.TOMB_OF_THE_BOOM.get()) {
+                    if (stand.getCurTypeData().isSkillUnlocked("projectile_magnets")) {
+                        var effect = new EntityMagnetsEffect(AddonStandEffects.EFFECT_ENTITY_MAGNETS.get());
+                        stand.userStandEffects.addEffect(effect);
+                        effect.setTargetEntity(projectile);
+                        effect.withStand(stand);
+                    }
+                    if (stand.getCurTypeData().isSkillUnlocked("projectile_share_magnetism")) {
+                        projectile.setData(AddonDataAttachmentTypes.PROJECTILE_SHARE_MAGNETISM, true);
+                    }
                 }
             }
         }

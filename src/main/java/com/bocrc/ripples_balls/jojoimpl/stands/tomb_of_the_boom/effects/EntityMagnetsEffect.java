@@ -78,7 +78,7 @@ public class EntityMagnetsEffect extends StandEffectInstance {
                 .subtract(entity.position())
                 .normalize()
                 .scale(1 / distanceToEntity / 10);
-        deltaMovement = deltaMovement.scale(effectStrength * Math.clamp(sizeRatio, 0.0, 1.0));
+        deltaMovement = deltaMovement.scale(effectStrength * Math.sqrt(sizeRatio));
 
         entity.addDeltaMovement(deltaMovement);
         }

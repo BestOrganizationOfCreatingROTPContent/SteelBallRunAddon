@@ -3,6 +3,7 @@ package com.bocrc.ripples_balls.entity.projectile;
 import com.bocrc.ripples_balls.init.AddonDamageType;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.init.AddonItems;
+import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.IronUtil;
 import com.github.standobyte.jojo.customobjects.entity_projectile.ModdedProjectileEntity;
 import com.github.standobyte.jojo.subsystems.itemtracking.ItemTracker;
 import com.github.standobyte.jojo.subsystems.itemtracking.ItemTracking;
@@ -17,6 +18,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.ItemSupplier;
+import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.ExplosionDamageCalculator;
@@ -87,6 +89,9 @@ public class ExplosiveProjectile extends ModdedProjectileEntity implements ItemS
 
         @Override
         public float getEntityDamageAmount(Explosion explosion, Entity entity) {
+            if (explosion.getDirectSourceEntity() instanceof Projectile projectile)
+                IronUtil.addMagnetism(entity, projectile);
+
             float force = explosion.radius();
             Vec3 center = explosion.center();
             double damageFactor = Math.sqrt(entity.distanceToSqr(center)) / force;
