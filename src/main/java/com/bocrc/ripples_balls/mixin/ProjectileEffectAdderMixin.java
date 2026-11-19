@@ -23,12 +23,14 @@ public abstract class ProjectileEffectAdderMixin {
                 StandPower stand = StandPower.get(living);
                 if (stand != null && stand.getPowerType() == AddonStands.TOMB_OF_THE_BOOM.get()) {
                     if (stand.getCurTypeData().isSkillUnlocked("projectile_magnets")) {
+                        // todo don't do this with sand projectiles
                         var effect = new EntityMagnetsEffect(AddonStandEffects.EFFECT_ENTITY_MAGNETS.get());
                         stand.userStandEffects.addEffect(effect);
                         effect.setTargetEntity(projectile);
                         effect.withStand(stand);
                     }
                     if (stand.getCurTypeData().isSkillUnlocked("projectile_share_magnetism")) {
+                        // todo don't do this with sand projectiles
                         projectile.setData(AddonDataAttachmentTypes.PROJECTILE_SHARE_MAGNETISM, true);
                     }
                 }

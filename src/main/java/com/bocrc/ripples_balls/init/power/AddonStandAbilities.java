@@ -88,6 +88,9 @@ public final class AddonStandAbilities {
 	public static final DeferredHolder<AbilityType<?>, AbilityType<CancelEntityMagnetsAbility>> CANCEL_ENTITY_MAGNETS = ABILITY_TYPES.register(
 			"totb_cancel_entity_magnets", key -> new AbilityType<>(key, CancelEntityMagnetsAbility::new));
 
+	public static final DeferredHolder<AbilityType<?>, AbilityType<SandProjectilesAbility>> SAND_PROJECTILES = ABILITY_TYPES.register(
+			"totb_sand_projectiles", key -> new AbilityType<>(key, SandProjectilesAbility::new));
+
 	public static final DeferredHolder<AbilityType<?>, AbilityType<DisguiseAbility>> DISGUISE = ABILITY_TYPES.register(
 			"totb_disguise", key -> new AbilityType<>(key, DisguiseAbility::new));
 

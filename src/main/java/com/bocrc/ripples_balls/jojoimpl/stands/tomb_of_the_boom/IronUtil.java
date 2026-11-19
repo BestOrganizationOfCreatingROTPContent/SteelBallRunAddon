@@ -31,6 +31,7 @@ public class IronUtil {
                 var effect = new EntityMagnetsEffect(AddonStandEffects.EFFECT_ENTITY_MAGNETS.get());
                 StandPower stand = StandPower.get(owner);
                 if (stand == null) return;
+                if (stand.userStandEffects.getEffectTargeting(AddonStandEffects.EFFECT_ENTITY_MAGNETS.get(), living).isPresent()) return;
                 stand.userStandEffects.addEffect(effect);
                 effect.setTargetEntity(living);
                 effect.withStand(stand);
