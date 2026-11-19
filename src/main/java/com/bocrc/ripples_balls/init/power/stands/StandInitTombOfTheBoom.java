@@ -47,6 +47,7 @@ public class StandInitTombOfTheBoom {
                         .addSkill(StandUnlockableSkill.unlockableAbility("disguise", 50))
                         .addHumanoidStandStuff()
                 , id)
+                .standDimensions(0.466f, 1.4f)
                 .init(stand -> stand.discStoryPartPriority = 15);
     }
 }
