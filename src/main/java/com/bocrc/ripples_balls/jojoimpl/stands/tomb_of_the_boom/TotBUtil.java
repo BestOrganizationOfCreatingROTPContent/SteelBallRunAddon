@@ -7,20 +7,31 @@ import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.effects.EntityMa
 import com.github.standobyte.jojo.entityattachment.ComponentUtil;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.mojang.authlib.GameProfile;
-import com.mojang.authlib.GameProfileRepository;
-import com.mojang.authlib.ProfileLookupCallback;
-import com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService;
-import net.minecraft.client.Minecraft;
+import com.mojang.authlib.properties.PropertyMap;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.ResolvableProfile;
 import net.minecraft.world.level.block.state.BlockState;
 
+import javax.annotation.Nullable;
 import java.util.Optional;
-import java.util.UUID;
 
 public class TotBUtil {
+    public static void setDisguise(ServerPlayer player, @Nullable GameProfile disguise) {
+        player.setData(AddonDataAttachmentTypes.PLAYER_DISGUISE, disguise != null
+                ? new ResolvableProfile(disguise)
+                : new ResolvableProfile(Optional.empty(), Optional.empty(), new PropertyMap()));
+        player.refreshDisplayName();
+        player.refreshTabListName();
+    }
+
+    public static Optional<String> getDisguiseName(Entity entity) {
+        return entity.getData(AddonDataAttachmentTypes.PLAYER_DISGUISE).name();
+    }
+
     public static boolean blockContainsIron(BlockState state) {
         return state.is(AddonTags.Blocks.CONTAINS_IRON);
     }

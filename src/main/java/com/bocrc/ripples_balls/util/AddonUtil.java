@@ -3,12 +3,8 @@ package com.bocrc.ripples_balls.util;
 import com.github.standobyte.jojo.customobjects.entity_projectile.DamagingEntity;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.mojang.authlib.GameProfile;
-import com.mojang.authlib.GameProfileRepository;
 import com.mojang.authlib.ProfileLookupCallback;
-import com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService;
-import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
-import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -16,7 +12,6 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
 import java.util.function.Predicate;
 
 public class AddonUtil {
@@ -53,8 +48,7 @@ public class AddonUtil {
         }
     }
 
-    public static UUID fetchUUID(String nick, ServerLevel serverLevel) {
-
+    public static GameProfile fetchGameProfile(String nick, ServerLevel serverLevel) {
         try {
             GameProfile[] found = new GameProfile[1];
             serverLevel.getServer().getProfileRepository().findProfilesByNames(new String[]{nick}, new ProfileLookupCallback() {
@@ -67,10 +61,8 @@ public class AddonUtil {
                 public void onProfileLookupFailed(String profileName, Exception exception) {
 
                 }
-
-
             });
-            return found[0] == null ? null : found[0].getId();
+            return found[0];
         } catch (RuntimeException e) {
             return null;
         }

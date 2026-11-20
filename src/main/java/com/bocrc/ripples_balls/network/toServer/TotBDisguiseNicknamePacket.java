@@ -1,13 +1,13 @@
 package com.bocrc.ripples_balls.network.toServer;
 
 import com.bocrc.ripples_balls.PacketsAddonRegister;
-import com.bocrc.ripples_balls.client.ui.screen_jojomenu.container.CorpseMenu;
-import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
-import com.bocrc.ripples_balls.powersystem.standpower.act.ActDataStandEffect;
-import com.bocrc.ripples_balls.powersystem.standpower.act.ActedStandEntity;
+import com.bocrc.ripples_balls.init.power.AddonStands;
+import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.TotBUtil;
 import com.bocrc.ripples_balls.util.AddonUtil;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
-import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntity;
+import com.mojang.authlib.GameProfile;
+import com.mojang.authlib.yggdrasil.ProfileResult;
+import net.minecraft.Util;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -17,7 +17,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
-import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
 
 public record TotBDisguiseNicknamePacket(String disguiseNickname) implements CustomPacketPayload {
     private static CustomPacketPayload.Type<TotBDisguiseNicknamePacket> type;
@@ -47,11 +47,33 @@ public record TotBDisguiseNicknamePacket(String disguiseNickname) implements Cus
 
         @Override
         public void handle(TotBDisguiseNicknamePacket payload, IPayloadContext context) {
-            ServerPlayer player = (ServerPlayer) context.player();
-            UUID fetchedUUID = AddonUtil.fetchUUID(payload.disguiseNickname, (ServerLevel) context.player().level());
-            if (fetchedUUID != null) {
-                player.setData(AddonDataAttachmentTypes.PLAYER_DISGUISE_UUID, fetchedUUID);
+            if (!(context.player() instanceof ServerPlayer player)) return;
+            StandPower stand = StandPower.get(player);
+            if (stand == null || stand.getPowerType() != AddonStands.TOMB_OF_THE_BOOM.get()) return;
+
+            String nickname = payload.disguiseNickname.trim();
+            if (nickname.isEmpty() || nickname.equalsIgnoreCase(player.getGameProfile().getName())) {
+                TotBUtil.setDisguise(player, null);
+                return;
             }
+
+            ServerPlayer online = player.server.getPlayerList().getPlayerByName(nickname);
+            if (online != null) {
+                TotBUtil.setDisguise(player, online.getGameProfile());
+                return;
+            }
+
+            ServerLevel level = player.serverLevel();
+            CompletableFuture.supplyAsync(() -> {
+                GameProfile found = AddonUtil.fetchGameProfile(nickname, level);
+                if (found == null) return null;
+                ProfileResult withSkin = player.server.getSessionService().fetchProfile(found.getId(), true);
+                return withSkin != null ? withSkin.profile() : found;
+            }, Util.backgroundExecutor()).thenAcceptAsync(profile -> {
+                if (profile != null && !player.hasDisconnected()) {
+                    TotBUtil.setDisguise(player, profile);
+                }
+            }, player.server);
         }
     }
 

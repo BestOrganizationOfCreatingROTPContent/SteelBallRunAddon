@@ -8,6 +8,7 @@ import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.attachments.BlockTranspar
 import com.bocrc.ripples_balls.jojoimpl.stands.civil_war.guilt.GuiltData;
 import com.bocrc.ripples_balls.jojoimpl.stands.silent_way.core.SoundInfo;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.NailData;
+import com.mojang.authlib.properties.PropertyMap;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -15,12 +16,14 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.item.component.ResolvableProfile;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
+import java.util.Optional;
 import java.util.UUID;
 import java.util.function.Supplier;
 
@@ -79,8 +82,9 @@ public final class AddonDataAttachmentTypes {
 	public static final Supplier<AttachmentType<SoundInfo>> SOUNDS_WAE = ATTACHMENT_TYPES.register("sound_wae",()->
 			AttachmentType.builder(SoundInfo::new).serialize(SoundInfo.CODEC).build());
 
-	public static final Supplier<AttachmentType<UUID>> PLAYER_DISGUISE_UUID = ATTACHMENT_TYPES.register("player_disguise_uuid",
-			() -> AttachmentType.builder(() -> UUID.fromString("681a5650-b715-4b39-b1b5-86b399dbba69")).serialize(UUIDUtil.CODEC).sync(UUIDUtil.STREAM_CODEC).build());
+	public static final Supplier<AttachmentType<ResolvableProfile>> PLAYER_DISGUISE = ATTACHMENT_TYPES.register("player_disguise",
+			() -> AttachmentType.builder(() -> new ResolvableProfile(Optional.empty(), Optional.empty(), new PropertyMap()))
+					.serialize(ResolvableProfile.CODEC).sync(ResolvableProfile.STREAM_CODEC).build());
 
 	public static final Supplier<AttachmentType<Boolean>> PROJECTILE_SHARE_MAGNETISM = ATTACHMENT_TYPES.register("projectile_share_magnetism",
 			() -> AttachmentType.builder(obj -> obj instanceof Projectile? false: null).build());

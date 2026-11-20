@@ -1,7 +1,8 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.client.ui;
 
 import com.bocrc.ripples_balls.RipplesAddon;
-import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.client.TotBDisguiseLayer;
+import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.TotBUtil;
+import com.bocrc.ripples_balls.network.toServer.TotBDisguiseNicknamePacket;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -12,7 +13,7 @@ import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.component.ResolvableProfile;
+import net.neoforged.neoforge.network.PacketDistributor;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
@@ -26,7 +27,6 @@ public class PlayerDisguiseScreen extends Screen {
     private static final int BOX_WIDTH = 100;
     private static final int BOX_HEIGHT = 20;
     private static final int SPACING = 5;
-    @Nullable private ResolvableProfile disguise;
     private Button confirmButton;
 
     protected PlayerDisguiseScreen(Component title) {
@@ -39,9 +39,6 @@ public class PlayerDisguiseScreen extends Screen {
 
     @Override
     protected void init() {
-
-        if (mc.player != null)
-            this.disguise = TotBDisguiseLayer.getDisguise(mc.player);
 
         int y = this.height / 3;
         int x = (this.width - BOX_WIDTH) / 2;
@@ -60,16 +57,16 @@ public class PlayerDisguiseScreen extends Screen {
 
         this.searchBox = new EditBox(this.font, BOX_WIDTH, BOX_HEIGHT, Component.empty());
         this.searchBox.setMaxLength(16);
-        if (disguise != null)
-            this.searchBox.setValue(disguise.gameProfile().getName());
+        if (mc.player != null)
+            this.searchBox.setValue(TotBUtil.getDisguiseName(mc.player).orElse(""));
         widgets.add(searchBox);
 
         this.confirmButton = Button.builder(CONFIRM, onPress -> {
                     if (mc.player != null) {
                         String nickname = this.searchBox.getValue();
-                        // ya ne neiroset'
-                        // Made with Bob
-                        TotBDisguiseLayer.setDisguise(nickname);
+                        // ya neiroset'
+                        // Made with Tilto
+                        PacketDistributor.sendToServer(new TotBDisguiseNicknamePacket(nickname));
                     }
                     this.onClose();
                 })
