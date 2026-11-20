@@ -77,11 +77,16 @@ public final class AddonStandAbilities {
 			"time_rewind", key -> new AbilityType<>(key, TimeRewindAbility::new));
 
 	// <================================== Tomb of the Boom ==================================>
-
+	// todo de-separate abilities and its cancellable
 	public static final DeferredHolder<AbilityType<?>, AbilityType<MagnifyParticlesAbility>> MAGNIFY_PARTICLES = ABILITY_TYPES.register(
 			"totb_magnify_particles", key -> new AbilityType<>(key, MagnifyParticlesAbility::new));
 	public static final DeferredHolder<AbilityType<?>, AbilityType<CancelMagnifyParticlesAbility>> CANCEL_MAGNIFY_PARTICLES = ABILITY_TYPES.register(
 			"totb_cancel_magnify_particles", key -> new AbilityType<>(key, CancelMagnifyParticlesAbility::new));
+
+	public static final DeferredHolder<AbilityType<?>, AbilityType<MagnetBindingAbility>> MAGNET_BINDING = ABILITY_TYPES.register(
+			"totb_magnet_binding", key -> new AbilityType<>(key, MagnetBindingAbility::new));
+	public static final DeferredHolder<AbilityType<?>, AbilityType<CancelMagnetBindingAbility>> CANCEL_MAGNET_BINDING = ABILITY_TYPES.register(
+			"totb_cancel_magnet_binding", key -> new AbilityType<>(key, CancelMagnetBindingAbility::new));
 
 	public static final DeferredHolder<AbilityType<?>, AbilityType<EntityMagnetsAbility>> ENTITY_MAGNETS = ABILITY_TYPES.register(
 			"totb_entity_magnets", key -> new AbilityType<>(key, EntityMagnetsAbility::new));
