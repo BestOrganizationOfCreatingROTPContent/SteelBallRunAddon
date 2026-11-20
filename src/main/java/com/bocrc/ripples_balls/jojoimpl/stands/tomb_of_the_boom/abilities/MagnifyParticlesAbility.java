@@ -34,7 +34,7 @@ public class MagnifyParticlesAbility extends StandEntityAbility {
             LivingEntity aiming = power.getSummonedStandEntity() != null? power.getSummonedStandEntity(): power.getUser();
 
             ActionTargetAim target = LivingComponentAction.getAim(aiming);
-            if (target.getTarget().getEntity() instanceof LivingEntity livingEntity &&
+            if (target != null && target.getTarget().getEntity() instanceof LivingEntity livingEntity &&
                     ActionTarget.TargetType.ENTITY.equals(target.getTarget().getType()) &&
                     !effect.map(e -> e.getTargets().contains(livingEntity)).orElse(false)) {
                 return super.checkSpecificConditions(context);
