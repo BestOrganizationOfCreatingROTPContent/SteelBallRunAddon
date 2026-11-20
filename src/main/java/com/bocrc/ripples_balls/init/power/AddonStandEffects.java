@@ -3,9 +3,10 @@ package com.bocrc.ripples_balls.init.power;
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.BNRWKBombEffect;
 import com.bocrc.ripples_balls.jojoimpl.stands.chocolate_disco.ChocolateDiscoStandEffect;
-import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.effects.EntityMagnetsEffect;
 import com.bocrc.ripples_balls.jojoimpl.stands.silent_way.OwnSoundEffect;
 import com.bocrc.ripples_balls.jojoimpl.stands.silent_way.SoundCloudEffect;
+import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.effects.EntityMagnetsEffect;
+import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.effects.MagnetBindingEffect;
 import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.effects.MagnifyParticlesEffect;
 import com.bocrc.ripples_balls.powersystem.standpower.act.ActDataStandEffect;
 import com.github.standobyte.jojo.core.JojoRegistries;
@@ -18,6 +19,8 @@ public final class AddonStandEffects {
 
 	public static final DeferredHolder<EntityCustomEffectType<?>, EntityCustomEffectType<MagnifyParticlesEffect>> EFFECT_MAGNIFY_PARTICLES = STAND_EFFECT_TYPES.register(
             "tomb_of_the_boom_magnify_particles", key -> new EntityCustomEffectType<>(key, MagnifyParticlesEffect::new));
+	public static final DeferredHolder<EntityCustomEffectType<?>, EntityCustomEffectType<MagnetBindingEffect>> EFFECT_MAGNET_BINDING = STAND_EFFECT_TYPES.register(
+			"tomb_of_the_boom_effect_magnet", key -> new EntityCustomEffectType<>(key, MagnetBindingEffect::new));
 	public static final DeferredHolder<EntityCustomEffectType<?>, EntityCustomEffectType<EntityMagnetsEffect>> EFFECT_ENTITY_MAGNETS = STAND_EFFECT_TYPES.register(
 			"tomb_of_the_boom_entity_magnets", key -> new EntityCustomEffectType<>(key, EntityMagnetsEffect::new));
 
