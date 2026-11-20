@@ -6,6 +6,6 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 
-@EventBusSubscriber(modid = RipplesAddon.MOD_ID)
+//@EventBusSubscriber(modid = RipplesAddon.MOD_ID)
 public class TotBEvents {
 }

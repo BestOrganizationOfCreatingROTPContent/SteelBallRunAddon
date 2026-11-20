@@ -14,6 +14,6 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 
 import javax.annotation.Nullable;
 
-@EventBusSubscriber(modid = RipplesAddon.MOD_ID, value = Dist.CLIENT)
+//@EventBusSubscriber(modid = RipplesAddon.MOD_ID, value = Dist.CLIENT)
 public class TotBClientHandler {
 }
