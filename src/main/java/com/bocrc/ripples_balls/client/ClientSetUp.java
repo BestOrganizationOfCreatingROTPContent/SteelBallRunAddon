@@ -3,6 +3,7 @@ package com.bocrc.ripples_balls.client;
 import com.bocrc.ripples_balls.jojoimpl.horse_clothes.client.CamelClothesLayer;
 import com.bocrc.ripples_balls.jojoimpl.horse_clothes.client.HorseClothesLayer;
 import com.bocrc.ripples_balls.jojoimpl.horse_clothes.client.PigClothesLayer;
+import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.client.TotBDisguiseLayer;
 import net.minecraft.client.renderer.entity.CamelRenderer;
 import net.minecraft.client.renderer.entity.ChestedHorseRenderer;
 import net.minecraft.client.renderer.entity.HorseRenderer;
@@ -204,5 +205,6 @@ public class ClientSetUp {
         renderer.addLayer(new WiredMouthLayer<>(renderer));
         renderer.addLayer(new TuskBarrageArmsLayer<>(renderer,
                 new HumanoidArmorModel<>(context.bakeLayer(ModelLayers.PLAYER_OUTER_ARMOR))));
+        renderer.addLayer(new TotBDisguiseLayer<>(renderer));
     }
 }

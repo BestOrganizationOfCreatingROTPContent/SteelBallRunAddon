@@ -1,48 +1,36 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.client.renderer;
 
-import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.component.MeatMaskComponent;
 import com.github.standobyte.jojo.client.entityanim.IHumanoidAnimModel;
 import com.github.standobyte.jojo.client.firstperson.FirstPersonModelLayer;
-import com.github.standobyte.jojo.config.internal.packets.RemoteCommonConfigPacket;
-import com.github.standobyte.jojo.powersystem.entityaction.ActionComboStringTracker;
-import com.github.standobyte.jojo.powersystem.entityaction.LivingComponentAction;
-import com.github.standobyte.jojo.powersystem.entityaction.netcode.SyncType;
-import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.v1_21_4_stuff.renderstate.EntityRenderState;
 import com.github.standobyte.v1_21_4_stuff.renderstate.HumanoidRenderState;
 import com.github.standobyte.v1_21_4_stuff.renderstate.RenderStateCrutches;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
 import com.mojang.authlib.GameProfile;
-import com.mojang.authlib.properties.Property;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.AnimationUtils;
+import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.EntityModelSet;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.blockentity.SkullBlockRenderer;
 import net.minecraft.client.renderer.entity.*;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.DefaultPlayerSkin;
+import net.minecraft.client.resources.SkinManager;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ResolvableProfile;
-import net.minecraft.world.level.block.PlayerHeadBlock;
-import net.neoforged.neoforge.network.PacketDistributor;
 
-import java.util.Base64;
 import java.util.Optional;
-import java.util.UUID;
 
 public class DisguiseLayer<T extends LivingEntity, M extends HumanoidModel<T>> extends RenderLayer<T, M> implements FirstPersonModelLayer {
     private static HumanoidRenderState reusedState = new HumanoidRenderState();
@@ -68,25 +56,12 @@ public class DisguiseLayer<T extends LivingEntity, M extends HumanoidModel<T>> e
         Minecraft mc = Minecraft.getInstance();
         EntityRenderDispatcher entityRendererManager = mc.getEntityRenderDispatcher();
         M parentModel = getParentModel();
-
         if (profile != null) {
-            boolean slim = isSkinSlim(profile.gameProfile());
-            EntityModelSet modelSet = mc.getEntityModels();
-            PlayerModel<LivingEntity> model = new PlayerModel<>(modelSet.bakeLayer(slim ? ModelLayers.PLAYER_SLIM : ModelLayers.PLAYER), slim);
-            model.prepareMobModel(t, limbSwing, limbSwingAmount, packedLight);
-            model.setupAnim(t, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
-            EntityRenderState.resetPose(model);
-            parentModel.copyPropertiesTo((HumanoidModel<T>) model);
-            model.rightPants.copyFrom(parentModel.rightLeg);
-            model.leftPants.copyFrom(parentModel.leftLeg);
-            model.rightSleeve.copyFrom(parentModel.rightArm);
-            model.leftSleeve.copyFrom(parentModel.leftArm);
-            model.jacket.copyFrom(parentModel.body);
-            model.hat.copyFrom(parentModel.head);
-            model.rightArm.copyFrom(parentModel.rightArm);
-            model.leftArm.copyFrom(parentModel.leftArm);
-            VertexConsumer ivertexbuilder = buffer.getBuffer(RenderType.entityCutoutNoCull(mc.getSkinManager().getInsecureSkin(profile.gameProfile()).texture()));
-            model.renderToBuffer(poseStack, ivertexbuilder, packedLight, OverlayTexture.NO_OVERLAY);
+            renderPlayerDisguise(poseStack, buffer,
+                    mc, t, profile,
+                    limbSwing, limbSwingAmount,
+                    packedLight, ageInTicks,
+                    netHeadYaw, headPitch, parentModel);
         }
         if (data != null) {
             Optional<EntityType<?>> entityOp = EntityType.byString(data.getEntity().replace("entity.", "")
@@ -124,7 +99,31 @@ public class DisguiseLayer<T extends LivingEntity, M extends HumanoidModel<T>> e
         }
     }
 
+    public static void renderPlayerDisguise(PoseStack poseStack, MultiBufferSource buffer, Minecraft mc,
+                                      LivingEntity entity, ResolvableProfile disguise, float limbSwing,
+                                      float limbSwingAmount, int packedLight, float ageInTicks,
+                                      float netHeadYaw, float headPitch, HumanoidModel parentModel ) {
+        boolean slim = isSkinSlim(disguise.gameProfile());
+        EntityModelSet modelSet = mc.getEntityModels();
+        PlayerModel<LivingEntity> model = new PlayerModel<>(modelSet.bakeLayer(slim ? ModelLayers.PLAYER_SLIM : ModelLayers.PLAYER), slim);
+        model.prepareMobModel(entity, limbSwing, limbSwingAmount, packedLight);
+        model.setupAnim(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
+        EntityRenderState.resetPose(model);
+        parentModel.copyPropertiesTo((HumanoidModel<?>) model);
+        model.rightPants.copyFrom(parentModel.rightLeg);
+        model.leftPants.copyFrom(parentModel.leftLeg);
+        model.rightSleeve.copyFrom(parentModel.rightArm);
+        model.leftSleeve.copyFrom(parentModel.leftArm);
+        model.jacket.copyFrom(parentModel.body);
+        model.hat.copyFrom(parentModel.head);
+        model.rightArm.copyFrom(parentModel.rightArm);
+        model.leftArm.copyFrom(parentModel.leftArm);
+        VertexConsumer ivertexbuilder = buffer.getBuffer(RenderType.entityCutoutNoCull(mc.getSkinManager().getInsecureSkin(disguise.gameProfile()).texture()));
+        model.renderToBuffer(poseStack, ivertexbuilder, packedLight, OverlayTexture.NO_OVERLAY);
+    }
+
     public static boolean isSkinSlim(GameProfile profile) {
-        return DefaultPlayerSkin.get(profile).model().id().equals("slim");
+        SkinManager skinManager = Minecraft.getInstance().getSkinManager();
+        return skinManager.getInsecureSkin(profile).model().id().equals("slim");
     }
 }

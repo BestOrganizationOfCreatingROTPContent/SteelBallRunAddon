@@ -1,6 +1,7 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.abilities;
 
 import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.client.ui.PlayerDisguiseScreen;
+import com.github.standobyte.jojo.client.ClientProxy;
 import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
@@ -21,7 +22,7 @@ public class DisguiseAbility extends StandEntityAbility {
     @Override
     public ConditionCheck checkSpecificConditions(Power<?> power) {
         LivingEntity user = power.getUser();
-        if (user.getItemBySlot(EquipmentSlot.HEAD).getItem() instanceof ArmorItem armorItem ) {
+        if (user.getItemBySlot(EquipmentSlot.HEAD).getItem() instanceof ArmorItem armorItem) {
             return ConditionCheck.createNegative("no_iron_armor");
         }
         return super.checkSpecificConditions(power);
@@ -34,8 +35,8 @@ public class DisguiseAbility extends StandEntityAbility {
 
         @Override
         public void actionPerformStart() {
-            if (this.level().isClientSide()) {
-                Minecraft.getInstance().setScreen(new PlayerDisguiseScreen());
+            if (this.level().isClientSide() && powerUser.getEntityLiving(level()) == ClientProxy.getClientPlayer()) {
+                ClientProxy.openScreen(new PlayerDisguiseScreen());
             }
         }
     }

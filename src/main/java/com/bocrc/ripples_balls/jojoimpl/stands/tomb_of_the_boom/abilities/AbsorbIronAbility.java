@@ -1,6 +1,6 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.abilities;
 
-import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.IronUtil;
+import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.TotBUtil;
 import com.github.standobyte.jojo.mechanics.JojoDefinitions;
 import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
@@ -50,7 +50,7 @@ public class AbsorbIronAbility extends StandEntityAbility {
                 }
                 else if (aimTarget.getBlockPos() != null) {
                     BlockState blockState = level().getBlockState(aimTarget.getBlockPos());
-                    if (IronUtil.blockContainsIron(blockState)) {
+                    if (TotBUtil.blockContainsIron(blockState)) {
                         standPower.consumeStamina(-3, true);
                     }
                 }

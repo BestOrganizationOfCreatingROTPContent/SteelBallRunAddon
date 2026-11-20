@@ -80,7 +80,7 @@ public final class AddonDataAttachmentTypes {
 			AttachmentType.builder(SoundInfo::new).serialize(SoundInfo.CODEC).build());
 
 	public static final Supplier<AttachmentType<UUID>> PLAYER_DISGUISE_UUID = ATTACHMENT_TYPES.register("player_disguise_uuid",
-			() -> AttachmentType.builder(() -> UUID.fromString("681a5650-b715-4b39-b1b5-86b399dbba69")).serialize(UUIDUtil.CODEC).build());
+			() -> AttachmentType.builder(() -> UUID.fromString("681a5650-b715-4b39-b1b5-86b399dbba69")).serialize(UUIDUtil.CODEC).sync(UUIDUtil.STREAM_CODEC).build());
 
 	public static final Supplier<AttachmentType<Boolean>> PROJECTILE_SHARE_MAGNETISM = ATTACHMENT_TYPES.register("projectile_share_magnetism",
 			() -> AttachmentType.builder(obj -> obj instanceof Projectile? false: null).build());

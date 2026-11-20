@@ -3,7 +3,7 @@ package com.bocrc.ripples_balls.mixin;
 import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
-import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.IronUtil;
+import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.TotBUtil;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.projectile.ItemSupplier;
@@ -47,6 +47,6 @@ public abstract class ProjectileMixin extends Entity {
 
     @Inject(method = "onHitEntity", at = @At("HEAD"))
     private void onHitEntity(EntityHitResult result, CallbackInfo ci) {
-        IronUtil.addMagnetism(result.getEntity(), ((Projectile) (Object) this));
+        TotBUtil.addMagnetism(result.getEntity(), ((Projectile) (Object) this));
     }
 }

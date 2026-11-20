@@ -12,6 +12,7 @@ import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.component.ResolvableProfile;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
@@ -25,7 +26,7 @@ public class PlayerDisguiseScreen extends Screen {
     private static final int BOX_WIDTH = 100;
     private static final int BOX_HEIGHT = 20;
     private static final int SPACING = 5;
-    @Nullable private AbstractClientPlayer disguise;
+    @Nullable private ResolvableProfile disguise;
     private Button confirmButton;
 
     protected PlayerDisguiseScreen(Component title) {
@@ -38,6 +39,7 @@ public class PlayerDisguiseScreen extends Screen {
 
     @Override
     protected void init() {
+
         if (mc.player != null)
             this.disguise = TotBDisguiseLayer.getDisguise(mc.player);
 
@@ -59,14 +61,15 @@ public class PlayerDisguiseScreen extends Screen {
         this.searchBox = new EditBox(this.font, BOX_WIDTH, BOX_HEIGHT, Component.empty());
         this.searchBox.setMaxLength(16);
         if (disguise != null)
-            this.searchBox.setValue(disguise.getName().toString());
+            this.searchBox.setValue(disguise.gameProfile().getName());
         widgets.add(searchBox);
 
         this.confirmButton = Button.builder(CONFIRM, onPress -> {
                     if (mc.player != null) {
                         String nickname = this.searchBox.getValue();
-                        // скины по нику Tilto AI сюда
-                        //TotBDisguiseLayer.setDisguise(mc.player, );
+                        // ya ne neiroset'
+                        // Made with Bob
+                        TotBDisguiseLayer.setDisguise(nickname);
                     }
                     this.onClose();
                 })

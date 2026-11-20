@@ -40,10 +40,10 @@ public class CSClientHandler {
         if(entity instanceof LivingEntity living){
             ItemStack head = living.getItemBySlot(EquipmentSlot.HEAD);
             MeatMaskComponent data = head.get(AddonItemComponents.MEAT_MASK);
-            if(data != null){
+            if (data != null) {
                 event.setCanRender(TriState.FALSE);
-            } else if (head.getItem() == AddonItems.MEAT_MASK.asItem() && head.get(DataComponents.PROFILE) != null){
-                if(head.get(DataComponents.PROFILE).name().isPresent()){
+            } else if (head.getItem() == AddonItems.MEAT_MASK.asItem() && head.get(DataComponents.PROFILE) != null) {
+                if (head.get(DataComponents.PROFILE).name().isPresent()) {
                     event.setContent(Component.literal(head.get(DataComponents.PROFILE).name().get()));
                 }
             }
