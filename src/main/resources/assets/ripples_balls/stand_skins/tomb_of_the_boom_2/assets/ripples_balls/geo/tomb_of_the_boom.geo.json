@@ -445,13 +445,13 @@
 					]
 				},
 				{
-					"name": "head_rot",
+					"name": "head",
 					"parent": "torso_bend",
 					"pivot": [0, 20, 0]
 				},
 				{
-					"name": "head",
-					"parent": "head_rot",
+					"name": "head_rot",
+					"parent": "head",
 					"pivot": [0, 19.5, -0.5],
 					"cubes": [
 						{"origin": [-4, 19.5, -4.5], "size": [8, 8, 8], "uv": [0, 0]},
@@ -461,7 +461,7 @@
 				},
 				{
 					"name": "snout",
-					"parent": "head",
+					"parent": "head_rot",
 					"pivot": [0, 21.5, -4.775],
 					"cubes": [
 						{"origin": [-2, 17.5, -5.275], "size": [4, 3, 2], "inflate": 0.1, "pivot": [0, 18.5, -0.275], "rotation": [-12.5, 0, 0], "uv": [54, 104]}
@@ -479,7 +479,7 @@
 				},
 				{
 					"name": "left_eye",
-					"parent": "head",
+					"parent": "head_rot",
 					"pivot": [2.5, 22.5, -4.65],
 					"cubes": [
 						{"origin": [1.5, 22.5, -4.7], "size": [2, 1, 0], "uv": [109, 31]},
@@ -488,7 +488,7 @@
 				},
 				{
 					"name": "right_eye",
-					"parent": "head",
+					"parent": "head_rot",
 					"pivot": [-2.5, 22.5, -4.65],
 					"cubes": [
 						{"origin": [-3.5, 22.5, -4.7], "size": [2, 1, 0], "uv": [109, 30]},
@@ -505,8 +505,17 @@
 					"parent": "right_arm_xrot",
 					"pivot": [-6, 18, 0],
 					"cubes": [
-						{"origin": [-8, 8, -2], "size": [4, 12, 4], "inflate": 0.15, "uv": [0, 34]},
-						{"origin": [-8, 8, -2], "size": [4, 12, 4], "uv": [34, 37]}
+						{"origin": [-8, 14, -2], "size": [4, 6, 4], "inflate": 0.15, "uv": [0, 34]},
+						{"origin": [-8, 14, -2], "size": [4, 6, 4], "uv": [34, 37]}
+					]
+				},
+				{
+					"name": "right_arm_bend",
+					"parent": "right_arm",
+					"pivot": [-6, 14, 0],
+					"cubes": [
+						{"origin": [-8, 8, -2], "size": [4, 6, 4], "inflate": 0.15, "uv": [0, 40]},
+						{"origin": [-8, 8, -2], "size": [4, 6, 4], "uv": [34, 43]}
 					]
 				},
 				{
@@ -519,8 +528,17 @@
 					"parent": "left_arm_xrot",
 					"pivot": [6, 18, 0],
 					"cubes": [
-						{"origin": [4, 8, -2], "size": [4, 12, 4], "uv": [33, 20]},
-						{"origin": [4, 8, -2], "size": [4, 12, 4], "inflate": 0.15, "uv": [17, 37]}
+						{"origin": [4, 14, -2], "size": [4, 6, 4], "uv": [33, 20]},
+						{"origin": [4, 14, -2], "size": [4, 6, 4], "inflate": 0.15, "uv": [17, 37]}
+					]
+				},
+				{
+					"name": "left_arm_bend",
+					"parent": "left_arm",
+					"pivot": [6, 14, 0],
+					"cubes": [
+						{"origin": [4, 8, -2], "size": [4, 6, 4], "uv": [33, 26]},
+						{"origin": [4, 8, -2], "size": [4, 6, 4], "inflate": 0.15, "uv": [17, 43]}
 					]
 				}
 			]

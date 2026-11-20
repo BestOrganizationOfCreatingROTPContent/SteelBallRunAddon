@@ -49,6 +49,7 @@ public class StandInitTombOfTheBoom {
                         .addSkill(StandUnlockableSkill.unlockableAbility("projectile_share_magnetism", 100).prerequisiteSkill("entity_magnets"))
                         .addSkill(StandUnlockableSkill.unlockableAbility("sand_projectiles", 60).prerequisiteSkill("entity_magnets"))
                         .addSkill(StandUnlockableSkill.unlockableAbility("disguise", 50))
+                        .addSkill(new StandUnlockableSkill("item_use").setIsStartingSkill())
                         .addHumanoidStandStuff()
                 , id)
                 .standDimensions(0.466f, 1.4f)
