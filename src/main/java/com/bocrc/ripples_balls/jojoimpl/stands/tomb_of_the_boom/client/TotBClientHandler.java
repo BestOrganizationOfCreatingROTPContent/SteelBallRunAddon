@@ -16,19 +16,4 @@ import javax.annotation.Nullable;
 
 @EventBusSubscriber(modid = RipplesAddon.MOD_ID, value = Dist.CLIENT)
 public class TotBClientHandler {
-    @SubscribeEvent
-    public static void onClientTick(ClientTickEvent.Post event) {
-        ClientLevel level = Minecraft.getInstance().level;
-        if (level == null) return;
-        for (AbstractClientPlayer player : level.players()) {
-            player.refreshDisplayName();
-        }
-    }
-
-    @Nullable
-    public static PlayerSkin getDisguiseSkin(AbstractClientPlayer player) {
-        ResolvableProfile disguise = player.getData(AddonDataAttachmentTypes.PLAYER_DISGUISE);
-        if (disguise.name().isEmpty()) return null;
-        return Minecraft.getInstance().getSkinManager().getInsecureSkin(disguise.gameProfile());
-    }
 }

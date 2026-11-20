@@ -1,6 +1,6 @@
 package com.bocrc.ripples_balls.mixin.client;
 
-import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.client.TotBClientHandler;
+import com.bocrc.ripples_balls.jojoimpl.player_disguise.client.PlayerDisguiseClient;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.client.player.AbstractClientPlayer;
@@ -17,7 +17,7 @@ public class PlayerInfoMixin {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) return;
         if (mc.level.getPlayerByUUID(((PlayerInfo) (Object) this).getProfile().getId()) instanceof AbstractClientPlayer player) {
-            PlayerSkin disguise = TotBClientHandler.getDisguiseSkin(player);
+            PlayerSkin disguise = PlayerDisguiseClient.getDisguiseSkin(player);
             if (disguise != null) {
                 cir.setReturnValue(disguise);
             }

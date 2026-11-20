@@ -27,6 +27,7 @@ import net.minecraft.client.resources.SkinManager;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ResolvableProfile;
 
@@ -56,7 +57,7 @@ public class DisguiseLayer<T extends LivingEntity, M extends HumanoidModel<T>> e
         Minecraft mc = Minecraft.getInstance();
         EntityRenderDispatcher entityRendererManager = mc.getEntityRenderDispatcher();
         M parentModel = getParentModel();
-        if (profile != null) {
+        if (profile != null && !(t instanceof Player)) {
             renderPlayerDisguise(poseStack, buffer,
                     mc, t, profile,
                     limbSwing, limbSwingAmount,
