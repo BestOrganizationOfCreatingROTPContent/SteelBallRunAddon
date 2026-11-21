@@ -99,6 +99,9 @@ public final class AddonStandAbilities {
 	public static final DeferredHolder<AbilityType<?>, AbilityType<DisguiseAbility>> DISGUISE = ABILITY_TYPES.register(
 			"totb_disguise", key -> new AbilityType<>(key, DisguiseAbility::new));
 
+	public static final DeferredHolder<AbilityType<?>, AbilityType<ChaseEntityAbility>> CHASE_TARGET = ABILITY_TYPES.register(
+			"totb_chase_target", key -> new AbilityType<>(key, ChaseEntityAbility::new));
+
     // <================================== Chocolate Disco ==================================>
 	public static final DeferredHolder<AbilityType<?>, AbilityType<CSSelectGrid>> CS_SELECT_GRID = ABILITY_TYPES.register("cs_select_grid", key -> new AbilityType<>(key, CSSelectGrid::new));
 	public static final DeferredHolder<AbilityType<?>, AbilityType<CSSelectEntity>> CS_SELECT_ENTITY = ABILITY_TYPES.register("cs_select_entity", key -> new AbilityType<>(key, CSSelectEntity::new));

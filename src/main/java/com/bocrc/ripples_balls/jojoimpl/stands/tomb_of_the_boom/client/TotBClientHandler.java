@@ -2,6 +2,7 @@ package com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.client;
 
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
+import com.github.standobyte.jojo.client.entityrender.stand.StandEntityRenderer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.AbstractClientPlayer;
@@ -16,4 +17,5 @@ import javax.annotation.Nullable;
 
 //@EventBusSubscriber(modid = RipplesAddon.MOD_ID, value = Dist.CLIENT)
 public class TotBClientHandler {
+
 }

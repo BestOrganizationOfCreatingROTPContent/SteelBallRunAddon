@@ -34,6 +34,7 @@ public class StandInitTombOfTheBoom {
                         .addAbility("cancel_entity_magnets", AddonStandAbilities.CANCEL_ENTITY_MAGNETS)
                         .addAbility("sand_projectiles", AddonStandAbilities.SAND_PROJECTILES)
                         .addAbility("disguise", AddonStandAbilities.DISGUISE)
+                        .addAbility("chase_target", AddonStandAbilities.CHASE_TARGET)
 
                         .makeControlScheme("hotbar")
                         .makeHotbar(0, USE_SPECIAL, SWITCH_SPECIAL)
@@ -45,6 +46,7 @@ public class StandInitTombOfTheBoom {
                         .addHotbarSlotVariation("cancel_entity_magnets", "entity_magnets", InputKey.Modifier.CONTROL, InputMethod.CLICK)
                         .addToHotbar("sand_projectiles", 0, InputMethod.CLICK)
                         .addToHotbar("disguise", 0, InputMethod.CLICK)
+                        .addToHotbar("chase_target", 0, InputMethod.CLICK)
                         .finalizeControlScheme()
 
                         .addSkill(StandUnlockableSkill.unlockableAbility("magnify_particles", 75).withAbility("cancel_magnify_particles"))
