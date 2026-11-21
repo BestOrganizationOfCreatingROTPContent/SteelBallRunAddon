@@ -1,7 +1,9 @@
 {
-  "stand_skin.name": "",
-  "stand_skin.desc": "",
-  
+  "stand_skin.name": "Catch the Rainbow",
+  "stand_skin.desc": "Basic stand skin",
+  "stand.ripples_balls.catch_tr": "Catch the Rainbow",
+  "stand.ripples_balls.catch_tr.desc": "A power-type mask Stand that allows its user to manipulate the raindrops to its own purposes being able even of meld with the rain",
+
   "jojo_ripples.ability.ctr_rain_blade": "Catch the Blade",
   "jojo_ripples.skill.ctr_rain_blade": "Catch the Blade",
   "jojo_ripples.skill.ctr_rain_blade.desc": "Gather rain drops to make a knife and throw it",

@@ -1,6 +1,8 @@
 {
-  "stand_skin.name": "",
-  "stand_skin.desc": "",
-  
+  "stand_skin.name": "Civil War",
+  "stand_skin.desc": "Basic stand skin",
+  "stand.ripples_balls.civil_war": "Civil War",
+  "stand.ripples_balls.civil_war.desc": "Brings back everything its victims have abandoned and feel guilty about, burying them under their own guilt",
+
   "jojo_ripples.ability.civil_war_get_guilt": "(WIP) Check Guilt"
 }

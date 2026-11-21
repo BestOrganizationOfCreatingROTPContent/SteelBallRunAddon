@@ -1,6 +1,8 @@
 {
   "stand_skin.name": "Scary Monsters",
   "stand_skin.desc": "Basic stand skin",
+  "stand.ripples_balls.scary_monsters": "Scary Monsters",
+  "stand.ripples_balls.scary_monsters.desc": "An integrated Stand which can transform its user and others into dinosaurs.",
   
   "jojo_ripples.skill.dinosaur_form": "Dinosaur Form",
   "jojo_ripples.skill.dinosaur_form.desc": "Opening the Stand HUD turns you into a raptor hybrid.",
