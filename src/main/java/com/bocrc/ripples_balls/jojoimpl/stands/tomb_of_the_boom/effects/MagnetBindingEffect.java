@@ -36,6 +36,7 @@ public class MagnetBindingEffect extends StandEffectInstance {
             remove();
             return;
         }
+        if (userPower == null) return;
 
         if (startsResisting()) {
             double spaceLeft = chainDistance() - safeDistance;
@@ -46,12 +47,12 @@ public class MagnetBindingEffect extends StandEffectInstance {
             Vec3 resistance = toChained.scale(0.1).scale(Math.pow(leftRatio, 4));
             if (chainedWith instanceof Mob mob && mob.isNoAi()) {
                 this.target.addDeltaMovement(resistance);
-            } else {
+            } else if (userPower.getSummonedStandEntity() != target) {
                 double sizeRatio = this.chainedWith.getBoundingBox().getSize() / this.target.getBoundingBox().getSize();
                 sizeRatio = sizeRatio == 1.0? 0.5: sizeRatio;
 
                 this.target.addDeltaMovement(resistance.scale(sizeRatio));
-                this.chainedWith.addDeltaMovement(resistance.reverse().scale(1 / sizeRatio));
+                if (userPower.getSummonedStandEntity() != chainedWith) this.chainedWith.addDeltaMovement(resistance.reverse().scale(1 / sizeRatio));
             }
         }
     }
@@ -59,8 +60,13 @@ public class MagnetBindingEffect extends StandEffectInstance {
     @Override
     protected void stop() {}
 
+    public void setChainLength(double safeDistance, double threshold) {
+        this.safeDistance = safeDistance;
+        this.threshold = threshold;
+    }
+
     public double chainDistance() {
-        if (chainedWith == null) return 0.0;
+        if (chainedWith == null || getTarget() == null) return 0.0;
 
         return MathUtil.getAABBDistance(chainedWith.getBoundingBox(), target.getBoundingBox());
     }

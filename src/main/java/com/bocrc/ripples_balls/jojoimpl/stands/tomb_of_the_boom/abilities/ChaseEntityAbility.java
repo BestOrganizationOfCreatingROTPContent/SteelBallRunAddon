@@ -1,26 +1,41 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.abilities;
 
 import com.bocrc.ripples_balls.init.power.AddonStandEffects;
-import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.effects.ChaseTargetEffect;
-import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.effects.MagnifyParticlesEffect;
+import com.bocrc.ripples_balls.jojoimpl.simple_navigation.FlyingPathNavigation2;
+import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.effects.MagnetBindingEffect;
+import com.github.standobyte.jojo.client.entityrender.ModelUtil;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
+import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.LivingComponentAction;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
+import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntity;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntityAbility;
 import com.github.standobyte.jojo.subsystems.target.ActionTarget;
+import com.github.standobyte.jojoimpl.stands._entitybase.StandEntityManualControlToggle;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.phys.Vec3;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
 
 public class ChaseEntityAbility extends StandEntityAbility {
     public ChaseEntityAbility(AbilityType<?> abilityType, AbilityId abilityId) {
         super(abilityType, abilityId, ChaseEntityAbility.ChaseEntity::new);
+        setDefaultPhaseLength(ActionPhase.PERFORM, 120);
     }
     public static class ChaseEntity extends EntityActionInstance {
         public ChaseEntity(EntityActionType ability) {
             super(ability);
         }
+
+        public FlyingPathNavigation2 pathNavigation;
+        public List<Vec3> trailPoints = new ArrayList<>();
+        private LivingEntity curTarget;
 
         @Override
         public void actionPerformStart() {
@@ -28,10 +43,73 @@ public class ChaseEntityAbility extends StandEntityAbility {
             if (stand == null) return;
             ActionTarget target = LivingComponentAction.getAim(getPerformer()).getTarget();
             if (target.getEntity() instanceof LivingEntity targetEntity) {
-                ChaseTargetEffect effect = stand.userStandEffects.getOrCreateEffect(AddonStandEffects.EFFECT_CHASE.get());
-                effect.withStand(stand);
-                effect.setTargetEntity(targetEntity);
+                StandEntity totb = stand.getSummonedStandEntity();
+                if (totb == null) return;
+                totb.setCanFollowUser(false);
+                curTarget = targetEntity;
             }
+        }
+
+        @Override
+        public void actionTick() {
+            StandPower stand = StandPower.get(powerUser.getEntityLiving(level()));
+            StandEntity totb = stand.getSummonedStandEntity();
+            if (level().isClientSide()) {
+                Vec3 trailPoint = ModelUtil.getModelPartPos(totb, "torso_bend", Vec3.ZERO).add(totb.position());
+                trailPoints.addFirst(trailPoint);
+            }
+            if (totb == null || curTarget == null) return;
+            if (totb.followingUserIsEnabled() || totb.isManuallyControlled()) {
+                StandEntityManualControlToggle.off(totb.level(), totb, true);
+            }
+            if (pathNavigation == null) {
+                pathNavigation = new FlyingPathNavigation2(totb);
+            }
+            LivingEntity user = getPowerUser();
+            pathNavigation.range = (float) (totb.distanceTo(user) + totb.getMaxRangeForMovement(user));
+            pathNavigation.moveTo(curTarget, 1);
+            pathNavigation.tick();
+            double distanceToTarget = totb.position().vectorTo(curTarget.position()).length();
+            if (distanceToTarget < 1.5) {
+                MagnetBindingEffect bindingEffect = new MagnetBindingEffect(curTarget, totb);
+                bindingEffect.withStand(stand);
+                stand.userStandEffects.addEffect(bindingEffect);
+                bindingEffect.setChainLength(2d, 2d);
+                List<Entity> nearbyEntities = level().getEntities(
+                        getPowerUser(),
+                        getPowerUser().getBoundingBox().inflate(totb.getMaxRange()),
+                        entity -> bindingEffect.getTarget() != entity
+                        && stand.userStandEffects.getEffectsOfType(AddonStandEffects.EFFECT_MAGNET_BINDING.get()).noneMatch(otherBindingEffect -> otherBindingEffect.target == entity)
+                        && entity instanceof LivingEntity
+                        && entity != getPowerUser()
+                        && entity != totb
+                        && entity != curTarget);
+                if (!nearbyEntities.isEmpty()) {
+                    Optional<Entity> magneticEntity = nearbyEntities.stream().filter(entity ->
+                            stand.userStandEffects.getEffectsOfType(AddonStandEffects.EFFECT_ENTITY_MAGNETS.get())
+                                    .anyMatch(magnetsEffect -> magnetsEffect.getTarget() == entity)).findFirst();
+                    boolean curTargetIsMagnetic = stand.userStandEffects.getEffectsOfType(AddonStandEffects.EFFECT_ENTITY_MAGNETS.get())
+                            .anyMatch(magnetsEffect -> magnetsEffect.getTarget() == curTarget);
+
+                    curTarget = magneticEntity.isPresent() && curTargetIsMagnetic ? (LivingEntity) magneticEntity.get() : (LivingEntity) nearbyEntities.getFirst();
+                }
+                else {
+                    setPhase(ActionPhase.PERFORM, 119);
+                }
+            }
+        }
+
+        @Override
+        public void actionPerformEnd() {
+            if (pathNavigation != null) {
+                pathNavigation.stop();
+            }
+            StandPower stand = StandPower.get(powerUser.getEntityLiving(level()));
+            StandEntity totb = stand != null ? stand.getSummonedStandEntity() : null;
+            if (totb == null) return;
+            totb.setCanFollowUser(true);
+            totb.retract();
+            totb.updateNoPhysics();
         }
     }
 }
