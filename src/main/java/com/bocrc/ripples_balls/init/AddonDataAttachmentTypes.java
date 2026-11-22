@@ -28,6 +28,9 @@ import java.util.UUID;
 import java.util.function.Supplier;
 
 public final class AddonDataAttachmentTypes {
+	// todo replace all the default uuid with this
+	public static final UUID DEFAULT_UUID = UUID.fromString("681a5650-b715-4b39-b1b5-86b399dbba69");
+
 	public static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, RipplesAddon.MOD_ID);
 
 	public static final Supplier<AttachmentType<Integer>> MEAT = ATTACHMENT_TYPES.register("meat",
@@ -88,4 +91,7 @@ public final class AddonDataAttachmentTypes {
 
 	public static final Supplier<AttachmentType<Boolean>> PROJECTILE_SHARE_MAGNETISM = ATTACHMENT_TYPES.register("projectile_share_magnetism",
 			() -> AttachmentType.builder(obj -> obj instanceof Projectile? false: null).build());
+
+	public static final Supplier<AttachmentType<UUID>> MAGNET_BINDING_LATEST_TARGET_ID = ATTACHMENT_TYPES.register("magnet_binding_latest_target_id",
+			() -> AttachmentType.builder(() -> DEFAULT_UUID).serialize(UUIDUtil.CODEC).build());
 }
