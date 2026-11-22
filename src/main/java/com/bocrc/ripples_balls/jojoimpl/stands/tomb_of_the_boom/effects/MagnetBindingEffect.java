@@ -82,7 +82,8 @@ public class MagnetBindingEffect extends StandEffectInstance {
         double rangeSqr = range * range;
         return power.userStandEffects.getEffectsOfType(AddonStandEffects.EFFECT_MAGNET_BINDING.get())
                 .filter(effect -> {
-                    return effect.target.distanceToSqr(user) < rangeSqr || effect.chainedWith.distanceToSqr(user) < rangeSqr;
+                    return (effect.target != null && effect.target.distanceToSqr(user) < rangeSqr) ||
+                            (effect.chainedWith != null && effect.chainedWith.distanceToSqr(user) < rangeSqr);
                 });
     }
 }
