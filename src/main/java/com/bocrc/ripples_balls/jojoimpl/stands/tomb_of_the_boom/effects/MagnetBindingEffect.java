@@ -66,7 +66,7 @@ public class MagnetBindingEffect extends StandEffectInstance {
     }
 
     public double chainDistance() {
-        if (chainedWith == null || getTarget() == null) return 0.0;
+        if (chainedWith == null || target == null) return 0.0;
 
         return MathUtil.getAABBDistance(chainedWith.getBoundingBox(), target.getBoundingBox());
     }
