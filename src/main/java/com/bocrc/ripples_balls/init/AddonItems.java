@@ -310,7 +310,7 @@ public final class AddonItems {
                 output.accept(SAINTS_RIGHT_LEG);
                 output.accept(SAINTS_LEFT_LEG);
                 output.accept(STEEL_BALL.get().getDefaultInstance());
-                output.accept(WRECKING_BALL.get().getDefaultInstance());
+//                output.accept(WRECKING_BALL.get().getDefaultInstance());
 //                output.accept(RINGOS_WATCH);
                 output.accept(EXPLOSIVE);
                 output.accept(KAMIKAZE_BELT);
