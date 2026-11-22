@@ -1,10 +1,17 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.client;
 
-import com.bocrc.ripples_balls.init.power.AddonStandEffects;
+import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
+import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.effects.MagnetBindingEffect;
+import com.github.standobyte.jojo.client.ClientPowerCache;
 import com.github.standobyte.jojo.client.ui.marker.MarkerRenderer;
+import com.github.standobyte.jojo.powersystem.PowerClass;
+import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import net.minecraft.client.Minecraft;
+import net.minecraft.world.entity.LivingEntity;
 
 import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
 
 public class TotBMagnetBingingMarker extends MarkerRenderer {
     public TotBMagnetBingingMarker(Minecraft mc) {
@@ -17,6 +24,19 @@ public class TotBMagnetBingingMarker extends MarkerRenderer {
 
     @Override
     protected void updatePositions(List<MarkerInstance> list, float partialTick) {
-        fillWithStandEffectTargets(list, partialTick, AddonStandEffects.EFFECT_MAGNET_BINDING.get(), 20, mc, false);
+        UUID uuid = mc.player.getData(AddonDataAttachmentTypes.MAGNET_BINDING_LATEST_TARGET_ID);
+        LivingEntity latestTarget = mc.level.getEntities().get(uuid) instanceof LivingEntity l? l: null;
+
+        if (latestTarget == null) return;
+
+        if (mc.player.distanceTo(latestTarget) <= 20)
+            list.add(new MarkerInstance(entityMarkerPos(latestTarget, partialTick), true, Optional.empty()));
+
+        StandPower standPower = ClientPowerCache.getPower(PowerClass.STAND);
+        if (standPower == null) return;
+        MagnetBindingEffect.getEffectsInRange(standPower, 20, mc.player).forEach(e -> {
+            list.add(new MarkerInstance(entityMarkerPos(e.target, partialTick), false, Optional.of(e)));
+            if (latestTarget != e.chainedWith) list.add(new MarkerInstance(entityMarkerPos(e.chainedWith, partialTick), false, Optional.of(e)));
+        });
     }
 }

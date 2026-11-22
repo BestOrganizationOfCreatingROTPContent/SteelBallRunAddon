@@ -1,9 +1,11 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.effects;
 
 import com.bocrc.ripples_balls.RipplesAddon;
+import com.bocrc.ripples_balls.init.power.AddonStandEffects;
 import com.bocrc.ripples_balls.util.AddonMathUtil;
 import com.bocrc.ripples_balls.util.AddonUtil;
 import com.github.standobyte.jojo.entityattachment.custom_effect.EntityCustomEffectType;
+import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.powersystem.standpower.effect.StandEffectInstance;
 import com.github.standobyte.jojo.util.functions.MathUtil;
 import net.minecraft.core.Holder;
@@ -20,6 +22,7 @@ import net.neoforged.neoforge.common.Tags;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.*;
+import java.util.stream.Stream;
 
 // todo rewrite this to multiple instances
 public class MagnifyParticlesEffect extends StandEffectInstance {
@@ -158,5 +161,17 @@ public class MagnifyParticlesEffect extends StandEffectInstance {
 
     public boolean isEntitiesLimitReached() {
         return targets.size() >= ENTITIES_LIMIT;
+    }
+
+    /**
+     * @see com.github.standobyte.jojo.powersystem.standpower.effect.UserStandEffects#getEffectsInRange
+     */
+
+    public static Stream<MagnifyParticlesEffect> getEffectsInRange(StandPower power, double range, LivingEntity user) {
+        double rangeSqr = range * range;
+        return power.userStandEffects.getEffectsOfType(AddonStandEffects.EFFECT_MAGNIFY_PARTICLES.get())
+                .filter(effect -> {
+                    return effect.targets.stream().anyMatch(t -> t.distanceToSqr(user) < rangeSqr);
+                });
     }
 }

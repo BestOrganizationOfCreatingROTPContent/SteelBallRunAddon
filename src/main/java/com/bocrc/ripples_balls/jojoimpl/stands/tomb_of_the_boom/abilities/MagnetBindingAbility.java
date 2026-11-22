@@ -1,7 +1,6 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.abilities;
 
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
-import com.bocrc.ripples_balls.init.power.AddonStandEffects;
 import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.effects.MagnetBindingEffect;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
@@ -32,18 +31,15 @@ public class MagnetBindingAbility extends StandEntityAbility {
             ActionTarget target = LivingComponentAction.getAim(performer).getTarget();
             if (target.getEntity() instanceof LivingEntity targetEntity) {
                 //if (!level().isClientSide()) {
-                    MagnetBindingEffect effect = power.userStandEffects.getOrCreateEffect(AddonStandEffects.EFFECT_MAGNET_BINDING.get(), targetEntity);
                     UUID lastTargetId = power.getUser().getData(AddonDataAttachmentTypes.MAGNET_BINDING_LATEST_TARGET_ID);
 
                     if (!lastTargetId.equals(AddonDataAttachmentTypes.DEFAULT_UUID) &&
                             (level().getEntities().get(lastTargetId) instanceof LivingEntity latestTarget &&
                             latestTarget != targetEntity)) {
-                        effect.setChainedWith(latestTarget);
-
-                        var effect2 = power.userStandEffects.getOrCreateEffect(AddonStandEffects.EFFECT_MAGNET_BINDING.get());
-                        effect2.setChainedWith(latestTarget);
+                        MagnetBindingEffect effect = new MagnetBindingEffect(latestTarget, targetEntity);
+                        power.userStandEffects.addEffect(effect);
+                        effect.withStand(power);
                     }
-                    effect.withStand(power);
                 //}
                 power.getUser().setData(AddonDataAttachmentTypes.MAGNET_BINDING_LATEST_TARGET_ID, targetEntity.getUUID());
             }

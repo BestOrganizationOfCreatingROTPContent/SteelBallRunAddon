@@ -8,10 +8,13 @@ import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.LivingComponentAction;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
+import com.github.standobyte.jojo.powersystem.standpower.effect.StandEffectInstance;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntity;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntityAbility;
 import com.github.standobyte.jojo.subsystems.target.ActionTarget;
 import net.minecraft.world.entity.LivingEntity;
+
+import java.util.stream.Stream;
 
 public class CancelMagnetBindingAbility extends StandEntityAbility {
     public CancelMagnetBindingAbility(AbilityType<?> abilityType, AbilityId abilityId) {
@@ -28,8 +31,8 @@ public class CancelMagnetBindingAbility extends StandEntityAbility {
 
             ActionTarget target = LivingComponentAction.getAim(performer).getTarget();
             if (target.getEntity() instanceof LivingEntity targetEntity) {
-                MagnetBindingEffect effect = power.userStandEffects.getOrCreateEffect(AddonStandEffects.EFFECT_MAGNET_BINDING.get(), targetEntity);
-                effect.remove();
+                Stream<MagnetBindingEffect> effects = power.userStandEffects.getEffectsOfType(AddonStandEffects.EFFECT_MAGNET_BINDING.get());
+                effects.filter(e -> e.target == targetEntity || e.chainedWith == targetEntity).forEach(StandEffectInstance::remove);
             }
         }
     }
