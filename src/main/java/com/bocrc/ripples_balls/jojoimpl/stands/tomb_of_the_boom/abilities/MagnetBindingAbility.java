@@ -39,6 +39,9 @@ public class MagnetBindingAbility extends StandEntityAbility {
                             (level().getEntities().get(lastTargetId) instanceof LivingEntity latestTarget &&
                             latestTarget != targetEntity)) {
                         effect.setChainedWith(latestTarget);
+
+                        var effect2 = power.userStandEffects.getOrCreateEffect(AddonStandEffects.EFFECT_MAGNET_BINDING.get());
+                        effect2.setChainedWith(latestTarget);
                     }
                     effect.withStand(power);
                 //}

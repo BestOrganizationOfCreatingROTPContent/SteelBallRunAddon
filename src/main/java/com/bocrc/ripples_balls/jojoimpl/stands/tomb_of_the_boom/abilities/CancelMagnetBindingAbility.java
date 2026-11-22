@@ -23,15 +23,13 @@ public class CancelMagnetBindingAbility extends StandEntityAbility {
 
         @Override
         public void actionPerformStart() {
-            if (!level().isClientSide()) {
-                StandEntity stand = performer instanceof StandEntity s? s: null;
-                StandPower power = stand.getUserPower();
+            StandEntity stand = performer instanceof StandEntity s? s: null;
+            StandPower power = stand.getUserPower();
 
-                ActionTarget target = LivingComponentAction.getAim(performer).getTarget();
-                if (target.getEntity() instanceof LivingEntity targetEntity) {
-                    MagnetBindingEffect effect = power.userStandEffects.getOrCreateEffect(AddonStandEffects.EFFECT_MAGNET_BINDING.get(), targetEntity);
-                    effect.remove();
-                }
+            ActionTarget target = LivingComponentAction.getAim(performer).getTarget();
+            if (target.getEntity() instanceof LivingEntity targetEntity) {
+                MagnetBindingEffect effect = power.userStandEffects.getOrCreateEffect(AddonStandEffects.EFFECT_MAGNET_BINDING.get(), targetEntity);
+                effect.remove();
             }
         }
     }
