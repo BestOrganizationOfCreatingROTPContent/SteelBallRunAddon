@@ -1,4 +1,4 @@
-package com.bocrc.ripples_balls.client.projectiletracer;
+package com.bocrc.ripples_balls.client.tracers;
 
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.ProjectileWithTracer;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
@@ -13,6 +13,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FastColor;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
@@ -28,25 +29,47 @@ public class TrailRenderer {
 
 
 
-    public void renderTrail(Projectile projectile,
+    public static void renderTrail(Projectile projectile,
                             PoseStack poseStack,
                             int packedLight,
                             float partialTicks,
                             int color,
                             float alpha,
                             float projectileSize,
-                            MultiBufferSource bufferSource
-    ){
+                            MultiBufferSource bufferSource)
+    {
         if (!(projectile instanceof ProjectileWithTracer projectileWithTracer)) return;
 
-        List<Vec3> points = projectileWithTracer.getTrailPoints();
-        points.addFirst(projectile.getPosition(partialTicks));
-        while (points.size() > projectileWithTracer.trailLength() && !Minecraft.getInstance().isPaused() && !Minecraft.getInstance().level.tickRateManager().isFrozen()) {
+        renderTrail(projectileWithTracer.getTrailPoints(),
+                    projectileWithTracer.trailLength(),
+                    projectile,
+                    poseStack,
+                    packedLight,
+                    partialTicks,
+                    color,
+                    alpha,
+                    projectileSize,
+                    bufferSource.getBuffer(PROJECTILE_TRAILS));
+    }
+
+    public static void renderTrail(List<Vec3> points,
+                            float trailLength,
+                            Entity entity,
+                            PoseStack poseStack,
+                            int packedLight,
+                            float partialTicks,
+                            int color,
+                            float alpha,
+                            float entitySize,
+                            VertexConsumer consumer)
+    {
+        points.addFirst(entity.getPosition(partialTicks));
+        while (points.size() > trailLength && !Minecraft.getInstance().isPaused() && !Minecraft.getInstance().level.tickRateManager().isFrozen()) {
             points.removeLast();
         }
         if (points.size() < 2) return;
 
-        Vec3 projectilePos = points.getFirst();
+        Vec3 entityPos = points.getFirst();
 
         Vec3[] leftUp = new Vec3[points.size()];
         Vec3[] rightUp = new Vec3[points.size()];
@@ -55,18 +78,18 @@ public class TrailRenderer {
 
         for (int i = 0; i < points.size(); i++) {
 
-            Vec3 projectileMovement;
+            Vec3 entityMovement;
 
-            if (i < points.size() - 1) projectileMovement = points.get(i).vectorTo(points.get(i + 1)).normalize();
-            else projectileMovement = projectile.getDeltaMovement().normalize();
+            if (i < points.size() - 1) entityMovement = points.get(i).vectorTo(points.get(i + 1)).normalize();
+            else entityMovement = entity.getDeltaMovement().normalize();
 
-            Vec3 p = points.get(i).subtract(projectilePos);
+            Vec3 p = points.get(i).subtract(entityPos);
 
             float t = ((float) i + partialTicks);
-            float w = Mth.lerp(t, projectileSize, projectileSize);
+            float w = Mth.lerp(t, entitySize, entitySize);
 
-            float yRotation = (float) Math.atan2(projectileMovement.x, projectileMovement.z);
-            float xRotation = (float) Math.atan(projectileMovement.y);
+            float yRotation = (float) Math.atan2(entityMovement.x, entityMovement.z);
+            float xRotation = (float) Math.atan(entityMovement.y);
 
             Vec3 offset1 = new Vec3(0.5f, 0.5f, 0).xRot(xRotation).yRot(yRotation).scale(w);
             Vec3 offset2 = new Vec3(0.5f, -0.5f, 0).xRot(xRotation).yRot(yRotation).scale(w);
@@ -76,7 +99,6 @@ public class TrailRenderer {
             leftDown[i] = p.subtract(offset2);
             rightDown[i] = p.subtract(offset1);
         }
-        VertexConsumer consumer = bufferSource.getBuffer(PROJECTILE_TRAILS);
         for (int i = 0; i < points.size() - 1; i++) {
             Vec3 va = leftUp[i];
             Vec3 va1 = leftUp[i + 1];
@@ -87,8 +109,8 @@ public class TrailRenderer {
             Vec3 vd = leftDown[i];
             Vec3 vd1 = leftDown[i + 1];
 
-            float t1 = ((float) i + partialTicks) / (projectileWithTracer.trailLength()+1);
-            float t2 = ((float) (i + 1) + partialTicks) / (projectileWithTracer.trailLength()+1);
+            float t1 = ((float) i + partialTicks) / (trailLength+1);
+            float t2 = ((float) (i + 1) + partialTicks) / (trailLength+1);
 
             float a1 = Mth.lerp(t1, alpha, 0);
             float a2 = Mth.lerp(t2, alpha, 0);
