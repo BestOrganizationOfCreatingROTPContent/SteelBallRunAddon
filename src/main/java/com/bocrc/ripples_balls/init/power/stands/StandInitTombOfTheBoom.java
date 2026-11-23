@@ -35,6 +35,7 @@ public class StandInitTombOfTheBoom {
                         .addAbility("sand_projectiles", AddonStandAbilities.SAND_PROJECTILES)
                         .addAbility("disguise", AddonStandAbilities.DISGUISE)
                         .addAbility("chase_target", AddonStandAbilities.CHASE_TARGET)
+                        .addAbility("blademail", AddonStandAbilities.BLADEMAIL)
 
                         .makeControlScheme("hotbar")
                         .makeHotbar(0, USE_SPECIAL, SWITCH_SPECIAL)
@@ -47,6 +48,7 @@ public class StandInitTombOfTheBoom {
                         .addToHotbar("sand_projectiles", 0, InputMethod.CLICK)
                         .addToHotbar("disguise", 0, InputMethod.CLICK)
                         .addToHotbar("chase_target", 0, InputMethod.CLICK)
+                        .addToHotbar("blademail", 0, InputMethod.CLICK)
                         .finalizeControlScheme()
 
                         .addSkill(StandUnlockableSkill.unlockableAbility("magnify_particles", 75).withAbility("cancel_magnify_particles"))
@@ -56,6 +58,7 @@ public class StandInitTombOfTheBoom {
                         .addSkill(StandUnlockableSkill.unlockableAbility("projectile_share_magnetism", 100).prerequisiteSkill("entity_magnets"))
                         .addSkill(StandUnlockableSkill.unlockableAbility("sand_projectiles", 60).prerequisiteSkill("entity_magnets"))
                         .addSkill(StandUnlockableSkill.unlockableAbility("disguise", 50))
+                        .addSkill(StandUnlockableSkill.unlockableAbility("blademail", 70))
                         .addSkill(new StandUnlockableSkill("item_use").setIsStartingSkill())
                         .addHumanoidStandStuff()
                 , id)
