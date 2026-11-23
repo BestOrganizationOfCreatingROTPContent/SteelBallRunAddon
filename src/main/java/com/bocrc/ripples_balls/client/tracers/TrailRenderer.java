@@ -13,20 +13,20 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FastColor;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
 import org.joml.Vector4f;
 
 import java.util.List;
+import java.util.Map;
 
 import static net.minecraft.client.renderer.RenderStateShard.*;
 
 public class TrailRenderer {
 
-    public TrailRenderer(){}
-
+    public TrailRenderer() {
+    }
 
 
     public static void renderTrail(Projectile projectile,
@@ -36,12 +36,22 @@ public class TrailRenderer {
                                    int color,
                                    float alpha,
                                    float projectileSize,
-                                   MultiBufferSource bufferSource)
-    {
+                                   MultiBufferSource bufferSource) {
         if (!(projectile instanceof ProjectileWithTracer projectileWithTracer)) return;
         List<Vec3> points = projectileWithTracer.getTrailPoints();
         float trailLength = projectileWithTracer.trailLength();
         points.addFirst(projectile.getPosition(partialTicks));
+        Vec3 offset1 = new Vec3(-0.5f, -0.5f, 0);
+        Vec3 offset2 = new Vec3(0.5f, -0.5f, 0);
+        Vec3 offset3 = new Vec3(0.5f, 0.5f, 0);
+        Vec3 offset4 = new Vec3(-0.5f, 0.5f, 0);
+        Map<Vec3, Vec3[]> offsets = Map.of(
+                offset1, new Vec3[points.size()],
+                offset4, new Vec3[points.size()],
+                offset3, new Vec3[points.size()],
+                offset2, new Vec3[points.size()]
+        );
+        Vec3[] offsetKeys = new Vec3[]{offset1, offset2, offset3, offset4};
         renderTrail(points,
                 trailLength,
                 poseStack,
@@ -50,7 +60,9 @@ public class TrailRenderer {
                 color,
                 alpha,
                 projectileSize,
-                bufferSource.getBuffer(PROJECTILE_TRAILS));
+                bufferSource.getBuffer(PROJECTILE_TRAILS),
+                offsetKeys,
+                offsets);
     }
 
     public static void renderTrail(List<Vec3> points,
@@ -61,8 +73,9 @@ public class TrailRenderer {
                                    int color,
                                    float alpha,
                                    float entitySize,
-                                   VertexConsumer consumer)
-    {
+                                   VertexConsumer consumer,
+                                   Vec3[] offsetKeys,
+                                   Map<Vec3, Vec3[]> offsets) {
         if (points.size() >= trailLength && !Minecraft.getInstance().isPaused() && !Minecraft.getInstance().level.tickRateManager().isFrozen()) {
             points.removeLast();
         }
@@ -70,10 +83,10 @@ public class TrailRenderer {
 
         Vec3 entityPos = points.getFirst();
 
-        Vec3[] leftUp = new Vec3[points.size()];
-        Vec3[] rightUp = new Vec3[points.size()];
-        Vec3[] leftDown = new Vec3[points.size()];
-        Vec3[] rightDown = new Vec3[points.size()];
+//        Vec3[] leftUp = new Vec3[points.size()];
+//        Vec3[] rightUp = new Vec3[points.size()];
+//        Vec3[] leftDown = new Vec3[points.size()];
+//        Vec3[] rightDown = new Vec3[points.size()];
 
         for (int i = 0; i < points.size(); i++) {
 
@@ -90,54 +103,89 @@ public class TrailRenderer {
             float yRotation = (float) Math.atan2(entityMovement.x, entityMovement.z);
             float xRotation = (float) Math.atan(entityMovement.y);
 
-            Vec3 offset1 = new Vec3(0.5f, 0.5f, 0).xRot(xRotation).yRot(yRotation).scale(w);
-            Vec3 offset2 = new Vec3(0.5f, -0.5f, 0).xRot(xRotation).yRot(yRotation).scale(w);
+            for (Vec3 offset : offsets.keySet()) {
 
-            leftUp[i] = p.add(offset1);
-            rightUp[i] = p.add(offset2);
-            leftDown[i] = p.subtract(offset2);
-            rightDown[i] = p.subtract(offset1);
+                Vec3[] pointsWithOffset = offsets.get(offset);
+                offset = offset.xRot(xRotation).yRot(yRotation).scale(w);
+                pointsWithOffset[i] = p.add(offset);
+            }
+
+//            Vec3 offset1 = new Vec3(0.5f, 0.5f, 0).xRot(xRotation).yRot(yRotation).scale(w);
+//            Vec3 offset2 = new Vec3(0.5f, -0.5f, 0).xRot(xRotation).yRot(yRotation).scale(w);
+//
+//            leftUp[i] = p.add(offset1);
+//            rightUp[i] = p.add(offset2);
+//            leftDown[i] = p.subtract(offset2);
+//            rightDown[i] = p.subtract(offset1);
         }
         for (int i = 0; i < points.size() - 1; i++) {
-            Vec3 va = leftUp[i];
-            Vec3 va1 = leftUp[i + 1];
-            Vec3 vb = rightUp[i];
-            Vec3 vb1 = rightUp[i + 1];
-            Vec3 vc = rightDown[i];
-            Vec3 vc1 = rightDown[i + 1];
-            Vec3 vd = leftDown[i];
-            Vec3 vd1 = leftDown[i + 1];
 
-            float t1 = ((float) i + partialTicks) / (trailLength+1);
-            float t2 = ((float) (i + 1) + partialTicks) / (trailLength+1);
+            float t1 = ((float) i + partialTicks) / (trailLength + 1);
+            float t2 = ((float) (i + 1) + partialTicks) / (trailLength + 1);
 
             float a1 = Mth.lerp(t1, alpha, 0);
             float a2 = Mth.lerp(t2, alpha, 0);
 
-            Vector4f color1 = new Vector4f(FastColor.ARGB32.red(color)/ 255F, FastColor.ARGB32.green(color)/ 255F, FastColor.ARGB32.blue(color)/ 255F, a1);
-            Vector4f color2 = new Vector4f(FastColor.ARGB32.red(color)/ 255F, FastColor.ARGB32.green(color)/ 255F, FastColor.ARGB32.blue(color)/ 255F, a2);
+            Vector4f color1 = new Vector4f(FastColor.ARGB32.red(color) / 255F, FastColor.ARGB32.green(color) / 255F, FastColor.ARGB32.blue(color) / 255F, a1);
+            Vector4f color2 = new Vector4f(FastColor.ARGB32.red(color) / 255F, FastColor.ARGB32.green(color) / 255F, FastColor.ARGB32.blue(color) / 255F, a2);
 
 
+            for (int j = 0; j < offsetKeys.length; j++) {
+                Vec3 offset1 = offsetKeys[j];
+                Vec3 offset2 = offsetKeys[(j + 1) % (offsetKeys.length)];
+                Vec3[] pointsWithOffset1 = offsets.get(offset1);
+                Vec3[] pointsWithOffset2 = offsets.get(offset2);
 
-            vertex(poseStack, consumer, packedLight, (float) va.x, (float) va.y, (float) va.z, color1,   0, 0);
-            vertex(poseStack, consumer, packedLight, (float) va1.x, (float) va1.y, (float) va1.z, color2, 0, 1);
-            vertex(poseStack, consumer, packedLight, (float) vb1.x, (float) vb1.y, (float) vb1.z, color2, 1, 0);
-            vertex(poseStack, consumer, packedLight, (float) vb.x, (float) vb.y, (float) vb.z, color1,   1, 1);
+                Vec3 point = pointsWithOffset1[i];
+                Vec3 point1 = pointsWithOffset1[i + 1];
+                Vec3 point2 = pointsWithOffset2[i + 1];
+                Vec3 point3 = pointsWithOffset2[i];
 
-            vertex(poseStack, consumer, packedLight, (float) va.x, (float) va.y, (float) va.z, color1,   0, 0);
-            vertex(poseStack, consumer, packedLight, (float) va1.x, (float) va1.y, (float) va1.z, color2, 0, 1);
-            vertex(poseStack, consumer, packedLight, (float) vd1.x, (float) vd1.y, (float) vd1.z, color2, 1, 0);
-            vertex(poseStack, consumer, packedLight, (float) vd.x, (float) vd.y, (float) vd.z, color1,   1, 1);
+                vertex(poseStack, consumer, packedLight, (float) point.x, (float) point.y, (float) point.z, color1, 0, 0);
+                vertex(poseStack, consumer, packedLight, (float) point1.x, (float) point1.y, (float) point1.z, color2, 0, 1);
+                vertex(poseStack, consumer, packedLight, (float) point2.x, (float) point2.y, (float) point2.z, color2, 1, 0);
+                vertex(poseStack, consumer, packedLight, (float) point3.x, (float) point3.y, (float) point3.z, color1, 1, 1);
+            }
 
-            vertex(poseStack, consumer, packedLight, (float) vd.x, (float) vd.y, (float) vd.z, color1,   0, 0);
-            vertex(poseStack, consumer, packedLight, (float) vd1.x, (float) vd1.y, (float) vd1.z, color2, 0, 1);
-            vertex(poseStack, consumer, packedLight, (float) vc1.x, (float) vc1.y, (float) vc1.z, color2, 1, 0);
-            vertex(poseStack, consumer, packedLight, (float) vc.x, (float) vc.y, (float) vc.z, color1,   1, 1);
+//            Vec3 va = leftUp[i];
+//            Vec3 va1 = leftUp[i + 1];
+//            Vec3 vb = rightUp[i];
+//            Vec3 vb1 = rightUp[i + 1];
+//            Vec3 vc = rightDown[i];
+//            Vec3 vc1 = rightDown[i + 1];
+//            Vec3 vd = leftDown[i];
+//            Vec3 vd1 = leftDown[i + 1];
+//
+//            float t1 = ((float) i + partialTicks) / (trailLength+1);
+//            float t2 = ((float) (i + 1) + partialTicks) / (trailLength+1);
+//
+//            float a1 = Mth.lerp(t1, alpha, 0);
+//            float a2 = Mth.lerp(t2, alpha, 0);
+//
+//            Vector4f color1 = new Vector4f(FastColor.ARGB32.red(color)/ 255F, FastColor.ARGB32.green(color)/ 255F, FastColor.ARGB32.blue(color)/ 255F, a1);
+//            Vector4f color2 = new Vector4f(FastColor.ARGB32.red(color)/ 255F, FastColor.ARGB32.green(color)/ 255F, FastColor.ARGB32.blue(color)/ 255F, a2);
 
-            vertex(poseStack, consumer, packedLight, (float) vb.x, (float) vb.y, (float) vb.z, color1,   0, 0);
-            vertex(poseStack, consumer, packedLight, (float) vb1.x, (float) vb1.y, (float) vb1.z, color2, 0, 1);
-            vertex(poseStack, consumer, packedLight, (float) vc1.x, (float) vc1.y, (float) vc1.z, color2, 1, 0);
-            vertex(poseStack, consumer, packedLight, (float) vc.x, (float) vc.y, (float) vc.z, color1,   1, 1);
+
+//            1 2
+//            vertex(poseStack, consumer, packedLight, (float) va.x, (float) va.y, (float) va.z, color1,   0, 0);
+//            vertex(poseStack, consumer, packedLight, (float) va1.x, (float) va1.y, (float) va1.z, color2, 0, 1);
+//            vertex(poseStack, consumer, packedLight, (float) vb1.x, (float) vb1.y, (float) vb1.z, color2, 1, 0);
+//            vertex(poseStack, consumer, packedLight, (float) vb.x, (float) vb.y, (float) vb.z, color1,   1, 1);
+//            1 4
+//            vertex(poseStack, consumer, packedLight, (float) va.x, (float) va.y, (float) va.z, color1,   0, 0);
+//            vertex(poseStack, consumer, packedLight, (float) va1.x, (float) va1.y, (float) va1.z, color2, 0, 1);
+//            vertex(poseStack, consumer, packedLight, (float) vd1.x, (float) vd1.y, (float) vd1.z, color2, 1, 0);
+//            vertex(poseStack, consumer, packedLight, (float) vd.x, (float) vd.y, (float) vd.z, color1,   1, 1);
+//            4 3
+//            vertex(poseStack, consumer, packedLight, (float) vd.x, (float) vd.y, (float) vd.z, color1,   0, 0);
+//            vertex(poseStack, consumer, packedLight, (float) vd1.x, (float) vd1.y, (float) vd1.z, color2, 0, 1);
+//            vertex(poseStack, consumer, packedLight, (float) vc1.x, (float) vc1.y, (float) vc1.z, color2, 1, 0);
+//            vertex(poseStack, consumer, packedLight, (float) vc.x, (float) vc.y, (float) vc.z, color1,   1, 1);
+//            2 3
+//            vertex(poseStack, consumer, packedLight, (float) vb.x, (float) vb.y, (float) vb.z, color1,   0, 0);
+//            vertex(poseStack, consumer, packedLight, (float) vb1.x, (float) vb1.y, (float) vb1.z, color2, 0, 1);
+//            vertex(poseStack, consumer, packedLight, (float) vc1.x, (float) vc1.y, (float) vc1.z, color2, 1, 0);
+//            vertex(poseStack, consumer, packedLight, (float) vc.x, (float) vc.y, (float) vc.z, color1,   1, 1);
         }
     }
 
@@ -162,7 +210,7 @@ public class TrailRenderer {
                     .setCullState(NO_CULL)
                     .setLightmapState(LIGHTMAP)
                     .setOverlayState(OVERLAY)
-                    //.setDepthTestState(NO_DEPTH_TEST)
+                    .setDepthTestState(LEQUAL_DEPTH_TEST)
                     .setWriteMaskState(COLOR_WRITE)
                     .createCompositeState(true)
     );
