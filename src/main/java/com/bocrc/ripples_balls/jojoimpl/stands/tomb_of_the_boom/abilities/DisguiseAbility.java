@@ -5,15 +5,15 @@ import com.github.standobyte.jojo.client.ClientProxy;
 import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
+import com.github.standobyte.jojo.powersystem.ability.EntityActionAbility;
 import com.github.standobyte.jojo.powersystem.ability.condition.ConditionCheck;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
-import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntityAbility;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ArmorItem;
 
-public class DisguiseAbility extends StandEntityAbility {
+public class DisguiseAbility extends EntityActionAbility {
     public DisguiseAbility(AbilityType<?> abilityType, AbilityId abilityId) {
         super(abilityType, abilityId, DisguiseAbility.Disguise::new);
     }
