@@ -5,6 +5,8 @@ import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 import com.github.standobyte.jojo.powersystem.ability.AbilityUsageGroup;
+import com.github.standobyte.jojo.powersystem.entityaction.ActionAnimIdentifier;
+import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
 import net.minecraft.world.item.ItemStack;
@@ -13,6 +15,9 @@ public class DropShardShootingBallAbility extends SpinActionAbility {
     public DropShardShootingBallAbility(AbilityType<?> abilityType, AbilityId abilityId) {
         super(abilityType, abilityId, DropShardShootingBallAbility.DropShardShootingBall::new);
         usageGroup = AbilityUsageGroup.COMBAT;
+        setDefaultPhaseLength(ActionPhase.WINDUP, 4);
+        setDefaultPhaseLength(ActionPhase.PERFORM, 1);
+        setDefaultPhaseLength(ActionPhase.RECOVERY, 8);
     }
 
     @Override
@@ -24,6 +29,15 @@ public class DropShardShootingBallAbility extends SpinActionAbility {
         public DropShardShootingBall(EntityActionType ability) {
             super(ability);
         }
+
+        @Override
+        public ActionAnimIdentifier getEntityAnim() {
+            if (__anim == null && performer != null) {
+                __anim = ((SpinActionAbility) ability).ballHandAnim(this);
+            }
+            return __anim != null ? __anim : super.getEntityAnim();
+        }
+        private ActionAnimIdentifier __anim;
 
         @Override
         public void actionPerformStart() {

@@ -74,6 +74,18 @@ public class SpinActionAbility extends EntityActionAbility {
         return super.getEntityAnim(action);
     }
 
+    protected ActionAnimIdentifier sideAnim(boolean right) {
+        return ActionAnimIdentifier.getOrCreate(abilityId.nameInMoveset().concat(right ? "_r" : "_l"), false);
+    }
+
+    protected ActionAnimIdentifier ballHandAnim(EntityActionInstance action) {
+        LivingEntity user = action.getPowerUser();
+        if (user == null) return super.getEntityAnim(action);
+        int hand = TightenSkinAbility.getHandBall(user, false);
+        if (hand == 0) return sideAnim(user.getMainArm() == HumanoidArm.RIGHT);
+        return sideAnim(hand == 1);
+    }
+
     /*
         0 None
         1 Right

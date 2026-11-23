@@ -5,6 +5,7 @@ import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 import com.github.standobyte.jojo.powersystem.ability.condition.ConditionCheck;
+import com.github.standobyte.jojo.powersystem.entityaction.ActionAnimIdentifier;
 import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
@@ -21,6 +22,12 @@ public class BallBarrageAbility extends SpinActionAbility{
     public BallBarrageAbility(AbilityType<?> abilityType, AbilityId abilityId) {
         super(abilityType, abilityId, BallBarrageAbility.BallBarrage::new);
         setButtonHoldPhase(ActionPhase.PERFORM);
+        setDefaultPhaseLength(ActionPhase.RECOVERY, 6);
+    }
+
+    @Override
+    public ActionAnimIdentifier getEntityAnim(EntityActionInstance action) {
+        return ballHandAnim(action);
     }
 
     @Override
