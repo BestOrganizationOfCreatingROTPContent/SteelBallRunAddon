@@ -107,6 +107,8 @@ public final class AddonStandAbilities {
 
 	public static final DeferredHolder<AbilityType<?>, AbilityType<AbsorbIronAbility>> ABSORB_IRON = ABILITY_TYPES.register(
 			"totb_absorb_iron", key -> new AbilityType<>(key, AbsorbIronAbility::new));
+	public static final DeferredHolder<AbilityType<?>, AbilityType<AbsorbIronFromItemAbility>> ABSORB_IRON_FROM_ITEM = ABILITY_TYPES.register(
+			"totb_absorb_iron_from_item", key -> new AbilityType<>(key, AbsorbIronFromItemAbility::new));
 
     // <================================== Chocolate Disco ==================================>
 	public static final DeferredHolder<AbilityType<?>, AbilityType<CSSelectGrid>> CS_SELECT_GRID = ABILITY_TYPES.register("cs_select_grid", key -> new AbilityType<>(key, CSSelectGrid::new));

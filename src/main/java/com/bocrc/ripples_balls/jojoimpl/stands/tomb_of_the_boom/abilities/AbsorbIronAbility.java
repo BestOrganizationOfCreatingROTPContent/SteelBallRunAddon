@@ -67,7 +67,7 @@ public class AbsorbIronAbility extends StandEntityAbility {
 
         @Override
         public boolean canBeCancelledInto(@Nullable EntityActionType cancellingAbility) {
-            return super.canBeCancelledInto(cancellingAbility);
+            return true;
         }
 
         @Override

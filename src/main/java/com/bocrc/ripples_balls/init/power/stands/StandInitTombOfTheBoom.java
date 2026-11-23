@@ -37,9 +37,13 @@ public class StandInitTombOfTheBoom {
                         .addAbility("chase_target", AddonStandAbilities.CHASE_TARGET)
                         .addAbility("blademail", AddonStandAbilities.BLADEMAIL)
                         .addAbility("absorb_iron", AddonStandAbilities.ABSORB_IRON)
+                        .addAbility("absorb_iron_from_item", AddonStandAbilities.ABSORB_IRON_FROM_ITEM)
 
                         .makeControlScheme("hotbar")
                         .bind("absorb_iron", InputMethod.HOLD, InputKey.LMB)
+
+                        .bind("absorb_iron_from_item", InputMethod.HOLD, InputKey.I)
+
                         .makeHotbar(0, USE_SPECIAL, SWITCH_SPECIAL)
                         .addToHotbar("magnify_particles", 0, InputMethod.CLICK)
                         .addHotbarSlotVariation("cancel_magnify_particles", "magnify_particles", InputKey.Modifier.CONTROL, InputMethod.CLICK)
@@ -54,6 +58,7 @@ public class StandInitTombOfTheBoom {
                         .finalizeControlScheme()
 
                         .addSkill(StandUnlockableSkill.unlockableAbility("absorb_iron", 30))
+                        .addSkill(StandUnlockableSkill.unlockableAbility("absorb_iron_from_item", 0).prerequisiteSkill("absorb_iron"))
                         .addSkill(StandUnlockableSkill.unlockableAbility("magnify_particles", 75).withAbility("cancel_magnify_particles"))
                         .addSkill(StandUnlockableSkill.unlockableAbility("magnet_binding", 70).withAbility("cancel_magnet_binding"))
                         .addSkill(StandUnlockableSkill.unlockableAbility("entity_magnets", 90).withAbility("cancel_entity_magnets"))
