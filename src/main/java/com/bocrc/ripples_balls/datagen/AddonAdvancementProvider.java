@@ -16,6 +16,7 @@ import net.minecraft.data.advancements.AdvancementSubProvider;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
@@ -27,6 +28,7 @@ public class AddonAdvancementProvider extends AdvancementProvider {
     }
 
     private static class Achievements implements AdvancementSubProvider {
+        // todo revamp (это пиздец)
         @Override
         public void generate(HolderLookup.Provider registries, Consumer<AdvancementHolder> saver) {
             AdvancementHolder root = Advancement.Builder.advancement()
@@ -41,11 +43,21 @@ public class AddonAdvancementProvider extends AdvancementProvider {
 
             // <=== Spin ===>
             achievement(saver, root, "spin", SteelBallItem.withSpinCharge(20), AdvancementType.TASK);
+
+            // <=== Other ====>
+            achievement(saver, root, "break_disguise", new ItemStack(Items.IRON_SWORD), AdvancementType.CHALLENGE, true);
         }
 
         private static void achievement(Consumer<AdvancementHolder> saver, AdvancementHolder parent, String id, ItemStack icon, AdvancementType frame) {
             Advancement.Builder.advancement().parent(parent)
                     .display(icon, title(id), desc(id), null, frame, true, true, false)
+                    .addCriterion("done", CriteriaTriggers.IMPOSSIBLE.createCriterion(new ImpossibleTrigger.TriggerInstance()))
+                    .save(saver, RipplesAddon.resLoc(id).toString());
+        }
+
+        private static void achievement(Consumer<AdvancementHolder> saver, AdvancementHolder parent, String id, ItemStack icon, AdvancementType frame, boolean hidden) {
+            Advancement.Builder.advancement().parent(parent)
+                    .display(icon, title(id), desc(id), null, frame, true, true, hidden)
                     .addCriterion("done", CriteriaTriggers.IMPOSSIBLE.createCriterion(new ImpossibleTrigger.TriggerInstance()))
                     .save(saver, RipplesAddon.resLoc(id).toString());
         }

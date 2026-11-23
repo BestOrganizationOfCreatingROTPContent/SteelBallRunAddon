@@ -1,6 +1,7 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom;
 
 import com.bocrc.ripples_balls.RipplesAddon;
+import com.bocrc.ripples_balls.init.AddonAchievements;
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.power.AddonStandEffects;
 import com.github.standobyte.jojo.powersystem.standpower.effect.StandEffectsTarget;
@@ -31,6 +32,9 @@ public class TotBEvents {
                     boolean resetDisguise = data.damage(event.getNewDamage());
                     if (resetDisguise) {
                         data = new TotBDisguiseData(player);
+                        if (event.getSource().getEntity() instanceof Player p) {
+                            AddonAchievements.grant(p, "break_disguise");
+                        }
                     }
                     player.setData(AddonDataAttachmentTypes.PLAYER_DISGUISE, data);
                 }
