@@ -1,7 +1,7 @@
 package com.bocrc.ripples_balls;
 
 import com.bocrc.ripples_balls.network.toClient.*;
-import com.bocrc.ripples_balls.network.BombSyncPacket;
+import com.bocrc.ripples_balls.network.toClient.BombSyncPacket;
 import com.bocrc.ripples_balls.network.toClient.BodyPartsSyncPacket;
 import com.bocrc.ripples_balls.network.toClient.HorseClothesSyncPacket;
 import com.bocrc.ripples_balls.network.toClient.MandomResetDeathTimePacket;

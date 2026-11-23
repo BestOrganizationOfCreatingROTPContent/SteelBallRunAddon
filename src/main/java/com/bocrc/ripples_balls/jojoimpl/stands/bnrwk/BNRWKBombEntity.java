@@ -4,7 +4,7 @@ import com.bocrc.ripples_balls.client.particle.AddonParticleUtil;
 import com.bocrc.ripples_balls.init.AddonDamageType;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.client.BNRWKParticleAim;
-import com.bocrc.ripples_balls.network.BombSyncPacket;
+import com.bocrc.ripples_balls.network.toClient.BombSyncPacket;
 import com.github.standobyte.jojo.config.RotpConfig;
 import com.github.standobyte.jojo.core.JojoMod;
 import com.github.standobyte.jojo.customobjects.explosion.CustomExplosion;
