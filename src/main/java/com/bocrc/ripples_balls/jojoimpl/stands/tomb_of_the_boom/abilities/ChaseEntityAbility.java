@@ -39,6 +39,7 @@ public class ChaseEntityAbility extends StandEntityAbility {
 
         @Override
         public void actionPerformStart() {
+            if (level().isClientSide()) return;
             StandPower stand = StandPower.get(powerUser.getEntityLiving(level()));
             if (stand == null) return;
             ActionTarget target = LivingComponentAction.getAim(getPerformer()).getTarget();
@@ -53,12 +54,14 @@ public class ChaseEntityAbility extends StandEntityAbility {
         @Override
         public void actionTick() {
             StandPower stand = StandPower.get(powerUser.getEntityLiving(level()));
-            StandEntity totb = stand.getSummonedStandEntity();
+            StandEntity totb = stand != null ? stand.getSummonedStandEntity() : null;
+            if (totb == null) return;
             if (level().isClientSide()) {
                 Vec3 trailPoint = ModelUtil.getModelPartPos(totb, "torso_bend", Vec3.ZERO).add(totb.position());
                 trailPoints.addFirst(trailPoint);
+                return;
             }
-            if (totb == null || curTarget == null) return;
+            if (curTarget == null) return;
             if (totb.followingUserIsEnabled() || totb.isManuallyControlled()) {
                 StandEntityManualControlToggle.off(totb.level(), totb, true);
             }
@@ -73,8 +76,8 @@ public class ChaseEntityAbility extends StandEntityAbility {
             if (distanceToTarget < 1.5) {
                 MagnetBindingEffect bindingEffect = new MagnetBindingEffect(curTarget, totb);
                 bindingEffect.withStand(stand);
-                stand.userStandEffects.addEffect(bindingEffect);
                 bindingEffect.setChainLength(2d, 2d);
+                stand.userStandEffects.addEffect(bindingEffect);
                 List<Entity> nearbyEntities = level().getEntities(
                         getPowerUser(),
                         getPowerUser().getBoundingBox().inflate(totb.getMaxRange()),
@@ -101,6 +104,7 @@ public class ChaseEntityAbility extends StandEntityAbility {
 
         @Override
         public void actionPerformEnd() {
+            if (level().isClientSide()) return;
             if (pathNavigation != null) {
                 pathNavigation.stop();
             }

@@ -30,14 +30,19 @@ import net.neoforged.neoforge.client.event.RenderLivingEvent;
 public class TotBClientHandler {
 
     @SubscribeEvent
+    public static void onTotBRenderPre(RenderLivingEvent.Pre<?, ?> event) {
+        if (event.getEntity() instanceof StandEntity standEntity && standEntity.getStandType().equals(AddonStands.TOMB_OF_THE_BOOM.getId())) {
+            EntityActionInstance entityAction = standEntity.getData(ModDataAttachmentTypes.LIVING_ACTION.get()).getAction();
+            StandEntityModel standEntityModel = (StandEntityModel) ModelUtil.getEntityModel(standEntity);
+            standEntityModel.torso_lower.visible = entityAction instanceof ChaseEntityAbility.ChaseEntity;
+        }
+    }
+
+    @SubscribeEvent
     public static void onTotBRender(RenderLivingEvent.Post event) {
         LivingEntity livingEntity = event.getEntity();
         if (livingEntity instanceof StandEntity standEntity && standEntity.getStandType().equals(AddonStands.TOMB_OF_THE_BOOM.getId())) {
             //trail
-
-            EntityActionInstance entityAction = standEntity.getData(ModDataAttachmentTypes.LIVING_ACTION.get()).getAction();
-            StandEntityModel standEntityModel = (StandEntityModel) ModelUtil.getEntityModel(standEntity);
-            standEntityModel.torso_lower.visible = entityAction instanceof ChaseEntityAbility.ChaseEntity;
 
             PoseStack poseStack = event.getPoseStack();
             poseStack.pushPose();
