@@ -16,6 +16,7 @@ import net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 
 import javax.annotation.Nullable;
+import java.util.Optional;
 
 @EventBusSubscriber(modid = RipplesAddon.MOD_ID)
 public class PlayerDisguise {
@@ -26,8 +27,8 @@ public class PlayerDisguise {
             return head.get(DataComponents.PROFILE);
         }
         if (entity.hasData(AddonDataAttachmentTypes.PLAYER_DISGUISE)) {
-            ResolvableProfile totbDisguise = entity.getData(AddonDataAttachmentTypes.PLAYER_DISGUISE);
-            if (totbDisguise.name().isPresent()) return totbDisguise;
+            Optional<ResolvableProfile> totbDisguise = Optional.ofNullable(entity.getData(AddonDataAttachmentTypes.PLAYER_DISGUISE).getProfile());
+            if (totbDisguise.isPresent() && totbDisguise.get().name().isPresent()) return totbDisguise.get();
         }
         return null;
     }

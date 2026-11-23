@@ -1,5 +1,6 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.abilities;
 
+import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.power.AddonStandEffects;
 import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.effects.MagnetBindingEffect;
@@ -56,7 +57,7 @@ public class MagnetBindingAbility extends StandEntityAbility {
             if (target.getEntity() instanceof LivingEntity targetEntity) {
                 UUID lastTargetId = power.getUser().getData(AddonDataAttachmentTypes.MAGNET_BINDING_LATEST_TARGET_ID);
 
-                if (!lastTargetId.equals(AddonDataAttachmentTypes.DEFAULT_UUID) &&
+                if (!lastTargetId.equals(RipplesAddon.DEFAULT_UUID) &&
                         (level().getEntities().get(lastTargetId) instanceof LivingEntity latestTarget &&
                                 latestTarget.isAlive() && latestTarget != targetEntity)) {
                     MagnetBindingEffect effect = new MagnetBindingEffect(latestTarget, targetEntity);

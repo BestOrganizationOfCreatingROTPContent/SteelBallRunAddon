@@ -1,5 +1,6 @@
 package com.bocrc.ripples_balls.powersystem.standpower.type;
 
+import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.github.standobyte.jojo.powersystem.MovesetBuilder;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
@@ -20,7 +21,7 @@ public class TombOfTheBoomPowerType extends EntityStandType {
     public void unsummon(LivingEntity user, StandPower standPower) {
         super.unsummon(user, standPower);
         if (!user.level().isClientSide) {
-            user.setData(AddonDataAttachmentTypes.MAGNET_BINDING_LATEST_TARGET_ID, AddonDataAttachmentTypes.DEFAULT_UUID);
+            user.setData(AddonDataAttachmentTypes.MAGNET_BINDING_LATEST_TARGET_ID, RipplesAddon.DEFAULT_UUID);
         }
     }
 

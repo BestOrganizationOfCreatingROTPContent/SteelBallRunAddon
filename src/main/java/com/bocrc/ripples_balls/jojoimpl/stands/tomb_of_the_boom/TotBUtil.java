@@ -23,15 +23,19 @@ import java.util.Optional;
 
 public class TotBUtil {
     public static void setDisguise(ServerPlayer player, @Nullable GameProfile disguise) {
-        player.setData(AddonDataAttachmentTypes.PLAYER_DISGUISE, disguise != null
+        var data = player.getData(AddonDataAttachmentTypes.PLAYER_DISGUISE);
+        data.setProfile(disguise != null
                 ? new ResolvableProfile(disguise)
                 : new ResolvableProfile(Optional.empty(), Optional.empty(), new PropertyMap()));
+        player.setData(AddonDataAttachmentTypes.PLAYER_DISGUISE, data);
         player.refreshDisplayName();
         player.refreshTabListName();
     }
 
     public static Optional<String> getDisguiseName(Entity entity) {
-        return entity.getData(AddonDataAttachmentTypes.PLAYER_DISGUISE).name();
+        var data = entity.getData(AddonDataAttachmentTypes.PLAYER_DISGUISE);
+        if (data.getProfile() == null) return Optional.empty();
+        return data.getProfile().name();
     }
 
     public static boolean blockContainsIron(BlockState state) {
