@@ -11,10 +11,12 @@ import com.mojang.authlib.properties.PropertyMap;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ResolvableProfile;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 
 import javax.annotation.Nullable;
 import java.util.Optional;
@@ -40,7 +42,17 @@ public class TotBUtil {
         return itemStack.is(AddonTags.Items.CONTAINS_IRON);
     }
 
+    public static void pushOnControllingSide(Entity entity, Vec3 movement) {
+        boolean controlledHere = entity.level().isClientSide()
+                ? entity instanceof Player player && player.isLocalPlayer()
+                : !(entity instanceof Player);
+        if (controlledHere) {
+            entity.addDeltaMovement(movement);
+        }
+    }
+
     public static void addMagnetism(Entity target, Projectile projectile) {
+        if (projectile.level().isClientSide()) return;
         if (target instanceof LivingEntity living && projectile.getOwner() instanceof LivingEntity owner) {
             Optional<Boolean> shares = Optional.ofNullable(
                     ComponentUtil.getExistingDataOrNull(projectile, AddonDataAttachmentTypes.PROJECTILE_SHARE_MAGNETISM));
