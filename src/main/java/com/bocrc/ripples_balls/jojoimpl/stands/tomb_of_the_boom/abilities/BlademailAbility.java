@@ -13,10 +13,6 @@ import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntity;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntityAbility;
-import com.github.standobyte.jojo.subsystems.target.ActionTarget;
-import com.github.standobyte.jojo.subsystems.target.ActionTargetAim;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -26,8 +22,19 @@ public class BlademailAbility extends StandEntityAbility {
     public BlademailAbility(AbilityType<?> abilityType, AbilityId abilityId) { super(abilityType, abilityId, Blademail::new); }
 
     @Override
-    public void renderAbilityIcon(Power<?> context, GuiGraphics guiGraphics, TextureAtlasSprite sprite, float x, float y, int color) {
-        super.renderAbilityIcon(context, guiGraphics, sprite, x, y, color);
+    public String getSpriteName(Power<?> context) {
+        if (context instanceof StandPower standPower) {
+            LivingEntity aiming = standPower.getSummonedStandEntity() != null ? standPower.getSummonedStandEntity() : standPower.getUser();
+            boolean selfCast = InputHandler.getInstance().isModifierKeyPressed(KeyModifier.CONTROL);
+            String self = selfCast? "_self": "";
+            Entity target = selfCast? standPower.getUser(): LivingComponentAction.getAim(aiming).getTarget().getEntity();
+            String state = "";
+            if (target instanceof LivingEntity living)
+                state = standPower.userStandEffects.getEffectTargeting(AddonStandEffects.EFFECT_BLADEMAIL.get(), living).isPresent()? "_off": "";
+
+            return this.spriteName + self + state;
+        }
+        return super.getSpriteName(context);
     }
 
     @Override
