@@ -24,6 +24,7 @@ import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.entity.minions.Sca
 import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.entity.minions.ScaryMonstersSwimmableMinion;
 import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.entity.minions.ScaryMonstersWalkableMinion;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.entity.NailProjectile;
+import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.entity.SandProjectileEntity;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.entity.VoidEntity;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.entity.WormholeEntity;
 import com.bocrc.ripples_balls.powersystem.standpower.act.ActedStandEntity;
@@ -124,6 +125,13 @@ public final class AddonEntityTypes {
                     .clientTrackingRange(4)
                     .updateInterval(10)
                     .build(createIDFor(key)));
+
+	public static final DeferredHolder<EntityType<?>, EntityType<SandProjectileEntity>> SAND_PROJECTILE = ENTITY_TYPES.register("sand_projectile", key ->
+			EntityType.Builder.<SandProjectileEntity>of(SandProjectileEntity::new, MobCategory.MISC)
+					.sized(0.0625F, 0.0625F)
+					.clientTrackingRange(16)
+					.updateInterval(1)
+					.build(createIDFor(key)));
 
 	public static final DeferredHolder<EntityType<?>, EntityType<WormholeEntity>> WORMHOLE = ENTITY_TYPES.register("wormhole", key ->
 			EntityType.Builder.<WormholeEntity>of(WormholeEntity::new, MobCategory.MISC)

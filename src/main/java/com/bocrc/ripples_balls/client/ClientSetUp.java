@@ -43,6 +43,7 @@ import com.bocrc.ripples_balls.powersystem.standpower.act.client.ActedCosmeticSt
 import com.bocrc.ripples_balls.powersystem.standpower.act.client.ActedStandConfigScreen;
 import com.bocrc.ripples_balls.powersystem.standpower.act.client.ActedStandRenderer;
 import com.github.standobyte.jojo.adventure.npc.client.CharacterMobRenderer;
+import com.github.standobyte.jojo.client.entityrender.entities.BulletRenderer;
 import com.github.standobyte.jojo.client.entityrender.entities.SimpleEntityModel;
 import com.github.standobyte.jojo.client.standskin.StandSkinsScreen;
 import com.github.standobyte.jojo.client.ui.StandStatsRenderer;
@@ -131,6 +132,7 @@ public class ClientSetUp {
         event.registerEntityRenderer(AddonEntityTypes.NAIL.get(), ctx -> new NailProjectileRenderer(ctx)
                 .initResourceModel(RipplesAddon.resLoc("nail"), SimpleEntityModel::new, true)
                 .initTexture(RipplesAddon.resLoc("textures/entity/nail.png"), true));
+        event.registerEntityRenderer(AddonEntityTypes.SAND_PROJECTILE.get(), (EntityRendererProvider) BulletRenderer::new);
         event.registerEntityRenderer(AddonEntityTypes.WORMHOLE.get(), ctx -> new WormholeEntityRenderer<>(ctx)
                 .initResourceModel(RipplesAddon.resLoc("wormhole"), SimpleEntityModel::new, true)
                 .initTexture(RipplesAddon.resLoc("textures/entity/wormhole.png"), true)

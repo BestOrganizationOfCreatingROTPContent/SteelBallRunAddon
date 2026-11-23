@@ -243,6 +243,7 @@
   "ripples_balls.menu.player.left_leg": "Left Leg",
 
   "entity.ripples_balls.severed_part": "Severed Body Part",
+  "entity.ripples_balls.sand_projectile": "Iron Sand Spike",
   "entity.ripples_balls.executioner_student": "Executioner Student",
   "entity.ripples_balls.executioner_master": "Executioner Master",
   "entity.ripples_balls.royal_guard_student": "Royal Guard Student",
