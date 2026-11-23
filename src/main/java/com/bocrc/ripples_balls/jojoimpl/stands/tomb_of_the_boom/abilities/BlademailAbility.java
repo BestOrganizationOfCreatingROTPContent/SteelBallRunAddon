@@ -2,20 +2,71 @@ package com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.abilities;
 
 import com.bocrc.ripples_balls.init.power.AddonStandEffects;
 import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.effects.BlademailEffect;
+import com.github.standobyte.jojo.client.input.InputHandler;
+import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
+import com.github.standobyte.jojo.powersystem.ability.condition.ConditionCheck;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
+import com.github.standobyte.jojo.powersystem.entityaction.LivingComponentAction;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntity;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntityAbility;
+import com.github.standobyte.jojo.subsystems.target.ActionTarget;
+import com.github.standobyte.jojo.subsystems.target.ActionTargetAim;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.neoforged.neoforge.client.settings.KeyModifier;
 
 public class BlademailAbility extends StandEntityAbility {
     public BlademailAbility(AbilityType<?> abilityType, AbilityId abilityId) { super(abilityType, abilityId, Blademail::new); }
 
+    @Override
+    public void renderAbilityIcon(Power<?> context, GuiGraphics guiGraphics, TextureAtlasSprite sprite, float x, float y, int color) {
+        super.renderAbilityIcon(context, guiGraphics, sprite, x, y, color);
+    }
+
+    @Override
+    public ConditionCheck checkSpecificConditions(Power<?> context) {
+        if (context instanceof StandPower power) {
+            LivingEntity aiming = power.getSummonedStandEntity() != null ? power.getSummonedStandEntity() : power.getUser();
+
+            // fixme ts works only on client side (shock) & uncomment this entire method
+//            if (power.getUser().level().isClientSide()) {
+//                if (InputHandler.getInstance().isModifierKeyPressed(KeyModifier.CONTROL)) return super.checkSpecificConditions(context);
+//            }
+            // remove me
+            return super.checkSpecificConditions(context);
+
+//            ActionTargetAim target = LivingComponentAction.getAim(aiming);
+//            if (target != null && target.getTarget().getEntity() instanceof LivingEntity livingEntity &&
+//                    ActionTarget.TargetType.ENTITY.equals(target.getTarget().getType())) {
+//                return super.checkSpecificConditions(context);
+//            }
+        }
+        return ConditionCheck.NEGATIVE;
+    }
+
+    @Override
+    public void writeExtraInput(FriendlyByteBuf serverboundBuf, LivingEntity user, boolean isClientPlayer) {
+        if (isClientPlayer) {
+            serverboundBuf.writeBoolean(InputHandler.getInstance().isModifierKeyPressed(KeyModifier.CONTROL));
+        }
+    }
+
     public static class Blademail extends EntityActionInstance {
+        protected boolean castOnSelf;
+
         public Blademail(EntityActionType ability) { super(ability); }
+
+        @Override
+        public void extraClientInput(FriendlyByteBuf input) {
+            castOnSelf = input.readBoolean();
+        }
 
         @Override
         public void actionPerformStart() {
@@ -24,11 +75,16 @@ public class BlademailAbility extends StandEntityAbility {
                 if (stand == null) return;
                 StandPower power = stand.getUserPower();
                 if (power == null) return;
+                Entity target = castOnSelf? power.getUser(): LivingComponentAction.getAim(performer).getTarget().getEntity();
 
-                var effect = power.userStandEffects.getEffectTargeting(AddonStandEffects.EFFECT_BLADEMAIL.get(), power.getUser());
-                if (effect.isPresent()) {
-                    effect.get().remove();
-                } else castAbilityOn(power, power.getUser());
+                if (target instanceof LivingEntity) {
+                    var effect = power.userStandEffects.getEffectTargeting(AddonStandEffects.EFFECT_BLADEMAIL.get(), (LivingEntity) target);
+                    if (effect.isPresent()) {
+                        effect.get().remove();
+                        return;
+                    }
+                }
+                if (target != null) castAbilityOn(power, target);
             }
         }
 

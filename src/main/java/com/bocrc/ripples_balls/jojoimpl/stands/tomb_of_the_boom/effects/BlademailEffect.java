@@ -23,7 +23,7 @@ public class BlademailEffect extends StandEffectInstance {
 
     @Override
     protected void tick() {
-        if (!level.isClientSide()) {
+        if (!level.isClientSide() && this.getTarget() != null) {
             level.getEntitiesOfClass(LivingEntity.class, this.getTarget().getBoundingBox().inflate(0.3)).forEach(e -> {
                 if (e != this.getTarget()) {
                     e.hurt(level.damageSources().thorns(this.getTarget()), CONTACT_DAMAGE);
