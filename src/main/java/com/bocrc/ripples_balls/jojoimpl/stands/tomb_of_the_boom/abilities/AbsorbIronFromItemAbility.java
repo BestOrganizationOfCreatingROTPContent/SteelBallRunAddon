@@ -1,6 +1,8 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.abilities;
 
+import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.TotBUtil;
 import com.github.standobyte.jojo.client.input.AbilityInputState;
+import com.github.standobyte.jojo.client.input.InputHandler;
 import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
@@ -14,9 +16,13 @@ import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntity;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntityAbility;
 import com.github.standobyte.jojo.util.functions_network.NetworkUtil;
 import com.github.standobyte.jojo.util.objects_mc.ContainerSlotInput;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
@@ -42,6 +48,23 @@ public class AbsorbIronFromItemAbility extends StandEntityAbility {
 
     @Override
     public ConditionCheck checkSpecificConditions(Power<?> context) {
+        if (context.getUser().level().isClientSide()) {
+            Screen screen = Minecraft.getInstance().screen;
+            if (screen instanceof AbstractContainerScreen invScreen) {
+                boolean active = false;
+                if (!InputHandler.inputsDisabled) {
+                    Slot hovered = invScreen.getSlotUnderMouse();
+                    if (hovered != null) {
+                        ItemStack item = hovered.getItem();
+                        active = TotBUtil.itemContainsIron(item);
+                    }
+                }
+                if (!active) {
+                    return ConditionCheck.NEGATIVE;
+                }
+            }
+        }
+
         return super.checkSpecificConditions(context);
     }
 

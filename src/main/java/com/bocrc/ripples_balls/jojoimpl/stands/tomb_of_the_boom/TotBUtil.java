@@ -13,6 +13,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ResolvableProfile;
 import net.minecraft.world.level.block.state.BlockState;
@@ -42,6 +43,9 @@ public class TotBUtil {
     }
 
     public static boolean itemContainsIron(ItemStack itemStack) {
+        if (itemStack.getItem() instanceof BlockItem block) {
+            return block.getBlock().getStateDefinition().getPossibleStates().stream().anyMatch(TotBUtil::blockContainsIron);
+        }
         return itemStack.is(AddonTags.Items.CONTAINS_IRON);
     }
 
