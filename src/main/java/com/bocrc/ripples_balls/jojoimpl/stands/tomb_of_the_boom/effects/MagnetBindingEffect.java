@@ -51,7 +51,7 @@ public class MagnetBindingEffect extends StandEffectInstance {
 
             Vec3 toChained = chainedWith.position().subtract(this.target.position()).normalize();
 
-            Vec3 resistance = toChained.scale(0.1).scale(Math.pow(leftRatio, 4));
+            Vec3 resistance = toChained.scale(Math.min(0.1 * Math.pow(leftRatio, 4), 0.4));
             if (chainedWith instanceof Mob mob && mob.isNoAi()) {
                 TotBUtil.pushOnControllingSide(this.target, resistance);
             } else if (userPower.getSummonedStandEntity() != target) {

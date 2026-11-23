@@ -46,8 +46,12 @@ public class TotBUtil {
         boolean controlledHere = entity.level().isClientSide()
                 ? entity instanceof Player player && player.isLocalPlayer()
                 : !(entity instanceof Player);
-        if (controlledHere) {
-            entity.addDeltaMovement(movement);
+        if (!controlledHere) return;
+
+        if (entity.getDeltaMovement().add(movement).length() > 1.5 && entity.getDeltaMovement().add(movement).length() > entity.getDeltaMovement().length()) {
+            entity.setDeltaMovement(entity.getDeltaMovement().add(movement).normalize().scale(Math.max(entity.getDeltaMovement().length(), 1.5)));
+        } else {
+            entity.setDeltaMovement(entity.getDeltaMovement().add(movement));
         }
     }
 
