@@ -36,8 +36,10 @@ public class StandInitTombOfTheBoom {
                         .addAbility("disguise", AddonStandAbilities.DISGUISE)
                         .addAbility("chase_target", AddonStandAbilities.CHASE_TARGET)
                         .addAbility("blademail", AddonStandAbilities.BLADEMAIL)
+                        .addAbility("absorb_iron", AddonStandAbilities.ABSORB_IRON)
 
                         .makeControlScheme("hotbar")
+                        .bind("absorb_iron", InputMethod.HOLD, InputKey.LMB)
                         .makeHotbar(0, USE_SPECIAL, SWITCH_SPECIAL)
                         .addToHotbar("magnify_particles", 0, InputMethod.CLICK)
                         .addHotbarSlotVariation("cancel_magnify_particles", "magnify_particles", InputKey.Modifier.CONTROL, InputMethod.CLICK)
@@ -51,6 +53,7 @@ public class StandInitTombOfTheBoom {
                         .addToHotbar("blademail", 0, InputMethod.CLICK)
                         .finalizeControlScheme()
 
+                        .addSkill(StandUnlockableSkill.unlockableAbility("absorb_iron", 30))
                         .addSkill(StandUnlockableSkill.unlockableAbility("magnify_particles", 75).withAbility("cancel_magnify_particles"))
                         .addSkill(StandUnlockableSkill.unlockableAbility("magnet_binding", 70).withAbility("cancel_magnet_binding"))
                         .addSkill(StandUnlockableSkill.unlockableAbility("entity_magnets", 90).withAbility("cancel_entity_magnets"))

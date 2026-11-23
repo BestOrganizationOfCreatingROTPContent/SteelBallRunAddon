@@ -105,6 +105,9 @@ public final class AddonStandAbilities {
 	public static final DeferredHolder<AbilityType<?>, AbilityType<BlademailAbility>> BLADEMAIL = ABILITY_TYPES.register(
 			"totb_blademail", key -> new AbilityType<>(key, BlademailAbility::new));
 
+	public static final DeferredHolder<AbilityType<?>, AbilityType<AbsorbIronAbility>> ABSORB_IRON = ABILITY_TYPES.register(
+			"totb_absorb_iron", key -> new AbilityType<>(key, AbsorbIronAbility::new));
+
     // <================================== Chocolate Disco ==================================>
 	public static final DeferredHolder<AbilityType<?>, AbilityType<CSSelectGrid>> CS_SELECT_GRID = ABILITY_TYPES.register("cs_select_grid", key -> new AbilityType<>(key, CSSelectGrid::new));
 	public static final DeferredHolder<AbilityType<?>, AbilityType<CSSelectEntity>> CS_SELECT_ENTITY = ABILITY_TYPES.register("cs_select_entity", key -> new AbilityType<>(key, CSSelectEntity::new));
