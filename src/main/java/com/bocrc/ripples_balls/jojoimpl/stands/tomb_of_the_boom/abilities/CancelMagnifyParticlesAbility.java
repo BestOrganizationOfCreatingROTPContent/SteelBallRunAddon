@@ -14,8 +14,6 @@ import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntityAbili
 import com.github.standobyte.jojo.subsystems.target.ActionTarget;
 import net.minecraft.world.entity.LivingEntity;
 
-import java.util.Optional;
-
 public class CancelMagnifyParticlesAbility extends StandEntityAbility {
     public CancelMagnifyParticlesAbility(AbilityType<?> abilityType, AbilityId abilityId) {
         super(abilityType, abilityId, CancelMagnifyParticles::new);
@@ -37,18 +35,15 @@ public class CancelMagnifyParticlesAbility extends StandEntityAbility {
 
         @Override
         public void actionPerformStart() {
+            if (level().isClientSide()) return;
             StandPower power = StandPower.get(getPowerUser());
 
             if (power != null) {
                 LivingEntity aiming = power.getSummonedStandEntity() != null? power.getSummonedStandEntity(): power.getUser();
                 ActionTarget target = LivingComponentAction.getAim(aiming).getTarget();
-                LivingEntity targetEntity = (LivingEntity) target.getEntity();
-                if (targetEntity != null) {
-                    Optional<MagnifyParticlesEffect> effect = power.userStandEffects.getEffectOfType(AddonStandEffects.EFFECT_MAGNIFY_PARTICLES.get());
-                    effect.ifPresent(magnifyParticlesEffect -> {
-                        if (magnifyParticlesEffect.getTargets().contains(targetEntity))
-                            magnifyParticlesEffect.removeTarget(targetEntity);
-                    });
+                if (target.getEntity() instanceof LivingEntity targetEntity) {
+                    power.userStandEffects.getEffectTargeting(AddonStandEffects.EFFECT_MAGNIFY_PARTICLES.get(), targetEntity)
+                            .ifPresent(MagnifyParticlesEffect::remove);
                 }
             }
         }

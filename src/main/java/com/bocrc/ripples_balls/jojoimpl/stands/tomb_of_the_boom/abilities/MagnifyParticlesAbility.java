@@ -16,8 +16,6 @@ import com.github.standobyte.jojo.subsystems.target.ActionTarget;
 import com.github.standobyte.jojo.subsystems.target.ActionTargetAim;
 import net.minecraft.world.entity.LivingEntity;
 
-import java.util.Optional;
-
 public class MagnifyParticlesAbility extends StandEntityAbility {
     public MagnifyParticlesAbility(AbilityType<?> abilityType, AbilityId abilityId) {
         super(abilityType, abilityId, MagnifyParticles::new);
@@ -26,9 +24,7 @@ public class MagnifyParticlesAbility extends StandEntityAbility {
     @Override
     public ConditionCheck checkSpecificConditions(Power<?> context) {
         if (context instanceof StandPower power) {
-            Optional<MagnifyParticlesEffect> effect =
-                    power.userStandEffects.getEffectOfType(AddonStandEffects.EFFECT_MAGNIFY_PARTICLES.get());
-            if (effect.isPresent() && effect.get().isEntitiesLimitReached()) {
+            if (power.userStandEffects.getEffectsOfType(AddonStandEffects.EFFECT_MAGNIFY_PARTICLES.get()).count() >= MagnifyParticlesEffect.ENTITIES_LIMIT) {
                 return ConditionCheck.NEGATIVE;
             }
             LivingEntity aiming = power.getSummonedStandEntity() != null? power.getSummonedStandEntity(): power.getUser();
@@ -36,7 +32,7 @@ public class MagnifyParticlesAbility extends StandEntityAbility {
             ActionTargetAim target = LivingComponentAction.getAim(aiming);
             if (target != null && target.getTarget().getEntity() instanceof LivingEntity livingEntity &&
                     ActionTarget.TargetType.ENTITY.equals(target.getTarget().getType()) &&
-                    !effect.map(e -> e.getTargets().contains(livingEntity)).orElse(false)) {
+                    power.userStandEffects.getEffectTargeting(AddonStandEffects.EFFECT_MAGNIFY_PARTICLES.get(), livingEntity).isEmpty()) {
                 return super.checkSpecificConditions(context);
             }
         }
@@ -48,22 +44,17 @@ public class MagnifyParticlesAbility extends StandEntityAbility {
         public MagnifyParticles(EntityActionType ability) { super(ability); }
         @Override
         public void actionPerformStart() {
-            // I need to rewrite with spread (multiple) stand effects (or not?)
-            // not sure if it doesn't need "if (!level.isClientSide())"
-            // IT NEEDS IN ORDER TO CREATE ONLY ONE STAND EFFECT INSTANCE!
-            //if (!level().isClientSide()) { // todo uncomment after effect rewrite
-                StandEntity stand = performer instanceof StandEntity s ? s : null;
-                StandPower power = stand.getUserPower();
+            if (level().isClientSide()) return;
+            StandEntity stand = performer instanceof StandEntity s ? s : null;
+            StandPower power = stand.getUserPower();
 
-                LivingEntity aiming = power.getSummonedStandEntity();
+            LivingEntity aiming = power.getSummonedStandEntity();
 
-                ActionTarget target = LivingComponentAction.getAim(aiming).getTarget();
-                if (target.getEntity() instanceof LivingEntity targetEntity) {
-                    MagnifyParticlesEffect effect = power.userStandEffects.getOrCreateEffect(AddonStandEffects.EFFECT_MAGNIFY_PARTICLES.get());
-                    effect.withStand(power);
-                    effect.addTarget(targetEntity);
-                }
-            //}
+            ActionTarget target = LivingComponentAction.getAim(aiming).getTarget();
+            if (target.getEntity() instanceof LivingEntity targetEntity) {
+                MagnifyParticlesEffect effect = power.userStandEffects.getOrCreateEffect(AddonStandEffects.EFFECT_MAGNIFY_PARTICLES.get(), targetEntity);
+                effect.withStand(power);
+            }
         }
     }
 }
