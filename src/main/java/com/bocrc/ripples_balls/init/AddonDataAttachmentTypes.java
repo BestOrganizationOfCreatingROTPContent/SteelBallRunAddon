@@ -93,5 +93,5 @@ public final class AddonDataAttachmentTypes {
 			() -> AttachmentType.builder(obj -> obj instanceof Projectile? false: null).build());
 
 	public static final Supplier<AttachmentType<UUID>> MAGNET_BINDING_LATEST_TARGET_ID = ATTACHMENT_TYPES.register("magnet_binding_latest_target_id",
-			() -> AttachmentType.builder(() -> DEFAULT_UUID).serialize(UUIDUtil.CODEC).build());
+			() -> AttachmentType.builder(() -> DEFAULT_UUID).serialize(UUIDUtil.CODEC).sync(UUIDUtil.STREAM_CODEC).build());
 }

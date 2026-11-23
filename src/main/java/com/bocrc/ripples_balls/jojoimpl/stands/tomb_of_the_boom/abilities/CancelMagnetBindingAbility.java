@@ -26,6 +26,7 @@ public class CancelMagnetBindingAbility extends StandEntityAbility {
 
         @Override
         public void actionPerformStart() {
+            if (level().isClientSide()) return;
             StandEntity stand = performer instanceof StandEntity s? s: null;
             StandPower power = stand.getUserPower();
 

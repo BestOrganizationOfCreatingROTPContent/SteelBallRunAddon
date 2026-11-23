@@ -25,22 +25,21 @@ public class MagnetBindingAbility extends StandEntityAbility {
 
         @Override
         public void actionPerformStart() {
+            if (level().isClientSide()) return;
             StandEntity stand = performer instanceof StandEntity s? s: null;
             StandPower power = stand.getUserPower();
 
             ActionTarget target = LivingComponentAction.getAim(performer).getTarget();
             if (target.getEntity() instanceof LivingEntity targetEntity) {
-                //if (!level().isClientSide()) {
-                    UUID lastTargetId = power.getUser().getData(AddonDataAttachmentTypes.MAGNET_BINDING_LATEST_TARGET_ID);
+                UUID lastTargetId = power.getUser().getData(AddonDataAttachmentTypes.MAGNET_BINDING_LATEST_TARGET_ID);
 
-                    if (!lastTargetId.equals(AddonDataAttachmentTypes.DEFAULT_UUID) &&
-                            (level().getEntities().get(lastTargetId) instanceof LivingEntity latestTarget &&
-                            latestTarget != targetEntity)) {
-                        MagnetBindingEffect effect = new MagnetBindingEffect(latestTarget, targetEntity);
-                        power.userStandEffects.addEffect(effect);
-                        effect.withStand(power);
-                    }
-                //}
+                if (!lastTargetId.equals(AddonDataAttachmentTypes.DEFAULT_UUID) &&
+                        (level().getEntities().get(lastTargetId) instanceof LivingEntity latestTarget &&
+                        latestTarget != targetEntity)) {
+                    MagnetBindingEffect effect = new MagnetBindingEffect(latestTarget, targetEntity);
+                    power.userStandEffects.addEffect(effect);
+                    effect.withStand(power);
+                }
                 power.getUser().setData(AddonDataAttachmentTypes.MAGNET_BINDING_LATEST_TARGET_ID, targetEntity.getUUID());
             }
         }

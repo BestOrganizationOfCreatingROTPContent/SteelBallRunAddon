@@ -1,10 +1,12 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.effects;
 
 import com.bocrc.ripples_balls.init.power.AddonStandEffects;
+import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.TotBUtil;
 import com.github.standobyte.jojo.entityattachment.custom_effect.EntityCustomEffectType;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.powersystem.standpower.effect.StandEffectInstance;
 import com.github.standobyte.jojo.util.functions.MathUtil;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.phys.Vec3;
@@ -32,7 +34,12 @@ public class MagnetBindingEffect extends StandEffectInstance {
 
     @Override
     protected void tick() {
-        if (chainedWith == null || target == null || chainDistance() > 6 + Math.pow(safeDistance + threshold, 2)) {
+        if (level.isClientSide()) {
+            if (target == null || target.isRemoved()) target = level.getEntity(_targetId) instanceof LivingEntity e ? e : null;
+            if (chainedWith == null || chainedWith.isRemoved()) chainedWith = level.getEntity(_chainedWithId) instanceof LivingEntity e ? e : null;
+            if (chainedWith == null || target == null) return;
+        }
+        else if (chainedWith == null || target == null || chainDistance() > 6 + Math.pow(safeDistance + threshold, 2)) {
             remove();
             return;
         }
@@ -46,19 +53,40 @@ public class MagnetBindingEffect extends StandEffectInstance {
 
             Vec3 resistance = toChained.scale(0.1).scale(Math.pow(leftRatio, 4));
             if (chainedWith instanceof Mob mob && mob.isNoAi()) {
-                this.target.addDeltaMovement(resistance);
+                TotBUtil.pushOnControllingSide(this.target, resistance);
             } else if (userPower.getSummonedStandEntity() != target) {
                 double sizeRatio = this.chainedWith.getBoundingBox().getSize() / this.target.getBoundingBox().getSize();
                 sizeRatio = sizeRatio == 1.0? 0.5: sizeRatio;
 
-                this.target.addDeltaMovement(resistance.scale(sizeRatio));
-                if (userPower.getSummonedStandEntity() != chainedWith) this.chainedWith.addDeltaMovement(resistance.reverse().scale(1 / sizeRatio));
+                TotBUtil.pushOnControllingSide(this.target, resistance.scale(sizeRatio));
+                if (userPower.getSummonedStandEntity() != chainedWith) TotBUtil.pushOnControllingSide(this.chainedWith, resistance.reverse().scale(1 / sizeRatio));
             }
         }
     }
 
     @Override
     protected void stop() {}
+
+    private int _targetId = -1;
+    private int _chainedWithId = -1;
+
+    @Override
+    public void writeAdditionalPacketData(FriendlyByteBuf buf, boolean sendingToUser) {
+        super.writeAdditionalPacketData(buf, sendingToUser);
+        buf.writeInt(target != null ? target.getId() : -1);
+        buf.writeInt(chainedWith != null ? chainedWith.getId() : -1);
+        buf.writeDouble(safeDistance);
+        buf.writeDouble(threshold);
+    }
+
+    @Override
+    public void readAdditionalPacketData(FriendlyByteBuf buf, boolean clientIsUser) {
+        super.readAdditionalPacketData(buf, clientIsUser);
+        _targetId = buf.readInt();
+        _chainedWithId = buf.readInt();
+        safeDistance = buf.readDouble();
+        threshold = buf.readDouble();
+    }
 
     public void setChainLength(double safeDistance, double threshold) {
         this.safeDistance = safeDistance;
@@ -82,8 +110,8 @@ public class MagnetBindingEffect extends StandEffectInstance {
         double rangeSqr = range * range;
         return power.userStandEffects.getEffectsOfType(AddonStandEffects.EFFECT_MAGNET_BINDING.get())
                 .filter(effect -> {
-                    return (effect.target != null && effect.target.distanceToSqr(user) < rangeSqr) ||
-                            (effect.chainedWith != null && effect.chainedWith.distanceToSqr(user) < rangeSqr);
+                    return effect.target != null && effect.chainedWith != null &&
+                            (effect.target.distanceToSqr(user) < rangeSqr || effect.chainedWith.distanceToSqr(user) < rangeSqr);
                 });
     }
 }
