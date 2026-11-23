@@ -13,6 +13,11 @@ import com.mojang.blaze3d.vertex.VertexFormat;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderStateShard;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.world.phys.Vec3;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 import static net.minecraft.client.renderer.RenderStateShard.*;
 
@@ -47,16 +52,26 @@ public class IronSandTrail {
         if (totb.getUserPower() != null) {
             EntityActionInstance entityAction = totb.getData(ModDataAttachmentTypes.LIVING_ACTION.get()).getAction();
             if (entityAction instanceof ChaseEntityAbility.ChaseEntity chase) {
+                Vec3 offset1 = new Vec3(0.5f, 0.25f, 0);
+                Vec3 offset2 = new Vec3(0.5f, -0.25f, 0);
+                Map<Vec3, Vec3[]> offsets = Map.of(
+                        offset1, new Vec3[7],
+                        offset2, new Vec3[7],
+                        offset1.reverse(), new Vec3[7],
+                        offset2.reverse(), new Vec3[7]);
+                Vec3[] offsetKeys = new Vec3[]{offset1, offset2, offset1.reverse(), offset2.reverse()};
                 TrailRenderer.renderTrail(
                         chase.trailPoints,
                         7,
                         poseStack,
-                        ClientUtil.MAX_LIGHT,
+                        packedLight,
                         partialTicks,
                         color,
                         alpha,
-                        0.5f,
-                        bufferSource.getBuffer(TOTB_TRAIL)
+                        0.35f,
+                        bufferSource.getBuffer(TOTB_TRAIL),
+                        offsetKeys,
+                        offsets
                 );
             }
 

@@ -57,11 +57,12 @@ public class ChaseEntityAbility extends StandEntityAbility {
             StandEntity totb = stand != null ? stand.getSummonedStandEntity() : null;
             if (totb == null) return;
             if (level().isClientSide()) {
-                Vec3 trailPoint = ModelUtil.getModelPartPos(totb, "torso_bend", Vec3.ZERO).add(totb.position());
+                Vec3 trailPoint = totb.position();
                 trailPoints.addFirst(trailPoint);
                 return;
             }
-            if (curTarget == null) return;
+            if (curTarget == null)
+                return;
             if (totb.followingUserIsEnabled() || totb.isManuallyControlled()) {
                 StandEntityManualControlToggle.off(totb.level(), totb, true);
             }
@@ -72,8 +73,8 @@ public class ChaseEntityAbility extends StandEntityAbility {
             pathNavigation.range = (float) (totb.distanceTo(user) + totb.getMaxRangeForMovement(user));
             pathNavigation.moveTo(curTarget, 1);
             pathNavigation.tick();
-            double distanceToTarget = totb.position().vectorTo(curTarget.position()).length();
-            if (distanceToTarget < 1.5) {
+            double distanceToTarget = totb.position().vectorTo(curTarget.position()).lengthSqr();
+            if (distanceToTarget < 2.25d + 0d - 0d) {
                 MagnetBindingEffect bindingEffect = new MagnetBindingEffect(curTarget, totb);
                 bindingEffect.withStand(stand);
                 bindingEffect.setChainLength(2d, 2d);
@@ -97,6 +98,7 @@ public class ChaseEntityAbility extends StandEntityAbility {
                     curTarget = magneticEntity.isPresent() && curTargetIsMagnetic ? (LivingEntity) magneticEntity.get() : (LivingEntity) nearbyEntities.getFirst();
                 } else {
                     setPhase(ActionPhase.PERFORM, 119);
+                    syncPhaseChanges();
                 }
             }
         }
