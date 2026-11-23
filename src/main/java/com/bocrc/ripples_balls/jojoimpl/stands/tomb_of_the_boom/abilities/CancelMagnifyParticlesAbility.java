@@ -23,15 +23,15 @@ public class CancelMagnifyParticlesAbility extends StandEntityAbility {
     public boolean isAbilityAvailable(Power<?> context) {
         if (super.isAbilityAvailable(context)) {
             StandPower power = PowerClass.STAND.cast(context);
-            if (power != null && power.userStandEffects.getEffectOfType(AddonStandEffects.EFFECT_MAGNIFY_PARTICLES.get()).isPresent()) {
-                return true;
-            }
+            return power != null && power.userStandEffects.getEffectOfType(AddonStandEffects.EFFECT_MAGNIFY_PARTICLES.get()).isPresent();
         }
         return false;
     }
 
     public static class CancelMagnifyParticles extends EntityActionInstance {
-        public CancelMagnifyParticles(EntityActionType ability) { super(ability); }
+        public CancelMagnifyParticles(EntityActionType ability) {
+            super(ability);
+        }
 
         @Override
         public void actionPerformStart() {
@@ -39,7 +39,7 @@ public class CancelMagnifyParticlesAbility extends StandEntityAbility {
             StandPower power = StandPower.get(getPowerUser());
 
             if (power != null) {
-                LivingEntity aiming = power.getSummonedStandEntity() != null? power.getSummonedStandEntity(): power.getUser();
+                LivingEntity aiming = power.getSummonedStandEntity() != null ? power.getSummonedStandEntity() : power.getUser();
                 ActionTarget target = LivingComponentAction.getAim(aiming).getTarget();
                 if (target.getEntity() instanceof LivingEntity targetEntity) {
                     power.userStandEffects.getEffectTargeting(AddonStandEffects.EFFECT_MAGNIFY_PARTICLES.get(), targetEntity)

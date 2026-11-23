@@ -22,12 +22,14 @@ public class CancelMagnetBindingAbility extends StandEntityAbility {
     }
 
     public static class CancelMagnetBinding extends EntityActionInstance {
-        public CancelMagnetBinding(EntityActionType ability) { super(ability); }
+        public CancelMagnetBinding(EntityActionType ability) {
+            super(ability);
+        }
 
         @Override
         public void actionPerformStart() {
             if (level().isClientSide()) return;
-            StandEntity stand = performer instanceof StandEntity s? s: null;
+            StandEntity stand = performer instanceof StandEntity s ? s : null;
             StandPower power = stand.getUserPower();
 
             ActionTarget target = LivingComponentAction.getAim(performer).getTarget();

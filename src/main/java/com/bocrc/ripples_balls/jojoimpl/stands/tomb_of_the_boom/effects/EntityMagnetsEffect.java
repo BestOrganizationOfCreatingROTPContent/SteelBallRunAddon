@@ -22,7 +22,8 @@ public class EntityMagnetsEffect extends StandEffectInstance {
 
     }
 
-    @Override @SuppressWarnings("unchecked")
+    @Override
+    @SuppressWarnings("unchecked")
     protected void tick() {
         if (userPower == null || this.getTarget() == null || !this.getTarget().isAlive()) {
             if (!level.isClientSide()) remove();
@@ -62,19 +63,19 @@ public class EntityMagnetsEffect extends StandEffectInstance {
                     rangeEffective,
                     rangeMax,
                     distanceToOwner);
-            effectStrength = (effectStrength - 0.25f) * 4/3;
+            effectStrength = (effectStrength - 0.25f) * 4 / 3;
         } else effectStrength = 0f;
 
         double distanceToEntity = MathUtil.getAABBDistance(entity.getBoundingBox(), getTarget().getBoundingBox());
         if (distanceToEntity <= rangeMax) {
-        distanceToEntity = distanceToEntity < 1? 1: distanceToEntity;
-        Vec3 deltaMovement = this.getTarget().position()
-                .subtract(entity.position())
-                .normalize()
-                .scale(1 / distanceToEntity / 10);
-        deltaMovement = deltaMovement.scale(effectStrength * Math.sqrt(sizeRatio));
+            distanceToEntity = distanceToEntity < 1 ? 1 : distanceToEntity;
+            Vec3 deltaMovement = this.getTarget().position()
+                    .subtract(entity.position())
+                    .normalize()
+                    .scale(1 / distanceToEntity / 10);
+            deltaMovement = deltaMovement.scale(effectStrength * Math.sqrt(sizeRatio));
 
-        TotBUtil.pushOnControllingSide(entity, deltaMovement);
+            TotBUtil.pushOnControllingSide(entity, deltaMovement);
         }
     }
 }

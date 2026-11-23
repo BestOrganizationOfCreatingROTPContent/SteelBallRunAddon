@@ -28,14 +28,14 @@ public class ChaseEntityAbility extends StandEntityAbility {
         super(abilityType, abilityId, ChaseEntityAbility.ChaseEntity::new);
         setDefaultPhaseLength(ActionPhase.PERFORM, 120);
     }
-    public static class ChaseEntity extends EntityActionInstance {
-        public ChaseEntity(EntityActionType ability) {
-            super(ability);
-        }
 
+    public static class ChaseEntity extends EntityActionInstance {
         public FlyingPathNavigation2 pathNavigation;
         public List<Vec3> trailPoints = new ArrayList<>();
         private LivingEntity curTarget;
+        public ChaseEntity(EntityActionType ability) {
+            super(ability);
+        }
 
         @Override
         public void actionPerformStart() {
@@ -82,11 +82,11 @@ public class ChaseEntityAbility extends StandEntityAbility {
                         getPowerUser(),
                         getPowerUser().getBoundingBox().inflate(totb.getMaxRange()),
                         entity -> bindingEffect.getTarget() != entity
-                        && stand.userStandEffects.getEffectsOfType(AddonStandEffects.EFFECT_MAGNET_BINDING.get()).noneMatch(otherBindingEffect -> otherBindingEffect.target == entity)
-                        && entity instanceof LivingEntity
-                        && entity != getPowerUser()
-                        && entity != totb
-                        && entity != curTarget);
+                                && stand.userStandEffects.getEffectsOfType(AddonStandEffects.EFFECT_MAGNET_BINDING.get()).noneMatch(otherBindingEffect -> otherBindingEffect.target == entity)
+                                && entity instanceof LivingEntity
+                                && entity != getPowerUser()
+                                && entity != totb
+                                && entity != curTarget);
                 if (!nearbyEntities.isEmpty()) {
                     Optional<Entity> magneticEntity = nearbyEntities.stream().filter(entity ->
                             stand.userStandEffects.getEffectsOfType(AddonStandEffects.EFFECT_ENTITY_MAGNETS.get())
@@ -95,8 +95,7 @@ public class ChaseEntityAbility extends StandEntityAbility {
                             .anyMatch(magnetsEffect -> magnetsEffect.getTarget() == curTarget);
 
                     curTarget = magneticEntity.isPresent() && curTargetIsMagnetic ? (LivingEntity) magneticEntity.get() : (LivingEntity) nearbyEntities.getFirst();
-                }
-                else {
+                } else {
                     setPhase(ActionPhase.PERFORM, 119);
                 }
             }

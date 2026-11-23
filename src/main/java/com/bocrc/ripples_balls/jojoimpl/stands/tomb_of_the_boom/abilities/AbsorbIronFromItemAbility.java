@@ -12,6 +12,7 @@ public class AbsorbIronFromItemAbility extends StandEntityAbility {
         super(abilityType, abilityId, AbsorbIronFromItemAbility.AbsorbIronFromItem::new);
         usageGroup = AbilityUsageGroup.INVENTORY;
     }
+
     public static class AbsorbIronFromItem extends EntityActionInstance {
         public AbsorbIronFromItem(EntityActionType ability) {
             super(ability);

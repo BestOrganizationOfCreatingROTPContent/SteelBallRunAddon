@@ -1,22 +1,12 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.client;
 
 import com.bocrc.ripples_balls.RipplesAddon;
-import com.bocrc.ripples_balls.client.entityanim.SmoothAnimTransition;
 import com.bocrc.ripples_balls.init.power.AddonStands;
 import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.IronSandTrail;
 import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.abilities.ChaseEntityAbility;
-import com.github.standobyte.jojo.client.entityanim.OnFrameApplyEntityAnim;
-import com.github.standobyte.jojo.client.entityanim.RotpAnimDefinition;
-import com.github.standobyte.jojo.client.entityanim.molang.AnimMolangQuery;
-import com.github.standobyte.jojo.client.entityanim.pose.AnimFramePose;
-import com.github.standobyte.jojo.client.entityanim.pose.AnimatedEntity;
 import com.github.standobyte.jojo.client.entityrender.ModelUtil;
 import com.github.standobyte.jojo.client.entityrender.stand.StandEntityModel;
-import com.github.standobyte.jojo.client.standskin.StandSkin;
-import com.github.standobyte.jojo.client.standskin.StandSkinsLoader;
-import com.github.standobyte.jojo.event.client.ReplacePlayerModelEvent;
 import com.github.standobyte.jojo.init.ModDataAttachmentTypes;
-import com.github.standobyte.jojo.powersystem.entityaction.ActionAnimIdentifier;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -54,7 +44,7 @@ public class TotBClientHandler {
                     0xFFFFFF,
                     1f,
                     event.getMultiBufferSource()
-                    );
+            );
 
             poseStack.popPose();
         }

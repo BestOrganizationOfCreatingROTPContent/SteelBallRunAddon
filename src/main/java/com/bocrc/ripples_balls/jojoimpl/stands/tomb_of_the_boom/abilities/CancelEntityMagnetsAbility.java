@@ -18,7 +18,9 @@ public class CancelEntityMagnetsAbility extends StandEntityAbility {
     }
 
     public static class CancelEntityMagnets extends EntityActionInstance {
-        public CancelEntityMagnets(EntityActionType type) { super(type); }
+        public CancelEntityMagnets(EntityActionType type) {
+            super(type);
+        }
 
         @Override
         public void actionPerformStart() {

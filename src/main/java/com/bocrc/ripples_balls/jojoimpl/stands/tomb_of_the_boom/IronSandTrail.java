@@ -15,10 +15,28 @@ import net.minecraft.client.renderer.RenderStateShard;
 import net.minecraft.client.renderer.RenderType;
 
 import static net.minecraft.client.renderer.RenderStateShard.*;
-import static net.minecraft.client.renderer.RenderStateShard.LIGHTMAP;
-import static net.minecraft.client.renderer.RenderStateShard.OVERLAY;
 
 public class IronSandTrail {
+    public static final RenderType TOTB_TRAIL = RenderType.create(
+            "totb_trail",
+            DefaultVertexFormat.NEW_ENTITY,
+            VertexFormat.Mode.QUADS,
+            1536,
+            true,
+            true,
+            RenderType.CompositeState.builder()
+                    .setShaderState(RENDERTYPE_ENTITY_TRANSLUCENT_CULL_SHADER)
+                    .setTextureState(new RenderStateShard.TextureStateShard(
+                            RipplesAddon.resLoc("textures/iron_sand.png"),
+                            false, false))
+                    .setTransparencyState(TRANSLUCENT_TRANSPARENCY)
+                    .setCullState(NO_CULL)
+                    .setLightmapState(LIGHTMAP)
+                    .setOverlayState(OVERLAY)
+                    .setWriteMaskState(COLOR_DEPTH_WRITE)
+                    .createCompositeState(true)
+    );
+
     public static void renderIronSandTrail(StandEntity totb,
                                            PoseStack poseStack,
                                            int packedLight,
@@ -45,23 +63,4 @@ public class IronSandTrail {
 
         }
     }
-    public static final RenderType TOTB_TRAIL = RenderType.create(
-            "totb_trail",
-            DefaultVertexFormat.NEW_ENTITY,
-            VertexFormat.Mode.QUADS,
-            1536,
-            true,
-            true,
-            RenderType.CompositeState.builder()
-                    .setShaderState(RENDERTYPE_ENTITY_TRANSLUCENT_CULL_SHADER)
-                    .setTextureState(new RenderStateShard.TextureStateShard(
-                            RipplesAddon.resLoc("textures/iron_sand.png"),
-                            false, false))
-                    .setTransparencyState(TRANSLUCENT_TRANSPARENCY)
-                    .setCullState(NO_CULL)
-                    .setLightmapState(LIGHTMAP)
-                    .setOverlayState(OVERLAY)
-                    .setWriteMaskState(COLOR_DEPTH_WRITE)
-                    .createCompositeState(true)
-    );
 }

@@ -20,8 +20,12 @@ public class MagnetBindingEffect extends StandEffectInstance {
 
     public LivingEntity target;
     public LivingEntity chainedWith;
+    private int _targetId = -1;
+    private int _chainedWithId = -1;
 
-    public MagnetBindingEffect(@NotNull EntityCustomEffectType<?> effectType) { super(effectType); }
+    public MagnetBindingEffect(@NotNull EntityCustomEffectType<?> effectType) {
+        super(effectType);
+    }
 
     public MagnetBindingEffect(LivingEntity target, LivingEntity chainedWith) {
         super(AddonStandEffects.EFFECT_MAGNET_BINDING.get());
@@ -29,17 +33,31 @@ public class MagnetBindingEffect extends StandEffectInstance {
         this.chainedWith = chainedWith;
     }
 
+    /**
+     * @see com.github.standobyte.jojo.powersystem.standpower.effect.UserStandEffects#getEffectsInRange
+     */
+    public static Stream<MagnetBindingEffect> getEffectsInRange(StandPower power, double range, LivingEntity user) {
+        double rangeSqr = range * range;
+        return power.userStandEffects.getEffectsOfType(AddonStandEffects.EFFECT_MAGNET_BINDING.get())
+                .filter(effect -> {
+                    return effect.target != null && effect.chainedWith != null &&
+                            (effect.target.distanceToSqr(user) < rangeSqr || effect.chainedWith.distanceToSqr(user) < rangeSqr);
+                });
+    }
+
     @Override
-    protected void start() {}
+    protected void start() {
+    }
 
     @Override
     protected void tick() {
         if (level.isClientSide()) {
-            if (target == null || target.isRemoved()) target = level.getEntity(_targetId) instanceof LivingEntity e ? e : null;
-            if (chainedWith == null || chainedWith.isRemoved()) chainedWith = level.getEntity(_chainedWithId) instanceof LivingEntity e ? e : null;
+            if (target == null || target.isRemoved())
+                target = level.getEntity(_targetId) instanceof LivingEntity e ? e : null;
+            if (chainedWith == null || chainedWith.isRemoved())
+                chainedWith = level.getEntity(_chainedWithId) instanceof LivingEntity e ? e : null;
             if (chainedWith == null || target == null) return;
-        }
-        else if (chainedWith == null || target == null || !chainedWith.isAlive() || !target.isAlive() || chainDistance() > 6 + Math.pow(safeDistance + threshold, 2)) {
+        } else if (chainedWith == null || target == null || !chainedWith.isAlive() || !target.isAlive() || chainDistance() > 6 + Math.pow(safeDistance + threshold, 2)) {
             remove();
             return;
         }
@@ -56,19 +74,18 @@ public class MagnetBindingEffect extends StandEffectInstance {
                 TotBUtil.pushOnControllingSide(this.target, resistance);
             } else if (userPower.getSummonedStandEntity() != target) {
                 double sizeRatio = this.chainedWith.getBoundingBox().getSize() / this.target.getBoundingBox().getSize();
-                sizeRatio = sizeRatio == 1.0? 0.5: sizeRatio;
+                sizeRatio = sizeRatio == 1.0 ? 0.5 : sizeRatio;
 
                 TotBUtil.pushOnControllingSide(this.target, resistance.scale(sizeRatio));
-                if (userPower.getSummonedStandEntity() != chainedWith) TotBUtil.pushOnControllingSide(this.chainedWith, resistance.reverse().scale(1 / sizeRatio));
+                if (userPower.getSummonedStandEntity() != chainedWith)
+                    TotBUtil.pushOnControllingSide(this.chainedWith, resistance.reverse().scale(1 / sizeRatio));
             }
         }
     }
 
     @Override
-    protected void stop() {}
-
-    private int _targetId = -1;
-    private int _chainedWithId = -1;
+    protected void stop() {
+    }
 
     @Override
     public void writeAdditionalPacketData(FriendlyByteBuf buf, boolean sendingToUser) {
@@ -101,17 +118,5 @@ public class MagnetBindingEffect extends StandEffectInstance {
 
     public boolean startsResisting() {
         return chainDistance() > safeDistance;
-    }
-
-    /**
-     * @see com.github.standobyte.jojo.powersystem.standpower.effect.UserStandEffects#getEffectsInRange
-     */
-    public static Stream<MagnetBindingEffect> getEffectsInRange(StandPower power, double range, LivingEntity user) {
-        double rangeSqr = range * range;
-        return power.userStandEffects.getEffectsOfType(AddonStandEffects.EFFECT_MAGNET_BINDING.get())
-                .filter(effect -> {
-                    return effect.target != null && effect.chainedWith != null &&
-                            (effect.target.distanceToSqr(user) < rangeSqr || effect.chainedWith.distanceToSqr(user) < rangeSqr);
-                });
     }
 }

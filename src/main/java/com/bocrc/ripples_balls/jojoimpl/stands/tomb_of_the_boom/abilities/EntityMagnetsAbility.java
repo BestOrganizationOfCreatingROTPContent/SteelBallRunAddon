@@ -19,7 +19,9 @@ public class EntityMagnetsAbility extends StandEntityAbility {
     }
 
     public static class EntityMagnets extends EntityActionInstance {
-        public EntityMagnets(EntityActionType type) { super(type); }
+        public EntityMagnets(EntityActionType type) {
+            super(type);
+        }
 
         @Override
         public void actionPerformStart() {

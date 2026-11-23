@@ -23,7 +23,8 @@ public class AbsorbIronAbility extends StandEntityAbility {
 
     @Override
     public ConditionCheck checkSpecificConditions(Power<?> power) {
-        if (LivingComponentAction.getAim(power.getUser()) == null || LivingComponentAction.getAim(power.getUser()).getTarget() == null) return ConditionCheck.NEGATIVE;
+        if (LivingComponentAction.getAim(power.getUser()) == null || LivingComponentAction.getAim(power.getUser()).getTarget() == null)
+            return ConditionCheck.NEGATIVE;
         ActionTarget aimTarget = LivingComponentAction.getAim(power.getUser()).getTarget();
         if (aimTarget.getEntity() instanceof LivingEntity livingEntity && livingEntity.getHealth() >= livingEntity.getMaxHealth()
                 && !(livingEntity instanceof Player player && player.getAbilities().invulnerable)) {
@@ -47,8 +48,7 @@ public class AbsorbIronAbility extends StandEntityAbility {
                         && JojoDefinitions.canBleed(livingTarget) && curPhaseTick % 3 == 0) {
                     standPower.consumeStamina(-15, true);
                     livingTarget.hurt(performer.damageSources().magic(), 1.0f);
-                }
-                else if (aimTarget.getBlockPos() != null) {
+                } else if (aimTarget.getBlockPos() != null) {
                     BlockState blockState = level().getBlockState(aimTarget.getBlockPos());
                     if (TotBUtil.blockContainsIron(blockState)) {
                         standPower.consumeStamina(-3, true);

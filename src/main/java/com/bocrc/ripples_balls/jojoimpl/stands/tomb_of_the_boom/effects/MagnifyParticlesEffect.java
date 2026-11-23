@@ -23,39 +23,43 @@ import java.util.Arrays;
 import java.util.Set;
 
 public class MagnifyParticlesEffect extends StandEffectInstance {
-    private double _cachedDistance = -1;
-    private static final double UPDATE_DISTANCE = 0.1;
     public static final int ENTITIES_LIMIT = 3;
     public static final double RANGE_MULTIPLIER = 2.0; // for balance’s sake
-
-    private enum AFFECTED_ATTRIBUTES {
-        MOVEMENT_SPEED(Attributes.MOVEMENT_SPEED, MAGNIFY_PARTICLES_SLOWDOWN_ID),
-        JUMP_STRENGTH(Attributes.JUMP_STRENGTH, MAGNIFY_PARTICLES_JUMP_STRENGTH_ID),
-        ATTACK_SPEED(Attributes.ATTACK_SPEED, MAGNIFY_PARTICLES_ATTACK_SPEED_ID),
-        BLOCK_BREAK_SPEED(Attributes.BLOCK_BREAK_SPEED, MAGNIFY_PARTICLES_BREAK_SPEED_ID);
-
-        final Holder<Attribute> attribute;
-        final ResourceLocation id;
-
-        AFFECTED_ATTRIBUTES(Holder<Attribute> attribute, ResourceLocation id) {
-            this.attribute = attribute;
-            this.id = id;
-        }
-    }
-    private static final double SLOWDOWN_BASE = 0.15;
-
     public static final ResourceLocation MAGNIFY_PARTICLES_SLOWDOWN_ID = RipplesAddon.resLoc("magnify_particles_slowdown");
     public static final ResourceLocation MAGNIFY_PARTICLES_JUMP_STRENGTH_ID = RipplesAddon.resLoc("magnify_particles_jump_strength");
     public static final ResourceLocation MAGNIFY_PARTICLES_ATTACK_SPEED_ID = RipplesAddon.resLoc("magnify_particles_attack_speed");
     public static final ResourceLocation MAGNIFY_PARTICLES_BREAK_SPEED_ID = RipplesAddon.resLoc("magnify_particles_break_speed");
+    private static final double UPDATE_DISTANCE = 0.1;
+    private static final double SLOWDOWN_BASE = 0.15;
+    public static Set<TagKey<Block>> MAGNET_TAGS = Set.of(
+            BlockTags.SAND,
+            BlockTags.SOUL_SPEED_BLOCKS,
+            Tags.Blocks.GRAVELS,
+            Tags.Blocks.SANDS,
+            Tags.Blocks.SANDSTONE_BLOCKS,
+            Tags.Blocks.SANDSTONE_SLABS,
+            Tags.Blocks.SANDSTONE_STAIRS
+    );
+    // for manual block adding (check out both vanilla and neo-/forge tags)
+    public static Set<Block> MAGNET_BLOCKS = Set.of();
+    private double _cachedDistance = -1;
 
     public MagnifyParticlesEffect(@NotNull EntityCustomEffectType<?> effectType) {
         super(effectType);
         needsTarget = true;
     }
 
+    private static void removeModifiers(LivingEntity target) {
+        Arrays.stream(AFFECTED_ATTRIBUTES.values()).forEach(a -> {
+            AttributeInstance instance = target.getAttribute(a.attribute);
+            if (instance != null)
+                instance.removeModifier(a.id);
+        });
+    }
+
     @Override
-    protected void start() {}
+    protected void start() {
+    }
 
     @Override
     protected void tick() {
@@ -66,7 +70,8 @@ public class MagnifyParticlesEffect extends StandEffectInstance {
             return;
         }
         double distance = MathUtil.getAABBDistance(target.getBoundingBox(), this.getEntity().getBoundingBox());
-        if (_cachedDistance >= 0 && AddonMathUtil.approximatelyCompare(_cachedDistance, distance, UPDATE_DISTANCE) == 0.0) return;
+        if (_cachedDistance >= 0 && AddonMathUtil.approximatelyCompare(_cachedDistance, distance, UPDATE_DISTANCE) == 0.0)
+            return;
         _cachedDistance = distance;
 
         double rangeEffective = userPower.getPowerType().getStandStats().rangeEffective() * RANGE_MULTIPLIER;
@@ -97,33 +102,28 @@ public class MagnifyParticlesEffect extends StandEffectInstance {
         }
     }
 
-    private static void removeModifiers(LivingEntity target) {
-        Arrays.stream(AFFECTED_ATTRIBUTES.values()).forEach(a -> {
-            AttributeInstance instance = target.getAttribute(a.attribute);
-            if (instance != null)
-                instance.removeModifier(a.id);
-        });
-    }
-
-    public static Set<TagKey<Block>> MAGNET_TAGS = Set.of(
-            BlockTags.SAND,
-            BlockTags.SOUL_SPEED_BLOCKS,
-            Tags.Blocks.GRAVELS,
-            Tags.Blocks.SANDS,
-            Tags.Blocks.SANDSTONE_BLOCKS,
-            Tags.Blocks.SANDSTONE_SLABS,
-            Tags.Blocks.SANDSTONE_STAIRS
-    );
-    // for manual block adding (check out both vanilla and neo-/forge tags)
-    public static Set<Block> MAGNET_BLOCKS = Set.of();
-
     private double getSlowdownStrengthByLocation(LivingEntity target, int range) {
         int blocksCount = AddonUtil.getBlockInSqArea(target.level(),
                         target.getBlockPosBelowThatAffectsMyMovement(),
                         range,
                         state -> MAGNET_TAGS.stream().anyMatch(state::is) ||
                                 MAGNET_BLOCKS.stream().anyMatch(state::is))
-                        .size();
+                .size();
         return (5 / Math.pow(range, 3)) * Math.sqrt(blocksCount);
+    }
+
+    private enum AFFECTED_ATTRIBUTES {
+        MOVEMENT_SPEED(Attributes.MOVEMENT_SPEED, MAGNIFY_PARTICLES_SLOWDOWN_ID),
+        JUMP_STRENGTH(Attributes.JUMP_STRENGTH, MAGNIFY_PARTICLES_JUMP_STRENGTH_ID),
+        ATTACK_SPEED(Attributes.ATTACK_SPEED, MAGNIFY_PARTICLES_ATTACK_SPEED_ID),
+        BLOCK_BREAK_SPEED(Attributes.BLOCK_BREAK_SPEED, MAGNIFY_PARTICLES_BREAK_SPEED_ID);
+
+        final Holder<Attribute> attribute;
+        final ResourceLocation id;
+
+        AFFECTED_ATTRIBUTES(Holder<Attribute> attribute, ResourceLocation id) {
+            this.attribute = attribute;
+            this.id = id;
+        }
     }
 }

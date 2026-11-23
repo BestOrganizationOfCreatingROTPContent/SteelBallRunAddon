@@ -27,7 +27,7 @@ public class MagnifyParticlesAbility extends StandEntityAbility {
             if (power.userStandEffects.getEffectsOfType(AddonStandEffects.EFFECT_MAGNIFY_PARTICLES.get()).count() >= MagnifyParticlesEffect.ENTITIES_LIMIT) {
                 return ConditionCheck.NEGATIVE;
             }
-            LivingEntity aiming = power.getSummonedStandEntity() != null? power.getSummonedStandEntity(): power.getUser();
+            LivingEntity aiming = power.getSummonedStandEntity() != null ? power.getSummonedStandEntity() : power.getUser();
 
             ActionTargetAim target = LivingComponentAction.getAim(aiming);
             if (target != null && target.getTarget().getEntity() instanceof LivingEntity livingEntity &&
@@ -41,7 +41,10 @@ public class MagnifyParticlesAbility extends StandEntityAbility {
 
     public static class MagnifyParticles extends EntityActionInstance {
 
-        public MagnifyParticles(EntityActionType ability) { super(ability); }
+        public MagnifyParticles(EntityActionType ability) {
+            super(ability);
+        }
+
         @Override
         public void actionPerformStart() {
             if (level().isClientSide()) return;

@@ -16,7 +16,9 @@ public class SandProjectilesAbility extends StandEntityAbility {
     }
 
     public static class SandProjectiles extends EntityActionInstance {
-        public SandProjectiles(EntityActionType ability) { super(ability); }
+        public SandProjectiles(EntityActionType ability) {
+            super(ability);
+        }
 
         @Override
         public void actionPerformStart() {

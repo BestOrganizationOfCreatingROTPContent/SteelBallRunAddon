@@ -32,6 +32,7 @@ public class CoverItemInBloodAbility extends StandEntityAbility {
         public CoverItemInBlood(EntityActionType ability) {
             super(ability);
         }
+
         @Override
         public void actionPerformStart() {
             if (!level().isClientSide()) {

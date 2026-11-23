@@ -11,22 +11,24 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.network.chat.Component;
 import net.neoforged.neoforge.network.PacketDistributor;
 
-import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
 public class PlayerDisguiseScreen extends Screen {
     private static final Component CONFIRM;
     private static final Minecraft mc = Minecraft.getInstance();
-
-    private EditBox searchBox;
     private static final int BOX_WIDTH = 100;
     private static final int BOX_HEIGHT = 20;
     private static final int SPACING = 5;
+
+    static {
+        CONFIRM = Component.translatable(RipplesAddon.resLoc("gui.totb_disguise.confirm").toLanguageKey());
+    }
+
+    private EditBox searchBox;
     private Button confirmButton;
 
     protected PlayerDisguiseScreen(Component title) {
@@ -43,7 +45,7 @@ public class PlayerDisguiseScreen extends Screen {
         int y = this.height / 3;
         int x = (this.width - BOX_WIDTH) / 2;
 
-        for (AbstractWidget widget: initWidgets()) {
+        for (AbstractWidget widget : initWidgets()) {
             widget.setPosition(x, y);
             addRenderableWidget(widget);
             y += widget.getHeight() + SPACING;
@@ -81,7 +83,7 @@ public class PlayerDisguiseScreen extends Screen {
     public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
         super.render(guiGraphics, mouseX, mouseY, partialTick);
 
-        for (Renderable renderable: this.renderables) {
+        for (Renderable renderable : this.renderables) {
             if (renderable == searchBox) {
                 renderTextAbove(guiGraphics, (AbstractWidget) renderable, Component.translatable(RipplesAddon.resLoc("gui.totb_disguise.search_box_hint").toLanguageKey()));
             }
@@ -110,9 +112,5 @@ public class PlayerDisguiseScreen extends Screen {
     @Override
     public boolean isPauseScreen() {
         return false;
-    }
-
-    static {
-        CONFIRM = Component.translatable(RipplesAddon.resLoc("gui.totb_disguise.confirm").toLanguageKey());
     }
 }

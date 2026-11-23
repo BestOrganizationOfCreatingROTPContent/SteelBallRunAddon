@@ -21,12 +21,14 @@ public class MagnetBindingAbility extends StandEntityAbility {
     }
 
     public static class MagnetBinding extends EntityActionInstance {
-        public MagnetBinding(EntityActionType ability) { super(ability); }
+        public MagnetBinding(EntityActionType ability) {
+            super(ability);
+        }
 
         @Override
         public void actionPerformStart() {
             if (level().isClientSide()) return;
-            StandEntity stand = performer instanceof StandEntity s? s: null;
+            StandEntity stand = performer instanceof StandEntity s ? s : null;
             StandPower power = stand.getUserPower();
 
             ActionTarget target = LivingComponentAction.getAim(performer).getTarget();
@@ -35,7 +37,7 @@ public class MagnetBindingAbility extends StandEntityAbility {
 
                 if (!lastTargetId.equals(AddonDataAttachmentTypes.DEFAULT_UUID) &&
                         (level().getEntities().get(lastTargetId) instanceof LivingEntity latestTarget &&
-                        latestTarget.isAlive() && latestTarget != targetEntity)) {
+                                latestTarget.isAlive() && latestTarget != targetEntity)) {
                     MagnetBindingEffect effect = new MagnetBindingEffect(latestTarget, targetEntity);
                     power.userStandEffects.addEffect(effect);
                     effect.withStand(power);
