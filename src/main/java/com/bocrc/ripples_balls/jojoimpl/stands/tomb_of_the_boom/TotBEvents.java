@@ -2,7 +2,10 @@ package com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom;
 
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
+import com.bocrc.ripples_balls.init.power.AddonStandEffects;
+import com.github.standobyte.jojo.powersystem.standpower.effect.StandEffectsTarget;
 import com.mojang.authlib.properties.PropertyMap;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.component.ResolvableProfile;
 import net.neoforged.bus.api.EventPriority;
@@ -16,6 +19,11 @@ import java.util.Optional;
 public class TotBEvents {
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onDamageTaken(LivingDamageEvent.Post event) {
+        damageDisguise(event);
+        blademailThorns(event);
+    }
+
+    private static void damageDisguise(LivingDamageEvent.Post event) {
         if (event.getEntity() instanceof Player player && event.getSource().getEntity() != null) {
             if (player.hasData(AddonDataAttachmentTypes.PLAYER_DISGUISE)) {
                 var data = player.getData(AddonDataAttachmentTypes.PLAYER_DISGUISE);
@@ -26,6 +34,16 @@ public class TotBEvents {
                     }
                     player.setData(AddonDataAttachmentTypes.PLAYER_DISGUISE, data);
                 }
+            }
+        }
+    }
+
+    private static void blademailThorns(LivingDamageEvent.Post event) {
+        if (!event.getEntity().level().isClientSide() && event.getSource().getEntity() instanceof LivingEntity attacking) {
+            if (StandEffectsTarget.getEffectsTargetedBy(event.getEntity(), AddonStandEffects.EFFECT_BLADEMAIL.get()).findAny().isPresent()) {
+                float thornsStrength = 0.15f; // todo move it to ability config
+                float damageBack = event.getNewDamage() * thornsStrength;
+                attacking.hurt(attacking.level().damageSources().thorns(event.getEntity()), damageBack);
             }
         }
     }
