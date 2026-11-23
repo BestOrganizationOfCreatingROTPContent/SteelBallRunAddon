@@ -1,5 +1,6 @@
 {
   "stand_type": "ripples_balls:civil_war",
   "color": "#8d1a19",
-  "story_part": "jojo_ripples:p7"
+  "story_part": "jojo_ripples:p7",
+  "scale": [0.47, 1.42]
 }

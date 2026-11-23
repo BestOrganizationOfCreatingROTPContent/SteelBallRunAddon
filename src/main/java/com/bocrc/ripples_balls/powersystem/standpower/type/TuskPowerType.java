@@ -34,7 +34,7 @@ public class TuskPowerType extends ActedStandType {
                     Component.translatable("item.jojo_ripples.stand_disc.addon_author", "SBR Team")
                             .withStyle(ChatFormatting.ITALIC).withColor(0x00b0b0));
             discExtraTooltip.add(
-                    Component.translatable("item.jojo_ripples.stand_disc.stand_author", "Tilto")
+                    Component.translatable("item.jojo_ripples.stand_disc.stand_author", "Weever, Tilto")
                             .withStyle(ChatFormatting.ITALIC).withColor(0x008E3C));
         }
     }
