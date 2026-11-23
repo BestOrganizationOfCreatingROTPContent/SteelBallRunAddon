@@ -39,7 +39,7 @@ public class MagnetBindingEffect extends StandEffectInstance {
             if (chainedWith == null || chainedWith.isRemoved()) chainedWith = level.getEntity(_chainedWithId) instanceof LivingEntity e ? e : null;
             if (chainedWith == null || target == null) return;
         }
-        else if (chainedWith == null || target == null || chainDistance() > 6 + Math.pow(safeDistance + threshold, 2)) {
+        else if (chainedWith == null || target == null || !chainedWith.isAlive() || !target.isAlive() || chainDistance() > 6 + Math.pow(safeDistance + threshold, 2)) {
             remove();
             return;
         }

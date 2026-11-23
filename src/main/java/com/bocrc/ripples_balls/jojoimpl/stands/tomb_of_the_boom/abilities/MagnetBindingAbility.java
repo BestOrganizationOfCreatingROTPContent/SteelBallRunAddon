@@ -35,7 +35,7 @@ public class MagnetBindingAbility extends StandEntityAbility {
 
                 if (!lastTargetId.equals(AddonDataAttachmentTypes.DEFAULT_UUID) &&
                         (level().getEntities().get(lastTargetId) instanceof LivingEntity latestTarget &&
-                        latestTarget != targetEntity)) {
+                        latestTarget.isAlive() && latestTarget != targetEntity)) {
                     MagnetBindingEffect effect = new MagnetBindingEffect(latestTarget, targetEntity);
                     power.userStandEffects.addEffect(effect);
                     effect.withStand(power);

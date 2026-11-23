@@ -29,7 +29,7 @@ public class TotBMagnetBingingMarker extends MarkerRenderer {
 
         if (latestTarget == null) return;
 
-        if (mc.player.distanceTo(latestTarget) <= 20)
+        if (latestTarget.isAlive() && mc.player.distanceTo(latestTarget) <= 20)
             list.add(new MarkerInstance(entityMarkerPos(latestTarget, partialTick), true, Optional.empty()));
 
         StandPower standPower = ClientPowerCache.getPower(PowerClass.STAND);
