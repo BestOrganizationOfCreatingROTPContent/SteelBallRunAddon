@@ -23,7 +23,7 @@ import java.util.Optional;
 
 public class TotBUtil {
     public static void setDisguise(ServerPlayer player, @Nullable GameProfile disguise) {
-        var data = player.getData(AddonDataAttachmentTypes.PLAYER_DISGUISE);
+        var data = new TotBDisguiseData(player);
         data.setProfile(disguise != null
                 ? new ResolvableProfile(disguise)
                 : new ResolvableProfile(Optional.empty(), Optional.empty(), new PropertyMap()));
@@ -34,7 +34,6 @@ public class TotBUtil {
 
     public static Optional<String> getDisguiseName(Entity entity) {
         var data = entity.getData(AddonDataAttachmentTypes.PLAYER_DISGUISE);
-        if (data.getProfile() == null) return Optional.empty();
         return data.getProfile().name();
     }
 

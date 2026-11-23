@@ -1,6 +1,7 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom;
 
 import com.bocrc.ripples_balls.RipplesAddon;
+import com.mojang.authlib.properties.PropertyMap;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.UUIDUtil;
@@ -10,7 +11,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.component.ResolvableProfile;
 
-import javax.annotation.Nullable;
+import java.util.Optional;
 import java.util.UUID;
 
 public class TotBDisguiseData {
@@ -40,8 +41,9 @@ public class TotBDisguiseData {
         this.profile = profile;
     }
 
-    @Nullable
     public ResolvableProfile getProfile() {
+        if (this.profile == null)
+            return new ResolvableProfile(Optional.empty(), Optional.empty(), new PropertyMap());
         return this.profile;
     }
 
@@ -51,6 +53,11 @@ public class TotBDisguiseData {
 
     public float getHealth() {
         return this.health;
+    }
+
+    public boolean damage(float damage) {
+        setHealth(getHealth() - damage);
+        return this.health <= 0;
     }
 
     public UUID getPlayerUUID() {
