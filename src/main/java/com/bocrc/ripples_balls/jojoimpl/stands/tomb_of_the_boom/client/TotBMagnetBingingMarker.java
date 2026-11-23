@@ -26,6 +26,12 @@ public class TotBMagnetBingingMarker extends MarkerRenderer {
 
     @Override
     protected void updatePositions(List<MarkerInstance> list, float partialTick) {
+        updateLatest(list, partialTick);
+        updateEffectMarkers(list, partialTick);
+    }
+
+    private void updateLatest(List<MarkerInstance> list, float partialTick) {
+        if (mc.player == null || mc.level == null) return;
         UUID uuid = mc.player.getData(AddonDataAttachmentTypes.MAGNET_BINDING_LATEST_TARGET_ID);
         LivingEntity latestTarget = mc.level.getEntities().get(uuid) instanceof LivingEntity l ? l : null;
 
@@ -33,9 +39,14 @@ public class TotBMagnetBingingMarker extends MarkerRenderer {
 
         if (latestTarget.isAlive() && mc.player.distanceTo(latestTarget) <= 20)
             list.add(new MarkerInstance(entityMarkerPos(latestTarget, partialTick), true, Optional.empty()));
+    }
 
+    private void updateEffectMarkers(List<MarkerInstance> list, float partialTick) {
+        if (mc.player == null || mc.level == null) return;
         StandPower standPower = ClientPowerCache.getPower(PowerClass.STAND);
         if (standPower == null) return;
+        UUID uuid = mc.player.getData(AddonDataAttachmentTypes.MAGNET_BINDING_LATEST_TARGET_ID);
+        LivingEntity latestTarget = mc.level.getEntities().get(uuid) instanceof LivingEntity l ? l : null;
         MagnetBindingEffect.getEffectsInRange(standPower, 20, mc.player).forEach(e -> {
             list.add(new MarkerInstance(entityMarkerPos(e.target, partialTick), false, Optional.of(e)));
             if (latestTarget != e.chainedWith)
