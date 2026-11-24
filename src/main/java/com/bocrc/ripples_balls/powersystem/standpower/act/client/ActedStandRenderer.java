@@ -5,6 +5,8 @@ import com.github.standobyte.jojo.client.entityrender.stand.StandEntityModel;
 import com.github.standobyte.jojo.client.entityrender.stand.StandEntityRenderState;
 import com.github.standobyte.jojo.client.entityrender.stand.StandEntityRenderer;
 import com.github.standobyte.jojo.client.standskin.StandSkin;
+import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
 
@@ -14,6 +16,28 @@ public class ActedStandRenderer<
         M extends StandEntityModel<T, S>> extends StandEntityRenderer<T, S, M> {
     public ActedStandRenderer(EntityRendererProvider.Context context) {
         super(context);
+    }
+
+    @Override
+    public void render(T entity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource bufferSource, int light) {
+        int prevAct = ClientActCache.act;
+        ClientActCache.act = entity.getAct();
+        try {
+            super.render(entity, entityYaw, partialTicks, poseStack, bufferSource, light);
+        } finally {
+            ClientActCache.act = prevAct;
+        }
+    }
+
+    @Override
+    public void render(T entity, S renderState, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource bufferSource, int light) {
+        int prevAct = ClientActCache.act;
+        ClientActCache.act = entity.getAct();
+        try {
+            super.render(entity, renderState, entityYaw, partialTicks, poseStack, bufferSource, light);
+        } finally {
+            ClientActCache.act = prevAct;
+        }
     }
 
     @Override
