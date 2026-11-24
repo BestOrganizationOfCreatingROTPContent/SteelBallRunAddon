@@ -7,9 +7,7 @@ import com.github.standobyte.jojo.client.ui.screen_jojomenu.IJojoMenuScreen;
 import com.github.standobyte.jojo.client.ui.screen_jojomenu.Tab;
 import com.github.standobyte.jojo.client.ui.screen_jojomenu.TabCategory;
 import com.github.standobyte.jojo.client.ui.utils.BlitFloat;
-import com.github.standobyte.jojo.client.util.functions.ClientUtil;
 import com.github.standobyte.v1_21_4_stuff.missingmethods.ARGB;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -59,9 +57,7 @@ abstract class SpinMenuScreen extends Screen implements IJojoMenuScreen {
     }
 
     public static void renderSpinMasteryBar(GuiGraphics guiGraphics, int x, int y, SpinData spinData) {
-        DeltaTracker deltaTracker = Minecraft.getInstance().getTimer();
-        float partialTick = ClientUtil.partialTick(deltaTracker, false);
-        float value = spinData.getSpinMastery(partialTick);
+        float value = spinData.getSpinMastery();
         float maxValue = spinData.getMaxSpinMasteryPossible();
         if (maxValue <= 0) return;
         int colorFill = ARGB.color(0.5f, GREEN);
