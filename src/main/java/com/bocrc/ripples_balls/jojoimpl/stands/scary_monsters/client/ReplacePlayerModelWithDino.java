@@ -24,6 +24,7 @@ import com.github.standobyte.jojo.client.util.functions.ClientUtil;
 import com.github.standobyte.jojo.event.client.ReplacePlayerModelEvent;
 import com.github.standobyte.jojo.event.client.RipplesCameraPostSetupEvent;
 import com.github.standobyte.jojo.event.client.RipplesFirstPersonRenderEarlyEvent;
+import com.github.standobyte.jojo.mixininterface.PlayerRendererInterface;
 import com.github.standobyte.jojo.powersystem.entityaction.ActionAnimIdentifier;
 import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
@@ -698,6 +699,20 @@ public class ReplacePlayerModelWithDino {
 		}
 	}
 	
+	@SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
+	public static void restoreModelAfterCancelledRender(RenderPlayerEvent.Pre event) {
+		if (event.isCanceled()) {
+			((PlayerRendererInterface) event.getRenderer()).jojo_ripples$restoreModel();
+		}
+	}
+
+	@SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
+	public static void restoreModelAfterCancelledArm(RenderArmEvent event) {
+		if (event.isCanceled() && Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(event.getPlayer()) instanceof PlayerRendererInterface renderer) {
+			renderer.jojo_ripples$restoreModel();
+		}
+	}
+
 	public static PlayerModel getDioSaurModel(StandSkin skin) {
 		LoadedModel loadedModel = skin.getModel(SM_DIOSAUR_MODEL_PATH);
 		return loadedModel != null ? loadedModel.asPlayerModel(false) : null;
