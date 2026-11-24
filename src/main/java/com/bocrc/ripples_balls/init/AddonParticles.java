@@ -11,4 +11,5 @@ public class AddonParticles {
     public static final DeferredRegister<ParticleType<?>> PARTICLES = DeferredRegister.create(Registries.PARTICLE_TYPE, RipplesAddon.MOD_ID);
 
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> BNRWK_BOMB = PARTICLES.register("bnrwk_bomb", () -> new SimpleParticleType(false));
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> IRON_SAND = PARTICLES.register("iron_sand", () -> new SimpleParticleType(false));
 }

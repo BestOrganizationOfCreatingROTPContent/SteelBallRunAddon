@@ -1,5 +1,6 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.abilities;
 
+import com.bocrc.ripples_balls.client.particle.AddonParticleUtil;
 import com.bocrc.ripples_balls.init.power.AddonStandEffects;
 import com.bocrc.ripples_balls.jojoimpl.simple_navigation.FlyingPathNavigation2;
 import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.effects.MagnetBindingEffect;
@@ -59,6 +60,8 @@ public class ChaseEntityAbility extends StandEntityAbility {
             if (level().isClientSide()) {
                 Vec3 trailPoint = totb.position();
                 trailPoints.addFirst(trailPoint);
+                Vec3 movement = totb.position().vectorTo(trailPoint).normalize().scale(0.25f);
+                AddonParticleUtil.createIronSandParticle(trailPoint, movement);
                 return;
             }
             if (curTarget == null)

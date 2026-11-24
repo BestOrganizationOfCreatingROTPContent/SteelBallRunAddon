@@ -38,23 +38,22 @@ public class TotBClientHandler {
         LivingEntity livingEntity = event.getEntity();
         if (livingEntity instanceof StandEntity standEntity && standEntity.getStandType().equals(AddonStands.TOMB_OF_THE_BOOM.getId())) {
             //trail
-
             PoseStack poseStack = event.getPoseStack();
             poseStack.pushPose();
             Vec3 source = ModelUtil.getModelPartPos(standEntity, "tail_pos", new Vec3(0, 0.0f, 0));
-            poseStack.translate(0, source.y, 0);
-            IronSandTrail.renderIronSandTrail(
-                    standEntity,
-                    event.getPoseStack(),
-                    event.getPackedLight(),
-                    event.getPartialTick(),
-                    0xFFFFFF,
-                    1f,
-                    event.getMultiBufferSource()
-            );
-
-            poseStack.popPose();
+            if (source != null) {
+                poseStack.translate(0, source.y, 0);
+                IronSandTrail.renderIronSandTrail(
+                        standEntity,
+                        event.getPoseStack(),
+                        event.getPackedLight(),
+                        event.getPartialTick(),
+                        0xFFFFFF,
+                        1f,
+                        event.getMultiBufferSource()
+                );
+                poseStack.popPose();
+            }
         }
     }
-
 }

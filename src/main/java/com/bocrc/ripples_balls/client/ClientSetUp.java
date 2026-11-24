@@ -35,6 +35,7 @@ import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.client.TuskBarrageArmsL
 import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.client.TotBEntityMagnetsMarker;
 import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.client.TotBMagnetBingingMarker;
 import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.client.TotBMagnifyParticlesMarker;
+import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.client.particles.IronSandParticle;
 import com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.client.TwentyCenturyBoyStandSkinView;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.client.renderer.WiredHookRenderer;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.client.renderer.WiredMouthLayer;
@@ -113,6 +114,7 @@ public class ClientSetUp {
     @SubscribeEvent
     public static void registerParticleFactories(RegisterParticleProvidersEvent event) {
         event.registerSpriteSet(AddonParticles.BNRWK_BOMB.get(), BNRWKBombParticle.Factory::new);
+        event.registerSpriteSet(AddonParticles.IRON_SAND.get(), IronSandParticle.Factory::new);
     }
 
     @SubscribeEvent
