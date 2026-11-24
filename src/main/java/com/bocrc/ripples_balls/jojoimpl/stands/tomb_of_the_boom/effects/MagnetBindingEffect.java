@@ -1,7 +1,9 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.effects;
 
+import com.bocrc.ripples_balls.client.particle.AddonParticleUtil;
 import com.bocrc.ripples_balls.init.power.AddonStandEffects;
 import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.TotBUtil;
+import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.client.particles.IronSandParticle;
 import com.github.standobyte.jojo.entityattachment.custom_effect.EntityCustomEffectType;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.powersystem.standpower.effect.StandEffectInstance;
@@ -23,6 +25,10 @@ public class MagnetBindingEffect extends StandEffectInstance {
     private int _targetId = -1;
     private int _chainedWithId = -1;
 
+    private static int DETAILING_LEVEL = 20;
+
+    private IronSandParticle[] particles;
+
     public MagnetBindingEffect(@NotNull EntityCustomEffectType<?> effectType) {
         super(effectType);
     }
@@ -31,6 +37,7 @@ public class MagnetBindingEffect extends StandEffectInstance {
         super(AddonStandEffects.EFFECT_MAGNET_BINDING.get());
         this.target = target;
         this.chainedWith = chainedWith;
+        this.particles = new IronSandParticle[(int)Math.ceil(safeDistance + threshold) * DETAILING_LEVEL];
     }
 
     /**
@@ -49,6 +56,14 @@ public class MagnetBindingEffect extends StandEffectInstance {
     protected void start() {
     }
 
+    private void updateParticleConnection(Vec3 start, Vec3 finish) {
+        Vec3 between = start.vectorTo(finish);
+        for (int i = 0; i < between.length() * DETAILING_LEVEL; i += 1) {
+            IronSandParticle particle = AddonParticleUtil.createIronSandParticle(start.add(between.normalize().scale(i)), Vec3.ZERO);
+
+        }
+    }
+
     @Override
     protected void tick() {
         if (level.isClientSide()) {
@@ -57,6 +72,11 @@ public class MagnetBindingEffect extends StandEffectInstance {
             if (chainedWith == null || chainedWith.isRemoved())
                 chainedWith = level.getEntity(_chainedWithId) instanceof LivingEntity e ? e : null;
             if (chainedWith == null || target == null) return;
+
+            updateParticleConnection(
+                    target.position().add(0, target.getBbHeight() * 0.6f, 0),
+                    chainedWith.position().add(0, target.getBbHeight() * 0.6f, 0));
+
         } else if (chainedWith == null || target == null || !chainedWith.isAlive() || !target.isAlive() || chainDistance() > 6 + Math.pow(safeDistance + threshold, 2)) {
             remove();
             return;
@@ -85,6 +105,7 @@ public class MagnetBindingEffect extends StandEffectInstance {
 
     @Override
     protected void stop() {
+
     }
 
     @Override

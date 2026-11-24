@@ -76,8 +76,10 @@ public class TrailRenderer {
                                    VertexConsumer consumer,
                                    Vec3[] offsetKeys,
                                    Map<Vec3, Vec3[]> offsets) {
-        if (points.size() >= trailLength && !Minecraft.getInstance().isPaused() && !Minecraft.getInstance().level.tickRateManager().isFrozen()) {
-            points.removeLast();
+        if (!Minecraft.getInstance().isPaused() && !Minecraft.getInstance().level.tickRateManager().isFrozen()) {
+            while (points.size() >= trailLength) {
+                points.removeLast();
+            }
         }
         if (points.size() < 2) return;
 
@@ -120,8 +122,8 @@ public class TrailRenderer {
         }
         for (int i = 0; i < points.size() - 1; i++) {
 
-            float t1 = ((float) i + partialTicks) / (trailLength + 1);
-            float t2 = ((float) (i + 1) + partialTicks) / (trailLength + 1);
+            float t1 = ((float) i + partialTicks) / (trailLength - 1);
+            float t2 = ((float) (i + 1) + partialTicks) / (trailLength - 1);
 
             float a1 = Mth.lerp(t1, alpha, 0);
             float a2 = Mth.lerp(t2, alpha, 0);

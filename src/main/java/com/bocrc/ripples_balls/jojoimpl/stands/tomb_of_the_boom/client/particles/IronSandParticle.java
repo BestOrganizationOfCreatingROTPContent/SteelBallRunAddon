@@ -6,11 +6,8 @@ import net.minecraft.client.particle.*;
 import net.minecraft.core.particles.SimpleParticleType;
 
 public class IronSandParticle extends TextureSheetParticle {
-//    private int u0;
-//    private int u1;
-//    private int v0;
-//    private int v1;
 
+    private int UVoffsetMultiplier = 1;
     private int UVmultiplier = 1;
 
     protected IronSandParticle(ClientLevel level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
@@ -22,6 +19,7 @@ public class IronSandParticle extends TextureSheetParticle {
     }
 
     protected void randomizeSand() {
+        this.UVoffsetMultiplier = this.random.nextIntBetweenInclusive(1, 15);
         this.UVmultiplier = this.random.nextIntBetweenInclusive(1, 2);
     }
 
@@ -37,7 +35,15 @@ public class IronSandParticle extends TextureSheetParticle {
         }
     }
 
+    @Override
+    protected float getU0() {
+        return super.getU0() + (9.765625E-4f) * UVoffsetMultiplier;
+    }
 
+    @Override
+    protected float getV0() {
+        return super.getV0() + (0.001953125f) * UVoffsetMultiplier;
+    }
 
     @Override
     protected float getU1() {
@@ -64,6 +70,10 @@ public class IronSandParticle extends TextureSheetParticle {
         @Override
         public Particle createParticle(SimpleParticleType type, ClientLevel level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
             IronSandParticle particle = new IronSandParticle(level, x, y, z, xSpeed, ySpeed, zSpeed);
+            particle.xd = xSpeed;
+            particle.yd = ySpeed;
+            particle.zd = zSpeed;
+
             particle.pickSprite(this.spriteSet);
             particle.randomizeSand();
             particle.setLifetime(16);
