@@ -60,8 +60,11 @@ public class ChaseEntityAbility extends StandEntityAbility {
             if (level().isClientSide()) {
                 Vec3 trailPoint = totb.position();
                 trailPoints.addFirst(trailPoint);
-                Vec3 movement = totb.position().vectorTo(trailPoint).normalize().scale(0.25f);
-                AddonParticleUtil.createIronSandParticle(trailPoint, movement);
+                Vec3 movement = totb.position().vectorTo(trailPoint).normalize().scale(0.15f);
+                Vec3 source = ModelUtil.getModelPartPos(totb, "tail_pos", new Vec3(0, 0.0f, 0));
+                for (int i = 0; i < 3; i++){
+                    AddonParticleUtil.createIronSandParticle(trailPoint.add(source == null ? Vec3.ZERO : source), movement);
+                }
                 return;
             }
             if (curTarget == null)
@@ -88,7 +91,7 @@ public class ChaseEntityAbility extends StandEntityAbility {
                         entity -> bindingEffect.getTarget() != entity
                                 && stand.userStandEffects.getEffectsOfType(AddonStandEffects.EFFECT_MAGNET_BINDING.get()).noneMatch(otherBindingEffect -> otherBindingEffect.target == entity)
                                 && entity instanceof LivingEntity
-                                && entity != getPowerUser()
+                                && entity != stand.getUser()
                                 && entity != totb
                                 && entity != curTarget);
                 if (!nearbyEntities.isEmpty()) {
