@@ -16,7 +16,10 @@ public class TwentyCenturyBoyPowerType extends StandType {
 
     @Override
     public float getStaminaRegen(StandPower standPower) {
-        return 0;
+        if (standPower.isSummoned()) {
+            return 0;
+        }
+        return super.getStaminaRegen(standPower) / 4;
     }
 
     @Override
