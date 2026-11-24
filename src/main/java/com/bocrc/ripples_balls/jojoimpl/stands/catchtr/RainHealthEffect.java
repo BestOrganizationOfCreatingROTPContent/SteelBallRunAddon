@@ -30,13 +30,14 @@ public class RainHealthEffect extends StandEffectInstance {
     @Override
     protected void tick() {
         LivingEntity user = getStandUser();
-        if(user != null){
-            if(userPower != null){
-                if( !level.isRainingAt(user.blockPosition()) || !userPower.isSummoned()){
-                    this.remove();
-                }
+        if(user == null || userPower == null || level.isClientSide()) return;
+        boolean rainStopped = !level.isRainingAt(user.blockPosition());
+        if(rainStopped || !userPower.isSummoned()){
+            user.removeEffect(MobEffects.ABSORPTION);
+            this.remove();
+            if(rainStopped && user.isAlive()){
+                user.kill();
             }
-
         }
     }
 
@@ -44,19 +45,6 @@ public class RainHealthEffect extends StandEffectInstance {
     protected void stop() {
 
 
-    }
-
-    @Override
-    public void remove() {
-        super.remove();
-        LivingEntity user = getStandUser();
-        if(user != null){
-            if(!(user instanceof Player player && (player.isSpectator()||player.isSpectator()))){
-                // FIXME crash https://discord.com/channels/912347321633755156/1568340419215884459/1568340419215884459
-                // Stando maybe fixed that
-//                user.kill();
-            }
-        }
     }
 
     @Override

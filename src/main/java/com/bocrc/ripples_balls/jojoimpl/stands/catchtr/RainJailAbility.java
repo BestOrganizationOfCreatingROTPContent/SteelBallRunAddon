@@ -29,7 +29,7 @@ public class RainJailAbility extends CatchTheAbility{
     public RainJailAbility(AbilityType<?> abilityType, AbilityId abilityId) {
         super(abilityType, abilityId,JailRain::new);
         usageGroup = AbilityUsageGroup.COMBAT;
-        setDefaultPhaseLength(ActionPhase.BUTTON_CHARGE,20);
+        setDefaultPhaseLength(ActionPhase.BUTTON_CHARGE,12);
         setDefaultPhaseLength(ActionPhase.PERFORM,1);
         setDefaultPhaseLength(ActionPhase.RECOVERY,10);
     }
@@ -79,6 +79,13 @@ public class RainJailAbility extends CatchTheAbility{
         @Override
         public void actionPerformEnd() {
             this.botox = null;
+        }
+
+        @Override
+        public void onButtonStopHold() {
+            if (getPhase() != ActionPhase.BUTTON_CHARGE) return;
+            forceStop();
+            syncPhaseChanges();
         }
 
 

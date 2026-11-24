@@ -19,7 +19,7 @@ public class RainWalkAbility extends CatchTheAbility {
     public RainWalkAbility(AbilityType<?> abilityType, AbilityId abilityId) {
         super(abilityType, abilityId, RainWalking::new);
         this.usageGroup = AbilityUsageGroup.UTILITY;
-        setDefaultPhaseLength(ActionPhase.BUTTON_CHARGE,20);
+        setDefaultPhaseLength(ActionPhase.BUTTON_CHARGE,10);
         setDefaultPhaseLength(ActionPhase.PERFORM,2);
         setDefaultPhaseLength(ActionPhase.RECOVERY,6);
     }
@@ -67,6 +67,12 @@ public class RainWalkAbility extends CatchTheAbility {
 
         }
 
+        @Override
+        public void onButtonStopHold() {
+            if (getPhase() != ActionPhase.BUTTON_CHARGE) return;
+            forceStop();
+            syncPhaseChanges();
+        }
 
     }
 
