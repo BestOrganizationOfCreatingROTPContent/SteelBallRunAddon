@@ -142,7 +142,8 @@ public class BNRWKBombEntity extends Entity implements IEntityWithComplexSpawn {
         Vec3 center = plantedPos != null ? plantedPos : this.position().add(0, getBbHeight() * 0.5, 0);
         ResourceKey<DamageType> damageTypeKey = AddonDamageType.STAND_EXPLOSION;
         DamageSource damageSource = new DamageSource(DamageUtil.type(level(), damageTypeKey), this, getOwner(), center);
-        boolean shouldExplosionBreakBlocks = RotpConfig.canStandBreakBlocks(getOwner() instanceof Player player && JojoMod.config.getPlayerBroadcast(player) == null ? null : getOwner());
+        LivingEntity owner = getOwner();
+        boolean shouldExplosionBreakBlocks = owner != null && !(owner instanceof Player player && JojoMod.config.getPlayerBroadcast(player) == null) && RotpConfig.canStandBreakBlocks(owner);
         BNRWKExplosion explosion = new BNRWKExplosion(this.level(), getOwner(), damageSource, center, 4, false, shouldExplosionBreakBlocks ? Explosion.BlockInteraction.DESTROY_WITH_DECAY : Explosion.BlockInteraction.KEEP);
         CustomExplosion.explode(explosion);
         this.remove(RemovalReason.DISCARDED);
@@ -234,11 +235,13 @@ public class BNRWKBombEntity extends Entity implements IEntityWithComplexSpawn {
     @Override
     protected void readAdditionalSaveData(CompoundTag compoundTag) {
         setTicksBeforeExplosion(compoundTag.getInt("TicksBeforeExplosion"));
+        if (compoundTag.hasUUID("Owner")) ownerUUID = compoundTag.getUUID("Owner");
     }
 
     @Override
     protected void addAdditionalSaveData(CompoundTag compoundTag) {
         compoundTag.putInt("TicksBeforeExplosion", entityData.get(TICKS_BEFORE_EXPLOSION));
+        if (ownerUUID != null) compoundTag.putUUID("Owner", ownerUUID);
     }
 
 
