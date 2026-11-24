@@ -11,6 +11,7 @@ import com.bocrc.ripples_balls.item.guns.WinchesterRifleItem;
 import com.bocrc.ripples_balls.jojoimpl.corpse.CorpseInventory;
 import com.bocrc.ripples_balls.jojoimpl.horse_clothes.NumberPlate;
 import com.bocrc.ripples_balls.jojoimpl.horse_clothes.NumberPlateDyeRecipe;
+import com.bocrc.ripples_balls.jojoimpl.horse_clothes.NumberPlateRecipe;
 import com.bocrc.ripples_balls.jojoimpl.horse_clothes.NumberPlateItem;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
@@ -187,6 +188,9 @@ public final class AddonItems {
             () -> new NumberPlateItem(new Item.Properties()
                     .component(AddonItemComponents.NUMBER_PLATE, NumberPlate.DEFAULT)
                     .stacksTo(1)));
+
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<NumberPlateRecipe>> NUMBER_PLATE_RECIPE = RECIPE_SERIALIZERS.register("number_plate",
+            NumberPlateRecipe.Serializer::new);
 
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<NumberPlateDyeRecipe>> NUMBER_PLATE_DYE = RECIPE_SERIALIZERS.register("number_plate_dye",
             () -> new SimpleCraftingRecipeSerializer<>(NumberPlateDyeRecipe::new));
