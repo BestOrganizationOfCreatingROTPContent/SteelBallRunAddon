@@ -1,5 +1,6 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk;
 
+import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.ability.InfiniteRotationBarrageAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.entity.WormholeEntity;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntity;
 import net.neoforged.bus.api.SubscribeEvent;

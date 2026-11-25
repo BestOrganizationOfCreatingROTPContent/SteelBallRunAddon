@@ -1,6 +1,5 @@
-package com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk;
+package com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.ability;
 
-import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.jojoimpl.body_parts.BodyPartType;
 import com.bocrc.ripples_balls.jojoimpl.body_parts.LivingBodyPartsData;
 import com.bocrc.ripples_balls.jojoimpl.body_parts.SeveredPartEntity;
@@ -13,9 +12,6 @@ import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 
 public class ArmWormholeAbility extends TuskAbility {
     public ArmWormholeAbility(AbilityType<?> abilityType, AbilityId abilityId) {

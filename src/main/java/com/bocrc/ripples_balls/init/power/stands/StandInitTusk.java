@@ -3,6 +3,8 @@ package com.bocrc.ripples_balls.init.power.stands;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.init.power.AddonStandAbilities;
 import com.bocrc.ripples_balls.powersystem.standpower.type.TuskPowerType;
+import com.github.standobyte.jojo.client.ui.utils.Orientation;
+import com.github.standobyte.jojo.init.power.ModStandAbilities;
 import com.github.standobyte.jojo.init.power.ModStands;
 import com.github.standobyte.jojo.powersystem.MovesetBuilder;
 import com.github.standobyte.jojo.powersystem.ability.controls.InputKey;
@@ -47,6 +49,7 @@ public class StandInitTusk {
                 new MovesetBuilder()
                 .addAbility("shoot_nail", AddonStandAbilities.SHOOT_NAIL)
                 .addAbility("charge_nail_spin", AddonStandAbilities.CHARGE_NAIL_SPIN)
+                .addAbility("golden_rectangle", AddonStandAbilities.GOLDEN_RECTANGLE)
                 .addAbility("shoot_yourself", AddonStandAbilities.SHOOT_YOURSELF)
                 .addAbility("nail_scratch", AddonStandAbilities.NAIL_SCRATCH)
                 .addAbility("nail_barrage", AddonStandAbilities.NAIL_BARRAGE)
@@ -61,6 +64,7 @@ public class StandInitTusk {
                 .addAbility("heavy_charged", AddonStandAbilities.TUSK_HEAVY_CHARGED)
                 .addAbility("manual_control", AddonStandAbilities.TUSK_MANUAL_CONTROL)
                 .addAbility("act4_mode", AddonStandAbilities.ACT4_MODE)
+                .addAbility("guard", AddonStandAbilities.TUSK_GUARD)
                 .addAbility("grab", AddonStandAbilities.TUSK_GRAB)
                 .addAbility("grab_punch", AddonStandAbilities.TUSK_PUNCH, punch -> {
                     punch.initIsGrabVariation();
@@ -75,19 +79,22 @@ public class StandInitTusk {
                     punch.initIsGrabVariation();
                     punch.initIsFinisher("grab_heavy_punch");
                 })
-                .addAbility("select_act_1", AddonStandAbilities.SELECT_ACT_1)
-                .addAbility("select_act_2", AddonStandAbilities.SELECT_ACT_2)
-                .addAbility("select_act_3", AddonStandAbilities.SELECT_ACT_3)
-                .addAbility("select_act_4", AddonStandAbilities.SELECT_ACT_4)
+                .addAbility("act_1", AddonStandAbilities.SELECT_ACT_1)
+                .addAbility("act_2", AddonStandAbilities.SELECT_ACT_2)
+                .addAbility("act_3", AddonStandAbilities.SELECT_ACT_3)
+                .addAbility("act_4", AddonStandAbilities.SELECT_ACT_4)
+
                 .makeControlScheme("hotbar")
                 .bind("shoot_nail", InputMethod.CLICK, InputKey.RMB)
                 .bind("charge_nail_spin", InputMethod.HOLD, InputKey.RMB)
+                .bind("golden_rectangle", InputMethod.CLICK, InputKey.RMB.withModifier(InputKey.Modifier.CONTROL))
                 .bind("nail_scratch", InputMethod.CLICK, InputKey.LMB)
                 .bind("nail_barrage", InputMethod.HOLD, InputKey.LMB)
                 .bind("punch", InputMethod.CLICK, InputKey.LMB)
                 .bind("barrage", InputMethod.HOLD, InputKey.LMB)
                 .bind("heavy_punch", InputMethod.CLICK, InputKey.RMB)
                 .bind("heavy_charged", InputMethod.HOLD, InputKey.RMB)
+                .bind("guard", InputMethod.CLICK, InputKey.MMB)
                 .bind("grab", InputMethod.CLICK, InputKey.RMB.withModifier(InputKey.Modifier.CONTROL))
 //                .bind("guard", InputMethod.CLICK, InputKey.MMB)
                 .bind("act4_mode", InputMethod.CLICK, InputKey.MMB.withModifier(InputKey.Modifier.CONTROL))
@@ -96,14 +103,69 @@ public class StandInitTusk {
                 .addToHotbar("arm_wormhole", 0, InputMethod.CLICK)
                 .addToHotbar("infinite_rotation_nail", 0, InputMethod.CLICK)
                 .finalizeControlScheme()
+                // Act 1
                 .addSkill(StandUnlockableSkill.startingAbility("act_1"))
-                // Act 1 unlocks ...
+                .addSkill(StandUnlockableSkill.startingAbility("charge_nail_spin").prerequisiteSkill("act_1"))
+                .addSkill(StandUnlockableSkill.startingAbility("shoot_nail").prerequisiteSkill("act_1"))
+                .addSkill(StandUnlockableSkill.startingAbility("nail_scratch").prerequisiteSkill("act_1", "charge_nail_spin"))
+                .addSkill(StandUnlockableSkill.unlockableAbility("nail_barrage", 20).prerequisiteSkill("act_1", "charge_nail_spin", "nail_scratch"))
+
+                // Act 2
                 .addSkill(StandUnlockableSkill.unlockableAbility("act_2", 75).prerequisiteSkill("act_1"))
-                // Act 2 unlocks ...
+                .addSkill(StandUnlockableSkill.unlockableAbility("golden_rectangle", 50).prerequisiteSkill("act_2", "charge_nail_spin"))
+
+                // Act 3
                 .addSkill(StandUnlockableSkill.unlockableAbility("act_3", 100).prerequisiteSkill("act_1","act_2"))
-                // Act 3 unlocks ...
+                .addSkill(StandUnlockableSkill.unlockableAbility("arm_wormhole", 100).prerequisiteSkill("act_3"))
+
+                // Act 4
                 .addSkill(StandUnlockableSkill.unlockableAbility("act_4", 125).prerequisiteSkill("act_1","act_2", "act_3"))
-                // Act 4 unlocks ...
+                .addSkill(StandUnlockableSkill.unlockableAbility("infinite_rotation_nail", 250).prerequisiteSkill("act_4"))
+                .addSkill(StandUnlockableSkill.startingAbility("punch").prerequisiteSkill("act_4"))
+                        .addSkill(StandUnlockableSkill.startingAbility("heavy_punch").prerequisiteSkill("punch"))
+                .addSkill(StandUnlockableSkill.startingAbility("barrage").prerequisiteSkill("heavy_punch"))
+                .addSkill(StandUnlockableSkill.startingAbility("grab").prerequisiteSkill("barrage"))
+                .addSkill(StandUnlockableSkill.startingAbility("guard").prerequisiteSkill("grab"))
+
+                // 200x200, skill box 26х26
+                .generateSkillTreeUI(layout -> {
+                    layout.setPosition("act_1", 		 0,  0);
+                    layout.setPosition("act_2", 	 60,  0);
+                    layout.setPosition("act_3", 			125,  0);
+                    layout.setPosition("act_4", 		180,  0);
+                    layout.setConnectivityDirection("act_2", "act_3", Orientation.HORIZONTAL);
+                    layout.setConnectivityDirection("act_3", "act_4", Orientation.HORIZONTAL);
+
+                    layout.setPosition("charge_nail_spin", 				 0, 39);
+                    layout.setConnectivityDirection("act_1", "charge_nail_spin", Orientation.VERTICAL);
+//                    layout.setConnectivityDirection("charge_nail_spin", "golden_rectangle", Orientation.VERTICAL);
+                    layout.setPosition("shoot_nail", 				 0, 75);
+                    layout.setConnectivityDirection("act_1", "shoot_nail", Orientation.VERTICAL);
+                    layout.setPosition("nail_scratch", 				 0, 111);
+                    layout.setConnectivityDirection("act_1", "nail_scratch", Orientation.VERTICAL);
+                    layout.setPosition("nail_barrage", 				 0, 147);
+                    layout.setConnectivityDirection("act_1", "nail_barrage", Orientation.VERTICAL);
+
+                    layout.setPosition("golden_rectangle", 				 60, 39);
+                    layout.setConnectivityDirection("act_2", "golden_rectangle", Orientation.VERTICAL);
+
+                    layout.setPosition("arm_wormhole", 				 125, 39);
+                    layout.setConnectivityDirection("act_3", "arm_wormhole", Orientation.VERTICAL);
+
+                    // 180
+                    layout.setConnectivityDirection("act_4", "punch", Orientation.VERTICAL);
+                    layout.setPosition("punch", 				 164, 39);
+                    layout.setPosition("heavy_punch", 				 164, 70);
+                    layout.setConnectivityDirection("heavy_punch", "punch", Orientation.VERTICAL);
+                    layout.setPosition("barrage", 				 164, 101);
+                    layout.setConnectivityDirection("barrage", "heavy_punch", Orientation.VERTICAL);
+                    layout.setPosition("grab", 				 164, 132);
+                    layout.setPosition("guard", 				 164, 163);
+                    layout.setConnectivityDirection("guard", "grab", Orientation.VERTICAL);
+
+                    layout.setPosition("infinite_rotation_nail", 				 198, 39);
+                    layout.setConnectivityDirection("act_4", "infinite_rotation_nail", Orientation.VERTICAL);
+                })
                 , AddonEntityTypes.ACTED_STAND.get(),
                 id)
                 .init(stand -> stand.discStoryPartPriority = 0 /* 26 */);
