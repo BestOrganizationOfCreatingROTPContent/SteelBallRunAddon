@@ -17,9 +17,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(value = StandSkin.class, remap = false)
 public class StandSkinActAnimMixin {
-    @Inject(
-            method = "getStandAnimation(Lcom/github/standobyte/jojo/powersystem/entityaction/ActionAnimIdentifier;)Lcom/github/standobyte/jojo/client/entityanim/RotpAnimDefinition;",
-            at = @At("HEAD"), cancellable = true, remap = false)
+    private static int ripples_balls$currentAct(StandSkin skin) {
+        if (!(StandType.fromId(skin.standTypeId) instanceof ActedStandType)) return -1;
+        int act = ClientActCache.clientAct();
+        return act < 0 ? -1 : act + 1;
+    }
+
+    @Inject(method = "getStandAnimation(Lcom/github/standobyte/jojo/powersystem/entityaction/ActionAnimIdentifier;)Lcom/github/standobyte/jojo/client/entityanim/RotpAnimDefinition;", at = @At("HEAD"), cancellable = true, remap = false)
     private void ripples_balls$actStandAnim(ActionAnimIdentifier animId, CallbackInfoReturnable<RotpAnimDefinition> cir) {
         int act = ripples_balls$currentAct((StandSkin) (Object) this);
         if (act < 0) return;
@@ -44,8 +48,7 @@ public class StandSkinActAnimMixin {
     }
 
     @Inject(method = "getStandModel", at = @At("HEAD"), cancellable = true, remap = false)
-    private void ripples_balls$actStandModel(StandEntityRenderer<?, ?, ?> renderer, boolean baby,
-                                             CallbackInfoReturnable<StandEntityModel> cir) {
+    private void ripples_balls$actStandModel(StandEntityRenderer<?, ?, ?> renderer, boolean baby, CallbackInfoReturnable<StandEntityModel> cir) {
         int act = ripples_balls$currentAct((StandSkin) (Object) this);
         if (act < 0) return;
 
@@ -62,15 +65,7 @@ public class StandSkinActAnimMixin {
         if (act < 0) return;
 
         StandSkin self = (StandSkin) (Object) this;
-        ResourceLocation actTexture = ResourceLocation.fromNamespaceAndPath(
-                self.standTypeId.getNamespace(),
-                "textures/entity/" + self.standTypeId.getPath() + "_act" + act + ".png");
+        ResourceLocation actTexture = ResourceLocation.fromNamespaceAndPath(self.standTypeId.getNamespace(), "textures/entity/" + self.standTypeId.getPath() + "_act" + act + ".png");
         cir.setReturnValue(self.getTexture(actTexture, defaultTex));
-    }
-
-    private static int ripples_balls$currentAct(StandSkin skin) {
-        if (!(StandType.fromId(skin.standTypeId) instanceof ActedStandType)) return -1;
-        int act = ClientActCache.clientAct();
-        return act < 0 ? -1 : act + 1;
     }
 }
