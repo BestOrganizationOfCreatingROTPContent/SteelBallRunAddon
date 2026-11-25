@@ -5,6 +5,11 @@ import com.bocrc.ripples_balls.init.power.AddonStandEffects;
 import com.bocrc.ripples_balls.jojoimpl.simple_navigation.FlyingPathNavigation2;
 import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.effects.MagnetBindingEffect;
 import com.github.standobyte.jojo.client.entityrender.ModelUtil;
+import com.github.standobyte.jojo.client.standskin.StandSkinsLoader;
+import com.github.standobyte.jojo.client.ui.hud_power.PowerHud;
+import com.github.standobyte.jojo.client.util.functions.ClientUtil;
+import com.github.standobyte.jojo.powersystem.Power;
+import com.github.standobyte.jojo.powersystem.PowerClass;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
@@ -16,6 +21,11 @@ import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntity;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntityAbility;
 import com.github.standobyte.jojo.subsystems.target.ActionTarget;
 import com.github.standobyte.jojoimpl.stands._entitybase.StandEntityManualControlToggle;
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.util.FastColor;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
@@ -28,6 +38,32 @@ public class ChaseEntityAbility extends StandEntityAbility {
     public ChaseEntityAbility(AbilityType<?> abilityType, AbilityId abilityId) {
         super(abilityType, abilityId, ChaseEntityAbility.ChaseEntity::new);
         setDefaultPhaseLength(ActionPhase.PERFORM, 120);
+    }
+
+    @Override
+    public void renderAbilityIcon(Power<?> context, GuiGraphics guiGraphics, TextureAtlasSprite sprite, float x, float y, int color) {
+        renderStand(context, guiGraphics, x, y, color);
+        super.renderAbilityIcon(context, guiGraphics, sprite, x, y, color);
+    }
+
+    private void renderStand(Power<?> context, GuiGraphics guiGraphics, float x, float y, int color) {
+        StandPower standPower = PowerClass.STAND.cast(context);
+        if (standPower != null) {
+            PoseStack poseStack = guiGraphics.pose();
+            guiGraphics.enableScissor((int) x, (int) y, (int) x + 16, (int) y + 16);
+            RenderSystem.enableBlend();
+            RenderSystem.defaultBlendFunc();
+
+            PowerHud.renderStandIcon(StandSkinsLoader.getInstance().getSkin(standPower), poseStack, (int) x + 4, y - 4, FastColor.ARGB32.multiply(color, 0x90FFFFFF));
+            RenderSystem.enableBlend();
+            RenderSystem.defaultBlendFunc();
+            poseStack.pushPose();
+            poseStack.scale(1f, 1f, 1);
+            poseStack.translate(x, y, 0);
+            ClientUtil.renderEntityFace(poseStack, x + 4, y + 10, standPower.getUser(), color, false);
+            poseStack.popPose();
+            guiGraphics.disableScissor();
+        }
     }
 
     public static class ChaseEntity extends EntityActionInstance {
