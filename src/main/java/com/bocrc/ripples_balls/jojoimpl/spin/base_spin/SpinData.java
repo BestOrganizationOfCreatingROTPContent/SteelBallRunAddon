@@ -59,12 +59,12 @@ public class SpinData extends PlayerPowerData {
         if (user instanceof ServerPlayer player) {
             syncToPlayer(player);
         }
-        RipplesAddon.getLogger().info("{}", this.spinMastery);
+        //RipplesAddon.getLogger().info("{}", this.spinMastery);
     }
 
     public void setSpinMastery(float spinMastery){
         this.spinMastery = spinMastery;
-        RipplesAddon.getLogger().info("{}", this.spinMastery);
+        //RipplesAddon.getLogger().info("{}", this.spinMastery);
     }
 
     public float getSpinMastery() {

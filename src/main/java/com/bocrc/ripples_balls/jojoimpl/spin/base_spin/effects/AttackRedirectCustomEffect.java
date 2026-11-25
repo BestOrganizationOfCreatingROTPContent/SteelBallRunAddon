@@ -74,9 +74,7 @@ public class AttackRedirectCustomEffect extends EntityCustomEffect {
 
     @Nullable
     public static AttackRedirectCustomEffect getActualAttackRedirectEffect(LivingEntity entity, boolean createIfAbsent) {
-        // closed beta: getCustomEffects was renamed to EntityCustomEffectsClass.getCustomNonStandEffects(entity, createIfAbsent)
-        // FIXME this line is what crashes addon on the closed beta (NoSuchMethodError)
-        EntityCustomEffectsMap<EntityCustomEffect> effects = EntityCustomEffectsClass.getCustomEffects(entity, createIfAbsent);
+        EntityCustomEffectsMap<EntityCustomEffect> effects = EntityCustomEffectsClass.getCustomNonStandEffects(entity, createIfAbsent);
         if (effects != null) {
             Optional<AttackRedirectCustomEffect> existing = effects.getEffects().stream()
                     .filter(effect -> effect.is(AddonCustomEffects.REDIRECT_ATTACK))
