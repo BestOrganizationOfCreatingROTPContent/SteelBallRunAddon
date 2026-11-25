@@ -7,6 +7,7 @@ import com.bocrc.ripples_balls.client.entityrenderer.NailProjectileRenderer;
 import com.bocrc.ripples_balls.client.entityrenderer.WormholeEntityRenderer;
 import com.bocrc.ripples_balls.client.renderitem.SteelBallRenderer;
 import com.bocrc.ripples_balls.client.ui.screen_jojomenu.SBRMenuTabs;
+import com.bocrc.ripples_balls.config.stand_toggles.AddonStandToggles;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.init.AddonParticles;
 import com.bocrc.ripples_balls.init.power.AddonStands;
@@ -69,6 +70,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 
 import static com.github.standobyte.jojo.client.ModEntityTypeRenderers.castToHumanoid;
@@ -171,6 +173,11 @@ public class ClientSetUp {
         MarkerRenderer.registerMarkerRenderer(new TotBMagnetBingingMarker(mc));
         MarkerRenderer.registerMarkerRenderer(new CSSelectedEntityMarker(mc));
         MarkerRenderer.registerMarkerRenderer(new SoundMarker(mc));
+    }
+
+    @SubscribeEvent
+    public static void registerKeyBindings(RegisterKeyMappingsEvent event) {
+        AddonStandToggles.makeKeyBindings();
     }
 
     @SubscribeEvent

@@ -1,5 +1,6 @@
 package com.bocrc.ripples_balls.mixin;
 
+import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.power.AddonStandEffects;
 import com.bocrc.ripples_balls.init.power.AddonStands;
@@ -8,6 +9,7 @@ import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -22,7 +24,9 @@ public abstract class ProjectileEffectAdderMixin {
             if (shooter instanceof LivingEntity living) {
                 StandPower stand = StandPower.get(living);
                 if (stand != null && stand.getPowerType() == AddonStands.TOMB_OF_THE_BOOM.get()) {
-                    if (stand.getCurTypeData().isSkillUnlocked("projectile_magnets")) {
+                    boolean isEnabled = stand.getUser() instanceof Player p?
+                            RipplesAddon.config.getPlayerBroadcast(p).totbMagnifyProjectiles.getAsBoolean(): true;
+                    if (stand.getCurTypeData().isSkillUnlocked("projectile_magnets") && isEnabled) {
                         // todo don't do this with sand projectiles
                         var effect = new EntityMagnetsEffect(AddonStandEffects.EFFECT_ENTITY_MAGNETS.get());
                         stand.userStandEffects.addEffect(effect);
