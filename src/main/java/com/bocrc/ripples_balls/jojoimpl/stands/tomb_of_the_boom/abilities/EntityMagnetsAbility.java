@@ -1,8 +1,11 @@
-package com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom;
+package com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.abilities;
 
 import com.bocrc.ripples_balls.init.power.AddonStandEffects;
+import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.effects.EntityMagnetsEffect;
+import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
+import com.github.standobyte.jojo.powersystem.ability.condition.ConditionCheck;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.LivingComponentAction;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
@@ -10,6 +13,7 @@ import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntity;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntityAbility;
 import com.github.standobyte.jojo.subsystems.target.ActionTarget;
+import com.github.standobyte.jojo.subsystems.target.ActionTargetAim;
 import net.minecraft.world.entity.LivingEntity;
 
 public class EntityMagnetsAbility extends StandEntityAbility {
@@ -17,8 +21,25 @@ public class EntityMagnetsAbility extends StandEntityAbility {
         super(abilityType, abilityId, EntityMagnets::new);
     }
 
+    @Override
+    public ConditionCheck checkSpecificConditions(Power<?> context) {
+        if (context instanceof StandPower power) {
+            LivingEntity aiming = power.getSummonedStandEntity() != null ? power.getSummonedStandEntity() : power.getUser();
+
+            ActionTargetAim target = LivingComponentAction.getAim(aiming);
+            if (target != null && target.getTarget().getEntity() instanceof LivingEntity livingEntity &&
+                    ActionTarget.TargetType.ENTITY.equals(target.getTarget().getType()) &&
+                    power.userStandEffects.getEffectTargeting(AddonStandEffects.EFFECT_ENTITY_MAGNETS.get(), livingEntity).isEmpty()) {
+                return super.checkSpecificConditions(context);
+            }
+        }
+        return ConditionCheck.NEGATIVE;
+    }
+
     public static class EntityMagnets extends EntityActionInstance {
-        public EntityMagnets(EntityActionType type) { super(type); }
+        public EntityMagnets(EntityActionType type) {
+            super(type);
+        }
 
         @Override
         public void actionPerformStart() {

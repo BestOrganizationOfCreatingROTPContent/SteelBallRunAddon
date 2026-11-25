@@ -4,17 +4,18 @@ import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.jojoimpl.body_parts.LivingBodyPartsData;
 import com.bocrc.ripples_balls.jojoimpl.corpse.CorpseData;
 import com.bocrc.ripples_balls.jojoimpl.horse_clothes.HorseClothesInventory;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.attachments.BlockTransparencyTracker;
 import com.bocrc.ripples_balls.jojoimpl.stands.civil_war.guilt.GuiltData;
 import com.bocrc.ripples_balls.jojoimpl.stands.silent_way.core.SoundInfo;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.NailData;
-import com.bocrc.ripples_balls.jojoimpl.corpse.CorpseData;
-import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.attachments.BlockTransparencyTracker;
+import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.TotBDisguiseData;
 import com.mojang.serialization.Codec;
-import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.core.UUIDUtil;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.attachment.AttachmentType;
@@ -79,4 +80,12 @@ public final class AddonDataAttachmentTypes {
 	public static final Supplier<AttachmentType<SoundInfo>> SOUNDS_WAE = ATTACHMENT_TYPES.register("sound_wae",()->
 			AttachmentType.builder(SoundInfo::new).serialize(SoundInfo.CODEC).build());
 
+	public static final Supplier<AttachmentType<TotBDisguiseData>> PLAYER_DISGUISE = ATTACHMENT_TYPES.register("player_disguise",
+			() -> AttachmentType.builder(obj -> obj instanceof Player entity? new TotBDisguiseData(entity): null).serialize(TotBDisguiseData.CODEC).sync(TotBDisguiseData.STREAM_CODEC).build());
+
+	public static final Supplier<AttachmentType<Boolean>> PROJECTILE_SHARE_MAGNETISM = ATTACHMENT_TYPES.register("projectile_share_magnetism",
+			() -> AttachmentType.builder(obj -> obj instanceof Projectile? false: null).build());
+
+	public static final Supplier<AttachmentType<UUID>> MAGNET_BINDING_LATEST_TARGET_ID = ATTACHMENT_TYPES.register("magnet_binding_latest_target_id",
+			() -> AttachmentType.builder(() -> RipplesAddon.DEFAULT_UUID).serialize(UUIDUtil.CODEC).sync(UUIDUtil.STREAM_CODEC).build());
 }

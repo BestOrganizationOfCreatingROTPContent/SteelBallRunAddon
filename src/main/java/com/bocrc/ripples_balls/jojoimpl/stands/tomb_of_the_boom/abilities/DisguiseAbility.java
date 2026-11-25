@@ -1,0 +1,42 @@
+package com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.abilities;
+
+import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.client.ui.PlayerDisguiseScreen;
+import com.github.standobyte.jojo.client.ClientProxy;
+import com.github.standobyte.jojo.powersystem.Power;
+import com.github.standobyte.jojo.powersystem.ability.AbilityId;
+import com.github.standobyte.jojo.powersystem.ability.AbilityType;
+import com.github.standobyte.jojo.powersystem.ability.EntityActionAbility;
+import com.github.standobyte.jojo.powersystem.ability.condition.ConditionCheck;
+import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
+import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ArmorItem;
+
+public class DisguiseAbility extends EntityActionAbility {
+    public DisguiseAbility(AbilityType<?> abilityType, AbilityId abilityId) {
+        super(abilityType, abilityId, DisguiseAbility.Disguise::new);
+    }
+
+    @Override
+    public ConditionCheck checkSpecificConditions(Power<?> power) {
+        LivingEntity user = power.getUser();
+        if (user.getItemBySlot(EquipmentSlot.HEAD).getItem() instanceof ArmorItem armorItem) {
+            return ConditionCheck.createNegative("no_iron_armor");
+        }
+        return super.checkSpecificConditions(power);
+    }
+
+    public static class Disguise extends EntityActionInstance {
+        public Disguise(EntityActionType ability) {
+            super(ability);
+        }
+
+        @Override
+        public void actionPerformStart() {
+            if (this.level().isClientSide() && powerUser.getEntityLiving(level()) == ClientProxy.getClientPlayer()) {
+                ClientProxy.openScreen(new PlayerDisguiseScreen());
+            }
+        }
+    }
+}

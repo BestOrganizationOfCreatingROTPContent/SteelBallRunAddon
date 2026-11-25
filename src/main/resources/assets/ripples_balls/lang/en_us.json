@@ -243,6 +243,7 @@
   "block.ripples_balls.choco_spike": "Choco Spike",
   "entity.ripples_balls.choco_spike_needle": "Choco Spike Needle",
   "entity.ripples_balls.severed_part": "Severed Body Part",
+  "entity.ripples_balls.sand_projectile": "Iron Sand Spike",
   "entity.ripples_balls.spin_master": "Spin Master",
   "entity.ripples_balls.executioner_student": "Executioner Student",
   "entity.ripples_balls.executioner_master": "Executioner Master",
@@ -346,6 +347,8 @@
   "advancements.ripples_balls.first_rewind.description": "Rewind time with Mandom for the first time",
   "advancements.ripples_balls.spin.title": "Rotation energy",
   "advancements.ripples_balls.spin.description": "Obtain the Spin",
+  "advancements.ripples_balls.break_disguise.title": "Pretty sneaky, sis...",
+  "advancements.ripples_balls.break_disguise.description": "but there's only one person who calls this town 'Metrócity'!",
   "item.ripples_balls.achievement_icon": "Achievement Icon",
 
   "ripples_balls.wae.sounds.none": "None",
@@ -361,5 +364,9 @@
   "ripples_balls.wae.sounds.grind_stone": "Grind Stone",
   "ripples_balls.sound_amount": "Amount: %s",
 
-  "jojo.message.action_condition.balls.summon": "You need to summon at least once your stand"
+  "jojo.message.action_condition.balls.summon": "You need to summon at least once your stand",
+
+  "ripples_balls.screen.totb_player_disguise": "Disguise",
+  "ripples_balls.gui.totb_disguise.search_box_hint": "Search for a player's skin",
+  "ripples_balls.gui.totb_disguise.confirm": "Confirm"
 }

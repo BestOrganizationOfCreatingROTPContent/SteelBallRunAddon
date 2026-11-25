@@ -2,7 +2,10 @@ package com.bocrc.ripples_balls.util;
 
 import com.github.standobyte.jojo.customobjects.entity_projectile.DamagingEntity;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
+import com.mojang.authlib.GameProfile;
+import com.mojang.authlib.ProfileLookupCallback;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
@@ -42,6 +45,26 @@ public class AddonUtil {
                     projectile.setSpeedFactor(projectile.getSpeedFactor() * stats.speed() / 8);
                 }
             });
+        }
+    }
+
+    public static GameProfile fetchGameProfile(String nick, ServerLevel serverLevel) {
+        try {
+            GameProfile[] found = new GameProfile[1];
+            serverLevel.getServer().getProfileRepository().findProfilesByNames(new String[]{nick}, new ProfileLookupCallback() {
+                @Override
+                public void onProfileLookupSucceeded(GameProfile profile) {
+                    found[0] = profile;
+                }
+
+                @Override
+                public void onProfileLookupFailed(String profileName, Exception exception) {
+
+                }
+            });
+            return found[0];
+        } catch (RuntimeException e) {
+            return null;
         }
     }
 }

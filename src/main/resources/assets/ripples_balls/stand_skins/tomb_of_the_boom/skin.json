@@ -1,5 +1,6 @@
 {
   "stand_type": "ripples_balls:tomb_of_the_boom",
-  "color": "#785A9C",
-  "story_part": "jojo_ripples:p7"
+  "color": "#6A6A95",
+  "story_part": "jojo_ripples:p7",
+  "scale": [0.5, 1.5]
 }

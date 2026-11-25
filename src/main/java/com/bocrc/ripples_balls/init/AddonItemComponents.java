@@ -11,11 +11,14 @@ import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.component.Crea
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.component.MeatMaskComponent;
 import com.mojang.serialization.Codec;
 import com.github.standobyte.jojo.customobjects.EntityWithStandSkin;
+import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.util.ExtraCodecs;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
+import java.util.UUID;
 import java.util.function.Supplier;
 
 public class AddonItemComponents {
@@ -109,4 +112,9 @@ public class AddonItemComponents {
                     .persistent(DetonativeItemComponent.CODEC)
                     .networkSynchronized(DetonativeItemComponent.STREAM_CODEC)
                     .cacheEncoding());
+
+    public static final Supplier<DataComponentType<UUID>> COVERED_IN_BLOOD = DATA_COMPONENT_TYPES.registerComponentType("covered_in_blood",
+            builder -> builder
+                    .persistent(UUIDUtil.CODEC)
+                    .networkSynchronized(UUIDUtil.STREAM_CODEC));
 }

@@ -71,6 +71,7 @@
     "client.MarkerOffsetMixin",
     "client.ParticleEngineMixin",
     "client.PigRendererMixin",
+    "client.PlayerInfoMixin",
     "client.PlayerItemInHandLayerMixin",
     "client.PlayerRendererMixin",
     "client.PowerHudMixin",

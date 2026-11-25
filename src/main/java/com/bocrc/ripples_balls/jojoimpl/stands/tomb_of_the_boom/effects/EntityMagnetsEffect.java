@@ -1,5 +1,6 @@
-package com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom;
+package com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.effects;
 
+import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.TotBUtil;
 import com.github.standobyte.jojo.entityattachment.custom_effect.EntityCustomEffectType;
 import com.github.standobyte.jojo.powersystem.standpower.effect.StandEffectInstance;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandStatFormulas;
@@ -21,24 +22,18 @@ public class EntityMagnetsEffect extends StandEffectInstance {
 
     }
 
-    @Override @SuppressWarnings("unchecked")
+    @Override
+    @SuppressWarnings("unchecked")
     protected void tick() {
-        if (userPower == null) {
-            remove();
-            return;
-        }
-        if (this.getTarget() == null || !this.getTarget().isAlive()) {
-            remove();
+        if (userPower == null || this.getTarget() == null || !this.getTarget().isAlive()) {
+            if (!level.isClientSide()) remove();
             return;
         }
         userPower.userStandEffects.getEffectsOfType((EntityCustomEffectType<? extends StandEffectInstance>) this.effectType).forEach(effect -> {
             if (effect != this && effect.getTarget() != null) {
                 Entity entity = effect.getTarget();
-                if (entity.isEffectiveAi()) {
-                    moveTowards(entity);
-                }
+                moveTowards(entity);
                 if (!level.isClientSide()) {
-                    moveTowards(entity);
                     // this feels like something off to this stand, gotta focus on natural knife storage tm
 //                    level.getEntities(entity, entity.getBoundingBox().inflate(0.2)).forEach(e -> {
 //                        float movementDif = (float) e.getDeltaMovement().subtract(entity.getDeltaMovement()).length();
@@ -54,9 +49,13 @@ public class EntityMagnetsEffect extends StandEffectInstance {
 
     }
 
+    /**
+     * Moves entity towards effect target entity
+     */
     private void moveTowards(Entity entity) {
         double distanceToOwner = MathUtil.getAABBDistance(this.userPower.getUser().getBoundingBox(), getTarget().getBoundingBox());
         float effectStrength;
+        double sizeRatio = this.getTarget().getBoundingBox().getSize() / entity.getBoundingBox().getSize();
         double rangeEffective = userPower.getPowerType().getStandStats().rangeEffective() * RANGE_MULTIPLIER;
         double rangeMax = userPower.getPowerType().getStandStats().rangeMax() * RANGE_MULTIPLIER;
         if (distanceToOwner <= rangeMax) {
@@ -64,19 +63,19 @@ public class EntityMagnetsEffect extends StandEffectInstance {
                     rangeEffective,
                     rangeMax,
                     distanceToOwner);
-            effectStrength = (effectStrength - 0.25f) * 4/3;
+            effectStrength = (effectStrength - 0.25f) * 4 / 3;
         } else effectStrength = 0f;
 
         double distanceToEntity = MathUtil.getAABBDistance(entity.getBoundingBox(), getTarget().getBoundingBox());
         if (distanceToEntity <= rangeMax) {
-        distanceToEntity = distanceToEntity < 1? 1: distanceToEntity;
-        Vec3 deltaMovement = this.getTarget().position()
-                .subtract(entity.position())
-                .normalize()
-                .scale(1 / distanceToEntity / 10);
-        deltaMovement = deltaMovement.scale(effectStrength);
+            distanceToEntity = distanceToEntity < 1 ? 1 : distanceToEntity;
+            Vec3 deltaMovement = this.getTarget().position()
+                    .subtract(entity.position())
+                    .normalize()
+                    .scale(1 / distanceToEntity / 10);
+            deltaMovement = deltaMovement.scale(effectStrength * Math.sqrt(sizeRatio));
 
-        entity.addDeltaMovement(deltaMovement);
+            TotBUtil.pushOnControllingSide(entity, deltaMovement);
         }
     }
 }

@@ -20,6 +20,9 @@ public class AddonTags {
 
         public static final TagKey<EntityType<?>> WIND_CHARGE = TagKey.create(Registries.ENTITY_TYPE,
                 RipplesAddon.resLoc("wind_charge"));
+
+        public static final TagKey<EntityType<?>> CONTAINS_IRON = TagKey.create(Registries.ENTITY_TYPE,
+                RipplesAddon.resLoc("contains_iron"));
     }
 
     public static class Clothes {
@@ -44,10 +47,15 @@ public class AddonTags {
         public static final TagKey<Block> GOLDEN_RATIO_REFERENCE = TagKey.create(Registries.BLOCK ,
                 RipplesAddon.resLoc("golden_ratio_reference"));
 
+        public static final TagKey<Block> CONTAINS_IRON = TagKey.create(Registries.BLOCK,
+                RipplesAddon.resLoc("contains_iron"));
     }
     
     public static class Items {
         public static final TagKey<Item> GUN = TagKey.create(Registries.ITEM,
                 RipplesAddon.resLoc("gun"));
+
+        public static final TagKey<Item> CONTAINS_IRON = TagKey.create(Registries.ITEM,
+                RipplesAddon.resLoc("contains_iron"));
     }
 }

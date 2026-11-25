@@ -1,25 +1,7 @@
 package com.bocrc.ripples_balls;
 
 import com.bocrc.ripples_balls.network.toClient.*;
-import com.bocrc.ripples_balls.network.toClient.BombSyncPacket;
-import com.bocrc.ripples_balls.network.toClient.BodyPartsSyncPacket;
-import com.bocrc.ripples_balls.network.toClient.HorseClothesSyncPacket;
-import com.bocrc.ripples_balls.network.toClient.MandomResetDeathTimePacket;
-import com.bocrc.ripples_balls.network.toClient.MandomRewindEffectPacket;
-import com.bocrc.ripples_balls.network.toClient.StandSoundPacket;
-import com.bocrc.ripples_balls.network.toClient.SyncGuiltPacket;
-import com.bocrc.ripples_balls.network.toClient.SyncCorpseDataPacket;
-import com.bocrc.ripples_balls.network.toServer.BNRWKParticleAimPacket;
-import com.bocrc.ripples_balls.network.toServer.BNRWKParticleBombMovePacket;
-import com.bocrc.ripples_balls.network.toServer.BodyPartsModelTypesPacket;
-import com.bocrc.ripples_balls.network.toClient.UpdateAmountPacket;
-import com.bocrc.ripples_balls.network.toServer.CorpseScreenOpenPacket;
-import com.bocrc.ripples_balls.network.toServer.DeleteNonHumanoidModels;
-import com.bocrc.ripples_balls.network.toServer.GunFirePacket;
-import com.bocrc.ripples_balls.network.toServer.ScaryMonstersHitboxSyncPacket;
-import com.bocrc.ripples_balls.network.toServer.ScaryMonstersMenuPacket;
-import com.bocrc.ripples_balls.network.toServer.SelectActPacket;
-import com.bocrc.ripples_balls.network.toServer.SelectOwnSoundScreenPacket;
+import com.bocrc.ripples_balls.network.toServer.*;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -56,9 +38,9 @@ public class PacketsAddonRegister {
         PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToServer, new BNRWKParticleAimPacket.Handler(RipplesAddon.resLoc("bnrwk_particle_aim")));
         PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToServer, new BNRWKParticleBombMovePacket.Handler(RipplesAddon.resLoc("bnrwk_particle_bomb_move")));
         PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToServer, new SelectOwnSoundScreenPacket.Handler(RipplesAddon.resLoc("sound_screen")));
+        PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToServer, new TotBDisguiseNicknamePacket.Handler(RipplesAddon.resLoc("totb_disguise_nickname")));
 
         PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToClient, new BombSyncPacket.Handler(RipplesAddon.resLoc("bomb_ticks")));
-
         PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToClient, new BlockTransparencySyncPacket.Handler(RipplesAddon.resLoc("block_transparency")));
         PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToClient, new SteelBallProjectileSyncPacket.Handler(RipplesAddon.resLoc("steel_ball")));
         PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToClient, new HolsterBallsSyncPacket.Handler(RipplesAddon.resLoc("holster_balls")));

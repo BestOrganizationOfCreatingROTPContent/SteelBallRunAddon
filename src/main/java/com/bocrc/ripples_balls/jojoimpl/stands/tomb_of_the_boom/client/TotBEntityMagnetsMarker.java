@@ -19,6 +19,6 @@ public class TotBEntityMagnetsMarker extends MarkerRenderer {
 
     @Override
     protected void updatePositions(List<MarkerInstance> list, float partialTick) {
-        fillWithStandEffectTargets(list, partialTick, AddonStandEffects.EFFECT_ENTITY_MAGNETS.get(), 20, mc, true);
+        fillWithStandEffectTargets(list, partialTick, AddonStandEffects.EFFECT_ENTITY_MAGNETS.get(), 20, mc, false);
     }
 }

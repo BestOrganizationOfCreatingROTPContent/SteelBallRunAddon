@@ -15,10 +15,14 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import org.slf4j.Logger;
 
+import java.util.UUID;
+
 @Mod(RipplesAddon.MOD_ID)
 public class RipplesAddon {
     public static final String MOD_ID = "ripples_balls";
     public static final Logger LOGGER = LogUtils.getLogger();
+    // todo replace all the default uuid with this
+    public static final UUID DEFAULT_UUID = UUID.fromString("681a5650-b715-4b39-b1b5-86b399dbba69");
 
     public RipplesAddon(IEventBus modEventBus, ModContainer modContainer) {
         modEventBus.register(this);

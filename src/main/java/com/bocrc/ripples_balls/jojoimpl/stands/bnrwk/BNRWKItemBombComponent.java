@@ -20,13 +20,13 @@ import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
-// TODO поддержка бомб от нескольких игроков (ждем изменения от Стандо)
+// TODO поддержка бомб от нескольких игроков
 
 public class BNRWKItemBombComponent {
     private final UUID trackerUUID;
     public List<BombData> bombs;
 
-    public BNRWKItemBombComponent(UUID trackerUUID, List<BombData> bombs){
+    public BNRWKItemBombComponent(UUID trackerUUID, List<BombData> bombs) {
         this.trackerUUID = trackerUUID;
         this.bombs = bombs;
     }
