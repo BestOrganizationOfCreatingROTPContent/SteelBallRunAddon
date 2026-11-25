@@ -20,6 +20,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
@@ -119,15 +120,16 @@ public class AbsorbIronFromItemAbility extends StandEntityAbility {
 
         private void drainItem(StandPower power) {
             if (drainedStack.isDamageableItem()) {
-                drainAndBreak(power, drainedStack);
+                drainAndBreak(power);
             } else power.consumeStamina(-1, true);
         }
 
-        // fixme bypasses unbreaking
-        private void drainAndBreak(StandPower power, ItemStack stack) {
-            int drainedValue = Math.min(BREAK_SPEED, stack.getMaxDamage() - stack.getDamageValue());
-            stack.setDamageValue(stack.getDamageValue() + drainedValue);
-            power.consumeStamina(-drainedValue * BREAK_EFFICIENCY, true);
+        private void drainAndBreak(StandPower power) {
+            if (power.getUser() instanceof ServerPlayer player) {
+                int drainedValue = Math.min(BREAK_SPEED, drainedStack.getMaxDamage() - drainedStack.getDamageValue());
+                drainedStack.hurtAndBreak(drainedValue, player.serverLevel(), player, i -> {});
+                power.consumeStamina(-drainedValue * BREAK_EFFICIENCY, true);
+            }
         }
     }
 }
