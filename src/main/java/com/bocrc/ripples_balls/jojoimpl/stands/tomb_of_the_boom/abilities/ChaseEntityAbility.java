@@ -8,10 +8,12 @@ import com.github.standobyte.jojo.client.entityrender.ModelUtil;
 import com.github.standobyte.jojo.client.standskin.StandSkinsLoader;
 import com.github.standobyte.jojo.client.ui.hud_power.PowerHud;
 import com.github.standobyte.jojo.client.util.functions.ClientUtil;
+import com.github.standobyte.jojo.init.ModEntityAttributes;
 import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.PowerClass;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
+import com.github.standobyte.jojo.powersystem.ability.condition.ConditionCheck;
 import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.LivingComponentAction;
@@ -20,14 +22,19 @@ import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntity;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntityAbility;
 import com.github.standobyte.jojo.subsystems.target.ActionTarget;
-import com.github.standobyte.jojoimpl.stands._entitybase.StandEntityManualControlToggle;
+import com.github.standobyte.jojo.subsystems.target.HitResultUtil;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.util.FastColor;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MoverType;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
@@ -44,6 +51,48 @@ public class ChaseEntityAbility extends StandEntityAbility {
     public void renderAbilityIcon(Power<?> context, GuiGraphics guiGraphics, TextureAtlasSprite sprite, float x, float y, int color) {
         renderStand(context, guiGraphics, x, y, color);
         super.renderAbilityIcon(context, guiGraphics, sprite, x, y, color);
+    }
+
+    private ActionTarget getTarget(StandPower power, LivingEntity aiming) {
+        Optional<StandEntity> stand = Optional.ofNullable(power.getSummonedStandEntity());
+        double precision = power.getUser().getAttributeValue(ModEntityAttributes.STAND_PRECISION);
+        double maxRange = power.getUser().getAttributeValue(ModEntityAttributes.STAND_MAX_RANGE);
+        double entityInteractionRange = power.getUser().getAttributeValue(Attributes.ENTITY_INTERACTION_RANGE);
+        return HitResultUtil.clip(aiming.getEyePosition(), aiming.getLookAngle(),
+                maxRange, maxRange + entityInteractionRange, aiming.level(),
+                e -> e instanceof LivingEntity && e != power.getUser() && stand.map(s -> s != e).orElse(true),
+                ClipContext.Block.VISUAL, ClipContext.Fluid.ANY, aiming, precision);
+    }
+
+    @Override
+    public ConditionCheck checkSpecificConditions(Power<?> context) {
+        if (context instanceof StandPower power) {
+            Optional<StandEntity> stand = Optional.ofNullable(power.getSummonedStandEntity());
+
+            if (stand.isPresent() && stand.get().isManuallyControlled()) return super.checkSpecificConditions(context);
+
+            LivingEntity aiming = stand.isPresent() && stand.get().isManuallyControlled() ? stand.get() : power.getUser();
+            ActionTarget target = getTarget(power, aiming);
+            if (target.getEntity() == null) return ConditionCheck.NEGATIVE;
+
+            LivingEntity living = (LivingEntity) target.getEntity();
+            if (!living.isInvulnerable() && living.isAlive()) {
+                if (living instanceof Mob mob && mob.isNoAi()) return ConditionCheck.NEGATIVE;
+                return ConditionCheck.POSITIVE;
+            }
+        }
+        return super.checkSpecificConditions(context);
+    }
+
+    @Override
+    public void writeExtraInput(FriendlyByteBuf serverboundBuf, LivingEntity user, boolean isClientPlayer) {
+        StandPower power = StandPower.get(user);
+        if (power == null) return;
+        Optional<StandEntity> stand = Optional.ofNullable(power.getSummonedStandEntity());
+        LivingEntity aiming = stand.isPresent() && stand.get().isManuallyControlled() ? stand.get() : power.getUser();
+        var target = getTarget(power, aiming);
+        if (target.getEntity() == null) return;
+        serverboundBuf.writeInt(target.getEntity().getId());
     }
 
     private void renderStand(Power<?> context, GuiGraphics guiGraphics, float x, float y, int color) {
@@ -70,6 +119,8 @@ public class ChaseEntityAbility extends StandEntityAbility {
         public FlyingPathNavigation2 pathNavigation;
         public List<Vec3> trailPoints = new ArrayList<>();
         private LivingEntity curTarget;
+        private int curTargetId = -1;
+
         public ChaseEntity(EntityActionType ability) {
             super(ability);
         }
@@ -88,25 +139,49 @@ public class ChaseEntityAbility extends StandEntityAbility {
             }
         }
 
-        @Override
-        public void actionTick() {
-            StandPower stand = StandPower.get(powerUser.getEntityLiving(level()));
-            StandEntity totb = stand != null ? stand.getSummonedStandEntity() : null;
-            if (totb == null) return;
-            if (level().isClientSide()) {
-                Vec3 trailPoint = totb.position();
-                trailPoints.addFirst(trailPoint);
-                Vec3 movement = totb.position().vectorTo(trailPoint).normalize().scale(0.15f);
-                Vec3 source = ModelUtil.getModelPartPos(totb, "tail_pos", new Vec3(0, 0.0f, 0));
-                for (int i = 0; i < 3; i++){
-                    AddonParticleUtil.createIronSandParticle(trailPoint.add(source == null ? Vec3.ZERO : source), movement);
-                }
-                return;
+        private void addTrailPoint(StandEntity totb) {
+            Vec3 trailPoint = totb.position();
+            trailPoints.addFirst(trailPoint);
+            Vec3 movement = totb.position().vectorTo(trailPoint).normalize().scale(0.15f);
+            Vec3 source = ModelUtil.getModelPartPos(totb, "tail_pos", new Vec3(0, 0.0f, 0));
+            for (int i = 0; i < 3; i++) {
+                AddonParticleUtil.createIronSandParticle(trailPoint.add(source == null ? Vec3.ZERO : source), movement);
             }
+        }
+
+        private void actionInManualControl(StandPower stand, StandEntity totb) {
+            totb.manualControlInput(Vec3.ZERO);
+            totb.move(MoverType.SELF, totb.getLookAngle().scale(totb.getMovementSpeed()));
+            if (level().isClientSide()) return;
+            double entityInteractionRange = totb.getAttributeValue(Attributes.ENTITY_INTERACTION_RANGE);
+            List<Entity> nearbyEntities = level().getEntities(
+                    totb,
+                    totb.getBoundingBox().inflate(entityInteractionRange),
+                    entity -> stand.userStandEffects.getEffectsOfType(AddonStandEffects.EFFECT_MAGNET_BINDING.get()).noneMatch(otherBindingEffect -> otherBindingEffect.target == entity)
+                            && entity instanceof LivingEntity
+                            && entity != stand.getUser()
+                            && entity != totb);
+            for (Entity entity : nearbyEntities) {
+                MagnetBindingEffect bindingEffect = new MagnetBindingEffect((LivingEntity) entity, totb);
+                bindingEffect.withStand(stand);
+                bindingEffect.setChainLength(2d, 2d);
+                stand.userStandEffects.addEffect(bindingEffect);
+            }
+
+
+        }
+
+        @Override
+        public void extraClientInput(FriendlyByteBuf input) {
+            curTargetId = input.readInt();
+        }
+
+        private void actionInAutomaticMode(StandPower stand, StandEntity totb) {
             if (curTarget == null)
-                return;
-            if (totb.followingUserIsEnabled() || totb.isManuallyControlled()) {
-                StandEntityManualControlToggle.off(totb.level(), totb, true);
+                if (curTargetId != -1) curTarget = (LivingEntity) level().getEntity(curTargetId);
+                else return;
+            if (totb.followingUserIsEnabled()) {
+                totb.setCanFollowUser(false);
             }
             if (pathNavigation == null) {
                 pathNavigation = new FlyingPathNavigation2(totb);
@@ -116,7 +191,7 @@ public class ChaseEntityAbility extends StandEntityAbility {
             pathNavigation.moveTo(curTarget, 1);
             pathNavigation.tick();
             double distanceToTarget = totb.position().vectorTo(curTarget.position()).lengthSqr();
-            if (distanceToTarget < 2.25d + 0d - 0d) {
+            if (distanceToTarget < 2.25d) {
                 MagnetBindingEffect bindingEffect = new MagnetBindingEffect(curTarget, totb);
                 bindingEffect.withStand(stand);
                 bindingEffect.setChainLength(2d, 2d);
@@ -144,6 +219,20 @@ public class ChaseEntityAbility extends StandEntityAbility {
                 }
             }
         }
+
+        @Override
+        public void actionTick() {
+            StandPower stand = StandPower.get(powerUser.getEntityLiving(level()));
+            StandEntity totb = stand != null ? stand.getSummonedStandEntity() : null;
+            if (totb == null) return;
+            if (level().isClientSide()) {
+                addTrailPoint(totb);
+            }
+            if (totb.isManuallyControlled()) actionInManualControl(stand, totb);
+            else actionInAutomaticMode(stand, totb);
+
+        }
+
 
         @Override
         public void actionPerformEnd() {
