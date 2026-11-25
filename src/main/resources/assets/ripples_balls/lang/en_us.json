@@ -368,5 +368,7 @@
 
   "ripples_balls.screen.totb_player_disguise": "Disguise",
   "ripples_balls.gui.totb_disguise.search_box_hint": "Search for a player's skin",
-  "ripples_balls.gui.totb_disguise.confirm": "Confirm"
+  "ripples_balls.gui.totb_disguise.confirm": "Confirm",
+
+  "ripples_balls.stand_toggles.totb_projectile_magnets": "Projectile magnets"
 }

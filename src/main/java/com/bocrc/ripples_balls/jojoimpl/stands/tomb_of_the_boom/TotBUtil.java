@@ -1,5 +1,6 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom;
 
+import com.bocrc.ripples_balls.datagen.AddonEntityTypeTagsProvider;
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.AddonTags;
 import com.bocrc.ripples_balls.init.power.AddonStandEffects;
@@ -47,6 +48,10 @@ public class TotBUtil {
             return block.getBlock().getStateDefinition().getPossibleStates().stream().anyMatch(TotBUtil::blockContainsIron);
         }
         return itemStack.is(AddonTags.Items.CONTAINS_IRON);
+    }
+
+    public static boolean entityContainsIron(Entity entity) {
+        return entity.getType().is(AddonEntityTypeTagsProvider.CONTAINS_IRON);
     }
 
     public static void pushOnControllingSide(Entity entity, Vec3 movement) {

@@ -1,8 +1,11 @@
 package com.bocrc.ripples_balls;
 
+import com.bocrc.ripples_balls.config.AddonConfig;
+import com.bocrc.ripples_balls.config.stand_toggles.AddonStandToggles;
 import com.bocrc.ripples_balls.init.*;
 import com.bocrc.ripples_balls.init.power.*;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.BNRWKExplosion;
+import com.github.standobyte.jojo.config.ModConfigInterface;
 import com.github.standobyte.jojo.config.core.RegisterRotpConfigEvent;
 import com.github.standobyte.jojo.init.ModCustomExplosions;
 import com.mojang.logging.LogUtils;
@@ -58,8 +61,26 @@ public class RipplesAddon {
         event.enqueueWork(() -> ModCustomExplosions.REGISTER.put(BNRWKExplosion.EXPLOSION_TYPE, BNRWKExplosion::new));
     }
 
+    public static ModConfigInterface<AddonConfig.Client, AddonConfig.ClientBroadcast, AddonConfig.Common> config;
+
     @SubscribeEvent
     private void registerConfig(RegisterRotpConfigEvent event) {
+        switch (event.environment) {
+            case CLIENT -> {
+                config = event.registerConfig(AddonConfig.ID,
+                        AddonConfig.Client::new,
+                        AddonConfig.ClientBroadcast::new,
+                        AddonConfig.Common::new);
+                AddonStandToggles.makeToggles();
+            }
+            case DEDICATED_SERVER -> {
+                config = event.registerConfig(AddonConfig.ID,
+                        null,
+                        AddonConfig.ClientBroadcast::new,
+                        AddonConfig.Common::new);
+            }
+        }
+
         AddonStands.addStandConfigs(event);
     }
 

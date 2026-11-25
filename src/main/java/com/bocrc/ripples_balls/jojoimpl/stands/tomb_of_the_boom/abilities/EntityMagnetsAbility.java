@@ -51,6 +51,7 @@ public class EntityMagnetsAbility extends StandEntityAbility {
                 if (target.getEntity() instanceof LivingEntity targetEntity) {
                     EntityMagnetsEffect effect = power.userStandEffects.getOrCreateEffect(AddonStandEffects.EFFECT_ENTITY_MAGNETS.get(), targetEntity);
                     effect.withStand(power);
+                    power.consumeStamina(20);
                 }
             }
         }

@@ -63,6 +63,7 @@ public class MagnetBindingAbility extends StandEntityAbility {
                     MagnetBindingEffect effect = new MagnetBindingEffect(latestTarget, targetEntity);
                     power.userStandEffects.addEffect(effect);
                     effect.withStand(power);
+                    power.consumeStamina(20);
                 }
                 power.getUser().setData(AddonDataAttachmentTypes.MAGNET_BINDING_LATEST_TARGET_ID, targetEntity.getUUID());
             }

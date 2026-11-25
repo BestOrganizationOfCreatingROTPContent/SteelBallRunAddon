@@ -8,6 +8,7 @@ import com.bocrc.ripples_balls.client.entityrenderer.WormholeEntityRenderer;
 import com.bocrc.ripples_balls.client.renderitem.SteelBallRenderer;
 import com.bocrc.ripples_balls.client.ui.ActSelectionWheel;
 import com.bocrc.ripples_balls.client.ui.screen_jojomenu.SBRMenuTabs;
+import com.bocrc.ripples_balls.config.stand_toggles.AddonStandToggles;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.init.AddonParticles;
 import com.bocrc.ripples_balls.init.power.AddonStands;
@@ -188,6 +189,11 @@ public class ClientSetUp {
         MarkerRenderer.registerMarkerRenderer(new TotBMagnetBingingMarker(mc));
         MarkerRenderer.registerMarkerRenderer(new CSSelectedEntityMarker(mc));
         MarkerRenderer.registerMarkerRenderer(new SoundMarker(mc));
+    }
+
+    @SubscribeEvent
+    public static void registerKeyBindings(RegisterKeyMappingsEvent event) {
+        AddonStandToggles.makeKeyBindings();
     }
 
     @SubscribeEvent

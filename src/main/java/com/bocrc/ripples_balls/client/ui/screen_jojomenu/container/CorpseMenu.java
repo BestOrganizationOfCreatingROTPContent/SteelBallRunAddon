@@ -77,7 +77,7 @@ public class CorpseMenu extends AbstractContainerMenu {
     @Override
     public void setCarried(ItemStack stack) {
         if (stack != ItemStack.EMPTY) {
-            player.drop(stack, true);
+            player.drop(stack, false, true);
         }
     }
 

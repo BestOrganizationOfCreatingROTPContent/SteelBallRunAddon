@@ -9,17 +9,23 @@ import com.github.standobyte.jojo.powersystem.ability.EntityActionAbility;
 import com.github.standobyte.jojo.powersystem.ability.condition.ConditionCheck;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
+import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ArmorItem;
 
 public class DisguiseAbility extends EntityActionAbility {
+    public static final float STAMINA_COST = 140f;
+
     public DisguiseAbility(AbilityType<?> abilityType, AbilityId abilityId) {
         super(abilityType, abilityId, DisguiseAbility.Disguise::new);
     }
 
     @Override
     public ConditionCheck checkSpecificConditions(Power<?> power) {
+        if (power instanceof StandPower standPower && standPower.getStamina() < STAMINA_COST)
+            return ConditionCheck.NEGATIVE;
+
         LivingEntity user = power.getUser();
         if (user.getItemBySlot(EquipmentSlot.HEAD).getItem() instanceof ArmorItem armorItem) {
             return ConditionCheck.createNegative("no_iron_armor");
@@ -37,6 +43,8 @@ public class DisguiseAbility extends EntityActionAbility {
             if (this.level().isClientSide() && powerUser.getEntityLiving(level()) == ClientProxy.getClientPlayer()) {
                 ClientProxy.openScreen(new PlayerDisguiseScreen());
             }
+            StandPower standPower = StandPower.get(powerUser.getEntityLiving(level()));
+            if (standPower != null) standPower.consumeStamina(STAMINA_COST);
         }
     }
 }

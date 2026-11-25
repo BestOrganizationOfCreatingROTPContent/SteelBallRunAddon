@@ -20,6 +20,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
@@ -30,7 +31,7 @@ import java.util.Optional;
 
 public class AbsorbIronFromItemAbility extends StandEntityAbility {
     // todo move to ability config
-    public static final float BREAK_EFFICIENCY = 5.0f;
+    public static final float BREAK_EFFICIENCY = 50.0f;
     public static final int BREAK_SPEED = 1;
 
     public AbsorbIronFromItemAbility(AbilityType<?> abilityType, AbilityId abilityId) {
@@ -82,6 +83,7 @@ public class AbsorbIronFromItemAbility extends StandEntityAbility {
 
         public AbsorbIronFromItem(EntityActionType ability) {
             super(ability);
+            standRegensStamina = true;
         }
 
         @Override
@@ -108,25 +110,25 @@ public class AbsorbIronFromItemAbility extends StandEntityAbility {
 
         @Override
         public void actionTick() {
-            if (!level().isClientSide()) {
+            //if (!level().isClientSide() && TotBUtil.itemContainsIron(drainedStack)) {
                 if (performer instanceof StandEntity stand) {
                     StandPower power = stand.getUserPower();
                     if (power == null) return;
                     drainItem(power);
                 }
-            }
+            //}
         }
 
         private void drainItem(StandPower power) {
             if (drainedStack.isDamageableItem()) {
-                drainAndBreak(power, drainedStack);
+                drainAndBreak(power);
             } else power.consumeStamina(-1, true);
         }
 
-        // fixme bypasses unbreaking
-        private void drainAndBreak(StandPower power, ItemStack stack) {
-            int drainedValue = Math.min(BREAK_SPEED, stack.getMaxDamage() - stack.getDamageValue());
-            stack.setDamageValue(stack.getDamageValue() + drainedValue);
+        private void drainAndBreak(StandPower power) {
+            int drainedValue = Math.min(BREAK_SPEED, drainedStack.getMaxDamage() - drainedStack.getDamageValue());
+            if (power.getUser() instanceof ServerPlayer player)
+                drainedStack.hurtAndBreak(drainedValue, player.serverLevel(), player, i -> {});
             power.consumeStamina(-drainedValue * BREAK_EFFICIENCY, true);
         }
     }

@@ -6,6 +6,7 @@ import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
+import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.powersystem.standpower.StandUtil;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntityAbility;
 import net.minecraft.world.entity.LivingEntity;
@@ -30,6 +31,9 @@ public class SandProjectilesAbility extends StandEntityAbility {
                     sand.setDamageFactor(0.2f);
                     level().addFreshEntity(sand);
                     sand.setData(AddonDataAttachmentTypes.PROJECTILE_SHARE_MAGNETISM, true);
+
+                    StandPower standPower = StandPower.get(powerUser.getEntityLiving(level()));
+                    if (standPower != null) standPower.consumeStamina(5);
                 }
             }
         }

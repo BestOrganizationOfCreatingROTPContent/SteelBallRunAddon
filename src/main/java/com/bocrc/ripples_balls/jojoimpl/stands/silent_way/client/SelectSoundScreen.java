@@ -143,7 +143,7 @@ public class SelectSoundScreen extends Screen implements ScreenLetsUseWASD {
             }
             int[] iconPos = posAtSector(i, n, 75);
 
-            guiGraphics.renderFakeItem(new ItemStack(DaSilentUtil.getSpriteItem(soundsWae)),iconPos[0], iconPos[1]);
+            guiGraphics.renderFakeItem(new ItemStack(DaSilentUtil.getSpriteItem(sounds.get(i))),iconPos[0], iconPos[1]);
         }
         RenderSystem.disableBlend();
 
