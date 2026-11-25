@@ -21,7 +21,7 @@ public class AddonStandToggles {
         var broadcastClient = RipplesAddon.config.getPlayerBroadcast(Minecraft.getInstance().player);
         var common = RipplesAddon.config.getCommon();
 
-        totbMagnifyProjectiles = new TotBClientStandToggle(
+        totbMagnifyProjectiles = new TotBClientStandToggle(RipplesAddon.config,
                 broadcastClient.totbMagnifyProjectiles, null,
                 ModConfigType.CLIENT_BROADCAST,
                 client.toggleVisible_totbMagnifyProjectiles,
