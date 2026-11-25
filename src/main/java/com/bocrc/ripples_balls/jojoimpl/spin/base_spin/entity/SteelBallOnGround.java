@@ -110,7 +110,10 @@ public class SteelBallOnGround extends Entity implements ItemSupplier, Traceable
         this.setDeltaMovement(this.getDeltaMovement().add(0.0F, -getDefaultGravity(), 0.0F));
         super.tick();
         this.move(MoverType.SELF, this.getDeltaMovement());
-        if (!this.level().isClientSide()) {
+        if (this.level().isClientSide()) {
+            ItemSpinCharge spinCharge = getItem().get(AddonItemComponents.SPIN_CHARGE.get());
+            if (spinCharge != null) spinCharge.cl_updateRotation(level().getGameTime());
+        } else {
             if (getOwner() == null
                     || !(getOwner() instanceof LivingEntity)
                     || getSpinCharge() <= 0) {
