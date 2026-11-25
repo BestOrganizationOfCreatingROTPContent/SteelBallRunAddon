@@ -8,6 +8,8 @@ import com.github.standobyte.jojo.entityattachment.custom_effect.EntityCustomEff
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.powersystem.standpower.effect.StandEffectInstance;
 import com.github.standobyte.jojo.util.functions.MathUtil;
+import com.github.standobyte.jojo.util.objects_java.Lerp;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -25,7 +27,7 @@ public class MagnetBindingEffect extends StandEffectInstance {
     private int _targetId = -1;
     private int _chainedWithId = -1;
 
-    private static int DETAILING_LEVEL = 20;
+    private static int DETAILING_LEVEL = 10;
 
     private IronSandParticle[] particles;
 
@@ -37,7 +39,6 @@ public class MagnetBindingEffect extends StandEffectInstance {
         super(AddonStandEffects.EFFECT_MAGNET_BINDING.get());
         this.target = target;
         this.chainedWith = chainedWith;
-        this.particles = new IronSandParticle[(int)Math.ceil(safeDistance + threshold) * DETAILING_LEVEL];
     }
 
     /**
@@ -52,15 +53,41 @@ public class MagnetBindingEffect extends StandEffectInstance {
                 });
     }
 
+    private void createParticleConnection() {
+        if (this.particles == null) this.particles = new IronSandParticle[(int)Math.ceil(6 + Math.pow(safeDistance + threshold, 2)) * DETAILING_LEVEL];
+        for (int i = 0; i < particles.length; i++) {
+            particles[i] = AddonParticleUtil.createIronSandParticle(Vec3.ZERO, Vec3.ZERO);
+        }
+    }
+
+    private void deleteParticleConnection() {
+        if (this.particles == null) this.particles = new IronSandParticle[(int)Math.ceil(safeDistance + threshold) * DETAILING_LEVEL];
+        for (IronSandParticle particle : particles) {
+            particle.remove();
+        }
+    }
+
     @Override
     protected void start() {
+        if (level.isClientSide()) createParticleConnection();
     }
 
     private void updateParticleConnection(Vec3 start, Vec3 finish) {
         Vec3 between = start.vectorTo(finish);
-        for (int i = 0; i < between.length() * DETAILING_LEVEL; i += 1) {
-            IronSandParticle particle = AddonParticleUtil.createIronSandParticle(start.add(between.normalize().scale(i)), Vec3.ZERO);
 
+        for (int i = 0; i < particles.length; i += 1) {
+            if (i < between.length() * DETAILING_LEVEL) {
+                particles[i].setVisible(true);
+                Vec3 offset = between.normalize().scale((float) i/DETAILING_LEVEL);
+                Vec3 particleOldpos = particles[i].getPos();
+                Vec3 particleNewPos = start.add(offset);
+                Vec3 delta = particleNewPos.subtract(particleOldpos);
+//                particles[i].move(delta.x(), delta.y(), delta.z());
+                particles[i].setPos(particleNewPos.x(), particleNewPos.y(), particleNewPos.z());
+            }
+            else {
+                particles[i].setVisible(false);
+            }
         }
     }
 
@@ -74,8 +101,8 @@ public class MagnetBindingEffect extends StandEffectInstance {
             if (chainedWith == null || target == null) return;
 
             updateParticleConnection(
-                    target.position().add(0, target.getBbHeight() * 0.6f, 0),
-                    chainedWith.position().add(0, target.getBbHeight() * 0.6f, 0));
+                    target.position().add(0, target.getBbHeight() * 0.4f, 0),
+                    chainedWith.position().add(0, target.getBbHeight() * 0.4f, 0));
 
         } else if (chainedWith == null || target == null || !chainedWith.isAlive() || !target.isAlive() || chainDistance() > 6 + Math.pow(safeDistance + threshold, 2)) {
             remove();
@@ -86,8 +113,9 @@ public class MagnetBindingEffect extends StandEffectInstance {
         if (startsResisting()) {
             double spaceLeft = chainDistance() - safeDistance;
             double leftRatio = spaceLeft / threshold;
-
-            Vec3 toChained = chainedWith.position().subtract(this.target.position()).normalize();
+            Vec3 targetPos = target.position().add(0, target.getBbHeight() * 0.4f, 0);
+            Vec3 chainedWithPos = chainedWith.position().add(0, target.getBbHeight() * 0.4f, 0);
+            Vec3 toChained = chainedWithPos.subtract(targetPos).normalize();
 
             Vec3 resistance = toChained.scale(Math.min(0.1 * Math.pow(leftRatio, 4), 0.4));
             if (chainedWith instanceof Mob mob && mob.isNoAi()) {
@@ -105,7 +133,9 @@ public class MagnetBindingEffect extends StandEffectInstance {
 
     @Override
     protected void stop() {
-
+        if (level.isClientSide()) {
+            deleteParticleConnection();
+        }
     }
 
     @Override
