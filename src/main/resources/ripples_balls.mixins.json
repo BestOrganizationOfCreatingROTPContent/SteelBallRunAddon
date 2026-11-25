@@ -50,7 +50,6 @@
     "compat.firstaid.FirstAidEventHandlerMixin"
   ],
   "client": [
-    "client.ActedStandSelectActMixin",
     "client.CamelRendererMixin",
     "client.CharacterProfileScreenMixin",
     "client.ChestedHorseRendererMixin",

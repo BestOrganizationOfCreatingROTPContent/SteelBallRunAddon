@@ -6,6 +6,7 @@ import com.bocrc.ripples_balls.client.entityrenderer.KamikazeBeltLayer;
 import com.bocrc.ripples_balls.client.entityrenderer.NailProjectileRenderer;
 import com.bocrc.ripples_balls.client.entityrenderer.WormholeEntityRenderer;
 import com.bocrc.ripples_balls.client.renderitem.SteelBallRenderer;
+import com.bocrc.ripples_balls.client.ui.ActSelectionWheel;
 import com.bocrc.ripples_balls.client.ui.screen_jojomenu.SBRMenuTabs;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.init.AddonParticles;
@@ -44,9 +45,12 @@ import com.bocrc.ripples_balls.powersystem.standpower.act.client.ActedCosmeticSt
 import com.bocrc.ripples_balls.powersystem.standpower.act.client.ActedStandConfigScreen;
 import com.bocrc.ripples_balls.powersystem.standpower.act.client.ActedStandRenderer;
 import com.github.standobyte.jojo.adventure.npc.client.CharacterMobRenderer;
+import com.github.standobyte.jojo.client.ClientPowerCache;
 import com.github.standobyte.jojo.client.entityrender.entities.BulletRenderer;
 import com.github.standobyte.jojo.client.entityrender.entities.SimpleEntityModel;
 import com.github.standobyte.jojo.client.entityrender.entities.SimpleEntityRenderer;
+import com.github.standobyte.jojo.client.input.InputHandler;
+import com.github.standobyte.jojo.client.input.VanillaKeyMappingExtended;
 import com.github.standobyte.jojo.client.standskin.StandSkinsScreen;
 import com.github.standobyte.jojo.client.ui.StandStatsRenderer;
 import com.github.standobyte.jojo.client.ui.hud_power.PowerHud;
@@ -54,6 +58,7 @@ import com.github.standobyte.jojo.client.ui.marker.MarkerRenderer;
 import com.github.standobyte.jojo.config.client.ClientModSettingsScreen;
 import com.github.standobyte.jojo.config.client.ConfigGuiHelper;
 import com.github.standobyte.jojo.config.client.RegisterRotpConfigScreenTabEvent;
+import com.github.standobyte.jojo.powersystem.PowerClass;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidArmorModel;
@@ -69,6 +74,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 
 import static com.github.standobyte.jojo.client.ModEntityTypeRenderers.castToHumanoid;
@@ -110,6 +116,17 @@ public class ClientSetUp {
             }
         });
         event.registerIcon(RipplesAddon.MOD_ID, RipplesAddon.resLoc("textures/gui/addon_icon.png"));
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOW)
+    public static void afterKeybindsRegister(RegisterKeyMappingsEvent event) {
+        VanillaKeyMappingExtended summonStandKey = InputHandler.getInstance().vanillaKeybinds.summonStand;
+        summonStandKey.setUseClickHoldSystem(ambiguity -> {
+            StandPower stand = ClientPowerCache.getPower(PowerClass.STAND);
+            if (stand != null && stand.getPowerType() instanceof ActedStandType) {
+                ambiguity.onHold = timeTook -> ActSelectionWheel.openWheel();
+            }
+        });
     }
 
     @SubscribeEvent
