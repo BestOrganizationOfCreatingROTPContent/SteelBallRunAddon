@@ -60,11 +60,12 @@ public class MagnetBindingEffect extends StandEffectInstance {
     }
 
     private void deleteParticleConnection() {
-        if (this.particles == null) this.particles = new IronSandParticle[(int)(Math.ceil(safeDistance + threshold) * DETAILING_LEVEL)];
+        if (this.particles == null) return;
         for (IronSandParticle particle : particles) {
             particle.setRemovable(true);
             particle.remove();
         }
+        this.particles = null;
     }
 
     @Override
@@ -128,7 +129,7 @@ public class MagnetBindingEffect extends StandEffectInstance {
     @Override
     protected void stop() {
         if (level.isClientSide()) {
-            deleteParticleConnection();
+             deleteParticleConnection();
         }
     }
 
