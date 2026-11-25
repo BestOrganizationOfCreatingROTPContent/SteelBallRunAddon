@@ -1,4 +1,4 @@
-package com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk;
+package com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.ability;
 
 import com.bocrc.ripples_balls.powersystem.standpower.act.ActDataStandEffect;
 import com.github.standobyte.jojo.powersystem.Power;

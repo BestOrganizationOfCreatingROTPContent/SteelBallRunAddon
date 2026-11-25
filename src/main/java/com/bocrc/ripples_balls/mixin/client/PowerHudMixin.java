@@ -28,7 +28,7 @@ public class PowerHudMixin {
 
         if (standPower.getPowerType() instanceof ActedStandType) {
             int act = ActDataStandEffect.currentAct(standPower) + 1;
-            ResourceLocation actTex = skin.getTexture(skin.standTypeId.withPath("textures/ability/select_act_" + act + ".png"), icon.file);
+            ResourceLocation actTex = skin.getTexture(skin.standTypeId.withPath("textures/ability/act_" + act + ".png"), icon.file);
             return actTex.equals(icon.file) ? icon : new GuiIcon(actTex, 16, 16);
         }
         if (!(standPower.getSummonedStand() instanceof ScaryMonstersStandSummon stand) || stand.isFullForm()) return icon;

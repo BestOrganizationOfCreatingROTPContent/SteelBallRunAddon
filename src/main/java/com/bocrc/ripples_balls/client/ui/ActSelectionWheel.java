@@ -1,6 +1,6 @@
 package com.bocrc.ripples_balls.client.ui;
 
-import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.ActSelectAbility;
+import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.ability.ActSelectAbility;
 import com.bocrc.ripples_balls.network.toServer.SelectActPacket;
 import com.bocrc.ripples_balls.powersystem.standpower.act.ActDataStandEffect;
 import com.bocrc.ripples_balls.powersystem.standpower.act.ActedStandType;
