@@ -39,5 +39,9 @@
   "jojo_ripples.skill.blademail": "Blademail",
   "jojo_ripples.skill.blademail.controls": "Special ability\nUse Ctrl to cast on self",
   "jojo_ripples.skill.blademail.desc": "Pulls blades out of target's skin damaging it. Any damage dealt to target would be dealt to an attacker too.",
-  "jojo_ripples.ability.blademail": "Blademail"
+  "jojo_ripples.ability.blademail": "Blademail",
+  "jojo_ripples.skill.chase_target": "Chase",
+  "jojo_ripples.skill.chase_target.controls": "Special ability",
+  "jojo_ripples.skill.chase_target.desc": "Chases targets in range binding them with iron sand.",
+  "jojo_ripples.ability.chase_target": "Chase"
 }
