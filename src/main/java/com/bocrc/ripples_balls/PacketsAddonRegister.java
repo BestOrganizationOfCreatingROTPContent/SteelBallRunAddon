@@ -1,18 +1,7 @@
 package com.bocrc.ripples_balls;
 
 import com.bocrc.ripples_balls.network.toClient.*;
-import com.bocrc.ripples_balls.network.toClient.BombSyncPacket;
-import com.bocrc.ripples_balls.network.toClient.BodyPartsSyncPacket;
-import com.bocrc.ripples_balls.network.toClient.HorseClothesSyncPacket;
-import com.bocrc.ripples_balls.network.toClient.MandomResetDeathTimePacket;
-import com.bocrc.ripples_balls.network.toClient.MandomRewindEffectPacket;
-import com.bocrc.ripples_balls.network.toClient.StandSoundPacket;
-import com.bocrc.ripples_balls.network.toClient.SyncGuiltPacket;
-import com.bocrc.ripples_balls.network.toClient.SyncCorpseDataPacket;
-import com.bocrc.ripples_balls.network.toServer.BNRWKParticleAimPacket;
-import com.bocrc.ripples_balls.network.toServer.BNRWKParticleBombMovePacket;
-import com.bocrc.ripples_balls.network.toServer.BodyPartsModelTypesPacket;
-import com.bocrc.ripples_balls.network.toClient.UpdateAmountPacket;
+import com.bocrc.ripples_balls.network.toServer.*;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
