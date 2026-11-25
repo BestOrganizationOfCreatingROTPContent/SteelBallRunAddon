@@ -126,11 +126,10 @@ public class AbsorbIronFromItemAbility extends StandEntityAbility {
         }
 
         private void drainAndBreak(StandPower power) {
-            if (power.getUser() instanceof ServerPlayer player) {
-                int drainedValue = Math.min(BREAK_SPEED, drainedStack.getMaxDamage() - drainedStack.getDamageValue());
+            int drainedValue = Math.min(BREAK_SPEED, drainedStack.getMaxDamage() - drainedStack.getDamageValue());
+            if (power.getUser() instanceof ServerPlayer player)
                 drainedStack.hurtAndBreak(drainedValue, player.serverLevel(), player, i -> {});
-                power.consumeStamina(-drainedValue * BREAK_EFFICIENCY, true);
-            }
+            power.consumeStamina(-drainedValue * BREAK_EFFICIENCY, true);
         }
     }
 }

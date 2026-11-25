@@ -49,35 +49,36 @@ public class MagnifyParticlesEffect extends StandEffectInstance {
 
     @Override
     protected void tick() {
-        if (level.isClientSide()) return;
-        LivingEntity target = getTargetLiving();
-        if (target == null || !target.isAlive()) {
-            remove();
-            return;
-        }
-        double distance = MathUtil.getAABBDistance(target.getBoundingBox(), this.getEntity().getBoundingBox());
-        if (_cachedDistance >= 0 && AddonMathUtil.approximatelyCompare(_cachedDistance, distance, UPDATE_DISTANCE) == 0.0)
-            return;
-        _cachedDistance = distance;
+        if (!level.isClientSide()) {
+            LivingEntity target = getTargetLiving();
+            if (target == null || !target.isAlive()) {
+                remove();
+                return;
+            }
+            double distance = MathUtil.getAABBDistance(target.getBoundingBox(), this.getEntity().getBoundingBox());
+            if (_cachedDistance >= 0 && AddonMathUtil.approximatelyCompare(_cachedDistance, distance, UPDATE_DISTANCE) == 0.0)
+                return;
+            _cachedDistance = distance;
 
-        double rangeEffective = userPower.getPowerType().getStandStats().rangeEffective() * RANGE_MULTIPLIER;
-        double rangeMaxMultiplied = userPower.getPowerType().getStandStats().rangeMax() * RANGE_MULTIPLIER;
+            double rangeEffective = userPower.getPowerType().getStandStats().rangeEffective() * RANGE_MULTIPLIER;
+            double rangeMaxMultiplied = userPower.getPowerType().getStandStats().rangeMax() * RANGE_MULTIPLIER;
 
-        if (distance <= rangeMaxMultiplied) {
-            // todo use StandStatsFormulas.standStrengthFactor
-            // calculates multiplier based on point between range effective and range max
-            double effectStrength = rangeMaxMultiplied != rangeEffective ?
-                    1 - (Math.max(distance - rangeEffective, 0) / (rangeMaxMultiplied - rangeEffective))
-                    : 1;
-            double slownessStrength = SLOWDOWN_BASE + getSlowdownStrengthByLocation(target, (int) userPower.getPowerType().getStandStats().rangeMax());
+            if (distance <= rangeMaxMultiplied) {
+                // todo use StandStatsFormulas.standStrengthFactor
+                // calculates multiplier based on point between range effective and range max
+                double effectStrength = rangeMaxMultiplied != rangeEffective ?
+                        1 - (Math.max(distance - rangeEffective, 0) / (rangeMaxMultiplied - rangeEffective))
+                        : 1;
+                double slownessStrength = SLOWDOWN_BASE + getSlowdownStrengthByLocation(target, (int) userPower.getPowerType().getStandStats().rangeMax());
 
-            Arrays.stream(AFFECTED_ATTRIBUTES.values()).forEach(a -> {
-                AttributeInstance instance = target.getAttribute(a.attribute);
-                if (instance != null)
-                    instance.addOrUpdateTransientModifier(new AttributeModifier(a.id, -slownessStrength * effectStrength, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
-            });
-        } else {
-            removeModifiers(target);
+                Arrays.stream(AFFECTED_ATTRIBUTES.values()).forEach(a -> {
+                    AttributeInstance instance = target.getAttribute(a.attribute);
+                    if (instance != null)
+                        instance.addOrUpdateTransientModifier(new AttributeModifier(a.id, -slownessStrength * effectStrength, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+                });
+            } else {
+                removeModifiers(target);
+            }
         }
         userPower.consumeStamina(0.5f, true);
     }
