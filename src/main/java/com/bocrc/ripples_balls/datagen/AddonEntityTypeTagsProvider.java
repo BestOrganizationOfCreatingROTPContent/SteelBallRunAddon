@@ -7,6 +7,7 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.IntrinsicHolderTagsProvider;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import org.jetbrains.annotations.Nullable;
 
@@ -25,7 +26,9 @@ public class AddonEntityTypeTagsProvider extends IntrinsicHolderTagsProvider<Ent
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
-        tag(CONTAINS_IRON).add(EntityType.IRON_GOLEM, EntityType.RAVAGER);
+        tag(CONTAINS_IRON)
+                .addTag(Tags.EntityTypes.MINECARTS)
+                .add(EntityType.IRON_GOLEM, EntityType.RAVAGER);
     }
 
     private static TagKey<EntityType<?>> createEntityTypeTag(String name) {

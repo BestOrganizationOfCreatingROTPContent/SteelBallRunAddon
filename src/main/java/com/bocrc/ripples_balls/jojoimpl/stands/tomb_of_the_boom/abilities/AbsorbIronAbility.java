@@ -34,6 +34,9 @@ public class AbsorbIronAbility extends StandEntityAbility {
             if (target != null) {
                 switch (target.getTarget().getType()) {
                     case ENTITY -> {
+                        if (TotBUtil.entityContainsIron(target.getTarget().getEntity())) {
+                            return ConditionCheck.POSITIVE;
+                        }
                         if (target.getTarget().getEntity() instanceof LivingEntity livingEntity) {
                             if (livingEntity.getHealth() >= livingEntity.getMaxHealth()
                                     && !(livingEntity instanceof Player player && player.getAbilities().invulnerable)) {
@@ -78,10 +81,10 @@ public class AbsorbIronAbility extends StandEntityAbility {
                 StandPower standPower = stand.getUserPower();
                 if (standPower == null) return;
                 ActionTarget aimTarget = LivingComponentAction.getAim(performer).getTarget();
-                if (aimTarget.getEntity() instanceof LivingEntity livingTarget
-                        && JojoDefinitions.canBleed(livingTarget)/* && curPhaseTick % 3 == 0*/) {
+                if (aimTarget.getEntity() != null && ((aimTarget.getEntity() instanceof LivingEntity livingTarget
+                        && JojoDefinitions.canBleed(livingTarget)) || TotBUtil.entityContainsIron(aimTarget.getEntity()))/* && curPhaseTick % 3 == 0*/) {
                     standPower.consumeStamina(-15, true);
-                    livingTarget.hurt(performer.damageSources().dryOut(), 2.0f);
+                    aimTarget.getEntity().hurt(performer.damageSources().dryOut(), 2.0f);
                 } else if (aimTarget.getBlockPos() != null) {
                     BlockState blockState = level().getBlockState(aimTarget.getBlockPos());
                     if (TotBUtil.blockContainsIron(blockState)) {
