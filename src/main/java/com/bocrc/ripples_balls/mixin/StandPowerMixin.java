@@ -18,7 +18,7 @@ public abstract class StandPowerMixin extends Power<StandPower> {
     private float reduceStaminaConsumption(float amount) {
         var instance = user.getAttribute(AddonItems.BASE_STAND_STAMINA_COST);
 
-        if (instance != null) {
+        if (instance != null && amount > 0) {
             amount *= (float) instance.getValue();
         }
         return amount;
