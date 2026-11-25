@@ -23,7 +23,6 @@ import net.neoforged.neoforge.common.CommonHooks;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 
-// TODO spin master instead of jojo character
 // TODO(?) pillagers with guns (1-2)
 @EventBusSubscriber(modid = RipplesAddon.MOD_ID)
 public class CampEvents {

@@ -20,8 +20,6 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 import java.util.Collection;
 
-// TODO Remove when Spin Masters will be added
-
 @EventBusSubscriber(modid = RipplesAddon.MOD_ID)
 public class SpinSkillsCommand {
 
