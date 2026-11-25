@@ -5,6 +5,7 @@ import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.effects.SpinRotatedCustom
 import com.github.standobyte.jojo.powersystem.PowerData;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
+import com.github.standobyte.jojo.powersystem.entityaction.ActionAnimIdentifier;
 import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.LivingComponentAction;
@@ -12,6 +13,7 @@ import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType
 import com.github.standobyte.jojo.powersystem.playerpower.PlayerPower;
 import com.github.standobyte.jojo.subsystems.target.ActionTarget;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
@@ -22,6 +24,13 @@ public class SpinPushAbility extends SpinActionAbility {
         setDefaultPhaseLength(ActionPhase.WINDUP, 4);
         setDefaultPhaseLength(ActionPhase.PERFORM, 2);
         setDefaultPhaseLength(ActionPhase.RECOVERY, 20);
+    }
+
+    @Override
+    public ActionAnimIdentifier getEntityAnim(EntityActionInstance action) {
+        LivingEntity user = action.getPowerUser();
+        if (user == null) return super.getEntityAnim(action);
+        return sideAnim(user.getMainArm() == HumanoidArm.RIGHT);
     }
 
     public static class SpinPush extends EntityActionInstance {

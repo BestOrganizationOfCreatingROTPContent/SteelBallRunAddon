@@ -4,6 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
@@ -34,9 +35,20 @@ public class StructureEntity extends Entity {
         this.noPhysics = true;
     }
 
+    protected ResourceLocation getTemplateId() {
+        return BuiltInRegistries.ENTITY_TYPE.getKey(getType());
+    }
+
     public StructureEntityTemplate getTemplate() {
-        if (template == null) template = StructureEntityTemplate.get(BuiltInRegistries.ENTITY_TYPE.getKey(getType()));
+        if (template == null) template = StructureEntityTemplate.get(getTemplateId());
         return template;
+    }
+
+    protected void onTemplateChanged() {
+        if (level().isClientSide()) restoreClientBlocks();
+        template = null;
+        shown = false;
+        setBoundingBox(makeBoundingBox());
     }
 
     public BlockPos getBaseBlockPos() {
@@ -81,7 +93,7 @@ public class StructureEntity extends Entity {
             for (int y = 0; y < template.size.getY(); y++) {
                 for (int z = 0; z < template.size.getZ(); z++) {
                     BlockPos pos = base.offset(x, y, z);
-                    if (!level().hasChunkAt(pos)) continue;
+                    if (!level().hasChunkAt(pos) || template.voids.contains(new BlockPos(x, y, z))) continue;
                     BlockState wanted = template.blocks.getOrDefault(new BlockPos(x, y, z), Blocks.AIR.defaultBlockState());
                     BlockState current = level().getBlockState(pos);
                     if (current == wanted) continue;
@@ -166,8 +178,16 @@ public class StructureEntity extends Entity {
         return false;
     }
 
+    public static boolean isHiddenBlock(Level level, BlockPos pos) {
+        StructureEntity structure = find(level, pos);
+        return structure != null && !structure.getTemplate().voids.contains(pos.subtract(structure.getBaseBlockPos()));
+    }
+
     public static BlockState overrideState(Level level, BlockPos pos, BlockState original) {
         StructureEntity structure = find(level, pos);
-        return structure != null ? structure.getTemplate().blocks.getOrDefault(pos.subtract(structure.getBaseBlockPos()), Blocks.AIR.defaultBlockState()) : original;
+        if (structure == null) return original;
+        BlockPos local = pos.subtract(structure.getBaseBlockPos());
+        if (structure.getTemplate().voids.contains(local)) return original;
+        return structure.getTemplate().blocks.getOrDefault(local, Blocks.AIR.defaultBlockState());
     }
 }

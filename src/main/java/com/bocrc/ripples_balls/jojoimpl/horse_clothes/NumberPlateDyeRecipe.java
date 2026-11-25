@@ -3,6 +3,7 @@ package com.bocrc.ripples_balls.jojoimpl.horse_clothes;
 import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.init.AddonItems;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -30,7 +31,7 @@ public class NumberPlateDyeRecipe extends CustomRecipe {
     public ItemStack assemble(CraftingInput input, HolderLookup.Provider registries) {
         ItemStack plateItem = ItemStack.EMPTY;
         ItemStack part = ItemStack.EMPTY;
-        List<DyeItem> dyes = new ArrayList<>();
+        List<DyeColor> dyes = new ArrayList<>();
         for (int i = 0; i < input.size(); i++) {
             ItemStack item = input.getItem(i);
             if (item.isEmpty()) continue;
@@ -41,7 +42,7 @@ public class NumberPlateDyeRecipe extends CustomRecipe {
                 if (!part.isEmpty()) return ItemStack.EMPTY;
                 part = item;
             } else if (item.getItem() instanceof DyeItem dye) {
-                dyes.add(dye);
+                dyes.add(dye.getDyeColor());
             } else {
                 return ItemStack.EMPTY;
             }
@@ -62,13 +63,13 @@ public class NumberPlateDyeRecipe extends CustomRecipe {
         return result;
     }
 
-    private static int mixDyes(List<DyeItem> dyes) {
+    static int mixDyes(List<DyeColor> dyes) {
         int r = 0;
         int g = 0;
         int b = 0;
         int max = 0;
-        for (DyeItem dye : dyes) {
-            int color = NumberPlate.color(dye.getDyeColor());
+        for (DyeColor dye : dyes) {
+            int color = NumberPlate.color(dye);
             int dr = color >> 16 & 255;
             int dg = color >> 8 & 255;
             int db = color & 255;

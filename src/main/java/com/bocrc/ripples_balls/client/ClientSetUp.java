@@ -46,6 +46,7 @@ import com.bocrc.ripples_balls.powersystem.standpower.act.client.ActedStandRende
 import com.github.standobyte.jojo.adventure.npc.client.CharacterMobRenderer;
 import com.github.standobyte.jojo.client.entityrender.entities.BulletRenderer;
 import com.github.standobyte.jojo.client.entityrender.entities.SimpleEntityModel;
+import com.github.standobyte.jojo.client.entityrender.entities.SimpleEntityRenderer;
 import com.github.standobyte.jojo.client.standskin.StandSkinsScreen;
 import com.github.standobyte.jojo.client.ui.StandStatsRenderer;
 import com.github.standobyte.jojo.client.ui.hud_power.PowerHud;
@@ -145,6 +146,9 @@ public class ClientSetUp {
                 .initTexture(RipplesAddon.resLoc("textures/entity/wormhole.png"), true)
                 .setDefaultSkinId(AddonStands.TUSK.getId()));
         event.registerEntityRenderer(AddonEntityTypes.EXPLOSIVE.get(), ctx -> new ThrownItemRenderer<>(ctx, 1f, false));
+        event.registerEntityRenderer(AddonEntityTypes.CHOCO_SPIKE_NEEDLE.get(), ctx -> new SimpleEntityRenderer<>(ctx)
+                .initResourceModel(RipplesAddon.resLoc("choco_spike_needle"), SimpleEntityModel::new, false)
+                .initTexture(RipplesAddon.resLoc("textures/entity/choco_spike_needle.png"), false));
       event.registerEntityRenderer(AddonEntityTypes.RAIN_KNIFE.get(), RainKnifeRenderer::new);
       event.registerEntityRenderer(AddonEntityTypes.WIRED_HOOK.get(), WiredHookRenderer::new);
         event.registerEntityRenderer(AddonEntityTypes.SEVERED_PART.get(), SeveredPartRenderer::new);

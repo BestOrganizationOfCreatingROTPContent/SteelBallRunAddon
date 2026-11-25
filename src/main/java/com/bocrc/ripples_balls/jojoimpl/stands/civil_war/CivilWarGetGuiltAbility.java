@@ -7,7 +7,9 @@ import com.github.standobyte.jojo.powersystem.ability.Ability;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 import com.github.standobyte.jojo.subsystems.target.ActionTarget;
+import com.github.standobyte.jojo.util.functions.JojoModUtil;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 
@@ -29,20 +31,16 @@ public class CivilWarGetGuiltAbility extends Ability {
     public void onClick(Level level, LivingEntity user, FriendlyByteBuf extraClientInput) {
         if (level.isClientSide()) return;
         var entity = extraClientInput != null && extraClientInput.isReadable() ? level.getEntity(extraClientInput.readInt()) : null;
-        if (entity instanceof LivingEntity livingEntity) {
-            var guiltData = GuiltData.get(livingEntity);
-            var guilts = guiltData.guilts;
-            for (GuiltData.Guilt guilt : guilts) {
-                RipplesAddon.getLogger().info("{} - {} - {}", guilt.name.getString(), guilt.guiltType, guilt.item.toString());
-            }
-            System.out.println(GuiltData.get(livingEntity).guilts.toString());
-        } else {
-            var guiltData = GuiltData.get(user);
-            var guilts = guiltData.guilts;
-            for (GuiltData.Guilt guilt : guilts) {
-                RipplesAddon.getLogger().info("{} - {} - {}", guilt.name.getString(), guilt.guiltType, guilt.item.toString());
-            }
-            System.out.println(GuiltData.get(user).guilts.toString());
+        LivingEntity target = entity instanceof LivingEntity livingEntity ? livingEntity : user;
+        var guilts = GuiltData.get(target).guilts;
+        for (GuiltData.Guilt guilt : guilts) {
+            RipplesAddon.getLogger().info("{} - {} - {}", guilt.name.getString(), guilt.guiltType, guilt.item.toString());
         }
+        String msg = target.getName().getString() + "'s GUILTS: " + guilts.size();
+        if (!guilts.isEmpty()) {
+            var lastGuilt = guilts.getLast();
+            msg += " || LATEST: " + lastGuilt.name.getString() + " | REASON: " + lastGuilt.guiltType.name() + " | DIMENSION: " + lastGuilt.dimension.location().getPath();
+        }
+        JojoModUtil.sendOverlayMsg(user, Component.literal(msg));
     }
 }

@@ -15,6 +15,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
@@ -42,6 +43,7 @@ public class CorpsePartItem extends Item {
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand usedHand) {
+        int slot = partType == CorpseInventory.CorpseParts.ANY ? CorpseData.get(player).getInventory().getFreeSlot() : CorpseData.get(player).getInventory().getSlot(partType);
         InteractionResultHolder<ItemStack> interactionResult = putPart(player, usedHand);
 
         if (interactionResult.getResult().equals(InteractionResult.SUCCESS)) {
@@ -52,6 +54,11 @@ public class CorpsePartItem extends Item {
                     StandType pickedStand = pickStandToGive(player, partType);
                     if (pickedStand != null) {
                         standPower.setStand(pickedStand);
+                        CorpseData.get(player).tempStand = pickedStand.getId().toString();
+                        CorpseData.get(player).tempStandSlot = slot;
+                        if (player instanceof ServerPlayer serverPlayer) {
+                            CorpseData.get(player).syncToPlayer(serverPlayer);
+                        }
                     }
                 }
             }

@@ -13,11 +13,9 @@ import net.minecraft.util.FastColor;
 
 public class NailProjectileRenderer extends SimpleEntityRenderer<NailProjectile, SimpleEntityModel<NailProjectile>> {
 
-    private final TrailRenderer trailRenderer;
 
     public NailProjectileRenderer(EntityRendererProvider.Context renderManager) {
         super(renderManager);
-        this.trailRenderer = new TrailRenderer();
     }
 
     @Override
@@ -25,7 +23,7 @@ public class NailProjectileRenderer extends SimpleEntityRenderer<NailProjectile,
         int tracerColor = FastColor.ARGB32.color(185, 219, 255);
         poseStack.pushPose();
         poseStack.translate(0, 0.2f, 0);
-        trailRenderer.renderTrail(entity, poseStack, ClientUtil.MAX_LIGHT, partialTick, tracerColor, 0.5F, 0.05F, buffer);
+        TrailRenderer.renderTrail(entity, poseStack, ClientUtil.MAX_LIGHT, partialTick, tracerColor, 0.5F, 0.05F, buffer);
         poseStack.popPose();
         super.render(entity, yRotation, partialTick, poseStack, buffer, packedLight);
 

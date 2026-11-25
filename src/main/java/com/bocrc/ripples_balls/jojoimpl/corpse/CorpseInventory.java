@@ -1,9 +1,14 @@
 package com.bocrc.ripples_balls.jojoimpl.corpse;
 
 import com.bocrc.ripples_balls.RipplesAddon;
+import com.bocrc.ripples_balls.init.power.AddonStands;
 import com.bocrc.ripples_balls.item.CorpsePartItem;
+import com.bocrc.ripples_balls.powersystem.standpower.act.ActDataStandEffect;
+import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -72,6 +77,24 @@ public class CorpseInventory extends ItemStackHandler implements IItemHandlerMod
 
         cache[slot] = newStack.copy();
         super.onContentsChanged(slot);
+
+        if (!data.player.level().isClientSide && !data.tempStand.equals("") && slot == data.tempStandSlot && newStack.isEmpty()) {
+            StandPower standPower = StandPower.get(data.player);
+            if (standPower != null && standPower.getPowerType() != null && standPower.getPowerType().getId().toString().equals(data.tempStand)) {
+                if (standPower.getPowerType() == AddonStands.TUSK.get() && ActDataStandEffect.maxUnlockedAct(standPower) >= 1) {
+                    data.tempStand = "";
+                } else {
+                    standPower.setStand(null);
+                    data.tempStand = "";
+                    data.player.displayClientMessage(Component.translatable("ripples_balls.message.corpse_stand_lost"), true);
+                }
+            } else {
+                data.tempStand = "";
+            }
+            if (data.player instanceof ServerPlayer serverPlayer) {
+                data.syncToPlayer(serverPlayer);
+            }
+        }
     }
 
     private void updateAttributesAt(int slot, @Nullable ItemStack oldStack, ItemStack newStack) {

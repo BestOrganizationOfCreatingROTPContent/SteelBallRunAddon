@@ -34,7 +34,8 @@ public class StandInitCivilWar {
                         .addAbility("civil_war_get_guilt", AddonStandAbilities.CIVIL_WAR_GET_GUILT)
                         .withBind(InputMethod.CLICK, InputKey.LMB)
                 , id)
-                .discTooltipExperimental()
+                .standDimensions(0.65f, 1.95f)
+                .discTooltipWIP(true)
                 .init(stand -> stand.discStoryPartPriority = 56);
     }
 }

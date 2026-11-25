@@ -108,12 +108,19 @@ public class ExplosiveProjectile extends ModdedProjectileEntity implements ItemS
 
     @Override
     protected void onHitBlock(BlockHitResult blockRayTraceResult) {
-        if (!level().isClientSide()) {
-            Vec3 normal = Vec3.atLowerCornerOf(blockRayTraceResult.getDirection().getNormal());
-            double dif = this.getDeltaMovement().dot(normal);
-            if (dif < 0) {
-                Vec3 deflection = this.getDeltaMovement().subtract(normal.scale(2 * dif).scale(0.7));
-                this.setDeltaMovement(deflection);
+        Vec3 normal = Vec3.atLowerCornerOf(blockRayTraceResult.getDirection().getNormal());
+        double dif = this.getDeltaMovement().dot(normal);
+        if (dif < 0) {
+            Vec3 pos = position();
+            this.setPos(pos.add(normal.scale(blockRayTraceResult.getLocation().subtract(pos).dot(normal))));
+            if (Math.abs(dif) * 0.6 < 0.05) {
+                Vec3 slide = getDeltaMovement().subtract(normal.scale(dif)).scale(0.5f);
+                this.setDeltaMovement(slide);
+                return;
+            }
+            Vec3 deflection = this.getDeltaMovement().subtract(normal.scale(1.6 * dif));
+            this.setDeltaMovement(deflection);
+            if (!level().isClientSide()) {
                 this.hasImpulse = true;
                 this.setIsDeflected(deflection, this.position());
 

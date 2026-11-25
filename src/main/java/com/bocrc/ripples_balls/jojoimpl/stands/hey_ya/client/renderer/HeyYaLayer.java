@@ -72,7 +72,8 @@ public class HeyYaLayer<T extends LivingEntity, M extends HumanoidModel<T>> exte
 
             RotpAnimDefinition anim = skin.getAnimation(MODEL, StandEntityRenderer.IDLE_ANIM);
             if (anim != null) {
-                anim.animate(model, anim.getAnimTime(ageInTicks), 1.0F, AnimMolangVariables.extract(t, partialTicks), null);
+                AnimMolangVariables look = t instanceof MannequinEntity ? AnimMolangVariables.set(0, 0, 0) : AnimMolangVariables.extract(t, partialTicks);
+                anim.animate(model, anim.getAnimTime(ageInTicks), 1.0F, look, null);
             }
 
             poseStack.pushPose();

@@ -32,6 +32,7 @@ public class RainJailEffect extends StandEffectInstance {
                 double distance = userPower.getPowerType().getStandStats().rangeMax();
                 if(user.distanceTo(target)>distance || !level.isRainingAt(target.blockPosition()) || !userPower.isSummoned() || userPower.getStamina() < 2){
                     this.remove();
+                    return;
                 }
                 Vec3 move = target.getDeltaMovement().multiply(1,target.onGround()?0:1,1);;
                 if(move.length() > 0){

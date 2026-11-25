@@ -3,6 +3,14 @@ package com.bocrc.ripples_balls.datagen;
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonItems;
 import com.bocrc.ripples_balls.jojoimpl.horse_clothes.NumberPlateDyeRecipe;
+import com.bocrc.ripples_balls.jojoimpl.horse_clothes.NumberPlateRecipe;
+import net.minecraft.advancements.Advancement;
+import net.minecraft.advancements.AdvancementHolder;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.ShapedRecipe;
+import net.neoforged.neoforge.common.conditions.ICondition;
+import org.jetbrains.annotations.Nullable;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
@@ -78,7 +86,18 @@ public class AddonRecipeProvider extends RecipeProvider implements IConditionBui
                 .define('P', Items.PAPER)
                 .define('W', ItemTags.WOOL_CARPETS)
                 .unlockedBy("has_saddle", has(Items.SADDLE))
-                .save(recipeOutput, RipplesAddon.resLoc("number_plate"));
+                .save(new RecipeOutput() {
+                    @Override
+                    public Advancement.Builder advancement() {
+                        return recipeOutput.advancement();
+                    }
+
+                    @Override
+                    public void accept(ResourceLocation id, Recipe<?> recipe, @Nullable AdvancementHolder advancement, ICondition... conditions) {
+                        ShapedRecipe shaped = (ShapedRecipe) recipe;
+                        recipeOutput.accept(id, new NumberPlateRecipe(shaped.getGroup(), shaped.category(), shaped.pattern, shaped.getResultItem(null), shaped.showNotification()), advancement, conditions);
+                    }
+                }, RipplesAddon.resLoc("number_plate"));
         SpecialRecipeBuilder.special(NumberPlateDyeRecipe::new)
                 .save(recipeOutput, RipplesAddon.resLoc("number_plate_dye"));
     }

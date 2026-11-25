@@ -1,11 +1,14 @@
 package com.bocrc.ripples_balls.jojoimpl.corpse;
 
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
-import com.bocrc.ripples_balls.network.toClient.SyncHadCorpsePacket;
+import com.bocrc.ripples_balls.network.toClient.SyncCorpseDataPacket;
 import com.github.standobyte.jojo.entityattachment.ComponentUtil;
 import com.github.standobyte.jojo.entityattachment.SynchronizablePlayerData;
+import com.github.standobyte.jojo.powersystem.Power;
+import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.player.Player;
@@ -20,6 +23,8 @@ public class CorpseData implements INBTSerializable<CompoundTag>, Synchronizable
 
     private final CorpseInventory corpseInventory = new CorpseInventory(this, CorpseInventory.CorpseParts.values().length - 1);
     private boolean hadCorpse;
+    public String tempStand = "";
+    public int tempStandSlot = -1;
 
     public CorpseData(Player player) {
         this.player = player;
@@ -35,7 +40,7 @@ public class CorpseData implements INBTSerializable<CompoundTag>, Synchronizable
 
     @Override
     public void syncToPlayer(ServerPlayer entityAsPlayer) {
-        PacketDistributor.sendToPlayer(entityAsPlayer, new SyncHadCorpsePacket(entityAsPlayer.getId(), this.hadCorpse));
+        PacketDistributor.sendToPlayer(entityAsPlayer, new SyncCorpseDataPacket(entityAsPlayer.getId(), this.hadCorpse, this.tempStand));
     }
 
     @Override
@@ -44,6 +49,8 @@ public class CorpseData implements INBTSerializable<CompoundTag>, Synchronizable
 
         if (wasDeath) newData.getInventory().copyFrom(this.corpseInventory);
         newData.setHadCorpse(this.hadCorpse);
+        newData.tempStand = this.tempStand;
+        newData.tempStandSlot = this.tempStandSlot;
     }
 
     @Override
@@ -65,6 +72,8 @@ public class CorpseData implements INBTSerializable<CompoundTag>, Synchronizable
 
         nbt.put("Inventory", this.corpseInventory.serializeNBT(provider));
         nbt.putBoolean("HadCorpse", this.hadCorpse);
+        nbt.putString("TempStand", this.tempStand);
+        nbt.putInt("TempStandSlot", this.tempStandSlot);
 
         return nbt;
     }
@@ -72,6 +81,8 @@ public class CorpseData implements INBTSerializable<CompoundTag>, Synchronizable
     @Override
     public void deserializeNBT(HolderLookup.Provider provider, CompoundTag compoundTag) {
         this.hadCorpse = compoundTag.getBoolean("HadCorpse");
+        this.tempStand = compoundTag.getString("TempStand");
+        this.tempStandSlot = compoundTag.getInt("TempStandSlot");
         this.corpseInventory.deserializeNBT(provider, compoundTag.getCompound("Inventory"));
 
         updateAttributes();
@@ -79,6 +90,13 @@ public class CorpseData implements INBTSerializable<CompoundTag>, Synchronizable
 
     public static CorpseData get(Player entity) {
         return entity.getData(AddonDataAttachmentTypes.CORPSE_HOLDER);
+    }
+
+    public static Component withTemporaryMark(Power<?> power, Component name) {
+        if (!(power instanceof StandPower) || !power.hasPower() || !(power.getUser() instanceof Player player)) return name;
+        CorpseData data = getIfPresent(player);
+        if (data == null || !power.getPowerType().getId().toString().equals(data.tempStand)) return name;
+        return Component.translatable("ripples_balls.stand.temporary", name);
     }
 
     @Nullable

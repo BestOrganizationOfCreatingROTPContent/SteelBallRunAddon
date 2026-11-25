@@ -413,9 +413,7 @@ public class SpinRangedCombatAI extends NpcCombatAiPrototype {
     }
 
     protected boolean canUseAbility(Ability ability, LivingEntity target) {
-        AbilityUsageContext ctxInstance = new AbilityUsageContext();
-        ctxInstance.power = PlayerPower.get(entity);
-        ctxInstance.isFrozenInTime = TimeStopEffect.getIsFrozenInTime(entity);
+        AbilityUsageContext ctxInstance = new AbilityUsageContext(PlayerPower.get(entity), TimeStopEffect.getIsFrozenInTime(entity));
         return ability.checkConditions(ctxInstance) == ConditionCheck.POSITIVE;
     }
 

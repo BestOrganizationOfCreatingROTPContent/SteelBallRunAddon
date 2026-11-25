@@ -1,0 +1,10 @@
+{
+    "variants": {
+        "armed=true": {
+            "model": "ripples_balls:block/choco_spike"
+        },
+        "armed=false": {
+            "model": "ripples_balls:block/choco_spike_bare"
+        }
+    }
+}

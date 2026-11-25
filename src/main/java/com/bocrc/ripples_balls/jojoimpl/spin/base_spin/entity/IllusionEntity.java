@@ -67,7 +67,7 @@ public class IllusionEntity extends LivingEntity implements IEntityWithComplexSp
         Vec3 pos = getOriginal().position().add(offsetFromOriginal);
         setPos(pos.x, pos.y, pos.z);
 
-        RipplesAddon.getLogger().info("{}  {} ", getOriginal().getData(AddonDataAttachmentTypes.OPTICAL_ILLUSION_ID), getOriginal().getData(AddonDataAttachmentTypes.OPTICAL_ILLUSION_OFFSET));
+        //RipplesAddon.getLogger().info("{}  {} ", getOriginal().getData(AddonDataAttachmentTypes.OPTICAL_ILLUSION_ID), getOriginal().getData(AddonDataAttachmentTypes.OPTICAL_ILLUSION_OFFSET));
         refreshDimensions();
     }
 

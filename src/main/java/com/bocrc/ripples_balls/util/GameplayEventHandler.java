@@ -52,7 +52,7 @@ public class GameplayEventHandler {
 
     @SubscribeEvent(priority = EventPriority.NORMAL)
     public static void onLivingRemove(EntityLeaveLevelEvent event) {
-        if (event.getEntity() instanceof LivingEntity livingEntity && livingEntity.getRemovalReason() != Entity.RemovalReason.UNLOADED_TO_CHUNK && livingEntity.getRemovalReason() != Entity.RemovalReason.DISCARDED) {
+        if (event.getEntity() instanceof LivingEntity livingEntity && livingEntity.getRemovalReason() == Entity.RemovalReason.KILLED) {
             triggerKamikaze(livingEntity);
         }
     }

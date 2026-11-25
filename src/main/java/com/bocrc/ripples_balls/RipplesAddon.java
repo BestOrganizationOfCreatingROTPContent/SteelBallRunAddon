@@ -30,6 +30,7 @@ public class RipplesAddon {
         AddonParticles.PARTICLES.register(modEventBus);
         AddonContainers.CONTAINERS.register(modEventBus);
         AddonBlocks.BLOCKS.register(modEventBus);
+        AddonBlockEntityTypes.BLOCK_ENTITY_TYPES.register(modEventBus);
         AddonItems.ATTRIBUTES.register(modEventBus);
         AddonItems.ITEMS.register(modEventBus);
         AddonItems.RECIPE_SERIALIZERS.register(modEventBus);

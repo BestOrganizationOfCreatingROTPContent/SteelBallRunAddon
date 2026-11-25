@@ -18,7 +18,7 @@ public class CatchTheHealthAbility extends CatchTheAbility{
     public CatchTheHealthAbility(AbilityType<?> abilityType, AbilityId abilityId) {
         super(abilityType, abilityId, CatchingHealing::new);
         usageGroup= AbilityUsageGroup.SPECIAL;
-        setDefaultPhaseLength(ActionPhase.BUTTON_CHARGE,20);
+        setDefaultPhaseLength(ActionPhase.BUTTON_CHARGE,12);
         setDefaultPhaseLength(ActionPhase.PERFORM,1);
         setDefaultPhaseLength(ActionPhase.RECOVERY,10);
     }
@@ -47,6 +47,13 @@ public class CatchTheHealthAbility extends CatchTheAbility{
                 RainHealthEffect healthEffect = AddonStandAbilities.RAIN_OVER_HEALING.get().create(level());
                 standPower.userStandEffects.addEffect(healthEffect);
             }
+        }
+
+        @Override
+        public void onButtonStopHold() {
+            if (getPhase() != ActionPhase.BUTTON_CHARGE) return;
+            forceStop();
+            syncPhaseChanges();
         }
     }
 }

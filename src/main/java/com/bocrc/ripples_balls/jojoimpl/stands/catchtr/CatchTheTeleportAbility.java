@@ -25,9 +25,9 @@ public class CatchTheTeleportAbility extends CatchTheAbility{
     public CatchTheTeleportAbility(AbilityType<?> abilityType, AbilityId abilityId) {
         super(abilityType, abilityId, onTeleportRain::new);
         this.usageGroup = AbilityUsageGroup.UTILITY;
-        setDefaultPhaseLength(ActionPhase.BUTTON_CHARGE, 40);
+        setDefaultPhaseLength(ActionPhase.BUTTON_CHARGE, 16);
         setDefaultPhaseLength(ActionPhase.PERFORM, 1);
-        setDefaultPhaseLength(ActionPhase.RECOVERY, 20);
+        setDefaultPhaseLength(ActionPhase.RECOVERY, 12);
     }
 
     public static class onTeleportRain extends EntityActionInstance implements ActionOBB {
@@ -103,6 +103,7 @@ public class CatchTheTeleportAbility extends CatchTheAbility{
 
         @Override
         public void onButtonStopHold() {
+            if (getPhase() != ActionPhase.BUTTON_CHARGE) return;
             setPhaseStart(ActionPhase.PERFORM);
             syncPhaseChanges();
         }

@@ -1,5 +1,6 @@
 package com.bocrc.ripples_balls.powersystem.standpower.act.client;
 
+import com.bocrc.ripples_balls.jojoimpl.corpse.CorpseData;
 import com.bocrc.ripples_balls.powersystem.standpower.act.ActDataStandEffect;
 import com.bocrc.ripples_balls.powersystem.standpower.act.ActedStandType;
 import com.github.standobyte.jojo.client.ui.StandStatsRenderer;
@@ -20,7 +21,7 @@ public class ActedCosmeticStandStats extends StandStatsRenderer.CosmeticStandSta
     public Component standName(StandPower standData) {
         if (standData.getPowerType() instanceof ActedStandType){
             int act = ActDataStandEffect.currentAct(standData);
-            return standData.getName().copy().append(" ACT " + (act + 1));
+            return CorpseData.withTemporaryMark(standData, standData.getPowerType().getName(standData).copy().append(" ACT " + (act + 1)));
         }
         return standData.getName();
     }

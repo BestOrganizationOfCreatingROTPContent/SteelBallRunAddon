@@ -50,7 +50,7 @@ public class BNRWKItemBombComponent {
                         int c = 0;
                         for (BombData bombData : stackBomb.bombs) {
                             bombData.tickBomb();
-                            RipplesAddon.getLogger().info("bomb {} - {}", c++, bombData.ticksUntilBombSpawn);
+                            //RipplesAddon.getLogger().info("bomb {} - {}", c++, bombData.ticksUntilBombSpawn);
                             if (bombData.ticksUntilBombSpawn() == 0) {
                                 Vec3 pos = tracker.getPos(level, 1);
                                 bombsToRemove.add(bombData);

@@ -31,6 +31,7 @@ public class RainWalkingEffect extends StandEffectInstance {
                     player.getAbilities().flying = false;
                     if(!player.isCreative() && !player.isSpectator()) player.getAbilities().mayfly = false;
                     this.remove();
+                    return;
                 }
 
                 player.getAbilities().flying = true;

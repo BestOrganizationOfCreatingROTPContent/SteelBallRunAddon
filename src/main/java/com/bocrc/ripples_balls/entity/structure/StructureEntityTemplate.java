@@ -17,12 +17,15 @@ import net.minecraft.world.level.block.state.BlockState;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 public class StructureEntityTemplate {
 	private static final Map<ResourceLocation, StructureEntityTemplate> CACHE = new HashMap<>();
 	public final Map<BlockPos, BlockState> blocks = new HashMap<>();
+	public final Set<BlockPos> voids = new HashSet<>();
 	public Vec3i size = Vec3i.ZERO;
 
 	public static synchronized StructureEntityTemplate get(ResourceLocation id) {
@@ -49,10 +52,13 @@ public class StructureEntityTemplate {
 			for (Tag t : tag.getList("blocks", Tag.TAG_COMPOUND)) {
 				CompoundTag block = (CompoundTag) t;
 				BlockState state = palette.get(block.getInt("state"));
-				if (state.isAir() || state.is(Blocks.STRUCTURE_VOID)) continue;
-
 				ListTag pos = block.getList("pos", Tag.TAG_INT);
 				BlockPos local = new BlockPos(pos.getInt(0), pos.getInt(1), pos.getInt(2));
+				if (state.is(Blocks.STRUCTURE_VOID)) {
+					template.voids.add(local);
+					continue;
+				}
+				if (state.isAir()) continue;
 				template.blocks.put(local, state);
 			}
 		} catch (Exception e) {

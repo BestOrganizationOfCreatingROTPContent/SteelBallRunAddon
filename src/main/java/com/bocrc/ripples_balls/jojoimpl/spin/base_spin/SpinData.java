@@ -25,7 +25,7 @@ public class SpinData extends PlayerPowerData {
 
     private final Lerp.FloatValue spinCharge = new Lerp.FloatValue();
 
-    private final Lerp.FloatValue spinMastery = new Lerp.FloatValue();
+    private float spinMastery;
 
     public void setSpinCharge(float spinCharge){
         this.spinCharge.set(spinCharge, true);
@@ -55,24 +55,20 @@ public class SpinData extends PlayerPowerData {
     }
 
     public void addSpinMastery(Entity user, float spinMastery){
-        this.spinMastery.set(this.spinMastery.get() + spinMastery, true);
+        this.spinMastery += spinMastery;
         if (user instanceof ServerPlayer player) {
             syncToPlayer(player);
         }
-        RipplesAddon.getLogger().info("{}", this.spinMastery.get());
+        //RipplesAddon.getLogger().info("{}", this.spinMastery);
     }
 
     public void setSpinMastery(float spinMastery){
-        this.spinMastery.set(spinMastery, true);
-        RipplesAddon.getLogger().info("{}", this.spinMastery.get());
+        this.spinMastery = spinMastery;
+        //RipplesAddon.getLogger().info("{}", this.spinMastery);
     }
 
     public float getSpinMastery() {
-        return this.spinMastery.get();
-    }
-
-    public float getSpinMastery(float partialTick) {
-        return this.spinMastery.lerp(partialTick);
+        return this.spinMastery;
     }
 
     public float getMaxSpinMasteryPossible() {
@@ -83,7 +79,7 @@ public class SpinData extends PlayerPowerData {
     public void toBuf(FriendlyByteBuf buf, boolean isSentToTracking) {
         super.toBuf(buf, isSentToTracking);
         if (!isSentToTracking) {
-            buf.writeFloat(spinMastery.get());
+            buf.writeFloat(spinMastery);
         }
     }
 
@@ -91,20 +87,20 @@ public class SpinData extends PlayerPowerData {
     public void fromBuf(FriendlyByteBuf buf, boolean isSentToTracking) {
         super.fromBuf(buf, isSentToTracking);
         if (!isSentToTracking) {
-            spinMastery.set(buf.readFloat(), true);
+            spinMastery = buf.readFloat();
         }
     }
 
     @Override
     public CompoundTag serializeNBT(HolderLookup.Provider provider) {
         CompoundTag nbt = super.serializeNBT(provider);
-        nbt.putFloat("SpinMastery", spinMastery.get());
+        nbt.putFloat("SpinMastery", spinMastery);
         return nbt;
     }
 
     @Override
     public void deserializeNBT(HolderLookup.Provider provider, CompoundTag nbt) {
         super.deserializeNBT(provider, nbt);
-        spinMastery.set(nbt.getFloat("SpinMastery"), false);
+        spinMastery = nbt.getFloat("SpinMastery");
     }
 }

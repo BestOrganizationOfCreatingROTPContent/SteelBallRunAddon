@@ -47,13 +47,13 @@ public class StandInitDaSilentWay {
 
                         .addAbility("heavy_charged", ModStandAbilities.HEAVY_CHARGED)
 //				.addAbility("ground_slam", ModStandAbilities.HEAVY_PUNCH)
-                        .addAbility("grab",ModStandAbilities.GRAB)
-                        .addAbility("grab_punch", AddonStandAbilities.SOUND_PUNCH, punch -> {
-                            punch.initIsGrabVariation();
-                        })
-                        .addAbility("grab_barrage", AddonStandAbilities.SOUND_BARRAGE, punch -> {
-                            punch.initIsGrabVariation();
-                        })
+//                        .addAbility("grab",ModStandAbilities.GRAB)
+//                        .addAbility("grab_punch", AddonStandAbilities.SOUND_PUNCH, punch -> {
+//                            punch.initIsGrabVariation();
+//                        })
+//                        .addAbility("grab_barrage", AddonStandAbilities.SOUND_BARRAGE, punch -> {
+//                            punch.initIsGrabVariation();
+//                        })
 
                         .addAbility("wae_screen", AddonStandAbilities.SOUND_SCREEN)
                         .addAbility("wae_inventory",AddonStandAbilities.SOUND_INVENTORY)
@@ -83,16 +83,15 @@ public class StandInitDaSilentWay {
                         .addSkill(StandUnlockableSkill.startingAbility("heavy_charged").prerequisiteSkill("heavy_punch"))
                         .addSkill(StandUnlockableSkill.startingAbility("guard").setNotYetImplemented())
                         .addSkill(StandUnlockableSkill.unlockableAbility("leap", 250).setNotYetImplemented())
-                        .addSkill(StandUnlockableSkill.startingAbility("ledge_grab").setNotYetImplemented())
+//                        .addSkill(StandUnlockableSkill.startingAbility("ledge_grab").setNotYetImplemented())
                         .addSkill(StandUnlockableSkill.startingAbility("manual_control"))
-                        .addSkill(StandUnlockableSkill.startingAbility("grab"))
+//                        .addSkill(StandUnlockableSkill.startingAbility("grab"))
                         .addSkill(StandUnlockableSkill.startingAbility("wae_screen"))
                         .addSkill(new StandUnlockableSkill("item_use").setIsStartingSkill())
                         .addSkill(new StandUnlockableSkill("wae_inventory").setIsStartingSkill())
                         .addSkill(new StandUnlockableSkill("wae_delete_sounds").setIsStartingSkill())
 
                 , id)
-                .discTooltipWIP()
                 .init(stand -> stand.discStoryPartPriority = 43);
     }
 

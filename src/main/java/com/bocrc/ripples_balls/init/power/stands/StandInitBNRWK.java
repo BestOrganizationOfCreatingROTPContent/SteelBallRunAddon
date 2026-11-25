@@ -43,7 +43,6 @@ public class StandInitBNRWK {
                         .bind("place_inventory_item_bomb", InputMethod.CLICK, InputKey.X)
                         .finalizeControlScheme()
                 , id)
-                .discTooltipWIP()
                 .init(stand -> stand.discStoryPartPriority = 23);
     }
 }

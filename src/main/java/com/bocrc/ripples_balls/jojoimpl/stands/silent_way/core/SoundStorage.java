@@ -34,8 +34,16 @@ public class SoundStorage {
 
 
     @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        SoundStorage that = (SoundStorage) o;
+        return soundsWae == that.soundsWae;
+    }
+
+    @Override
     public int hashCode() {
-        return Objects.hash(soundsWae, amount);
+        return Objects.hash(soundsWae);
     }
 
     @Override

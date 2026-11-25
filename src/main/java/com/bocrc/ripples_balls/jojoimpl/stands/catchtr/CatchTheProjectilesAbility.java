@@ -17,7 +17,7 @@ public class CatchTheProjectilesAbility extends CatchTheAbility{
     public CatchTheProjectilesAbility(AbilityType<?> abilityType, AbilityId abilityId) {
         super(abilityType, abilityId, Deflect::new);
         usageGroup = AbilityUsageGroup.COMBAT;
-        setDefaultPhaseLength(ActionPhase.BUTTON_CHARGE,40);
+        setDefaultPhaseLength(ActionPhase.BUTTON_CHARGE,20);
         setDefaultPhaseLength(ActionPhase.PERFORM,1);
         setDefaultPhaseLength(ActionPhase.RECOVERY,8);
     }
@@ -61,6 +61,13 @@ public class CatchTheProjectilesAbility extends CatchTheAbility{
                 }
             }
 
+        }
+
+        @Override
+        public void onButtonStopHold() {
+            if (getPhase() != ActionPhase.BUTTON_CHARGE) return;
+            forceStop();
+            syncPhaseChanges();
         }
 
     }

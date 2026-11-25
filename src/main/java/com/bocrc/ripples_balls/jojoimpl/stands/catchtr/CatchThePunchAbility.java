@@ -35,9 +35,9 @@ public class CatchThePunchAbility extends CatchTheAbility{
     public CatchThePunchAbility(AbilityType<?> abilityType, AbilityId abilityId) {
         super(abilityType, abilityId,PunchRain::new);
         usageGroup = AbilityUsageGroup.COMBAT;
-        setDefaultPhaseLength(ActionPhase.BUTTON_CHARGE, 40);
+        setDefaultPhaseLength(ActionPhase.BUTTON_CHARGE, 16);
         setDefaultPhaseLength(ActionPhase.PERFORM, 1);
-        setDefaultPhaseLength(ActionPhase.RECOVERY, 20);
+        setDefaultPhaseLength(ActionPhase.RECOVERY, 12);
     }
 
     public static class PunchRain extends EntityActionInstance implements ActionOBB {
@@ -129,6 +129,7 @@ public class CatchThePunchAbility extends CatchTheAbility{
 
         @Override
         public void onButtonStopHold() {
+            if (getPhase() != ActionPhase.BUTTON_CHARGE) return;
             setPhaseStart(ActionPhase.PERFORM);
             syncPhaseChanges();
         }
