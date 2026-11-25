@@ -92,7 +92,10 @@ public class BlademailAbility extends StandEntityAbility {
                         return;
                     }
                 }
-                if (target != null) castAbilityOn(power, target);
+                if (target != null) {
+                    castAbilityOn(power, target);
+                    power.consumeStamina(50);
+                }
             }
         }
 

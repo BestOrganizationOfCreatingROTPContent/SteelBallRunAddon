@@ -33,6 +33,7 @@ public class EntityMagnetsEffect extends StandEffectInstance {
             if (effect != this && effect.getTarget() != null) {
                 Entity entity = effect.getTarget();
                 moveTowards(entity);
+                userPower.consumeStamina(0.3f, true);
                 if (!level.isClientSide()) {
                     // this feels like something off to this stand, gotta focus on natural knife storage tm
 //                    level.getEntities(entity, entity.getBoundingBox().inflate(0.2)).forEach(e -> {

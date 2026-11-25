@@ -8,8 +8,6 @@ import com.github.standobyte.jojo.entityattachment.custom_effect.EntityCustomEff
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.powersystem.standpower.effect.StandEffectInstance;
 import com.github.standobyte.jojo.util.functions.MathUtil;
-import com.github.standobyte.jojo.util.objects_java.Lerp;
-import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -129,6 +127,7 @@ public class MagnetBindingEffect extends StandEffectInstance {
                     TotBUtil.pushOnControllingSide(this.chainedWith, resistance.reverse().scale(1 / sizeRatio));
             }
         }
+        userPower.consumeStamina(0.5f, true);
     }
 
     @Override

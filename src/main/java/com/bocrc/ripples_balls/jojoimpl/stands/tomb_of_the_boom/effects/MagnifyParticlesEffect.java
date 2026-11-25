@@ -79,6 +79,7 @@ public class MagnifyParticlesEffect extends StandEffectInstance {
         } else {
             removeModifiers(target);
         }
+        userPower.consumeStamina(0.5f, true);
     }
 
     @Override

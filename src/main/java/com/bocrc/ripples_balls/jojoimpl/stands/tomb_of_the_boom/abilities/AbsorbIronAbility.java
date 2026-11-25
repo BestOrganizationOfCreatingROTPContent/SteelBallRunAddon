@@ -61,6 +61,7 @@ public class AbsorbIronAbility extends StandEntityAbility {
     public static class AbsorbIron extends EntityActionInstance {
         public AbsorbIron(EntityActionType ability) {
             super(ability);
+            standRegensStamina = true;
         }
 
         @Override
@@ -75,7 +76,7 @@ public class AbsorbIronAbility extends StandEntityAbility {
 
         @Override
         public void actionTick() {
-            if (!level().isClientSide()) {
+            //if (!level().isClientSide()) {
                 StandEntity stand = performer instanceof StandEntity s ? s : null;
                 if (stand == null) return;
                 StandPower standPower = stand.getUserPower();
@@ -83,15 +84,15 @@ public class AbsorbIronAbility extends StandEntityAbility {
                 ActionTarget aimTarget = LivingComponentAction.getAim(performer).getTarget();
                 if (aimTarget.getEntity() != null && ((aimTarget.getEntity() instanceof LivingEntity livingTarget
                         && JojoDefinitions.canBleed(livingTarget)) || TotBUtil.entityContainsIron(aimTarget.getEntity()))/* && curPhaseTick % 3 == 0*/) {
-                    standPower.consumeStamina(-15, true);
+                    standPower.consumeStamina(-4.5f, true);
                     aimTarget.getEntity().hurt(performer.damageSources().dryOut(), 2.0f);
                 } else if (aimTarget.getBlockPos() != null) {
                     BlockState blockState = level().getBlockState(aimTarget.getBlockPos());
                     if (TotBUtil.blockContainsIron(blockState)) {
-                        standPower.consumeStamina(-3, true);
+                        standPower.consumeStamina(-2.5f, true);
                     }
                 }
-            }
+            //}
         }
     }
 }

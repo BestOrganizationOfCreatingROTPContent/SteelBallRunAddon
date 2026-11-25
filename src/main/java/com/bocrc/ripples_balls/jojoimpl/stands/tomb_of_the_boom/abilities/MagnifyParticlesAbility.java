@@ -57,6 +57,7 @@ public class MagnifyParticlesAbility extends StandEntityAbility {
             if (target.getEntity() instanceof LivingEntity targetEntity) {
                 MagnifyParticlesEffect effect = power.userStandEffects.getOrCreateEffect(AddonStandEffects.EFFECT_MAGNIFY_PARTICLES.get(), targetEntity);
                 effect.withStand(power);
+                power.consumeStamina(20);
             }
         }
     }

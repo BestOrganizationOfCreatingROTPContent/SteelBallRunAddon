@@ -31,7 +31,7 @@ import java.util.Optional;
 
 public class AbsorbIronFromItemAbility extends StandEntityAbility {
     // todo move to ability config
-    public static final float BREAK_EFFICIENCY = 5.0f;
+    public static final float BREAK_EFFICIENCY = 50.0f;
     public static final int BREAK_SPEED = 1;
 
     public AbsorbIronFromItemAbility(AbilityType<?> abilityType, AbilityId abilityId) {
@@ -83,6 +83,7 @@ public class AbsorbIronFromItemAbility extends StandEntityAbility {
 
         public AbsorbIronFromItem(EntityActionType ability) {
             super(ability);
+            standRegensStamina = true;
         }
 
         @Override
@@ -109,13 +110,13 @@ public class AbsorbIronFromItemAbility extends StandEntityAbility {
 
         @Override
         public void actionTick() {
-            if (!level().isClientSide() && TotBUtil.itemContainsIron(drainedStack)) {
+            //if (!level().isClientSide() && TotBUtil.itemContainsIron(drainedStack)) {
                 if (performer instanceof StandEntity stand) {
                     StandPower power = stand.getUserPower();
                     if (power == null) return;
                     drainItem(power);
                 }
-            }
+            //}
         }
 
         private void drainItem(StandPower power) {
