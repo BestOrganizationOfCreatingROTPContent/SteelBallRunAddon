@@ -123,7 +123,6 @@ public class SelectSoundScreen extends Screen implements ScreenLetsUseWASD {
         }
 
         for (int i = 0; i < n; i++) {
-            DaSilentUtil.DaSoundsWae soundsWae = sounds.get(i);
             boolean highlight = i == hoveredSlotIndex;
             float alpha = highlight ? 0.5f : 0.25f;
             int sectorTint = i == currentSound ? ARGB.color(alpha, 0xFF7DFF7D) : ARGB.white(alpha);
@@ -141,9 +140,6 @@ public class SelectSoundScreen extends Screen implements ScreenLetsUseWASD {
             if (highlight) {
                 pose.popPose();
             }
-            int[] iconPos = posAtSector(i, n, 75);
-
-            guiGraphics.renderFakeItem(new ItemStack(DaSilentUtil.getSpriteItem(sounds.get(i))),iconPos[0], iconPos[1]);
         }
         RenderSystem.disableBlend();
 

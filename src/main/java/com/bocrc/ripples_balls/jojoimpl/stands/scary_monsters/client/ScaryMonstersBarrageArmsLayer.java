@@ -2,7 +2,6 @@ package com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.client;
 
 import com.bocrc.ripples_balls.client.entityrenderer.BarrageArmsLayer;
 import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ability.ScaryMonstersBarrageAbility;
-import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.NailBarrageAbility;
 import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.LivingComponentAction;

@@ -1,7 +1,7 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.client;
 
 import com.bocrc.ripples_balls.client.entityrenderer.BarrageArmsLayer;
-import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.NailBarrageAbility;
+import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.ability.NailBarrageAbility;
 import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.LivingComponentAction;

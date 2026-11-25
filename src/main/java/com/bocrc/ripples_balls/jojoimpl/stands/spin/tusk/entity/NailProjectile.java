@@ -5,7 +5,7 @@ import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.ProjectileWithTracer;
-import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.InfiniteRotationBarrageAbility;
+import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.ability.InfiniteRotationBarrageAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.NailData;
 import com.bocrc.ripples_balls.powersystem.standpower.act.ActDataStandEffect;
 import com.bocrc.ripples_balls.util.AddonUtil;

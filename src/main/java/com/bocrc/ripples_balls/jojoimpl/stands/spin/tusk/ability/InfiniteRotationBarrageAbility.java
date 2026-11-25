@@ -1,6 +1,5 @@
-package com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk;
+package com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.ability;
 
-import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonDamageType;
 import com.github.standobyte.jojo.init.ModSoundEvents;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
@@ -25,9 +24,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import org.jetbrains.annotations.Nullable;
 
 public class InfiniteRotationBarrageAbility extends TuskAbility {
@@ -110,7 +106,7 @@ public class InfiniteRotationBarrageAbility extends TuskAbility {
             }
         }
 
-        void placeStand(StandEntity stand) {
+        public void placeStand(StandEntity stand) {
             Vec3 lookAt = null;
             Vec3 standPos = null;
             if (targetEntity != null) {

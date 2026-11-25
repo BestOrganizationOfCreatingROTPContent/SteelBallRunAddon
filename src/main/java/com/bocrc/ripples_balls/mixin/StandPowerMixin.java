@@ -23,4 +23,14 @@ public abstract class StandPowerMixin extends Power<StandPower> {
         }
         return amount;
     }
+
+    @ModifyVariable(method = "hasStamina", at = @At("HEAD"), argsOnly = true, remap = false)
+    private float reduceRequiredStamina(float amount) {
+        var instance = user.getAttribute(AddonItems.BASE_STAND_STAMINA_COST);
+
+        if (instance != null && amount > 0) {
+            amount *= (float) instance.getValue();
+        }
+        return amount;
+    }
 }

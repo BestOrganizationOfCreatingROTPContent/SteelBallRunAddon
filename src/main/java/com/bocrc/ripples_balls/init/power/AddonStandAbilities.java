@@ -15,7 +15,7 @@ import com.bocrc.ripples_balls.jojoimpl.stands.mandom.abilities.TimeRewindAbilit
 import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ScaryMonstersFullSelfTransformEffect;
 import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ability.*;
 import com.bocrc.ripples_balls.jojoimpl.stands.silent_way.*;
-import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.*;
+import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.ability.*;
 import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.abilities.*;
 import com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.TwentyCenturyBoyDefensivePoseAction;
 import com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.test.GiveSpinAbility;
@@ -117,30 +117,41 @@ public final class AddonStandAbilities {
     // <================================== Tusk ==================================>
 
     public static final DeferredHolder<AbilityType<?>, AbilityType<ActSelectAbility>> SELECT_ACT_1 = ABILITY_TYPES.register(
-            "select_act_1", key -> new AbilityType<>(key, (AbilityType<ActSelectAbility> abilityType, AbilityId abilityId) -> new ActSelectAbility(abilityType, abilityId, 0)));
+            "act_1", key -> new AbilityType<>(key, (AbilityType<ActSelectAbility> abilityType, AbilityId abilityId) -> new ActSelectAbility(abilityType, abilityId, 0)));
     public static final DeferredHolder<AbilityType<?>, AbilityType<ActSelectAbility>> SELECT_ACT_2 = ABILITY_TYPES.register(
-            "select_act_2", key -> new AbilityType<>(key, (AbilityType<ActSelectAbility> abilityType, AbilityId abilityId) -> new ActSelectAbility(abilityType, abilityId, 1)));
+            "act_2", key -> new AbilityType<>(key, (AbilityType<ActSelectAbility> abilityType, AbilityId abilityId) -> new ActSelectAbility(abilityType, abilityId, 1)));
     public static final DeferredHolder<AbilityType<?>, AbilityType<ActSelectAbility>> SELECT_ACT_3 = ABILITY_TYPES.register(
-            "select_act_3", key -> new AbilityType<>(key, (AbilityType<ActSelectAbility> abilityType, AbilityId abilityId) -> new ActSelectAbility(abilityType, abilityId, 2)));
+            "act_3", key -> new AbilityType<>(key, (AbilityType<ActSelectAbility> abilityType, AbilityId abilityId) -> new ActSelectAbility(abilityType, abilityId, 2)));
     public static final DeferredHolder<AbilityType<?>, AbilityType<ActSelectAbility>> SELECT_ACT_4 = ABILITY_TYPES.register(
-            "select_act_4", key -> new AbilityType<>(key, (AbilityType<ActSelectAbility> abilityType, AbilityId abilityId) -> new ActSelectAbility(abilityType, abilityId, 3)));
+            "act_4", key -> new AbilityType<>(key, (AbilityType<ActSelectAbility> abilityType, AbilityId abilityId) -> new ActSelectAbility(abilityType, abilityId, 3)));
 
     public static final DeferredHolder<AbilityType<?>, AbilityType<ShootNailAbility>> SHOOT_NAIL = ABILITY_TYPES.register(
             "shoot_nail", key -> new AbilityType<>(key, ShootNailAbility::new));
+
     public static final DeferredHolder<AbilityType<?>, AbilityType<ChargeNailSpinAbility>> CHARGE_NAIL_SPIN = ABILITY_TYPES.register(
             "charge_nail_spin", key -> new AbilityType<>(key, ChargeNailSpinAbility::new));
+
+	public static final DeferredHolder<AbilityType<?>, AbilityType<TuskGoldenRectangleAbility>> GOLDEN_RECTANGLE = ABILITY_TYPES.register(
+			"golden_rectangle", key -> new AbilityType<>(key, TuskGoldenRectangleAbility::new));
+
 	public static final DeferredHolder<AbilityType<?>, AbilityType<ShootYourselfAbility>> SHOOT_YOURSELF = ABILITY_TYPES.register(
 			"shoot_yourself", key -> new AbilityType<>(key, ShootYourselfAbility::new));
+
 	public static final DeferredHolder<AbilityType<?>, AbilityType<NailScratchAbility>> NAIL_SCRATCH = ABILITY_TYPES.register(
 			"nail_scratch", key -> new AbilityType<>(key, NailScratchAbility::new));
+
 	public static final DeferredHolder<AbilityType<?>, AbilityType<NailBarrageAbility>> NAIL_BARRAGE = ABILITY_TYPES.register(
 			"nail_barrage", key -> new AbilityType<>(key, NailBarrageAbility::new));
+
 	public static final DeferredHolder<AbilityType<?>, AbilityType<ArmWormholeAbility>> ARM_WORMHOLE = ABILITY_TYPES.register(
 			"arm_wormhole", key -> new AbilityType<>(key, ArmWormholeAbility::new));
+
 	public static final DeferredHolder<AbilityType<?>, AbilityType<InfiniteRotationNailAbility>> INFINITE_ROTATION_NAIL = ABILITY_TYPES.register(
 			"infinite_rotation_nail", key -> new AbilityType<>(key, InfiniteRotationNailAbility::new));
+
 	public static final DeferredHolder<AbilityType<?>, AbilityType<Act4ModeAbility>> ACT4_MODE = ABILITY_TYPES.register(
 			"act4_mode", key -> new AbilityType<>(key, Act4ModeAbility::new));
+
 	public static final DeferredHolder<AbilityType<?>, AbilityType<InfiniteRotationBarrageAbility>> INFINITE_ROTATION_BARRAGE = ABILITY_TYPES.register(
 			"infinite_rotation_barrage", key -> new AbilityType<>(key, InfiniteRotationBarrageAbility::new));
 
@@ -165,6 +176,13 @@ public final class AddonStandAbilities {
 					return super.isAbilityAvailable(context) && ActDataStandEffect.currentAct(StandPower.get(context.getUser())) == 3 && !TuskAbility.isAct4ShootMode(context.getUser());
 				}
 			}));
+    public static final DeferredHolder<AbilityType<?>, AbilityType<StandEntityGuardAbility>> TUSK_GUARD = ABILITY_TYPES.register(
+            "tusk_guard", key -> new AbilityType<>(key, (AbilityType<StandEntityGuardAbility> abilityType, AbilityId abilityId) -> new StandEntityGuardAbility(abilityType, abilityId) {
+                @Override
+                public boolean isAbilityAvailable(Power<?> context) {
+                    return super.isAbilityAvailable(context) && ActDataStandEffect.currentAct(StandPower.get(context.getUser())) == 3 && !TuskAbility.isAct4ShootMode(context.getUser());
+                }
+            }));
 	public static final DeferredHolder<AbilityType<?>, AbilityType<StandEntityGrabAbility>> TUSK_GRAB = ABILITY_TYPES.register(
 			"tusk_grab", key -> new AbilityType<>(key, (AbilityType<StandEntityGrabAbility> abilityType, AbilityId abilityId) -> new StandEntityGrabAbility(abilityType, abilityId) {
 				@Override

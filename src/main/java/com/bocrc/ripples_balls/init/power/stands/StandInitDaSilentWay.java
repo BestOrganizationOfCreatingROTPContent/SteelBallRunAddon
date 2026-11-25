@@ -46,6 +46,8 @@ public class StandInitDaSilentWay {
                         .addAbility("heavy_punch", ModStandAbilities.HEAVY_PUNCH)
 
                         .addAbility("heavy_charged", ModStandAbilities.HEAVY_CHARGED)
+                        .addAbility("guard", ModStandAbilities.GUARD)
+
 //				.addAbility("ground_slam", ModStandAbilities.HEAVY_PUNCH)
 //                        .addAbility("grab",ModStandAbilities.GRAB)
 //                        .addAbility("grab_punch", AddonStandAbilities.SOUND_PUNCH, punch -> {
@@ -67,7 +69,7 @@ public class StandInitDaSilentWay {
                         .bind("barrage", InputMethod.HOLD, InputKey.LMB)
                         .bind("heavy_punch", InputMethod.CLICK, InputKey.RMB)
                         .bind("heavy_charged", InputMethod.HOLD, InputKey.RMB)
-                        .bind("grab", InputMethod.CLICK, InputKey.RMB.withModifier(InputKey.Modifier.CONTROL))
+                        .bind("guard", InputMethod.CLICK, InputKey.MMB)
 
                         .bind("wae_inventory",InputMethod.HOLD,InputKey.C)
                         .makeHotbar(0, USE_SPECIAL, SWITCH_SPECIAL)
@@ -81,7 +83,7 @@ public class StandInitDaSilentWay {
                         .addSkill(StandUnlockableSkill.unlockableAbility("barrage",50).prerequisiteSkill("wae_inventory"))
                         .addSkill(StandUnlockableSkill.startingAbility("heavy_punch"))
                         .addSkill(StandUnlockableSkill.startingAbility("heavy_charged").prerequisiteSkill("heavy_punch"))
-                        .addSkill(StandUnlockableSkill.startingAbility("guard").setNotYetImplemented())
+                        .addSkill(StandUnlockableSkill.startingAbility("guard").setIncomplete())
                         .addSkill(StandUnlockableSkill.unlockableAbility("leap", 250).setNotYetImplemented())
 //                        .addSkill(StandUnlockableSkill.startingAbility("ledge_grab").setNotYetImplemented())
                         .addSkill(StandUnlockableSkill.startingAbility("manual_control"))
