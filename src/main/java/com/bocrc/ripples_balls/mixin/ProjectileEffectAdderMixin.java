@@ -5,6 +5,7 @@ import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.power.AddonStandEffects;
 import com.bocrc.ripples_balls.init.power.AddonStands;
 import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.effects.EntityMagnetsEffect;
+import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.entity.SandProjectileEntity;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
@@ -26,15 +27,15 @@ public abstract class ProjectileEffectAdderMixin {
                 if (stand != null && stand.getPowerType() == AddonStands.TOMB_OF_THE_BOOM.get()) {
                     boolean isEnabled = stand.getUser() instanceof Player p?
                             RipplesAddon.config.getPlayerBroadcast(p).totbMagnifyProjectiles.getAsBoolean(): true;
-                    if (stand.getCurTypeData().isSkillUnlocked("projectile_magnets") && isEnabled) {
-                        // todo don't do this with sand projectiles
+                    if (stand.getCurTypeData().isSkillUnlocked("projectile_magnets") && isEnabled &&
+                            !(projectile instanceof SandProjectileEntity)) {
                         var effect = new EntityMagnetsEffect(AddonStandEffects.EFFECT_ENTITY_MAGNETS.get());
                         stand.userStandEffects.addEffect(effect);
                         effect.setTargetEntity(projectile);
                         effect.withStand(stand);
                     }
-                    if (stand.getCurTypeData().isSkillUnlocked("projectile_share_magnetism")) {
-                        // todo don't do this with sand projectiles
+                    if (stand.getCurTypeData().isSkillUnlocked("projectile_share_magnetism") &&
+                            !(projectile instanceof SandProjectileEntity)) {
                         projectile.setData(AddonDataAttachmentTypes.PROJECTILE_SHARE_MAGNETISM, true);
                     }
                 }
