@@ -14,6 +14,7 @@ import net.minecraft.world.item.ItemStack;
 public class DropShardShootingBallAbility extends SpinActionAbility {
     public DropShardShootingBallAbility(AbilityType<?> abilityType, AbilityId abilityId) {
         super(abilityType, abilityId, DropShardShootingBallAbility.DropShardShootingBall::new);
+        cooldown = 100;
         usageGroup = AbilityUsageGroup.COMBAT;
         setDefaultPhaseLength(ActionPhase.WINDUP, 4);
         setDefaultPhaseLength(ActionPhase.PERFORM, 1);
@@ -25,7 +26,7 @@ public class DropShardShootingBallAbility extends SpinActionAbility {
         return true;
     }
 
-    public static class DropShardShootingBall extends EntityActionInstance {
+    public static class DropShardShootingBall extends SpinAction {
         public DropShardShootingBall(EntityActionType ability) {
             super(ability);
         }

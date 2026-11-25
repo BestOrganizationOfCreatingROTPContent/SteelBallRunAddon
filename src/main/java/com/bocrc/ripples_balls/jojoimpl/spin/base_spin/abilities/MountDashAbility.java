@@ -35,6 +35,7 @@ import net.minecraft.world.phys.Vec3;
 public class MountDashAbility extends SpinActionAbility {
     public MountDashAbility(AbilityType<?> abilityType, AbilityId abilityId) {
         super(abilityType, abilityId, MountDashAbility.HorseDash::new);
+        cooldown = 200;
         setDefaultPhaseLength(ActionPhase.PERFORM, 20);
     }
 
@@ -51,7 +52,7 @@ public class MountDashAbility extends SpinActionAbility {
         return ConditionCheck.NEGATIVE;
     }
 
-    public static class HorseDash extends EntityActionInstance {
+    public static class HorseDash extends SpinAction {
         private float yRot;
         private Vec3 lastPos;
 

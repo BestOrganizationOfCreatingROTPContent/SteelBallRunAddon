@@ -21,6 +21,7 @@ import static com.github.standobyte.jojoimpl.stands.crazydiamond.CrazyDBlockBull
 public class BallBarrageAbility extends SpinActionAbility{
     public BallBarrageAbility(AbilityType<?> abilityType, AbilityId abilityId) {
         super(abilityType, abilityId, BallBarrageAbility.BallBarrage::new);
+        cooldown = 60;
         setButtonHoldPhase(ActionPhase.PERFORM);
         setDefaultPhaseLength(ActionPhase.RECOVERY, 6);
     }
@@ -50,7 +51,7 @@ public class BallBarrageAbility extends SpinActionAbility{
         return super.checkSpecificConditions(power);
     }
 
-    public static class BallBarrage extends EntityActionInstance {
+    public static class BallBarrage extends SpinAction {
         public BallBarrage(EntityActionType ability) {
             super(ability);
         }

@@ -32,7 +32,7 @@ public class BallThrowAbility extends SpinActionAbility {
         return true;
     }
 
-    public static class BallThrow extends EntityActionInstance {
+    public static class BallThrow extends SpinAction {
         public BallThrow(EntityActionType ability) {
             super(ability);
         }

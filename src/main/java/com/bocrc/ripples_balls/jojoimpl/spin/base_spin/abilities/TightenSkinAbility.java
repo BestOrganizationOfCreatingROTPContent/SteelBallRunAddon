@@ -1,14 +1,16 @@
 package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.abilities;
 
-import com.bocrc.ripples_balls.RipplesAddon;
+import com.bocrc.ripples_balls.init.AddonItemComponents;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
 import com.github.standobyte.jojo.init.ModStatusEffects;
+import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
+import com.github.standobyte.jojo.powersystem.ability.condition.ConditionCheck;
 import com.github.standobyte.jojo.powersystem.entityaction.ActionAnimIdentifier;
 import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
-import com.github.standobyte.jojo.powersystem.entityaction.LivingComponentAction;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
 import com.github.standobyte.jojo.util.functions.MathUtil;
 import com.github.standobyte.jojo.util.functions.StatusEffectUtil;
@@ -16,14 +18,8 @@ import com.github.standobyte.jojoimpl.stands.crazydiamond.CrazyDHealAbility;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.projectile.ProjectileDeflection;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.EntityHitResult;
-import net.minecraft.world.phys.HitResult;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
-import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 
 public class TightenSkinAbility extends SpinActionAbility {
     public TightenSkinAbility(AbilityType<?> abilityType, AbilityId abilityId) {
@@ -36,6 +32,12 @@ public class TightenSkinAbility extends SpinActionAbility {
     @Override
     protected boolean requireSteelBall() {
         return true;
+    }
+
+    @Override
+    public ConditionCheck checkSpecificConditions(Power<?> power) {
+        if (getChargedBall(power.getUser()).isEmpty()) return ConditionCheck.NEGATIVE;
+        return super.checkSpecificConditions(power);
     }
 
     //In this case the old system works
@@ -68,7 +70,7 @@ public class TightenSkinAbility extends SpinActionAbility {
         return 0;
     }
 
-    public static class TightenSkin extends EntityActionInstance {
+    public static class TightenSkin extends SpinAction {
         public TightenSkin(EntityActionType ability) {
             super(ability);
         }
@@ -77,6 +79,16 @@ public class TightenSkinAbility extends SpinActionAbility {
 
         @Override
         public void actionTick() {
+            if (getPhase() != ActionPhase.RECOVERY && !level().isClientSide()) {
+                ItemStack ball = getChargedBall(performer);
+                if (ball.isEmpty()) {
+                    startRecovery();
+                    return;
+                }
+                ItemSpinCharge charge = ball.get(AddonItemComponents.SPIN_CHARGE.get()).copy();
+                charge.consumeSpinCharge(.5f);
+                ball.set(AddonItemComponents.SPIN_CHARGE.get(), charge);
+            }
             performer.setDeltaMovement(performer.getDeltaMovement().multiply(0, 1, 0));
             MobEffectInstance bleeding = performer.getEffect(ModStatusEffects.BLEEDING);
             Level level = performer.level();

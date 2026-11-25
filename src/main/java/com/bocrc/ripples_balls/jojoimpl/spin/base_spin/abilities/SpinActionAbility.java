@@ -4,19 +4,24 @@ import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.init.power.AddonPlayerPowers;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.SpinData;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
 import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.PowerData;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 import com.github.standobyte.jojo.powersystem.ability.EntityActionAbility;
+import com.github.standobyte.jojo.powersystem.ability.cooldown.AbilityCooldownTracker;
 import com.github.standobyte.jojo.powersystem.ability.condition.ConditionCheck;
 import com.github.standobyte.jojo.powersystem.entityaction.ActionAnimIdentifier;
+import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
 import com.github.standobyte.jojo.powersystem.playerpower.PlayerPower;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.function.Function;
@@ -25,6 +30,9 @@ public class SpinActionAbility extends EntityActionAbility {
     public SpinActionAbility(AbilityType<?> abilityType, AbilityId abilityId, Function<EntityActionType, ? extends EntityActionInstance> createActionObj) {
         super(abilityType, abilityId, createActionObj);
     }
+
+    public int cooldown;
+
     protected boolean requireSpinChargedItem(){
         return false;
     }
@@ -37,6 +45,28 @@ public class SpinActionAbility extends EntityActionAbility {
         SpinData data = PlayerPower.get(owner).getCurTypeData(AddonPlayerPowers.SPIN).orElse(null);
         if (data == null) return;
         data.addSpinMastery(owner, spinMastery);
+    }
+
+    public static ItemStack getChargedBall(LivingEntity user) {
+        for (InteractionHand hand : InteractionHand.values()) {
+            ItemStack stack = user.getItemInHand(hand);
+            ItemSpinCharge charge = stack.get(AddonItemComponents.SPIN_CHARGE.get());
+            if (stack.getItem() instanceof SteelBallItem && charge != null && charge.getSpinCharge() > 0) return stack;
+        }
+        return ItemStack.EMPTY;
+    }
+
+    public static class SpinAction extends EntityActionInstance {
+        public SpinAction(EntityActionType ability) {
+            super(ability);
+        }
+
+        @Override
+        public void onSetPhase(ActionPhase newPhase) {
+            if (newPhase == ActionPhase.RECOVERY && performer instanceof Player && ability instanceof SpinActionAbility spinAbility && spinAbility.cooldown > 0) {
+                AbilityCooldownTracker.setCooldown(performer, spinAbility.getAbilityId(), spinAbility.cooldown);
+            }
+        }
     }
 
     @Override

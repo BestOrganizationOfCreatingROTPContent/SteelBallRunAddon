@@ -21,6 +21,7 @@ import net.minecraft.world.entity.player.Player;
 public class SpinPushAbility extends SpinActionAbility {
     public SpinPushAbility(AbilityType<?> abilityType, AbilityId abilityId) {
         super(abilityType, abilityId, SpinPushAbility.SpinPush::new);
+        cooldown = 60;
         setDefaultPhaseLength(ActionPhase.WINDUP, 4);
         setDefaultPhaseLength(ActionPhase.PERFORM, 2);
         setDefaultPhaseLength(ActionPhase.RECOVERY, 20);
@@ -33,7 +34,7 @@ public class SpinPushAbility extends SpinActionAbility {
         return sideAnim(user.getMainArm() == HumanoidArm.RIGHT);
     }
 
-    public static class SpinPush extends EntityActionInstance {
+    public static class SpinPush extends SpinAction {
         public SpinPush(EntityActionType ability) {
             super(ability);
         }
@@ -57,7 +58,7 @@ public class SpinPushAbility extends SpinActionAbility {
                     if (livingTarget.isPassenger()) livingTarget.stopRiding();
                     livingTarget.knockback(2.0D, performer.getX() - livingTarget.getX(), performer.getZ() - livingTarget.getZ());
                     livingTarget.hurtMarked = true;
-                    ((SpinActionAbility) this.ability).gainSpinMastery(performer, 1f);
+                    ((SpinActionAbility) this.ability).gainSpinMastery(performer, 2f);
                     PlayerPower power = PlayerPower.get(getPowerUser());
                     if (power == null || power.getPowerType() != AddonPlayerPowers.SPIN.get()) return;
 

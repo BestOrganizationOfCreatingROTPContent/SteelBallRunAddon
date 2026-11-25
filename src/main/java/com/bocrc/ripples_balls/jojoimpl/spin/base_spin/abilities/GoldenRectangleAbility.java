@@ -43,7 +43,7 @@ public class GoldenRectangleAbility extends SpinActionAbility {
         return super.checkSpecificConditions(power);
     }
 
-    public static class GoldenRectangle extends EntityActionInstance {
+    public static class GoldenRectangle extends SpinAction {
         public GoldenRectangle(EntityActionType ability) {
             super(ability);
         }

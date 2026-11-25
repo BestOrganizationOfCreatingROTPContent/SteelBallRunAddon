@@ -52,7 +52,7 @@ public class SpinningProjectileThrowAbility extends SpinActionAbility {
         return super.checkSpecificConditions(power);
     }
 
-    public static class SpinningProjectileThrow extends EntityActionInstance {
+    public static class SpinningProjectileThrow extends SpinAction {
         public SpinningProjectileThrow(EntityActionType ability) {
             super(ability);
         }

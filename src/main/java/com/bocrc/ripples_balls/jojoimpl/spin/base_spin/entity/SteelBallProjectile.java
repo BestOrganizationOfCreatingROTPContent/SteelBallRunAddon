@@ -39,6 +39,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.projectile.ItemSupplier;
@@ -224,7 +225,7 @@ public class SteelBallProjectile extends ModdedProjectileEntity implements ItemS
             if (PlayerPower.get(getOwner()) == null) return;
             SpinData data = PlayerPower.get(getOwner()).getCurTypeData(AddonPlayerPowers.SPIN).orElse(null);
             if (data == null) return;
-            data.addSpinMastery(getOwner(), 1f);
+            if (!(hitLivingEntity instanceof ArmorStand)) data.addSpinMastery(getOwner(), 2f);
             switch (ballThrow) {
                 case DISARMING_THROW:
                     hitLivingEntity.stopUsingItem();
@@ -290,7 +291,7 @@ public class SteelBallProjectile extends ModdedProjectileEntity implements ItemS
         if (blockDestroyed) {
             SpinData data = PlayerPower.get(getOwner()).getCurTypeData(AddonPlayerPowers.SPIN).orElse(null);
             if (data == null) return;
-            data.addSpinMastery(getOwner(), 1f);
+            data.addSpinMastery(getOwner(), 0.25f);
         }
     }
 

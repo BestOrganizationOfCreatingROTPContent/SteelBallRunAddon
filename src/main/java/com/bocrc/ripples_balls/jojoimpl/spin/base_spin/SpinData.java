@@ -55,7 +55,7 @@ public class SpinData extends PlayerPowerData {
     }
 
     public void addSpinMastery(Entity user, float spinMastery){
-        this.spinMastery += spinMastery;
+        this.spinMastery = Math.min(this.spinMastery + spinMastery, getMaxSpinMasteryPossible());
         if (user instanceof ServerPlayer player) {
             syncToPlayer(player);
         }
@@ -72,7 +72,7 @@ public class SpinData extends PlayerPowerData {
     }
 
     public float getMaxSpinMasteryPossible() {
-        return 5000;
+        return 2500;
     }
 
     @Override

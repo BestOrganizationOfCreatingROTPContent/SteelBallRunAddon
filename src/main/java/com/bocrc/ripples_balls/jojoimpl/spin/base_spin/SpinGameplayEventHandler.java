@@ -108,7 +108,7 @@ public class SpinGameplayEventHandler {
                 if (LivingComponentAction.getCurEntityAction(performer) instanceof TightenSkinAbility.TightenSkin tightenSkin && tightenSkin.getPhase() != ActionPhase.RECOVERY) {
                     event.setCanceled(true);
                     event.getProjectile().deflect(ProjectileDeflection.REVERSE, performer, event.getProjectile().getOwner(), true);
-                    ((TightenSkinAbility) tightenSkin.ability).gainSpinMastery(performer, 1f);
+                    ((TightenSkinAbility) tightenSkin.ability).gainSpinMastery(performer, 3f);
                 }
             }
         }
