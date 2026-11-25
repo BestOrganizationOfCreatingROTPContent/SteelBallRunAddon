@@ -30,6 +30,9 @@
     "minecraft:smithing_table",
     "minecraft:vault",
     "minecraft:spawner",
-    "minecraft:trial_spawner"
+    "minecraft:trial_spawner",
+    "jojo_ripples:sewing_machine",
+    "jojo_ripples:meteoric_iron",
+    "jojo_ripples:meteorite_core"
   ]
 }

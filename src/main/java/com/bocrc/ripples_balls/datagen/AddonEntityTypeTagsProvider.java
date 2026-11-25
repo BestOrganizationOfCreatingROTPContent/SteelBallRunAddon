@@ -25,7 +25,7 @@ public class AddonEntityTypeTagsProvider extends IntrinsicHolderTagsProvider<Ent
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
-
+        tag(CONTAINS_IRON).add(EntityType.IRON_GOLEM, EntityType.RAVAGER);
     }
 
     private static TagKey<EntityType<?>> createEntityTypeTag(String name) {
