@@ -127,7 +127,7 @@ public class StandInitTusk {
                 .addSkill(StandUnlockableSkill.startingAbility("grab").prerequisiteSkill("barrage"))
                 .addSkill(StandUnlockableSkill.startingAbility("guard").prerequisiteSkill("grab"))
 
-                // 200x200, skill box 26х26
+                // 200x200, skill box 26х26, for default abilities 26 + 10 and for humanoid skills 26 + 5
                 .generateSkillTreeUI(layout -> {
                     layout.setPosition("act_1", 		 0,  0);
                     layout.setPosition("act_2", 	 60,  0);
