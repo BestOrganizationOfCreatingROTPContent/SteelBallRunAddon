@@ -61,6 +61,7 @@ public class StandInitTombOfTheBoom {
                         .addSkill(StandUnlockableSkill.unlockableAbility("absorb_iron_from_item", 0).prerequisiteSkill("absorb_iron"))
                         .addSkill(StandUnlockableSkill.unlockableAbility("magnify_particles", 75).withAbility("cancel_magnify_particles"))
                         .addSkill(StandUnlockableSkill.unlockableAbility("magnet_binding", 70).withAbility("cancel_magnet_binding"))
+                        .addSkill(StandUnlockableSkill.unlockableAbility("chase_target", 60).prerequisiteSkill("magnet_binding"))
                         .addSkill(StandUnlockableSkill.unlockableAbility("entity_magnets", 90).withAbility("cancel_entity_magnets"))
                         .addSkill(StandUnlockableSkill.unlockableAbility("projectile_magnets", 45).prerequisiteSkill("entity_magnets"))
                         .addSkill(StandUnlockableSkill.unlockableAbility("projectile_share_magnetism", 100).prerequisiteSkill("entity_magnets"))
