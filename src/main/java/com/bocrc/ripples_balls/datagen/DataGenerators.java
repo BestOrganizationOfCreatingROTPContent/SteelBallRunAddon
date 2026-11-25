@@ -15,6 +15,8 @@ import static com.bocrc.ripples_balls.init.AddonDamageType.DAMAGE_TYPES;
 
 @EventBusSubscriber(modid = RipplesAddon.MOD_ID)
 public class DataGenerators {
+
+
     @SubscribeEvent
     public static void gatherData(GatherDataEvent event) {
         DataGenerator generator = event.getGenerator();
@@ -25,5 +27,10 @@ public class DataGenerators {
         generator.addProvider(event.includeServer(), new AddonRecipeProvider(output, lookupProvider));
         generator.addProvider(event.includeServer(), new AddonAdvancementProvider(output, lookupProvider));
         generator.addProvider(event.includeServer(), DAMAGE_TYPES.makeTagsDatagenProvider(event));
+
+        generator.addProvider(event.includeServer(), new AddonEntityTypeTagsProvider(output, lookupProvider, existingFileHelper));
+        AddonBlockTagsProvider blockTags = new AddonBlockTagsProvider(output, lookupProvider, existingFileHelper);
+        generator.addProvider(event.includeServer(), blockTags);
+        generator.addProvider(event.includeServer(), new AddonItemTagsProvider(output, lookupProvider, blockTags.contentsGetter(), existingFileHelper));
     }
 }

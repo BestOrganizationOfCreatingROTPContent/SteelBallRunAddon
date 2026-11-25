@@ -108,7 +108,7 @@ public class AbsorbIronFromItemAbility extends StandEntityAbility {
 
         @Override
         public void actionTick() {
-            if (!level().isClientSide()) {
+            if (!level().isClientSide() && TotBUtil.itemContainsIron(drainedStack)) {
                 if (performer instanceof StandEntity stand) {
                     StandPower power = stand.getUserPower();
                     if (power == null) return;
