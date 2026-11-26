@@ -11,7 +11,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
-public record GunFirePacket(boolean ctrl, boolean reload) implements CustomPacketPayload {
+public record GunFirePacket(boolean ctrl, boolean reload, boolean offhand) implements CustomPacketPayload {
     private static CustomPacketPayload.Type<GunFirePacket> type;
 
     public static class Handler implements PacketsAddonRegister.PacketCodecHandler<GunFirePacket> {
@@ -30,12 +30,12 @@ public record GunFirePacket(boolean ctrl, boolean reload) implements CustomPacke
         }
 
         public static final StreamCodec<RegistryFriendlyByteBuf, GunFirePacket> STREAM_CODEC =
-                StreamCodec.composite(ByteBufCodecs.BOOL, GunFirePacket::ctrl, ByteBufCodecs.BOOL, GunFirePacket::reload, GunFirePacket::new).cast();
+                StreamCodec.composite(ByteBufCodecs.BOOL, GunFirePacket::ctrl, ByteBufCodecs.BOOL, GunFirePacket::reload, ByteBufCodecs.BOOL, GunFirePacket::offhand, GunFirePacket::new).cast();
 
         @Override
         public void handle(GunFirePacket payload, IPayloadContext context) {
             ServerPlayer player = (ServerPlayer) context.player();
-            ItemStack stack = player.getMainHandItem();
+            ItemStack stack = payload.offhand() ? player.getOffhandItem() : player.getMainHandItem();
             if (stack.getItem() instanceof GunItem gun) {
                 if (payload.reload()) {
                     gun.startReload(stack, player);

@@ -4,6 +4,7 @@ import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.item.component.AchievementIconComponent;
 import com.bocrc.ripples_balls.item.component.DetonativeItemComponent;
 import com.bocrc.ripples_balls.item.component.DetonatorItemComponent;
+import com.bocrc.ripples_balls.item.guns.GunStateComponent;
 import com.bocrc.ripples_balls.jojoimpl.horse_clothes.NumberPlate;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.BNRWKItemBombComponent;
@@ -15,7 +16,6 @@ import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.util.ExtraCodecs;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.UUID;
@@ -82,25 +82,11 @@ public class AddonItemComponents {
                     .persistent(Codec.INT)
                     .networkSynchronized(ByteBufCodecs.VAR_INT));
 
-    public static final Supplier<DataComponentType<Long>> GUN_AIM_END_TICK = DATA_COMPONENT_TYPES.registerComponentType("gun_aim_end_tick",
+    public static final Supplier<DataComponentType<GunStateComponent>> GUN_STATE = DATA_COMPONENT_TYPES.registerComponentType("gun_state",
             builder -> builder
-                    .persistent(Codec.LONG)
-                    .networkSynchronized(ByteBufCodecs.VAR_LONG));
-
-    public static final Supplier<DataComponentType<Long>> GUN_LAST_SHOT_TICK = DATA_COMPONENT_TYPES.registerComponentType("gun_last_shot_tick",
-            builder -> builder
-                    .persistent(Codec.LONG)
-                    .networkSynchronized(ByteBufCodecs.VAR_LONG));
-
-    public static final Supplier<DataComponentType<Long>> GUN_RELOAD_START_TICK = DATA_COMPONENT_TYPES.registerComponentType("gun_reload_start_tick",
-            builder -> builder
-                    .persistent(Codec.LONG)
-                    .networkSynchronized(ByteBufCodecs.VAR_LONG));
-
-    public static final Supplier<DataComponentType<Integer>> GUN_RELOAD_TICKS =DATA_COMPONENT_TYPES.registerComponentType("gun_reload_ticks",
-            builder -> builder
-                    .persistent(Codec.INT)
-                    .networkSynchronized(ByteBufCodecs.VAR_INT));
+                    .persistent(GunStateComponent.CODEC)
+                    .networkSynchronized(GunStateComponent.STREAM_CODEC)
+                    .cacheEncoding());
 
     public static final Supplier<DataComponentType<DetonatorItemComponent>> DETONATOR = DATA_COMPONENT_TYPES.registerComponentType("item_detonator",
             builder -> builder
