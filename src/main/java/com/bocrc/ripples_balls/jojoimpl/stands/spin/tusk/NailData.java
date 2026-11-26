@@ -9,6 +9,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.common.util.INBTSerializable;
@@ -80,6 +81,7 @@ public class NailData implements INBTSerializable<CompoundTag>, TickingEntityDat
             if (!hasSpin) {
                 nail.setSpinCharge(0);
             }
+            if (thisLivingEntity.level().isClientSide()) nail.updateRotation();
         }
     }
 
@@ -108,6 +110,7 @@ public class NailData implements INBTSerializable<CompoundTag>, TickingEntityDat
         private int ticksUntilRegrowth;
         private int spinCharge;
         private float rotationDegrees;
+        private float rotationDegreesO;
         private boolean isGoldenRectangle;
 
         public Nail(int ticksUntilRegrowth, int spinCharge, boolean isGoldenRectangle){
@@ -118,12 +121,14 @@ public class NailData implements INBTSerializable<CompoundTag>, TickingEntityDat
         }
 
         public void updateRotation(){
-            rotationDegrees += spinCharge;
             if (rotationDegrees > 360 || rotationDegrees < -360){
                 rotationDegrees = rotationDegrees % 360;
             }
+            rotationDegreesO = rotationDegrees;
+            rotationDegrees += spinCharge;
             if (!nailIsPresent()) {
                 rotationDegrees = 0;
+                rotationDegreesO = 0;
             }
         }
 
@@ -131,8 +136,8 @@ public class NailData implements INBTSerializable<CompoundTag>, TickingEntityDat
             return this.getTicksUntilRegrowth() == 0;
         }
 
-        public float getRotationDegrees(){
-            return rotationDegrees;
+        public float getRotationDegrees(float partialTick){
+            return Mth.lerp(partialTick, rotationDegreesO, rotationDegrees);
         }
 
         public int getSpinCharge() {
