@@ -26,10 +26,10 @@ public class StandInitChocolateDisco {
                         .addAbility("cs_select_grid", AddonStandAbilities.CS_SELECT_GRID)
                         .withBind(InputMethod.HOLD, InputKey.MMB)
                         .addAbility("cs_select_entity", AddonStandAbilities.CS_SELECT_ENTITY)
-                        .withBind(InputMethod.CLICK, InputKey.LMB)
+                        .withBind(InputMethod.HOLD, InputKey.MMB.withModifier(InputKey.Modifier.CONTROL))
 
                         .addSkill(StandUnlockableSkill.startingAbility("cs_select_grid"))
-                        .addSkill(StandUnlockableSkill.startingAbility("cs_select_entity"))
+                        .addSkill(StandUnlockableSkill.startingAbility("cs_select_entity").prerequisiteSkill("cs_select_grid"))
                 , id)
                 .init(stand -> stand.discStoryPartPriority = 65);
     }

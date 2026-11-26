@@ -1,5 +1,6 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.chocolate_disco.ability;
 
+import com.bocrc.ripples_balls.client.entityanim.FirstPersonParts;
 import com.bocrc.ripples_balls.init.power.AddonStandEffects;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
@@ -22,7 +23,7 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
-public class CSSelectEntity extends EntityActionAbility {
+public class CSSelectEntity extends EntityActionAbility implements FirstPersonParts {
     private static final ActionAnimIdentifier PRESS_ANIM = ActionAnimIdentifier.getOrCreate("cs_bracer_press", false);
     private static final ActionAnimIdentifier PRESS_ANIM_LEFT = ActionAnimIdentifier.getOrCreate("cs_bracer_press_l", false);
 
