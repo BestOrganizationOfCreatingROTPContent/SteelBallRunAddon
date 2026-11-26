@@ -746,6 +746,9 @@ public class RewindContext {
 
     private void restorePlayer(ServerLevel level, ServerPlayer player, EntitySnapshot snapshot) {
         try {
+            if (player.isRemoved()) {
+                player = level.getServer().getPlayerList().respawn(player, true, Entity.RemovalReason.KILLED);
+            }
             if (player.level() != level) {
                 player.teleportTo(level, snapshot.position().x, snapshot.position().y, snapshot.position().z, player.getYRot(), player.getXRot());
             }
