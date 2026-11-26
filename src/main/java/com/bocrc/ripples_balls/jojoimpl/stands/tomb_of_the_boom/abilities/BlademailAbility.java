@@ -6,7 +6,10 @@ import com.github.standobyte.jojo.client.input.InputHandler;
 import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
+import com.github.standobyte.jojo.powersystem.ability.condition.AbilityUsageContext;
 import com.github.standobyte.jojo.powersystem.ability.condition.ConditionCheck;
+import com.github.standobyte.jojo.powersystem.ability.cooldown.AbilityCooldownTracker;
+import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.LivingComponentAction;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
@@ -19,7 +22,16 @@ import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.neoforge.client.settings.KeyModifier;
 
 public class BlademailAbility extends StandEntityAbility {
+    public static int COOLDOWN = 10;
+    public static final float STAMINA_COST = 50f;
+    // todo split ts for mobs with powers compatability
     public BlademailAbility(AbilityType<?> abilityType, AbilityId abilityId) { super(abilityType, abilityId, Blademail::new); }
+
+    @Override
+    public ConditionCheck checkMainModLogicConditions(AbilityUsageContext context) {
+        if (context.power instanceof StandPower power && !power.hasStamina(STAMINA_COST)) return ConditionCheck.NEGATIVE;
+        return super.checkMainModLogicConditions(context);
+    }
 
     @Override
     public String getSpriteName(Power<?> context) {
@@ -94,7 +106,7 @@ public class BlademailAbility extends StandEntityAbility {
                 }
                 if (target != null) {
                     castAbilityOn(power, target);
-                    power.consumeStamina(50);
+                    power.consumeStamina(STAMINA_COST);
                 }
             }
         }
@@ -112,6 +124,13 @@ public class BlademailAbility extends StandEntityAbility {
             effect.withTarget(target);
             effect.withStand(power);
             power.userStandEffects.addEffect(effect);
+        }
+
+        @Override
+        public void setPhase(ActionPhase phase, int tick) {
+            if (phase == ActionPhase.RECOVERY)
+                AbilityCooldownTracker.setCooldown(getPowerUser(), this.ability.getAbilityId(), COOLDOWN);
+            super.setPhase(phase, tick);
         }
     }
 }

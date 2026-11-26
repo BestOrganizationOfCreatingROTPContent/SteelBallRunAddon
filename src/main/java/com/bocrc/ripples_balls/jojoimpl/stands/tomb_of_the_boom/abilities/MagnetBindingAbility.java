@@ -8,6 +8,8 @@ import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 import com.github.standobyte.jojo.powersystem.ability.condition.ConditionCheck;
+import com.github.standobyte.jojo.powersystem.ability.cooldown.AbilityCooldownTracker;
+import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.LivingComponentAction;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
@@ -21,6 +23,8 @@ import net.minecraft.world.entity.LivingEntity;
 import java.util.UUID;
 
 public class MagnetBindingAbility extends StandEntityAbility {
+    public static int COOLDOWN = 10;
+
     public MagnetBindingAbility(AbilityType<?> abilityType, AbilityId abilityId) {
         super(abilityType, abilityId, MagnetBinding::new);
     }
@@ -67,6 +71,13 @@ public class MagnetBindingAbility extends StandEntityAbility {
                 }
                 power.getUser().setData(AddonDataAttachmentTypes.MAGNET_BINDING_LATEST_TARGET_ID, targetEntity.getUUID());
             }
+        }
+
+        @Override
+        public void setPhase(ActionPhase phase, int tick) {
+            if (phase == ActionPhase.RECOVERY)
+                AbilityCooldownTracker.setCooldown(getPowerUser(), this.ability.getAbilityId(), COOLDOWN);
+            super.setPhase(phase, tick);
         }
     }
 }

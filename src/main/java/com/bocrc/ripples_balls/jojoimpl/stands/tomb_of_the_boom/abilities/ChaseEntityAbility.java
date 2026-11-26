@@ -14,6 +14,7 @@ import com.github.standobyte.jojo.powersystem.PowerClass;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 import com.github.standobyte.jojo.powersystem.ability.condition.ConditionCheck;
+import com.github.standobyte.jojo.powersystem.ability.cooldown.AbilityCooldownTracker;
 import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.LivingComponentAction;
@@ -42,6 +43,8 @@ import java.util.List;
 import java.util.Optional;
 
 public class ChaseEntityAbility extends StandEntityAbility {
+    public static int COOLDOWN = 300;
+
     public ChaseEntityAbility(AbilityType<?> abilityType, AbilityId abilityId) {
         super(abilityType, abilityId, ChaseEntityAbility.ChaseEntity::new);
         setDefaultPhaseLength(ActionPhase.PERFORM, 120);
@@ -246,6 +249,13 @@ public class ChaseEntityAbility extends StandEntityAbility {
             totb.setCanFollowUser(true);
             totb.retract();
             totb.updateNoPhysics();
+        }
+
+        @Override
+        public void setPhase(ActionPhase phase, int tick) {
+            if (phase == ActionPhase.RECOVERY)
+                AbilityCooldownTracker.setCooldown(getPowerUser(), this.ability.getAbilityId(), COOLDOWN);
+            super.setPhase(phase, tick);
         }
     }
 }
