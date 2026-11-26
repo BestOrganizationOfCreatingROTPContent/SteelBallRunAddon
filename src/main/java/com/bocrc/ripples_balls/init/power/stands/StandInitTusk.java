@@ -53,7 +53,9 @@ public class StandInitTusk {
                 .addAbility("shoot_yourself", AddonStandAbilities.SHOOT_YOURSELF)
                 .addAbility("nail_scratch", AddonStandAbilities.NAIL_SCRATCH)
                 .addAbility("nail_barrage", AddonStandAbilities.NAIL_BARRAGE)
+                .addAbility("create_wormhole", AddonStandAbilities.CREATE_WORMHOLE)
                 .addAbility("arm_wormhole", AddonStandAbilities.ARM_WORMHOLE)
+                .addAbility("head_wormhole", AddonStandAbilities.HEAD_WORMHOLE)
                 .addAbility("infinite_rotation_nail", AddonStandAbilities.INFINITE_ROTATION_NAIL)
                 .addAbility("infinite_rotation_barrage", AddonStandAbilities.INFINITE_ROTATION_BARRAGE)
                 .addAbility("punch", AddonStandAbilities.TUSK_PUNCH)
@@ -100,7 +102,9 @@ public class StandInitTusk {
                 .bind("act4_mode", InputMethod.CLICK, InputKey.MMB.withModifier(InputKey.Modifier.CONTROL))
                 .makeHotbar(0, ModStands.USE_SPECIAL, ModStands.SWITCH_SPECIAL)
                 .addToHotbar("shoot_yourself", 0, InputMethod.CLICK)
+                .addToHotbar("create_wormhole", 0, InputMethod.CLICK)
                 .addToHotbar("arm_wormhole", 0, InputMethod.CLICK)
+                .addToHotbar("head_wormhole", 0, InputMethod.CLICK)
                 .addToHotbar("infinite_rotation_nail", 0, InputMethod.CLICK)
                 .finalizeControlScheme()
                 // Act 1
@@ -116,7 +120,9 @@ public class StandInitTusk {
 
                 // Act 3
                 .addSkill(StandUnlockableSkill.unlockableAbility("act_3", 100).prerequisiteSkill("act_1","act_2"))
-                .addSkill(StandUnlockableSkill.unlockableAbility("arm_wormhole", 100).prerequisiteSkill("act_3"))
+                .addSkill(StandUnlockableSkill.unlockableAbility("create_wormhole", 75).prerequisiteSkill("act_3"))
+                .addSkill(StandUnlockableSkill.unlockableAbility("arm_wormhole", 100).prerequisiteSkill("create_wormhole"))
+                .addSkill(StandUnlockableSkill.unlockableAbility("head_wormhole", 100).prerequisiteSkill("create_wormhole"))
 
                 // Act 4
                 .addSkill(StandUnlockableSkill.unlockableAbility("act_4", 125).prerequisiteSkill("act_1","act_2", "act_3"))
@@ -149,8 +155,12 @@ public class StandInitTusk {
                     layout.setPosition("golden_rectangle", 				 40, 39);
                     layout.setConnectivityDirection("act_2", "golden_rectangle", Orientation.VERTICAL);
 
-                    layout.setPosition("arm_wormhole", 				 80, 39);
-                    layout.setConnectivityDirection("act_3", "arm_wormhole", Orientation.VERTICAL);
+                    layout.setPosition("create_wormhole", 				 80, 39);
+                    layout.setConnectivityDirection("act_3", "create_wormhole", Orientation.VERTICAL);
+                    layout.setPosition("arm_wormhole", 				 80, 75);
+                    layout.setConnectivityDirection("create_wormhole", "arm_wormhole", Orientation.VERTICAL);
+                    layout.setPosition("head_wormhole", 				 80, 111);
+                    layout.setConnectivityDirection("create_wormhole", "head_wormhole", Orientation.VERTICAL);
 
                     // 172 акт 4, 190 правая часть и 154 левая часть, ровно и вкусно
                     layout.setConnectivityDirection("act_4", "punch", Orientation.VERTICAL);

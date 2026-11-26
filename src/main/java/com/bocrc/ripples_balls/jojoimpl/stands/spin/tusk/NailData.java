@@ -9,6 +9,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.common.util.INBTSerializable;
@@ -19,6 +20,7 @@ public class NailData implements INBTSerializable<CompoundTag>, TickingEntityDat
     private final Nail[] nails = new Nail[10];
 
     public static int NAIL_RECHARGE_TIME = 60;
+    public static int GOLDEN_NAIL_RECHARGE_TIME = 200;
     public static int NAIL_MAX_SPIN_CHARGE = 25;
 
     public NailData(LivingEntity entity){
@@ -92,12 +94,25 @@ public class NailData implements INBTSerializable<CompoundTag>, TickingEntityDat
         return false;
     }
 
+    public int chargeNextWithGoldenRatio(int count) {
+        int charged = 0;
+        for (Nail nail : nails) {
+            if (charged >= count) break;
+            if (nail.readyToShoot()) {
+                nail.setGoldenRectangle(true);
+                charged++;
+            }
+        }
+        return charged;
+    }
+
     public NailProjectile nailToShoot() {
         for (Nail nail : nails) {
             if (nail != null && nail.readyToShoot()) {
                 NailProjectile nailProjectile = new NailProjectile(thisLivingEntity, thisLivingEntity.level(), nail);
-                nail.setTicksUntilRegrowth(NAIL_RECHARGE_TIME);
+                nail.setTicksUntilRegrowth(nail.isGoldenRectangle() ? GOLDEN_NAIL_RECHARGE_TIME : NAIL_RECHARGE_TIME);
                 nail.setSpinCharge(0);
+                nail.setGoldenRectangle(false);
                 return nailProjectile;
             }
         }
@@ -108,6 +123,7 @@ public class NailData implements INBTSerializable<CompoundTag>, TickingEntityDat
         private int ticksUntilRegrowth;
         private int spinCharge;
         private float rotationDegrees;
+        private float prevRotationDegrees;
         private boolean isGoldenRectangle;
 
         public Nail(int ticksUntilRegrowth, int spinCharge, boolean isGoldenRectangle){
@@ -117,22 +133,23 @@ public class NailData implements INBTSerializable<CompoundTag>, TickingEntityDat
             this.isGoldenRectangle = isGoldenRectangle;
         }
 
-        public void updateRotation(){
-            rotationDegrees += spinCharge;
-            if (rotationDegrees > 360 || rotationDegrees < -360){
-                rotationDegrees = rotationDegrees % 360;
-            }
+        private void tickRotation() {
             if (!nailIsPresent()) {
                 rotationDegrees = 0;
+                prevRotationDegrees = 0;
+                return;
             }
+            float degPerTick = 360 / (0.29167F * 20) / NAIL_MAX_SPIN_CHARGE;
+            prevRotationDegrees = rotationDegrees % 360;
+            rotationDegrees = prevRotationDegrees + spinCharge * degPerTick;
         }
 
         public boolean nailIsPresent(){
             return this.getTicksUntilRegrowth() == 0;
         }
 
-        public float getRotationDegrees(){
-            return rotationDegrees;
+        public float getRotationDegrees(float partialTick){
+            return Mth.lerp(partialTick, prevRotationDegrees, rotationDegrees);
         }
 
         public int getSpinCharge() {
@@ -163,8 +180,13 @@ public class NailData implements INBTSerializable<CompoundTag>, TickingEntityDat
             return isGoldenRectangle;
         }
 
+        public void setGoldenRectangle(boolean isGoldenRectangle) {
+            this.isGoldenRectangle = isGoldenRectangle;
+        }
+
         public void tick() {
             ticksUntilRegrowth = Math.max(0, ticksUntilRegrowth-1);
+            tickRotation();
         }
 
         public boolean readyToShoot() {

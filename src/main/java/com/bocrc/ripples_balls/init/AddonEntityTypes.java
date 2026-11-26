@@ -138,7 +138,7 @@ public final class AddonEntityTypes {
 			EntityType.Builder.<WormholeEntity>of(WormholeEntity::new, MobCategory.MISC)
 					.sized(0.8f, 0.1f)
 					.clientTrackingRange(4)
-					.updateInterval(5)
+					.updateInterval(1)
 					.build(createIDFor(key)));
 
 	public static final DeferredHolder<EntityType<?>, EntityType<VoidEntity>> VOID = ENTITY_TYPES.register("void", key ->

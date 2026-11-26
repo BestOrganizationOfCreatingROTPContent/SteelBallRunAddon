@@ -87,7 +87,22 @@ public class NailProjectile extends ModdedProjectileEntity implements Projectile
             }
             return;
         }
+        if (isGoldenRectangle && !leftHole && !level().isClientSide() && getOwner() != null
+                && ActDataStandEffect.currentAct(StandPower.get(getOwner())) == 1) {
+            leftHole = true;
+            spawnVoid(entityRayTraceResult.getLocation());
+        }
         super.onHitEntity(entityRayTraceResult);
+    }
+
+    private void spawnVoid(Vec3 landedAt) {
+        VoidEntity voidEntity = new VoidEntity(getOwner(), level(), landedAt);
+        StandPower standPower = StandPower.get(getOwner());
+        if (standPower != null) {
+            AddonUtil.applyStandStatsToProjectile(standPower, voidEntity);
+        }
+        level().addFreshEntity(voidEntity);
+        level().playSound(null, voidEntity.getX(), voidEntity.getY(), voidEntity.getZ(), AddonSoundEvents.TUSK_WORMHOLE_OPEN.get(), voidEntity.getSoundSource(), 1, 1);
     }
 
     @Override
@@ -99,31 +114,17 @@ public class NailProjectile extends ModdedProjectileEntity implements Projectile
             }
             return;
         }
-        if (!leftHole && getOwner() != null && ActDataStandEffect.currentAct(StandPower.get(getOwner())) == 2) {
-            if (!level().isClientSide()) {
+        if (isGoldenRectangle && !leftHole && !level().isClientSide() && getOwner() != null) {
+            int act = ActDataStandEffect.currentAct(StandPower.get(getOwner()));
+            if (act == 1) {
                 leftHole = true;
-                WormholeEntity wormhole = new WormholeEntity(getOwner(), blockRayTraceResult.getLocation().add(Vec3.atLowerCornerOf(blockRayTraceResult.getDirection().getNormal()).scale(0.02)), blockRayTraceResult.getDirection());
-                level().addFreshEntity(wormhole);
-                level().playSound(null, wormhole.getX(), wormhole.getY(), wormhole.getZ(), AddonSoundEvents.TUSK_WORMHOLE_OPEN.get(), wormhole.getSoundSource(), 1, 1);
-                List<WormholeEntity> holes = WormholeEntity.holesOf(getOwner());
-                for (int i = 0; i < holes.size() - 2; i++) {
-                    holes.get(i).discard();
-                }
+                spawnVoid(blockRayTraceResult.getLocation());
             }
-        }
-        if (!leftHole && StandPower.get(getOwner()) != null && ActDataStandEffect.currentAct(StandPower.get(getOwner())) == 1) {
-            if (!level().isClientSide()) {
+            else if (act == 2) {
                 leftHole = true;
-                StandPower standPower = StandPower.get(getOwner());
-
-                VoidEntity voidEntity = new VoidEntity(getOwner(), level());
-                voidEntity.moveTo(blockRayTraceResult.getLocation());
-                if (standPower != null)
-                    AddonUtil.applyStandStatsToProjectile(standPower, voidEntity);
-                System.out.println(voidEntity.getDamageFactor());
-
-                level().addFreshEntity(voidEntity);
-                level().playSound(null, voidEntity.getX(), voidEntity.getY(), voidEntity.getZ(), AddonSoundEvents.TUSK_WORMHOLE_OPEN.get(), voidEntity.getSoundSource(), 1, 1);
+                WormholeEntity.openWormhole(getOwner(), blockRayTraceResult.getLocation().add(Vec3.atLowerCornerOf(blockRayTraceResult.getDirection().getNormal()).scale(0.02)), blockRayTraceResult.getDirection());
+                discard();
+                return;
             }
         }
 

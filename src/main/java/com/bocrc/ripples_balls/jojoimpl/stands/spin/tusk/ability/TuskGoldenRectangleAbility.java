@@ -1,9 +1,11 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.ability;
 
 import com.bocrc.ripples_balls.RipplesAddon;
+import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.util.SpinUtil;
 import com.bocrc.ripples_balls.powersystem.standpower.act.ActDataStandEffect;
 import com.bocrc.ripples_balls.powersystem.standpower.type.TuskPowerType;
+import com.github.standobyte.jojo.client.input.ClientsideAim;
 import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
@@ -15,6 +17,7 @@ import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.subsystems.target.ActionTarget;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.LivingEntity;
 
 // TODO mastery system that removes the example requirement
 public class TuskGoldenRectangleAbility extends TuskAbility {
@@ -29,12 +32,27 @@ public class TuskGoldenRectangleAbility extends TuskAbility {
     }
 
     @Override
+    public boolean isAbilityAvailable(Power<?> context) {
+        int act = ActDataStandEffect.currentAct(StandPower.get(context.getUser()));
+        return super.isAbilityAvailable(context) && act >= 1;
+    }
+
+    @Override
     public ConditionCheck checkSpecificConditions(Power<?> context) {
-        var user = context.getUser();
+        ConditionCheck goldenRatio = goldenRatioCheck(context.getUser());
+        if (!goldenRatio.positive()) return goldenRatio;
+        if (ActDataStandEffect.currentAct(StandPower.get(context.getUser())) < 3
+                && !context.getUser().getData(AddonDataAttachmentTypes.NAILS.get()).hasNailToShoot()) {
+            return ConditionCheck.createNegative(Component.translatable("ripples_balls.message.no_nails"));
+        }
+        return super.checkSpecificConditions(context);
+    }
+
+    public static ConditionCheck goldenRatioCheck(LivingEntity user) {
         if (user == null || !TuskPowerType.hasSpin(user)) {
             return ConditionCheck.createNegative(Component.translatable("ripples_balls.message.need_spin"));
         }
-        var aim = LivingComponentAction.getAim(user);
+        var aim = user.level().isClientSide() ? ClientsideAim.playerAim : LivingComponentAction.getAim(user);
         if (aim == null || aim.getTarget() == null) {
             return ConditionCheck.NEGATIVE;
         }
@@ -43,7 +61,7 @@ public class TuskGoldenRectangleAbility extends TuskAbility {
                 && !SpinUtil.isEntityGoldenRatioExample(aimTarget.getEntity()))) {
             return ConditionCheck.createNegative(Component.translatable(RipplesAddon.MOD_ID + ".warnings.no_golden_ratio_reference"));
         }
-        return super.checkSpecificConditions(context);
+        return ConditionCheck.POSITIVE;
     }
 
     public static class TuskGoldenRectangleAction extends EntityActionInstance {
@@ -53,8 +71,12 @@ public class TuskGoldenRectangleAbility extends TuskAbility {
 
         @Override
         public void actionPerformStart() {
+            StandPower power = StandPower.get(getPowerUser());
+            if (ActDataStandEffect.currentAct(power) < 3) {
+                getPowerUser().getData(AddonDataAttachmentTypes.NAILS.get()).chargeNextWithGoldenRatio(1);
+                return;
+            }
             if (!level().isClientSide()) {
-                StandPower power = StandPower.get(getPowerUser());
                 var actData = ActDataStandEffect.get(power);
                 if (actData != null && !actData.infiniteRotationCharge) {
                     actData.infiniteRotationCharge = true;

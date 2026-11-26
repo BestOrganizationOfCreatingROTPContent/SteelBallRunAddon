@@ -11,9 +11,9 @@ import net.neoforged.neoforge.event.tick.EntityTickEvent;
 @EventBusSubscriber
 public class TuskGameplayEventHandler {
     @SubscribeEvent
-    public static void returnArmOnLogout(PlayerEvent.PlayerLoggedOutEvent event) {
-        if (WormholeEntity.armOf(event.getEntity()) != null) {
-            WormholeEntity.armOf(event.getEntity()).discard();
+    public static void closeHolesOnLogout(PlayerEvent.PlayerLoggedOutEvent event) {
+        for (WormholeEntity wormhole : WormholeEntity.holesOf(event.getEntity())) {
+            wormhole.discard();
         }
     }
     @SubscribeEvent

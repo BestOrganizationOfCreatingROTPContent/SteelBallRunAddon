@@ -6,7 +6,9 @@ import com.bocrc.ripples_balls.init.power.AddonStands;
 import com.github.standobyte.jojo.customobjects.entity_projectile.DamagingEntity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.targeting.TargetingConditions;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -19,11 +21,11 @@ public class VoidEntity extends DamagingEntity {
     private static double SPEED = 0.3;
     private @Nullable LivingEntity target;
 
-    public VoidEntity(@Nullable LivingEntity owner, Level level) {
+    public VoidEntity(@Nullable LivingEntity owner, Level level, Vec3 spawnedAt) {
         super(AddonEntityTypes.VOID.get(), owner, level);
-        if (owner != null) {
-            this.target = owner.getLastHurtMob() != null? owner.getLastHurtMob(): owner.getLastAttacker();
-        }
+        moveTo(spawnedAt);
+        this.target = level.getNearestEntity(LivingEntity.class, TargetingConditions.forCombat().range(16).selector(this::canHitEntity),
+                null, spawnedAt.x, spawnedAt.y, spawnedAt.z, new AABB(spawnedAt, spawnedAt).inflate(16));
         standSkin = new StandSkinPath(AddonStands.TUSK.getId(), Optional.empty());
     }
 
@@ -72,7 +74,7 @@ public class VoidEntity extends DamagingEntity {
 
     @Override
     protected void checkHit() {
-        for (LivingEntity colliding : this.level().getEntitiesOfClass(LivingEntity.class, this.getBoundingBox())) {
+        for (LivingEntity colliding : this.level().getEntitiesOfClass(LivingEntity.class, this.getBoundingBox(), this::canHitEntity)) {
             HitResult hitResult = new EntityHitResult(colliding);
             onHit(hitResult);
         }
@@ -80,7 +82,7 @@ public class VoidEntity extends DamagingEntity {
 
     @Override
     public int ticksLifespan() {
-        return 100;
+        return 140;
     }
 
     @Override

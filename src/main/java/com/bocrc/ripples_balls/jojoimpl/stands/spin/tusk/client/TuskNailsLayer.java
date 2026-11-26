@@ -74,13 +74,11 @@ public class TuskNailsLayer<T extends LivingEntity, M extends HumanoidModel<T>> 
         String sideName = side == HumanoidArm.RIGHT ? "right" : "left";
         ModelPart hand = model.root().getChild(sideName + "_nails");
         NailData.Nail[] nails = entity.getData(AddonDataAttachmentTypes.NAILS.get()).getNails();
-        float spinDegPerTick = 360 / (0.29167F * 20);
         for (int i = 0; i < 5; i++) {
             NailData.Nail nail = nails[(side == entity.getMainArm() ? 0 : 5) + i];
             ModelPart nailPart = hand.getChild(sideName + "_nail" + (i + 1));
             nailPart.visible = nail.nailIsPresent();
-            float spin = 0.3F + 0.7F * Math.min((float) nail.getSpinCharge() / NailData.NAIL_MAX_SPIN_CHARGE, 1);
-            nailPart.yRot = (side == HumanoidArm.RIGHT ? 1 : -1) * ticks * spinDegPerTick * spin % 360 * Mth.DEG_TO_RAD;
+            nailPart.yRot = (side == HumanoidArm.RIGHT ? 1 : -1) * nail.getRotationDegrees(ticks % 1) * Mth.DEG_TO_RAD;
         }
         ResourceLocation texture = skin.getTexture(RipplesAddon.resLoc("textures/entity/finger_nails.png"));
         RenderType renderType = FastColor.ARGB32.alpha(color) == 255 ? RenderType.entityCutoutNoCull(texture) : RenderType.entityTranslucent(texture);

@@ -143,8 +143,14 @@ public final class AddonStandAbilities {
 	public static final DeferredHolder<AbilityType<?>, AbilityType<NailBarrageAbility>> NAIL_BARRAGE = ABILITY_TYPES.register(
 			"nail_barrage", key -> new AbilityType<>(key, NailBarrageAbility::new));
 
-	public static final DeferredHolder<AbilityType<?>, AbilityType<ArmWormholeAbility>> ARM_WORMHOLE = ABILITY_TYPES.register(
-			"arm_wormhole", key -> new AbilityType<>(key, ArmWormholeAbility::new));
+	public static final DeferredHolder<AbilityType<?>, AbilityType<CreateWormholeAbility>> CREATE_WORMHOLE = ABILITY_TYPES.register(
+			"create_wormhole", key -> new AbilityType<>(key, CreateWormholeAbility::new));
+
+	public static final DeferredHolder<AbilityType<?>, AbilityType<PartWormholeAbility>> ARM_WORMHOLE = ABILITY_TYPES.register(
+			"arm_wormhole", key -> new AbilityType<>(key, (AbilityType<PartWormholeAbility> abilityType, AbilityId abilityId) -> new PartWormholeAbility(abilityType, abilityId, false)));
+
+	public static final DeferredHolder<AbilityType<?>, AbilityType<PartWormholeAbility>> HEAD_WORMHOLE = ABILITY_TYPES.register(
+			"head_wormhole", key -> new AbilityType<>(key, (AbilityType<PartWormholeAbility> abilityType, AbilityId abilityId) -> new PartWormholeAbility(abilityType, abilityId, true)));
 
 	public static final DeferredHolder<AbilityType<?>, AbilityType<InfiniteRotationNailAbility>> INFINITE_ROTATION_NAIL = ABILITY_TYPES.register(
 			"infinite_rotation_nail", key -> new AbilityType<>(key, InfiniteRotationNailAbility::new));
@@ -180,7 +186,7 @@ public final class AddonStandAbilities {
             "tusk_guard", key -> new AbilityType<>(key, (AbilityType<StandEntityGuardAbility> abilityType, AbilityId abilityId) -> new StandEntityGuardAbility(abilityType, abilityId) {
                 @Override
                 public boolean isAbilityAvailable(Power<?> context) {
-                    return super.isAbilityAvailable(context) && ActDataStandEffect.currentAct(StandPower.get(context.getUser())) == 3 && !TuskAbility.isAct4ShootMode(context.getUser());
+                    return super.isAbilityAvailable(context) && ActDataStandEffect.currentAct(StandPower.get(context.getUser())) == 3 /*&& !TuskAbility.isAct4ShootMode(context.getUser())*/;
                 }
             }));
 	public static final DeferredHolder<AbilityType<?>, AbilityType<StandEntityGrabAbility>> TUSK_GRAB = ABILITY_TYPES.register(
