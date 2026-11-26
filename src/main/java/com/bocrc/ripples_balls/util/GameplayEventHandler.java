@@ -137,7 +137,7 @@ public class GameplayEventHandler {
                         exp *= 10;
                     }
 
-                    standData.addExp(exp, user);
+                    standData.addExp(exp * 0.25f, user);
                 }
             }
         }
