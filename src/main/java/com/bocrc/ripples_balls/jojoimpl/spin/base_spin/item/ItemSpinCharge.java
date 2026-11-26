@@ -39,7 +39,7 @@ public class ItemSpinCharge {
         this.spinCharge = 0;
         this.goldenRectangle = false;
         this.isThrowerOnHorse = false;
-        this.ticksUntilSlowdown = 100;
+        this.ticksUntilSlowdown = 300;
     }
 
     public float getSpinCharge() {
@@ -57,7 +57,7 @@ public class ItemSpinCharge {
     public void consumeSpinCharge(float charge) {
         if (charge < 0) {
             if (!canCharge()) return;
-            ticksUntilSlowdown = 100;
+            ticksUntilSlowdown = 300;
         }
         setSpinCharge(Math.max(0, spinCharge - charge));
     }
@@ -106,7 +106,7 @@ public class ItemSpinCharge {
         spinCharge.ticksUntilSlowdown = Math.max(0, spinCharge.ticksUntilSlowdown - 1);
         if (spinCharge.ticksUntilSlowdown > 0 || spinCharge.getSpinCharge() == 0) return false;
         ItemSpinCharge slowedDown = spinCharge.copy();
-        slowedDown.consumeSpinCharge(0.5f);
+        slowedDown.consumeSpinCharge(0.25f);
         stack.set(AddonItemComponents.SPIN_CHARGE.get(), slowedDown);
         if (slowedDown.getSpinCharge() == 0 && !(stack.getItem() instanceof SteelBallItem)) stack.remove(AddonItemComponents.SPIN_CHARGE.get());
         return true;
@@ -156,7 +156,7 @@ public class ItemSpinCharge {
                     Codec.FLOAT.optionalFieldOf("spinCharge", 0.0F).forGetter(ItemSpinCharge::getSpinCharge),
                     Codec.BOOL.optionalFieldOf("goldenRectangle", false).forGetter(ItemSpinCharge::isGoldenRectangle),
                     Codec.BOOL.optionalFieldOf("isThrowerOnHorse", false).forGetter(ItemSpinCharge::isThrowerOnHorse),
-                    Codec.INT.optionalFieldOf("ticksUntilSlowdown", 100).forGetter(ItemSpinCharge::getTicksUntilSlowdown)
+                    Codec.INT.optionalFieldOf("ticksUntilSlowdown", 300).forGetter(ItemSpinCharge::getTicksUntilSlowdown)
             ).apply(instance, ItemSpinCharge::new)
     );
 
