@@ -19,7 +19,9 @@ import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.ability.*;
 import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.abilities.*;
 import com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.TwentyCenturyBoyDefensivePoseAction;
 import com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.test.GiveSpinAbility;
-import com.bocrc.ripples_balls.jojoimpl.stands.wired.ability.WiredAmbushAbility;
+import com.bocrc.ripples_balls.jojoimpl.stands.wired.ability.WiredSlapAbility;
+import com.bocrc.ripples_balls.jojoimpl.stands.wired.ability.WiredNextBaitAbility;
+import com.bocrc.ripples_balls.jojoimpl.stands.wired.ability.WiredReelAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.ability.WiredHookAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.ability.WiredSendAwayAbility;
 import com.bocrc.ripples_balls.powersystem.standpower.act.ActDataStandEffect;
@@ -257,8 +259,14 @@ public final class AddonStandAbilities {
 	public static final DeferredHolder<AbilityType<?>, AbilityType<WiredHookAbility>> WIRED_HOOK = ABILITY_TYPES.register(
 			"wired_hook", key -> new AbilityType<>(key, WiredHookAbility::new));
 
-	public static final DeferredHolder<AbilityType<?>, AbilityType<WiredAmbushAbility>> WIRED_AMBUSH = ABILITY_TYPES.register(
-			"wired_ambush", key -> new AbilityType<>(key, WiredAmbushAbility::new));
+	public static final DeferredHolder<AbilityType<?>, AbilityType<WiredReelAbility>> WIRED_REEL = ABILITY_TYPES.register(
+			"wired_reel", key -> new AbilityType<>(key, WiredReelAbility::new));
+
+	public static final DeferredHolder<AbilityType<?>, AbilityType<WiredSlapAbility>> WIRED_SLAP = ABILITY_TYPES.register(
+			"wired_slap", key -> new AbilityType<>(key, WiredSlapAbility::new));
+
+	public static final DeferredHolder<AbilityType<?>, AbilityType<WiredNextBaitAbility>> WIRED_NEXT_BAIT = ABILITY_TYPES.register(
+			"wired_next_bait", key -> new AbilityType<>(key, WiredNextBaitAbility::new));
 
 	public static final DeferredHolder<AbilityType<?>, AbilityType<WiredSendAwayAbility>> WIRED_SEND_AWAY = ABILITY_TYPES.register(
 			"wired_send_away", key -> new AbilityType<>(key, WiredSendAwayAbility::new));

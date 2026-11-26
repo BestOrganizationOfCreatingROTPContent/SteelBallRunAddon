@@ -9,6 +9,7 @@ import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.effects.Blademai
 import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.effects.EntityMagnetsEffect;
 import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.effects.MagnetBindingEffect;
 import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.effects.MagnifyParticlesEffect;
+import com.bocrc.ripples_balls.jojoimpl.stands.wired.WiredPortalEffect;
 import com.bocrc.ripples_balls.powersystem.standpower.act.ActDataStandEffect;
 import com.github.standobyte.jojo.core.JojoRegistries;
 import com.github.standobyte.jojo.entityattachment.custom_effect.EntityCustomEffectType;
@@ -41,4 +42,7 @@ public final class AddonStandEffects {
 
 	public static final DeferredHolder<EntityCustomEffectType<?>, EntityCustomEffectType<SoundCloudEffect>> SILENT_WAY = STAND_EFFECT_TYPES.register(
 			"silent_way", key -> new EntityCustomEffectType<>(key, SoundCloudEffect::new));
+
+	public static final DeferredHolder<EntityCustomEffectType<?>, EntityCustomEffectType<WiredPortalEffect>> WIRED_PORTAL = STAND_EFFECT_TYPES.register(
+			"wired_portal", key -> new EntityCustomEffectType<>(key, WiredPortalEffect::new));
 }

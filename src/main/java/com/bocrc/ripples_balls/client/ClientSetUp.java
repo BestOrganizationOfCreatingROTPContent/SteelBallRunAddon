@@ -40,6 +40,7 @@ import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.client.TotBMagni
 import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.client.particles.IronSandParticle;
 import com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.client.TwentyCenturyBoyStandSkinView;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.client.renderer.WiredHookRenderer;
+import com.bocrc.ripples_balls.jojoimpl.stands.wired.client.renderer.WiredPotHookRenderer;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.client.renderer.WiredMouthLayer;
 import com.bocrc.ripples_balls.powersystem.standpower.act.ActedStandType;
 import com.bocrc.ripples_balls.powersystem.standpower.act.client.ActedCosmeticStandStats;
@@ -167,8 +168,9 @@ public class ClientSetUp {
         event.registerEntityRenderer(AddonEntityTypes.CHOCO_SPIKE_NEEDLE.get(), ctx -> new SimpleEntityRenderer<>(ctx)
                 .initResourceModel(RipplesAddon.resLoc("choco_spike_needle"), SimpleEntityModel::new, false)
                 .initTexture(RipplesAddon.resLoc("textures/entity/choco_spike_needle.png"), false));
-      event.registerEntityRenderer(AddonEntityTypes.RAIN_KNIFE.get(), RainKnifeRenderer::new);
-      event.registerEntityRenderer(AddonEntityTypes.WIRED_HOOK.get(), WiredHookRenderer::new);
+        event.registerEntityRenderer(AddonEntityTypes.RAIN_KNIFE.get(), RainKnifeRenderer::new);
+        event.registerEntityRenderer(AddonEntityTypes.WIRED_HOOK.get(), WiredHookRenderer::new);
+        event.registerEntityRenderer(AddonEntityTypes.WIRED_POT_HOOK.get(), WiredPotHookRenderer::new);
         event.registerEntityRenderer(AddonEntityTypes.SEVERED_PART.get(), SeveredPartRenderer::new);
         event.registerEntityRenderer(AddonEntityTypes.SCARY_MONSTERS_WALKABLE_MINION.get(), ctx -> new ScaryMonstersMinionRenderer<>(ctx, "walkable", 0.3F));
         event.registerEntityRenderer(AddonEntityTypes.SCARY_MONSTERS_FLYABLE_MINION.get(), ctx -> new ScaryMonstersMinionRenderer<>(ctx, "flyable", 0.3F));

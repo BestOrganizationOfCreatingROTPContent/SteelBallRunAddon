@@ -32,6 +32,7 @@ import com.bocrc.ripples_balls.powersystem.standpower.act.ActedStandEntity;
 import com.github.standobyte.jojo.adventure.npc.PowerUserMobEntity;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntity;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.entity.WiredHookEntity;
+import com.bocrc.ripples_balls.jojoimpl.stands.wired.entity.WiredPotHookEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
@@ -171,14 +172,23 @@ public final class AddonEntityTypes {
 					.updateInterval(10)
 					.build(createIDFor(key)));
 
-    public static final DeferredHolder<EntityType<?>, EntityType<WiredHookEntity>> WIRED_HOOK = ENTITY_TYPES.register("wired_hook", key ->
-            EntityType.Builder.<WiredHookEntity>of((type, level) -> new WiredHookEntity(type, level), MobCategory.MISC)
-                    .noSave()
-                    .noSummon()
-                    .sized(0.25F, 0.25F)
-                    .clientTrackingRange(32)
-                    .updateInterval(1)
-                    .build(createIDFor(key)));
+	public static final DeferredHolder<EntityType<?>, EntityType<WiredHookEntity>> WIRED_HOOK = ENTITY_TYPES.register("wired_hook", key ->
+			EntityType.Builder.<WiredHookEntity>of(WiredHookEntity::new, MobCategory.MISC)
+					.noSave()
+					.noSummon()
+					.sized(0.25F, 0.25F)
+					.clientTrackingRange(32)
+					.updateInterval(1)
+					.build(createIDFor(key)));
+
+	public static final DeferredHolder<EntityType<?>, EntityType<WiredPotHookEntity>> WIRED_POT_HOOK = ENTITY_TYPES.register("wired_pot_hook", key ->
+			EntityType.Builder.<WiredPotHookEntity>of(WiredPotHookEntity::new, MobCategory.MISC)
+					.noSave()
+					.noSummon()
+					.sized(0.25F, 0.25F)
+					.clientTrackingRange(8)
+					.updateInterval(1)
+					.build(createIDFor(key)));
 
 	public static final DeferredHolder<EntityType<?>, EntityType<ScaryMonstersWalkableMinion>> SCARY_MONSTERS_WALKABLE_MINION = ENTITY_TYPES.register("scary_monsters_walkable_minion", key ->
 			EntityType.Builder.<ScaryMonstersWalkableMinion>of(ScaryMonstersWalkableMinion::new, MobCategory.MISC)

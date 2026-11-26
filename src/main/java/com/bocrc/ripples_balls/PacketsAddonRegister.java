@@ -26,6 +26,7 @@ public class PacketsAddonRegister {
         PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToClient, new HorseClothesSyncPacket.Handler(RipplesAddon.resLoc("horse_clothes")));
         PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToClient, new BodyPartsSyncPacket.Handler(RipplesAddon.resLoc("body_parts")));
         PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToClient, new UpdateAmountPacket.Handler(RipplesAddon.resLoc("sound_storage")));
+        PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToClient, new WiredViewPacket.Handler(RipplesAddon.resLoc("wired_view")));
 
 
         PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToServer, new CorpseScreenOpenPacket.Handler(RipplesAddon.resLoc("corpse_menu")));
@@ -40,6 +41,7 @@ public class PacketsAddonRegister {
         PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToServer, new SelectOwnSoundScreenPacket.Handler(RipplesAddon.resLoc("sound_screen")));
         PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToServer, new TotBDisguiseNicknamePacket.Handler(RipplesAddon.resLoc("totb_disguise_nickname")));
         PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToServer, new TuskWormholeMovePacket.Handler(RipplesAddon.resLoc("tusk_exit_move")));
+        PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToServer, new WiredReelPacket.Handler(RipplesAddon.resLoc("wired_reel")));
 
         PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToClient, new BombSyncPacket.Handler(RipplesAddon.resLoc("bomb_ticks")));
         PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToClient, new BlockTransparencySyncPacket.Handler(RipplesAddon.resLoc("block_transparency")));

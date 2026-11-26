@@ -2,6 +2,7 @@ package com.bocrc.ripples_balls.init.power.stands;
 
 import com.bocrc.ripples_balls.init.power.AddonStandAbilities;
 import com.bocrc.ripples_balls.powersystem.standpower.type.WiredPowerType;
+import com.github.standobyte.jojo.init.power.ModStands;
 import com.github.standobyte.jojo.powersystem.MovesetBuilder;
 import com.github.standobyte.jojo.powersystem.ability.controls.InputKey;
 import com.github.standobyte.jojo.powersystem.ability.controls.InputMethod;
@@ -22,16 +23,41 @@ public class StandInitWired {
 
                 new MovesetBuilder()
                         .addAbility("wired_hook", AddonStandAbilities.WIRED_HOOK)
-                        .withBind(InputMethod.CLICK, InputKey.LMB)
-                        .addAbility("wired_ambush", AddonStandAbilities.WIRED_AMBUSH)
-                        .withBind(InputMethod.CLICK, InputKey.RMB)
-                        .addAbility("wired_send_away", AddonStandAbilities.WIRED_SEND_AWAY)
-                        .withBind(InputMethod.CLICK, InputKey.RMB.withModifier(InputKey.Modifier.SHIFT))
+                        .addAbility("wired_hook_right", AddonStandAbilities.WIRED_HOOK, hook -> {
+                            hook.slot = 1;
+                            hook.isSubAbility = true;
+                        })
+                        .addAbility("wired_reel", AddonStandAbilities.WIRED_REEL)
+                        .addAbility("wired_reel_right", AddonStandAbilities.WIRED_REEL, reel -> {
+                            reel.slot = 1;
+                            reel.isSubAbility = true;
+                        })
+                        .addAbility("wired_slap", AddonStandAbilities.WIRED_SLAP)
+                        .addAbility("wired_slap_right", AddonStandAbilities.WIRED_SLAP, slap -> {
+                            slap.slot = 1;
+                            slap.isSubAbility = true;
+                        })
+                        .addAbility("wired_send_away", AddonStandAbilities.WIRED_SEND_AWAY, send -> send.slot = 1)
+                        .addAbility("wired_next_bait", AddonStandAbilities.WIRED_NEXT_BAIT)
+
+                        .makeControlScheme("hotbar")
+                        .bind("wired_hook", InputMethod.CLICK, InputKey.LMB)
+                        .bind("wired_reel", InputMethod.HOLD, InputKey.LMB)
+                        .bind("wired_hook_right", InputMethod.CLICK, InputKey.RMB)
+                        .bind("wired_reel_right", InputMethod.HOLD, InputKey.RMB)
+                        .bind("wired_slap", InputMethod.CLICK, InputKey.LMB.withModifier(InputKey.Modifier.SHIFT))
+                        .bind("wired_slap_right", InputMethod.CLICK, InputKey.RMB.withModifier(InputKey.Modifier.SHIFT))
+                        .bind("wired_send_away", InputMethod.CLICK, InputKey.RMB.withModifier(InputKey.Modifier.CONTROL))
+                        .makeHotbar(0, ModStands.USE_SPECIAL, ModStands.SWITCH_SPECIAL)
+                        .addToHotbar("wired_next_bait", 0, InputMethod.CLICK)
+                        .finalizeControlScheme()
+
                         .addSkill(StandUnlockableSkill.startingAbility("wired_hook"))
-                        .addSkill(StandUnlockableSkill.unlockableAbility("wired_ambush", 150))
-                        .addSkill(StandUnlockableSkill.unlockableAbility("wired_send_away", 200).prerequisiteSkill("wired_ambush"))
-                , id)
-                .init(stand -> stand.discStoryPartPriority = 26)
-                .discTooltipWIP(true);
+                        .addSkill(StandUnlockableSkill.startingAbility("wired_reel"))
+                        .addSkill(StandUnlockableSkill.startingAbility("wired_slap"))
+                        .addSkill(StandUnlockableSkill.unlockableAbility("wired_next_bait", 100))
+                        .addSkill(StandUnlockableSkill.unlockableAbility("wired_send_away", 200)),
+                id)
+                .init(stand -> stand.discStoryPartPriority = 26);
     }
 }

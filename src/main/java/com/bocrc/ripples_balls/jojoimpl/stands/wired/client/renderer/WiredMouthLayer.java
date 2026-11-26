@@ -1,49 +1,155 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.wired.client.renderer;
 
-import com.bocrc.ripples_balls.init.power.AddonStands;
-import com.bocrc.ripples_balls.jojoimpl.stands.wired.client.renderer.util.WiredRenderUtil;
-import com.github.standobyte.jojo.powersystem.standpower.StandPower;
+import com.bocrc.ripples_balls.RipplesAddon;
+import com.bocrc.ripples_balls.jojoimpl.stands.wired.WiredUtil;
+import com.bocrc.ripples_balls.jojoimpl.stands.wired.entity.WiredHookEntity;
+import com.bocrc.ripples_balls.jojoimpl.stands.wired.entity.WiredPotHookEntity;
+import com.github.standobyte.jojo.client.entityanim.IHumanoidAnimModel;
+import com.github.standobyte.jojo.client.entityanim.player.PlayerAnimRigLoad;
+import com.github.standobyte.jojo.client.entityrender.ModelPartWithName;
+import com.github.standobyte.jojo.client.entityrender.ModelWithExtraFeatures;
+import com.github.standobyte.jojo.client.entityrender.parsemodel.loader.RotpGeckoModelLoader;
+import com.github.standobyte.jojo.util.objects_java.Lerp;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
-
+import it.unimi.dsi.fastutil.ints.Int2DoubleMap;
+import it.unimi.dsi.fastutil.ints.Int2DoubleOpenHashMap;
+import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
+import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
 
+@EventBusSubscriber(modid = RipplesAddon.MOD_ID, value = Dist.CLIENT)
 public class WiredMouthLayer<T extends LivingEntity, M extends HumanoidModel<T>> extends RenderLayer<T, M> {
-    private static final int CABLE_COLOR = 0x9FB0B7BE;
-    private static final int HOOK_COLOR = 0xC0D5DCE4;
+    private static final Int2ObjectMap<MouthState> MOUTH_STATES = new Int2ObjectOpenHashMap<>();
 
     public WiredMouthLayer(RenderLayerParent<T, M> renderer) {
         super(renderer);
     }
 
-    // я пьяный?
-    @Override
-    public void render(PoseStack poseStack, MultiBufferSource buffer, int packedLight, T entity, float limbSwing, float limbSwingAmount,
-            float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
-        if (!hasWired(entity)) return;
+    public static Vec3 getMouthPos(LivingEntity entity, float partialTicks) {
+        float yaw = Mth.lerp(partialTicks, entity.yHeadRotO, entity.yHeadRot);
+        return entity.getEyePosition(partialTicks)
+                .add(entity.getViewVector(partialTicks).scale(0.24))
+                .add(Vec3.directionFromRotation(0, yaw - 90).scale(0.02))
+                .add(0, -0.14, 0);
+    }
 
-        VertexConsumer consumer = buffer.getBuffer(RenderType.lines());
-        poseStack.pushPose();
-        getParentModel().head.translateAndRotate(poseStack);
-        poseStack.translate(0, -0.055F, -0.245F);
-
-        for (float side : new float[] {-0.045F, 0.045F}) {
-            Vec3 start = new Vec3(side, -0.005, 0);
-            Vec3 end = new Vec3(side * 1.3F, 0.01, -0.11);
-            WiredRenderUtil.cable(poseStack, consumer, start, end, CABLE_COLOR, 0, 5);
-            WiredRenderUtil.cross(poseStack, consumer, end, 0.02F, HOOK_COLOR);
+    @SubscribeEvent
+    public static void onClientTick(ClientTickEvent.Post event) {
+        ClientLevel level = Minecraft.getInstance().level;
+        if (level == null) {
+            MOUTH_STATES.clear();
+            return;
         }
+
+        Int2DoubleMap cableLengths = new Int2DoubleOpenHashMap();
+        for (Entity entity : level.entitiesForRendering()) {
+            if (entity instanceof WiredHookEntity hook && hook.getOwner() != null) {
+                LivingEntity owner = hook.getOwner();
+                Vec3 mouthPos = getMouthPos(owner, 1);
+                double length = hook.hasPortalAnchor()
+                        ? mouthPos.distanceTo(Vec3.atCenterOf(hook.getAnchor())) + Vec3.atCenterOf(hook.getAnchor()).distanceTo(hook.position())
+                        : mouthPos.distanceTo(hook.position());
+                cableLengths.merge(owner.getId(), length, Double::sum);
+            } else if (entity instanceof WiredPotHookEntity hook && hook.getOwner() instanceof LivingEntity owner) {
+                Vec3 mouthPos = getMouthPos(owner, 1);
+                double length = mouthPos.distanceTo(WiredUtil.getCauldronWaterCenter(level, hook.getPotPos())) + hook.getAnchor().distanceTo(hook.position());
+                cableLengths.merge(owner.getId(), length, Double::sum);
+            }
+        }
+
+        for (Player player : level.players()) {
+            boolean wiredSummoned = WiredUtil.isWiredSummoned(player);
+            if (!wiredSummoned && !MOUTH_STATES.containsKey(player.getId())) continue;
+
+            MouthState state = MOUTH_STATES.computeIfAbsent(player.getId(), id -> new MouthState());
+            state.tick(wiredSummoned, cableLengths.containsKey(player.getId()), cableLengths.get(player.getId()));
+        }
+
+        MOUTH_STATES.int2ObjectEntrySet().removeIf(entry ->
+                level.getEntity(entry.getIntKey()) == null || entry.getValue().canRemove());
+    }
+
+    @Override
+    public void render(PoseStack poseStack, MultiBufferSource buffer, int packedLight, T entity, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
+        MouthState state = MOUTH_STATES.get(entity.getId());
+        if (state == null) return;
+
+        float openAmount = state.open.lerp(partialTicks);
+        if (openAmount <= 0.001f) return;
+
+        ModelPart root = RotpGeckoModelLoader.getInstance().getModelContainer(RipplesAddon.resLoc("wired_mouth")).getModelRoot();
+        if (root == null) return;
+
+        ModelPart mouth = root.getChild("mouth");
+        ModelPart drum = mouth.getChild("drum");
+        ModelPart jaw = mouth.getChild("jaw");
+
+        drum.z = -3.5f - 0.6f * Mth.clamp((openAmount - 0.35f) / 0.65f, 0, 1);
+        drum.xRot = state.drumAngle.lerp(partialTicks);
+        jaw.xRot = openAmount * 22 * Mth.DEG_TO_RAD;
+
+        poseStack.pushPose();
+        if (((IHumanoidAnimModel) getParentModel()).jojo_rippes$isPlayingAnimation()) {
+            for (ModelPartWithName part : ((ModelWithExtraFeatures) PlayerAnimRigLoad.getModel()).jojo_ripples$getPathToModelPart("head_rot")) {
+                part.part().translateAndRotate(poseStack);
+            }
+        } else getParentModel().head.translateAndRotate(poseStack);
+
+        jaw.getChild("tongue_hooks").visible = !state.hasCables;
+        jaw.getChild("tongue_empty").visible = state.hasCables;
+        jaw.getChild("jaw_skin").visible = false;
+        mouth.render(poseStack, buffer.getBuffer(RenderType.entityCutoutNoCull(RipplesAddon.resLoc("textures/entity/wired_mouth.png"))),
+                packedLight, OverlayTexture.NO_OVERLAY);
+
+        jaw.getChild("jaw_skin").visible = true;
+        jaw.getChild(state.hasCables ? "tongue_empty" : "tongue_hooks").visible = false;
+        jaw.render(poseStack, buffer.getBuffer(RenderType.entityCutoutNoCull(getTextureLocation(entity))),
+                packedLight, OverlayTexture.NO_OVERLAY);
         poseStack.popPose();
     }
 
-    private static boolean hasWired(LivingEntity entity) {
-        StandPower power = StandPower.get(entity);
-        return power != null && power.getPowerType() == AddonStands.WIRED.get() && power.isSummoned();
+    public static class MouthState {
+        public final Lerp.FloatValue open = new Lerp.FloatValue();
+        public final Lerp.FloatValue drumAngle = new Lerp.FloatValue();
+        private float drumSpeed;
+        private double lastCableLength;
+        private boolean hasCables;
+
+        public void tick(boolean wiredSummoned, boolean hasCables, double totalLength) {
+            this.hasCables = hasCables;
+            float targetOpen = !wiredSummoned? 0.0f: hasCables? 1.0f: 0.35f;
+            this.open.set(Mth.approach(this.open.get(), targetOpen, 0.2f), true);
+
+            if (hasCables) {
+                double delta = totalLength - this.lastCableLength;
+                this.drumSpeed = Mth.clamp(this.drumSpeed + (float) (delta / (0.6 * 0.9375 / 16.0)), -12.0f, 12.0f);
+            }
+            this.lastCableLength = totalLength;
+
+            float step = Mth.clamp(this.drumSpeed, -1.6f, 1.6f);
+            this.drumAngle.set(this.drumAngle.get() + step, true);
+            this.drumSpeed -= step;
+        }
+
+        public boolean canRemove() {
+            return this.open.get() <= 0.001f && this.open.prevValue <= 0.001f;
+        }
     }
 }

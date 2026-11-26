@@ -1,16 +1,16 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.wired.ability;
 
-import java.util.List;
-
+import com.bocrc.ripples_balls.jojoimpl.stands.wired.WiredPortalEffect;
+import com.bocrc.ripples_balls.jojoimpl.stands.wired.WiredUtil;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.entity.WiredHookEntity;
+import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 import com.github.standobyte.jojo.powersystem.ability.condition.AbilityUsageContext;
 import com.github.standobyte.jojo.powersystem.ability.condition.ConditionCheck;
-
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
@@ -23,29 +23,45 @@ public class WiredHookAbility extends WiredAbility {
     @Override
     public ConditionCheck checkConditions(AbilityUsageContext context) {
         LivingEntity user = context.power.getUser();
-        if (user != null && getHooks(user).size() >= maxHooks) return ConditionCheck.POSITIVE;
+        if (user != null && WiredUtil.getSlotHook(user, slot) != null) {
+            return ConditionCheck.POSITIVE;
+        }
         return super.checkConditions(context);
+    }
+
+    @Override
+    public ConditionCheck checkSpecificConditions(Power<?> power) {
+        LivingEntity user = power.getUser();
+        if (WiredUtil.hasPotHook(user, slot) && WiredUtil.getWaterAimOffset(user) == null) {
+            return ConditionCheck.createNegative(Component.translatable("jojo_ripples.ability.wired.hooks_busy"));
+        }
+        return ConditionCheck.POSITIVE;
     }
 
     @Override
     public void onClick(Level level, LivingEntity user, FriendlyByteBuf extraClientInput) {
         if (level.isClientSide()) return;
 
-        List<WiredHookEntity> hooks = getHooks(user);
-        if (hooks.size() >= maxHooks) {
-            hooks.forEach(Entity::discard);
-            level.playSound(null, user.blockPosition(), SoundEvents.CHAIN_BREAK, user.getSoundSource(), 0.5F, 1.2F);
+        WiredHookEntity hook = WiredUtil.getMouthHook(user, slot);
+        WiredPortalEffect portal = WiredUtil.getPortal(user);
+        Vec3 aimOffset = portal != null? WiredUtil.getWaterAimOffset(user): null;
+        if (portal != null && aimOffset != null) {
+            if (hook != null) hook.discard();
+            portal.sendHook(aimOffset, slot);
             return;
         }
+        if (portal != null && portal.getHook(slot) != null) return;
 
-        Vec3 look = user.getLookAngle();
-        WiredHookEntity hook = new WiredHookEntity(user, level);
-        hook.fire(user.getEyePosition().add(look.scale(0.35)), look, 2.4F);
-        for (WiredHookEntity other : hooks) {
-            if (other.target != null) hook.avoidId = other.target.getId();
+        Vec3 lookVec = user.getLookAngle();
+        Vec3 spawnPos = WiredHookEntity.getMouthOrigin(user).add(lookVec.scale(0.35));
+        if (hook == null) {
+            hook = new WiredHookEntity(user, level);
+            hook.setSlot(slot);
+            hook.throwHook(spawnPos, lookVec);
+            level.addFreshEntity(hook);
+        } else {
+            hook.throwHook(spawnPos, lookVec);
         }
-        level.addFreshEntity(hook);
-
         level.playSound(null, user.blockPosition(), SoundEvents.FISHING_BOBBER_THROW, user.getSoundSource(), 0.6F, 1.1F);
     }
 }

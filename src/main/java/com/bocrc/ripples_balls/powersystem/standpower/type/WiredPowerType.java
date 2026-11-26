@@ -1,13 +1,11 @@
 package com.bocrc.ripples_balls.powersystem.standpower.type;
 
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
-
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
-import com.bocrc.ripples_balls.jojoimpl.stands.wired.client.renderer.util.WiredRenderUtil;
+import com.bocrc.ripples_balls.jojoimpl.stands.wired.client.renderer.WiredHookRenderer;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.entity.WiredHookEntity;
 import com.github.standobyte.jojo.client.standskin.StandSkin;
 import com.github.standobyte.jojo.client.standskin.StandSkinsScreen;
+import com.github.standobyte.jojo.client.util.functions.ClientUtil;
 import com.github.standobyte.jojo.powersystem.MovesetBuilder;
 import com.github.standobyte.jojo.powersystem.standpower.StandStats;
 import com.github.standobyte.jojo.powersystem.standpower.type.StandCreationSource;
@@ -17,11 +15,12 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import org.joml.Quaternionf;
 
 public class WiredPowerType extends StandType {
@@ -57,9 +56,8 @@ public class WiredPowerType extends StandType {
                 renderManager.setRenderShadow(false);
 
                 RenderSystem.runAsFancy(() -> {
-                    renderManager.render(hook, 0.0, 0.0, 0.0, 0.0F, ticks, gui.pose(), gui.bufferSource(), 15728880);
-                    WiredRenderUtil.cable(gui.pose(), gui.bufferSource().getBuffer(RenderType.lines()),
-                            new Vec3(0.5, 1.05, 0.0), new Vec3(0.0, 0.14, 0.0), 0xFF8D949B, 0.05F, 10);
+                    renderManager.render(hook, 0.0, 0.0, 0.0, 0.0F, ticks, gui.pose(), gui.bufferSource(), ClientUtil.MAX_LIGHT);
+                    WiredHookRenderer.renderRope(gui.pose(), gui.bufferSource(), new Vec3(0.5, 1.05, 0.0), new Vec3(0.0, 0.14, 0.0), 0.05F, ClientUtil.MAX_LIGHT, 0.035F);
                 });
                 gui.flush();
                 renderManager.setRenderShadow(true);
