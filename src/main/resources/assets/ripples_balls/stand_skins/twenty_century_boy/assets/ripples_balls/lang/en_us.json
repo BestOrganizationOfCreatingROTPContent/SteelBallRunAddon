@@ -1,8 +1,6 @@
 {
   "stand_skin.name": "20th Century BOY",
   "stand_skin.desc": "Basic stand skin",
-  "stand.ripples_balls.twenty_century_boy": "20th Century BOY",
-  "stand.ripples_balls.twenty_century_boy.desc": "A Stand which deflects any kind of incoming damage to the ground, as long as the user is staying immobile on their knees.",
   
   "jojo_ripples.skill.20thcb_defense": "Absolute Defense",
   "jojo_ripples.skill.20thcb_defense.desc": "You become invulnerable to all kinds of damage, however, in this state you can't move or use items.",

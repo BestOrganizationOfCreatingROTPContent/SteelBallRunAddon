@@ -1,8 +1,6 @@
 {
   "stand_skin.name": "In a Silent Way",
   "stand_skin.desc": "Basic stand skin",
-  "stand.ripples_balls.silent_way": "In a Silent Way",
-  "stand.ripples_balls.silent_way.desc": "An humanoid Stand type with the ability to store sound and create sound constructs that can be used as hazards",
 
   "jojo_ripples.ability.wae_screen": "Sound Selection",
   "jojo_ripples.skill.wae_screen.desc": "Open an menu where you can select the sound you are gonna use",

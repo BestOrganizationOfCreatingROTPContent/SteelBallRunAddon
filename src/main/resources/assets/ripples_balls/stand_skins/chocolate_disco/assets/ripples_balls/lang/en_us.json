@@ -1,8 +1,6 @@
 {
   "stand_skin.name": "Chocolate Disco",
   "stand_skin.desc": "Basic stand skin",
-  "stand.ripples_balls.chocolate_disco": "Chocolate Disco",
-  "stand.ripples_balls.chocolate_disco.desc": "An armlet Stand that projects a coordinate grid on the ground. By pressing buttons on the armlet, the user can instantly teleport any flying projectile or object to the cell, redirecting attacks with absolute precision",
 
   "jojo_ripples.ability.cs_select_grid": "Select Cell",
   "jojo_ripples.skill.cs_select_grid": "Select Cell",

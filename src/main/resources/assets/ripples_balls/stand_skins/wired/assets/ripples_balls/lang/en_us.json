@@ -1,8 +1,6 @@
 {
   "stand_skin.name": "Wired",
   "stand_skin.desc": "Basic stand skin",
-  "stand.ripples_balls.wired": "Wired",
-  "stand.ripples_balls.wired.desc": "Two hooked cables in the user's mouth",
   
   "jojo_ripples.ability.wired_hook": "Hook",
   "jojo_ripples.skill.wired_hook": "Hook",

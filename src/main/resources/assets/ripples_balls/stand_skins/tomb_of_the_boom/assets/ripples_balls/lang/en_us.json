@@ -1,8 +1,6 @@
 {
-  "stand_skin.name": "Tomb of the Boom",
-  "stand_skin.desc": "Basic stand skin",
-  "stand.ripples_balls.tomb_of_the_boom": "Tomb of the Boom",
-  "stand.ripples_balls.tomb_of_the_boom.desc": "A mid-ranged stand that seems to have power of magnetism. They have control over metal and even can control it contained in such finely dispersed particles as sand.",
+  "stand_skin.name": "Tomb of the Boom 3",
+    "stand_skin.desc": "Tomb of the Boom variation 3 (Basic Stand skin)",
 
   "jojo_ripples.skill.magnify_particles": "Particles Magnetism",
   "jojo_ripples.skill.magnify_particles.controls": "Special ability\nUse Ctrl to cancel",
