@@ -31,7 +31,7 @@ import java.util.Optional;
 
 public class AbsorbIronFromItemAbility extends StandEntityAbility {
     // todo move to ability config
-    public static final float BREAK_EFFICIENCY = 50.0f;
+    public static final float BREAK_EFFICIENCY = 4f;
     public static final int BREAK_SPEED = 1;
 
     public AbsorbIronFromItemAbility(AbilityType<?> abilityType, AbilityId abilityId) {
@@ -103,6 +103,8 @@ public class AbsorbIronFromItemAbility extends StandEntityAbility {
 
         @Override
         public void onActionSet(@javax.annotation.Nullable EntityActionInstance prevAction) {
+            if (level().isClientSide())
+                inputInvSlot = Optional.ofNullable(ContainerSlotInput.cl_HoveredSlot());
             if (inputInvSlot != null && inputInvSlot.isPresent() && powerUser.getEntity(level()) instanceof Player player) {
                 drainedStack = inputInvSlot.get().getItem(player);
             }
@@ -122,14 +124,25 @@ public class AbsorbIronFromItemAbility extends StandEntityAbility {
         private void drainItem(StandPower power) {
             if (drainedStack.isDamageableItem()) {
                 drainAndBreak(power);
-            } else power.consumeStamina(-1, true);
+            } else {
+                power.addStamina(2.4f, true);
+                power.addExp(1f / 20 / 5);
+            }
         }
 
         private void drainAndBreak(StandPower power) {
             int drainedValue = Math.min(BREAK_SPEED, drainedStack.getMaxDamage() - drainedStack.getDamageValue());
-            if (power.getUser() instanceof ServerPlayer player)
+            float multiplier = switch (drainedStack.getRarity()) {
+                case UNCOMMON -> 1.5f;
+                case RARE -> 2.5f;
+                case EPIC -> 4.0f;
+                default -> 1.0f;
+            };
+            if (power.getUser() instanceof ServerPlayer player) {
                 drainedStack.hurtAndBreak(drainedValue, player.serverLevel(), player, i -> {});
-            power.consumeStamina(-drainedValue * BREAK_EFFICIENCY, true);
+                power.addExp(drainedValue * multiplier / 20 / 100);
+            }
+            power.addStamina(drainedValue * BREAK_EFFICIENCY * multiplier, true);
         }
     }
 }

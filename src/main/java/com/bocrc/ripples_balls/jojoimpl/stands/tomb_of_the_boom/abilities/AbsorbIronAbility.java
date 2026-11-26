@@ -18,7 +18,6 @@ import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntityAbili
 import com.github.standobyte.jojo.subsystems.target.ActionTarget;
 import com.github.standobyte.jojo.subsystems.target.ActionTargetAim;
 import com.github.standobyte.jojo.util.functions.DamageUtil;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -87,17 +86,21 @@ public class AbsorbIronAbility extends StandEntityAbility {
                 StandPower standPower = stand.getUserPower();
                 if (standPower == null) return;
                 ActionTarget aimTarget = LivingComponentAction.getAim(performer).getTarget();
+                float staminaGain = 0.0f;
                 if (aimTarget.getEntity() != null && ((aimTarget.getEntity() instanceof LivingEntity livingTarget
                         && JojoDefinitions.canBleed(livingTarget)) || TotBUtil.entityContainsIron(aimTarget.getEntity()))/* && curPhaseTick % 3 == 0*/) {
-                    standPower.consumeStamina(-4.5f, true);
+                    staminaGain = 4.5f;
                     DamageSource source = new DamageSource(DamageUtil.type(level(), AddonDamageType.ABSORB), getPerformer(), getPowerUser());
                     aimTarget.getEntity().hurt(source, 2.0f);
                 } else if (aimTarget.getBlockPos() != null) {
                     BlockState blockState = level().getBlockState(aimTarget.getBlockPos());
                     if (TotBUtil.blockContainsIron(blockState)) {
-                        standPower.consumeStamina(-2.5f, true);
+                        staminaGain = 2.5f;
                     }
                 }
+                standPower.addStamina(staminaGain, true);
+                if (!level().isClientSide())
+                    standPower.addExp(staminaGain / 20 / 5 / 100);
             //}
         }
     }

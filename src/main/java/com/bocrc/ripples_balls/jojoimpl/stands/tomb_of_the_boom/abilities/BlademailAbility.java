@@ -90,11 +90,11 @@ public class BlademailAbility extends StandEntityAbility {
 
         @Override
         public void actionPerformStart() {
+            StandEntity stand = performer instanceof StandEntity s ? s : null;
+            if (stand == null) return;
+            StandPower power = stand.getUserPower();
+            if (power == null) return;
             if (!level().isClientSide()) {
-                StandEntity stand = performer instanceof StandEntity s ? s : null;
-                if (stand == null) return;
-                StandPower power = stand.getUserPower();
-                if (power == null) return;
                 Entity target = castOnSelf? power.getUser(): LivingComponentAction.getAim(performer).getTarget().getEntity();
 
                 if (target instanceof LivingEntity) {
@@ -106,9 +106,10 @@ public class BlademailAbility extends StandEntityAbility {
                 }
                 if (target != null) {
                     castAbilityOn(power, target);
-                    power.consumeStamina(STAMINA_COST);
+                    power.addExp(0.005f);
                 }
             }
+            power.consumeStamina(STAMINA_COST);
         }
 
         private static void castAbilityOn(StandPower power, Entity target) {

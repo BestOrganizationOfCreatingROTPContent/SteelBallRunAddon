@@ -51,7 +51,11 @@ public class DisguiseAbility extends EntityActionAbility {
                 ClientProxy.openScreen(new PlayerDisguiseScreen());
             }
             StandPower standPower = StandPower.get(powerUser.getEntityLiving(level()));
-            if (standPower != null) standPower.consumeStamina(STAMINA_COST);
+            if (standPower != null) {
+                standPower.consumeStamina(STAMINA_COST);
+                if (!level().isClientSide())
+                    standPower.addExp(0.00001f);
+            }
         }
 
         @Override

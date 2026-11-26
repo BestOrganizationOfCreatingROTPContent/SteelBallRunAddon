@@ -123,7 +123,9 @@ public class MagnetBindingEffect extends StandEffectInstance {
                     TotBUtil.pushOnControllingSide(this.chainedWith, resistance.reverse().scale(1 / sizeRatio));
             }
         }
+        // todo add range check
         userPower.consumeStamina(0.5f, true);
+        userPower.addExp(0.001f);
     }
 
     @Override
