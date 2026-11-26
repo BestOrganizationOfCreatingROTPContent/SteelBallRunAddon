@@ -21,7 +21,11 @@ import com.github.standobyte.v1_21_4_stuff.missingmethods.ARGB;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.navigation.ScreenPosition;
+import net.minecraft.client.gui.navigation.ScreenRectangle;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
@@ -82,6 +86,46 @@ public class SpinChargeBar extends HudElement {
         }
     }
 
+    @Override
+    public void updateRectangle(int width, int height) {
+        super.updateRectangle(width, height);
+        if (hud == null) return;
+        PowerHud.Stamina stamina = hud.staminaBar;
+        if (stamina.barSize == null || !stamina.miniBarTransparency.shouldRender()
+                || !stamina.getRectangle().overlaps(getRectangle())) {
+            return;
+        }
+        int staminaHeight = stamina.barSize == Bars.BarSize.MINI ? Bars.HORIZONTAL_WIDTH_MINI : Bars.HORIZONTAL_WIDTH;
+        int shift = stamina.getY() + staminaHeight + 3 - getY();
+        if (shift != 0) {
+            rectangle = new ScreenRectangle(new ScreenPosition(getX(), getY() + shift), width, height);
+        }
+    }
+
+    @Override
+    protected void checkTooltip(double mouseX, double mouseY, DeltaTracker deltaTracker) {
+        SpinData spin = ClientPowerCache.getPower(PowerClass.PLAYER_POWER).getCurTypeData(AddonPlayerPowers.SPIN).orElse(null);
+        if (spin != null && mc.cameraEntity instanceof LivingEntity performer) {
+            ItemSpinCharge mainHand = performer.getItemInHand(InteractionHand.MAIN_HAND).get(AddonItemComponents.SPIN_CHARGE.get());
+            ItemSpinCharge offHand = performer.getItemInHand(InteractionHand.OFF_HAND).get(AddonItemComponents.SPIN_CHARGE.get());
+            float body = spin.getSpinCharge(null, null);
+            float bodyMax = spin.getMaxSpinCharge(null, null);
+            float items = spin.getSpinCharge(mainHand, offHand) - body;
+            float itemsMax = spin.getMaxSpinCharge(mainHand, offHand) - bodyMax;
+            Component title = itemsMax > 0
+                    ? Component.translatable("ripples_hud.spin_charge.items", amount(body, bodyMax), amount(items, itemsMax))
+                    : Component.translatable("ripples_hud.spin_charge.body", amount(body, bodyMax));
+            tooltipText.setTitle(title.copy().withStyle(ChatFormatting.BLACK));
+        }
+        super.checkTooltip(mouseX, mouseY, deltaTracker);
+    }
+
+    private static Component amount(float value, float maxValue) {
+        return Component.translatable("ripples_hud.spin_charge.amount",
+                Component.literal(String.valueOf((int) value)).withStyle(style -> style.withColor(PowerHud.Stamina.color(MathUtil.ratioSafe(value, maxValue)))),
+                Component.literal(String.valueOf((int) maxValue)));
+    }
+
     public static void renderShrinkingHorizontalBar(PoseStack poseStack, float x, float y,
                                                     float barFill, float barLengthFactor,
                                                     ResourceLocation barFillSprite, int fillTint, float alpha) {
@@ -136,5 +180,4 @@ public class SpinChargeBar extends HudElement {
                 0, 0, fullLength, width, length, width,
                 colorMain);
     }
-    
 }

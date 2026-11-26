@@ -5,6 +5,7 @@ import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.util.SpinUtil;
+import com.github.standobyte.jojo.client.input.ClientsideAim;
 import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
@@ -28,7 +29,7 @@ public class GoldenRectangleAbility extends SpinActionAbility {
 
     @Override
     public ConditionCheck checkSpecificConditions(Power<?> power) {
-        var aim = LivingComponentAction.getAim(power.getUser());
+        var aim = power.getUser().level().isClientSide() ? ClientsideAim.playerAim : LivingComponentAction.getAim(power.getUser());
         if (aim == null || aim.getTarget() == null) {
             return ConditionCheck.NEGATIVE;
         }

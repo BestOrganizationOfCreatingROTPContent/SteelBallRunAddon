@@ -1,7 +1,7 @@
 package com.bocrc.ripples_balls.client.renderitem;
 
 import com.bocrc.ripples_balls.RipplesAddon;
-import com.bocrc.ripples_balls.client.entityanim.GunPlayerAnim;
+import com.bocrc.ripples_balls.client.entityanim.GunPlayerAnimDefinition;
 import com.bocrc.ripples_balls.item.guns.GunItem;
 import com.github.standobyte.jojo.client.entityanim.AnimationLoader;
 import com.github.standobyte.jojo.client.entityanim.AnimationSet;
@@ -103,7 +103,7 @@ public class ShotgunRenderer extends CustomItemRenderer {
         }
 
         RotpAnimDefinition equip = anims.getNamedAnim(EQUIP_ANIM);
-        float equipSeconds = GunPlayerAnim.equipSeconds(itemStack);
+        float equipSeconds = GunPlayerAnimDefinition.equipSeconds(itemStack);
         return equip != null && equipSeconds < equip.lengthInSeconds ? equip.calcAnimPose(equipSeconds, 1, null, null) : null;
     }
 }

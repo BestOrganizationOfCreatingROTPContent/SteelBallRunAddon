@@ -1,6 +1,7 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.client.renderer;
 
 import com.bocrc.ripples_balls.RipplesAddon;
+import com.bocrc.ripples_balls.client.entityanim._animbase.PlayerAnimDefinition;
 import com.bocrc.ripples_balls.init.power.AddonStands;
 import com.github.standobyte.jojo.client.ClientGlobals;
 import com.github.standobyte.jojo.client.entityrender.entities.HumanoidLikeModel;
@@ -66,7 +67,7 @@ public class TwentyCenturyBoyLayer<T extends LivingEntity, M extends HumanoidMod
 
         model.setAllVisible(true);
         if (FirstPersonRender.isRenderingFirstPersonAnim) {
-        	FirstPersonRender.disableHumanoidHeadOn1stPersonAnim(model);
+        	PlayerAnimDefinition.hideLikeParent(parentModel, model);
         }
 
         ResourceLocation texture = skin != null ? skin.getStandTexture(TEXTURE) : TEXTURE;
@@ -89,10 +90,10 @@ public class TwentyCenturyBoyLayer<T extends LivingEntity, M extends HumanoidMod
         float alpha = stand.unsummonAlpha(partialTick);
         int color = ARGB.white(alpha);
 
-		FirstPersonModelLayer.defaultRender(side, poseStack, 
-				buffer, light, entity, 
-				entityRenderer, 
-				model, texture, 
+		FirstPersonModelLayer.defaultRender(side, poseStack,
+				buffer, light, entity,
+				entityRenderer,
+				model, texture,
 				color);
 	}
 }

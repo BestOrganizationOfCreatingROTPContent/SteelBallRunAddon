@@ -1,6 +1,4 @@
 {
   "stand_skin.name": "Tubular Bells",
-  "stand_skin.desc": "Basic stand skin",
-  "stand.ripples_balls.tubular_bells": "Tubular Bells",
-  "stand.ripples_balls.tubular_bells.desc": "Turns metal objects into balloon animals that come back as metal when they reach their target"
+  "stand_skin.desc": "Basic stand skin"
 }

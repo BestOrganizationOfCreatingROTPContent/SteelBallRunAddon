@@ -1,5 +1,6 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.cream_starter;
 
+import com.bocrc.ripples_balls.client.entityanim._animbase.FirstPersonParts;
 import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.component.CreamStarterData;
 import com.github.standobyte.jojo.powersystem.Power;
@@ -15,7 +16,7 @@ import net.minecraft.world.item.ItemStack;
 
 import java.util.function.Function;
 
-public class CreamStarterAbility extends EntityActionAbility {
+public class CreamStarterAbility extends EntityActionAbility implements FirstPersonParts {
 
 
     public CreamStarterAbility(AbilityType<?> abilityType, AbilityId abilityId) {
@@ -56,8 +57,4 @@ public class CreamStarterAbility extends EntityActionAbility {
     public int meatNeeded() {
         return 0;
     }
-
-
-
-
 }

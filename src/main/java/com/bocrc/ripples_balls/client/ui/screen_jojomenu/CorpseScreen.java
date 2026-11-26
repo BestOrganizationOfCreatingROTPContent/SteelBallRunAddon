@@ -5,6 +5,8 @@ import com.bocrc.ripples_balls.client.entityrenderer.CorpseRenderer;
 import com.bocrc.ripples_balls.client.ui.screen_jojomenu.container.CorpseMenu;
 import com.bocrc.ripples_balls.entity.CorpseEntity;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
+import com.bocrc.ripples_balls.init.AddonItems;
+import com.bocrc.ripples_balls.item.CorpsePartItem;
 import com.github.standobyte.jojo.client.ui.screen_jojomenu.IJojoMenuScreen;
 import com.github.standobyte.jojo.client.ui.screen_jojomenu.Tab;
 import com.github.standobyte.jojo.client.ui.screen_jojomenu.TabCategory;
@@ -22,10 +24,15 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.items.SlotItemHandler;
+import net.neoforged.neoforge.registries.DeferredItem;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
 import org.joml.Quaternionf;
 import org.joml.Vector2f;
+
+import java.util.List;
 
 public class CorpseScreen extends AbstractContainerScreen<CorpseMenu> implements IJojoMenuScreen {
     public static final ResourceLocation WINDOW = RipplesAddon.resLoc("textures/gui/paper_style/sbr_corpse.png");
@@ -80,6 +87,26 @@ public class CorpseScreen extends AbstractContainerScreen<CorpseMenu> implements
         BlitFloat.blit(guiGraphics.pose(), Minecraft.getInstance(), CorpseMenu.TEXTURE,
                 slot.x - width / 20.0f, slot.y - height / 20.0f, width, height, 0, 0, 0,
                 width, height, 20, 20, BlitFloat.NO_TINT);
+
+        if (slot.hasItem() || !(slot instanceof SlotItemHandler handlerSlot)) return;
+        ItemStack part = missingPart(handlerSlot.getSlotIndex());
+        if (part.isEmpty()) return;
+        guiGraphics.renderFakeItem(part, slot.x, slot.y);
+        guiGraphics.pose().pushPose();
+        guiGraphics.pose().translate(0, 0, 200);
+        guiGraphics.fill(slot.x, slot.y, slot.x + 16, slot.y + 16, 0xA0EEF0F2);
+        guiGraphics.pose().popPose();
+    }
+
+    private static ItemStack missingPart(int slotIndex) {
+        for (DeferredItem<CorpsePartItem> item : List.of(AddonItems.SAINTS_SKULL, AddonItems.SAINTS_EYE, AddonItems.SAINTS_BODY,
+                AddonItems.SAINTS_SPINE, AddonItems.SAINTS_HEART, AddonItems.SAINTS_RIGHT_ARM, AddonItems.SAINTS_LEFT_ARM,
+                AddonItems.SAINTS_RIGHT_LEG, AddonItems.SAINTS_LEFT_LEG)) {
+            if (item.get().getType().ordinal() - 1 == slotIndex) {
+                return item.toStack();
+            }
+        }
+        return ItemStack.EMPTY;
     }
 
     @Override

@@ -27,7 +27,6 @@ public final class MandomClientHandler {
 
     public static void triggerRewindEffect() {
         effectStartMillis = Util.getMillis();
-        MandomParticleRewind.start();
     }
 
     public static void onRevived(LivingEntity entity) {

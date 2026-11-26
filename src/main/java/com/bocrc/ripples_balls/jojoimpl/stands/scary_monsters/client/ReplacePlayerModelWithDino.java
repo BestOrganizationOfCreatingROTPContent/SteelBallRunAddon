@@ -1,7 +1,7 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.client;
 
 import com.bocrc.ripples_balls.RipplesAddon;
-import com.bocrc.ripples_balls.client.entityanim.SmoothAnimTransition;
+import com.bocrc.ripples_balls.client.entityanim._animbase.SmoothAnimTransition;
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.power.AddonStandAbilities;
 import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ScaryMonstersStandSummon;
@@ -144,7 +144,7 @@ public class ReplacePlayerModelWithDino {
 					PlayerModel model = getDioSaurModel(scaryMonstersSkin);
 					ResourceLocation texture = scaryMonstersSkin.getTexture(SM_DIOSAUR_TEXTURE_PATH);
 
-					SmoothAnimTransition smoothAnim = SmoothAnimTransition.fromLastFrame(entity);
+					DinoAnimTransition smoothAnim = DinoAnimTransition.fromLastFrame(entity);
 					float time = entity.tickCount + partialTick;
 					boolean crouching = entity.isCrouching();
 					ActionAnimIdentifier animToUse = crouching ? CROUCH_IDLE_ANIM : IDLE_ANIM;
@@ -300,7 +300,8 @@ public class ReplacePlayerModelWithDino {
 							overlayAims = !overlayName.equals("trident_charge");
 						}
 					}
-					smoothAnim.updateOverlay(overlayAnim, overlayTicks, time, overlayAims);
+					smoothAnim.updateOverlay(overlayAnim, overlayTicks, time);
+					if (overlayAnim != null) smoothAnim.overlayAims = overlayAims;
 					if (smoothAnim.overlayAnim != null) {
 						smoothAnim.overlayPose = pose -> {
 							SmoothAnimTransition.applyOverlay(pose, smoothAnim.overlayAnim, smoothAnim.overlayTicks, smoothAnim.overlayAmount, false);
@@ -413,18 +414,8 @@ public class ReplacePlayerModelWithDino {
 		rootPose.getEulerAnglesZYX(all.rotationOffset).sub(rootInit.xRot, rootInit.yRot, rootInit.zRot);
 	}
 
-	@SubscribeEvent(priority = EventPriority.LOWEST)
-	public static void hybridBarrageAnim(ReplacePlayerModelEvent event) {
-		LivingEntity entity = event.getEntity();
-		if (!ScaryMonstersStandSummon.isInHybridForm(entity)) return;
-		float barrageTime = ScaryMonstersBarrageAbility.barrageTime(entity, event.getPartialTick());
-		if (barrageTime >= 0) {
-			event.setAnimation(new ScaryMonstersBarrageAnim(barrageTime));
-		}
-	}
-
 	@Nullable
-	public static Consumer<AnimFramePose> actionAddedPose(LivingEntity entity, StandSkin skin, @Nullable SmoothAnimTransition smoothAnim, float partialTick) {
+	public static Consumer<AnimFramePose> actionAddedPose(LivingEntity entity, StandSkin skin, @Nullable DinoAnimTransition smoothAnim, float partialTick) {
 		EntityActionInstance action = LivingComponentAction.getCurEntityAction(entity);
 		if (action == null || action.getPhase() == null) return null;
 		ActionAnimIdentifier animId = actionAddedAnim(action, smoothAnim, entity.tickCount + partialTick, partialTick);
@@ -447,7 +438,7 @@ public class ReplacePlayerModelWithDino {
 	private static final float BARRAGE_LOOP_TICKS = 6;
 
 	@Nullable
-	private static ActionAnimIdentifier actionAddedAnim(EntityActionInstance action, @Nullable SmoothAnimTransition smoothAnim, float time, float partialTick) {
+	private static ActionAnimIdentifier actionAddedAnim(EntityActionInstance action, @Nullable DinoAnimTransition smoothAnim, float time, float partialTick) {
         switch (action.ability) {
             case ScaryMonstersTailSwipeAbility scaryMonstersTailSwipeAbility -> {
                 return TAIL_SWIPE_ANIM;
@@ -674,7 +665,7 @@ public class ReplacePlayerModelWithDino {
 				RotpAnimDefinition anim = replacement.standSkin.getAnimation(SM_DIOSAUR_ANIMS_PATH, IDLE_ANIM);
 				AnimFramePose pose = anim.calcAnimPose(null, null, 0, 1);
 				if (entity instanceof LivingEntity living) {
-					SmoothAnimTransition smooth = replacement.animation instanceof SmoothAnimTransition __ ? __ : null;
+					DinoAnimTransition smooth = replacement.animation instanceof DinoAnimTransition __ ? __ : null;
 					Consumer<AnimFramePose> actionPose = actionAddedPose(living, replacement.standSkin, smooth, ClientUtil.partialTick());
 					if (actionPose != null) {
 						AnimFramePose added = new AnimFramePose();

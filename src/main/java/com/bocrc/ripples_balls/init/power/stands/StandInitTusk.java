@@ -122,7 +122,7 @@ public class StandInitTusk {
                 .addSkill(StandUnlockableSkill.unlockableAbility("act_4", 125).prerequisiteSkill("act_1","act_2", "act_3"))
                 .addSkill(StandUnlockableSkill.unlockableAbility("infinite_rotation_nail", 250).prerequisiteSkill("act_4"))
                 .addSkill(StandUnlockableSkill.startingAbility("punch").prerequisiteSkill("act_4"))
-                        .addSkill(StandUnlockableSkill.startingAbility("heavy_punch").prerequisiteSkill("punch"))
+                .addSkill(StandUnlockableSkill.startingAbility("heavy_punch").prerequisiteSkill("punch"))
                 .addSkill(StandUnlockableSkill.startingAbility("barrage").prerequisiteSkill("heavy_punch"))
                 .addSkill(StandUnlockableSkill.startingAbility("grab").prerequisiteSkill("barrage"))
                 .addSkill(StandUnlockableSkill.startingAbility("guard").prerequisiteSkill("grab"))
@@ -130,9 +130,9 @@ public class StandInitTusk {
                 // 200x200, skill box 26х26, for default abilities 26 + 10 and for humanoid skills 26 + 5
                 .generateSkillTreeUI(layout -> {
                     layout.setPosition("act_1", 		 0,  0);
-                    layout.setPosition("act_2", 	 60,  0);
-                    layout.setPosition("act_3", 			125,  0);
-                    layout.setPosition("act_4", 		180,  0);
+                    layout.setPosition("act_2", 	 40,  0);
+                    layout.setPosition("act_3", 			80,  0);
+                    layout.setPosition("act_4", 		172,  0);
                     layout.setConnectivityDirection("act_2", "act_3", Orientation.HORIZONTAL);
                     layout.setConnectivityDirection("act_3", "act_4", Orientation.HORIZONTAL);
 
@@ -146,24 +146,24 @@ public class StandInitTusk {
                     layout.setPosition("nail_barrage", 				 0, 147);
                     layout.setConnectivityDirection("act_1", "nail_barrage", Orientation.VERTICAL);
 
-                    layout.setPosition("golden_rectangle", 				 60, 39);
+                    layout.setPosition("golden_rectangle", 				 40, 39);
                     layout.setConnectivityDirection("act_2", "golden_rectangle", Orientation.VERTICAL);
 
-                    layout.setPosition("arm_wormhole", 				 125, 39);
+                    layout.setPosition("arm_wormhole", 				 80, 39);
                     layout.setConnectivityDirection("act_3", "arm_wormhole", Orientation.VERTICAL);
 
-                    // 180
+                    // 172 акт 4, 190 правая часть и 154 левая часть, ровно и вкусно
                     layout.setConnectivityDirection("act_4", "punch", Orientation.VERTICAL);
-                    layout.setPosition("punch", 				 164, 39);
-                    layout.setPosition("heavy_punch", 				 164, 70);
+                    layout.setPosition("punch", 				 190, 39);
+                    layout.setPosition("heavy_punch", 				 190, 70);
                     layout.setConnectivityDirection("heavy_punch", "punch", Orientation.VERTICAL);
-                    layout.setPosition("barrage", 				 164, 101);
+                    layout.setPosition("barrage", 				 190, 101);
                     layout.setConnectivityDirection("barrage", "heavy_punch", Orientation.VERTICAL);
-                    layout.setPosition("grab", 				 164, 132);
-                    layout.setPosition("guard", 				 164, 163);
+                    layout.setPosition("grab", 				 190, 132);
+                    layout.setPosition("guard", 				 190, 163);
                     layout.setConnectivityDirection("guard", "grab", Orientation.VERTICAL);
 
-                    layout.setPosition("infinite_rotation_nail", 				 198, 39);
+                    layout.setPosition("infinite_rotation_nail", 				 154, 39);
                     layout.setConnectivityDirection("act_4", "infinite_rotation_nail", Orientation.VERTICAL);
                 })
                 , AddonEntityTypes.ACTED_STAND.get(),

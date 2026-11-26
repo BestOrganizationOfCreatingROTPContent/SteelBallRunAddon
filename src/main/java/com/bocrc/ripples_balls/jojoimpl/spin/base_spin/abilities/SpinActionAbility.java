@@ -1,5 +1,6 @@
 package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.abilities;
 
+import com.bocrc.ripples_balls.client.entityanim._animbase.FirstPersonParts;
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.init.power.AddonPlayerPowers;
@@ -7,7 +8,6 @@ import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.SpinData;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
 import com.github.standobyte.jojo.powersystem.Power;
-import com.github.standobyte.jojo.powersystem.PowerData;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 import com.github.standobyte.jojo.powersystem.ability.EntityActionAbility;
@@ -26,7 +26,7 @@ import net.minecraft.world.item.ItemStack;
 
 import java.util.function.Function;
 
-public class SpinActionAbility extends EntityActionAbility {
+public class SpinActionAbility extends EntityActionAbility implements FirstPersonParts {
     public SpinActionAbility(AbilityType<?> abilityType, AbilityId abilityId, Function<EntityActionType, ? extends EntityActionInstance> createActionObj) {
         super(abilityType, abilityId, createActionObj);
     }

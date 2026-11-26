@@ -22,6 +22,7 @@ public class ChargeNailSpinAbility extends TuskAbility {
     public ChargeNailSpinAbility(AbilityType<?> abilityType, AbilityId abilityId) {
         super(abilityType, abilityId, ChargeNailSpinAbility.ChargeNailSpin::new);
         setButtonHoldPhase(ActionPhase.PERFORM);
+        setDefaultPhaseLength(ActionPhase.RECOVERY, 4);
     }
 
     @Override

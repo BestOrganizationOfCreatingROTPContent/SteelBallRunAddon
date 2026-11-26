@@ -28,7 +28,6 @@ public class AddonAdvancementProvider extends AdvancementProvider {
     }
 
     private static class Achievements implements AdvancementSubProvider {
-        // todo revamp (это пиздец)
         @Override
         public void generate(HolderLookup.Provider registries, Consumer<AdvancementHolder> saver) {
             AdvancementHolder root = Advancement.Builder.advancement()
@@ -38,7 +37,7 @@ public class AddonAdvancementProvider extends AdvancementProvider {
                     .addCriterion("done", PlayerTrigger.TriggerInstance.tick())
                     .save(saver, RipplesAddon.resLoc("root").toString());
 
-            // <=== Mandom ===>
+            // <=== Stands ===>
             achievement(saver, root, "first_rewind", icon(AchievementIconComponent.stand(AddonStands.MANDOM.getId())), AdvancementType.TASK);
 
             // <=== Spin ===>

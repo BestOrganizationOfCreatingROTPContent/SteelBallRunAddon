@@ -35,16 +35,15 @@ public class NailHudElement extends HudElement {
     @Override
     public void renderElement(GuiGraphics guiGraphics, DeltaTracker deltaTracker) {
         Minecraft mc = Minecraft.getInstance();
-        int x = getX() + 8;
+        int x = getX();
         int y = getY();
         NailData nails = mc.player.getData(AddonDataAttachmentTypes.NAILS.get());
         StandSkin standSkin = StandSkinsLoader.getCurSkin();
         ResourceLocation texture = standSkin.getTexture(RipplesAddon.resLoc("textures/gui/nail.png"));
         for (int i = 0; i < 10; i++) {
             NailData.Nail nail = nails.getNails()[i];
-            nail.updateRotation();
             guiGraphics.pose().pushPose();
-            guiGraphics.pose().rotateAround(Axis.ZP.rotationDegrees(-nail.getRotationDegrees()), x + 10 * i + 4, y + 4, 0);
+            guiGraphics.pose().rotateAround(Axis.ZP.rotationDegrees(-nail.getRotationDegrees(deltaTracker.getGameTimeDeltaPartialTick(false))), x + 10 * i + 4, y + 4, 0);
             BlitFloat.blit(guiGraphics.pose(), mc, texture, x + 10 * i, y, 8, 8, 0, (nail.nailIsPresent() ? nail.getSpinCharge() == NAIL_MAX_SPIN_CHARGE ? 10 : 5 : 0), 0, 4, 4, 32, 32, ARGB.white(1));
             guiGraphics.pose().popPose();
         }

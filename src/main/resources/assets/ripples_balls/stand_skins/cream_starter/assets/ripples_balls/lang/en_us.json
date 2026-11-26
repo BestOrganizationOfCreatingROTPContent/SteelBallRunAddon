@@ -1,8 +1,6 @@
 {
   "stand_skin.name": "Cream Starter",
   "stand_skin.desc": "Basic stand skin",
-  "stand.ripples_balls.cream_starter": "Cream Starter",
-  "stand.ripples_balls.cream_starter.desc": "A power-type item Stand, this spray can can turn meat into a type of cream that allows its user to use it in the most convenient way. Unlike other stands it can be seen and used by no-Stand Users",
 
   "jojo_ripples.ability.cs_shot": "Shot Meat Cream",
   "jojo_ripples.skill.cs_shot": "Shot Meat Cream",

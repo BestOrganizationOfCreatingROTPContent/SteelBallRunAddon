@@ -68,7 +68,6 @@
     "client.LevelRendererMixin",
     "client.LivingEntityRendererMixin",
     "client.MarkerOffsetMixin",
-    "client.ParticleEngineMixin",
     "client.PigRendererMixin",
     "client.PlayerInfoMixin",
     "client.PlayerItemInHandLayerMixin",
@@ -82,7 +81,6 @@
     "client.accessor.EmptyTextureStateShardAccessor",
     "client.accessor.ParticleAccessor",
     "client.accessor.ParticleEngineAccessor",
-    "client.accessor.TextureSheetParticleAccessor",
     "client.firstperson.ItemInHandRendererMixin",
     "client.item_rotation.ItemInHandRendererSpinMixin",
     "client.item_rotation.ItemRendererMixin"

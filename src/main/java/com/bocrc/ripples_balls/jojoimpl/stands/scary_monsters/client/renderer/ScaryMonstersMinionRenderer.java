@@ -11,7 +11,7 @@ import java.util.WeakHashMap;
 import javax.annotation.Nullable;
 
 import com.bocrc.ripples_balls.RipplesAddon;
-import com.bocrc.ripples_balls.client.entityanim.SmoothAnimTransition;
+import com.bocrc.ripples_balls.client.entityanim._animbase.SmoothAnimTransition;
 import com.bocrc.ripples_balls.init.power.AddonStands;
 import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.entity.minions.ScaryMonstersFlyableMinion;
 import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.entity.minions.ScaryMonstersMinion;

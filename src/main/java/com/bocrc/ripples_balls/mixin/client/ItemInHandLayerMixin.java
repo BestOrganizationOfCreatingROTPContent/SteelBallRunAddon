@@ -26,8 +26,8 @@ public class ItemInHandLayerMixin {
     }
 
     @Inject(method = "renderArmWithItem", at = @At("HEAD"), cancellable = true)
-    private void ripples_balls$hideOffhandWithGun(LivingEntity entity, ItemStack stack, ItemDisplayContext context, HumanoidArm arm, PoseStack poseStack, MultiBufferSource buffer, int light, CallbackInfo ci) {
-        if (stack == entity.getOffhandItem() && entity.getMainHandItem().getItem() instanceof GunItem) {
+    private void ripples_balls$hideItemWithGun(LivingEntity entity, ItemStack stack, ItemDisplayContext context, HumanoidArm arm, PoseStack poseStack, MultiBufferSource buffer, int light, CallbackInfo ci) {
+        if (GunItem.isHiddenInHand(entity, stack)) {
             ci.cancel();
         }
     }

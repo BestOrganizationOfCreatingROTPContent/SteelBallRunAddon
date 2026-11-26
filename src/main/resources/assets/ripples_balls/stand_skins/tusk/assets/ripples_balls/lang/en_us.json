@@ -1,8 +1,6 @@
 {
   "stand_skin.name": "Tusk",
   "stand_skin.desc": "Basic stand skin",
-  "stand.ripples_balls.tusk": "Tusk",
-  "stand.ripples_balls.tusk.desc": "A Stand awakened by the Spin that grows through four Acts. It fires its user's fingernails as spinning bullets",
   
   "jojo_ripples.ability.shoot_nail": "Nail Shot",
   "jojo_ripples.ability.charge_nail_spin": "Charge Nail Spin",

@@ -19,8 +19,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class StandSkinActAnimMixin {
     private static int ripples_balls$currentAct(StandSkin skin) {
         if (!(StandType.fromId(skin.standTypeId) instanceof ActedStandType)) return -1;
-        int act = ClientActCache.clientAct();
-        return act < 0 ? -1 : act + 1;
+        return Math.max(ClientActCache.clientAct(), 0) + 1;
     }
 
     @Inject(method = "getStandAnimation(Lcom/github/standobyte/jojo/powersystem/entityaction/ActionAnimIdentifier;)Lcom/github/standobyte/jojo/client/entityanim/RotpAnimDefinition;", at = @At("HEAD"), cancellable = true, remap = false)

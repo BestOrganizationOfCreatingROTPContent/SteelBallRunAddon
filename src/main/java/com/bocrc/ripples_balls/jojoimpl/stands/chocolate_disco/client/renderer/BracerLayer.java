@@ -9,6 +9,7 @@ import com.github.standobyte.jojo.client.entityrender.ModelPartWithName;
 import com.github.standobyte.jojo.client.entityrender.ModelWithExtraFeatures;
 import com.github.standobyte.jojo.client.entityrender.entities.SimpleEntityModel;
 import com.github.standobyte.jojo.client.firstperson.FirstPersonModelLayer;
+import com.github.standobyte.jojo.client.firstperson.FirstPersonRender;
 import com.github.standobyte.jojo.client.standskin.StandSkin;
 import com.github.standobyte.jojo.client.standskin.StandSkinsLoader;
 import com.github.standobyte.jojo.mechanics.clothes.mannequin.MannequinEntity;
@@ -44,9 +45,11 @@ public class BracerLayer<T extends LivingEntity, M extends HumanoidModel<T>> ext
             return;
         }
         Minecraft mc = Minecraft.getInstance();
-        if (t == mc.player && mc.options.getCameraType().isFirstPerson()) {
+        if (t == mc.player && mc.options.getCameraType().isFirstPerson() && !FirstPersonRender.isRenderingFirstPersonAnim) {
             return;
         }
+        HumanoidArm arm = t.getMainArm().getOpposite();
+        if (!(arm == HumanoidArm.LEFT ? getParentModel().leftArm : getParentModel().rightArm).visible) return;
 
         StandPower power = StandPower.get(t);
         if (power != null && power.getPowerType() == AddonStands.CHOCOLATE_DISCO.get() && power.isSummoned()) {
