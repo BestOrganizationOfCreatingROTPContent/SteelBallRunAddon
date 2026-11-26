@@ -43,5 +43,13 @@
   "jojo_ripples.skill.chase_target": "Chase",
   "jojo_ripples.skill.chase_target.controls": "Special ability",
   "jojo_ripples.skill.chase_target.desc": "Chases targets in range binding them with iron sand.",
-  "jojo_ripples.ability.chase_target": "Chase"
+  "jojo_ripples.ability.chase_target": "Chase",
+  "jojo_ripples.skill.absorb_iron": "Absorb Iron",
+  "jojo_ripples.skill.absorb_iron.controls": "\uEAFD",
+  "jojo_ripples.skill.absorb_iron.desc": "Absorbs iron from surrounding blocks and entities.",
+  "jojo_ripples.ability.absorb_iron": "Absorb Iron",
+  "jojo_ripples.skill.absorb_iron_from_item": "Absorb Iron from Inventory",
+  "jojo_ripples.skill.absorb_iron_from_item.controls": "I on an item",
+  "jojo_ripples.skill.absorb_iron_from_item.desc": "Absorbs iron from items.",
+  "jojo_ripples.ability.absorb_iron_from_item": "Absorb Iron from Inventory"
 }
