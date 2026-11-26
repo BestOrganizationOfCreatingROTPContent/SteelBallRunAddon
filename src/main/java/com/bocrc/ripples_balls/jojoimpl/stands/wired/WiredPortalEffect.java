@@ -3,6 +3,9 @@ package com.bocrc.ripples_balls.jojoimpl.stands.wired;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.entity.WiredPotHookEntity;
 import com.bocrc.ripples_balls.network.toClient.WiredViewPacket;
 import com.github.standobyte.jojo.entityattachment.custom_effect.EntityCustomEffectType;
+import com.github.standobyte.jojo.init.ModEntityAttributes;
+import com.github.standobyte.jojo.subsystems.target.ActionTarget;
+import com.github.standobyte.jojo.subsystems.target.HitResultUtil;
 import com.github.standobyte.jojo.powersystem.standpower.effect.StandEffectInstance;
 import com.github.standobyte.jojo.util.functions.JojoModUtil;
 import it.unimi.dsi.fastutil.ints.IntOpenHashSet;
@@ -39,7 +42,6 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-import java.util.Optional;
 
 public class WiredPortalEffect extends StandEffectInstance {
     public static final int TERRAIN_RADIUS = 36;
@@ -317,17 +319,13 @@ public class WiredPortalEffect extends StandEffectInstance {
         }
 
         Vec3 cameraPos = exitPos.add(0, TERRAIN_RADIUS, 0);
-        Vec3 rayEnd = cameraPos.add(exitPos.add(offset.x, 0, offset.z).subtract(cameraPos).normalize().scale(108));
+        Vec3 aimDir = exitPos.add(offset.x, 0, offset.z).subtract(cameraPos).normalize();
+        Vec3 rayEnd = cameraPos.add(aimDir.scale(108));
 
-        LivingEntity aimedEntity = null;
-        double closestDistSqr = Double.MAX_VALUE;
-        for (LivingEntity candidate : level.getEntitiesOfClass(LivingEntity.class, new AABB(cameraPos, rayEnd).inflate(3), e -> e != user && e.isAlive() && !e.isSpectator())) {
-            Optional<Vec3> clip = candidate.getBoundingBox().inflate(0.3).clip(cameraPos, rayEnd);
-            if (clip.isPresent() && cameraPos.distanceToSqr(clip.get()) < closestDistSqr) {
-                closestDistSqr = cameraPos.distanceToSqr(clip.get());
-                aimedEntity = candidate;
-            }
-        }
+        ActionTarget aimed = HitResultUtil.clip(cameraPos, aimDir, 108, 108, level,
+                e -> e instanceof LivingEntity && e.isAlive() && !e.isSpectator(),
+                ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, user, user.getAttributeValue(ModEntityAttributes.STAND_PRECISION));
+        LivingEntity aimedEntity = aimed.getEntity() instanceof LivingEntity living? living: null;
 
         Vec3 targetPos;
         if (aimedEntity != null) {

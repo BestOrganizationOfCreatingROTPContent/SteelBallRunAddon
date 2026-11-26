@@ -3,6 +3,7 @@ package com.bocrc.ripples_balls.jojoimpl.stands.wired.entity;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.WiredUtil;
 import com.github.standobyte.jojo.customobjects.entity_projectile.ModdedProjectileEntity;
+import com.github.standobyte.jojo.util.functions.FriendlyFireCheck;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -220,7 +221,7 @@ public class WiredHookEntity extends ModdedProjectileEntity {
             Vec3 swingDir = rightVec.scale(Mth.cos(angle)).subtract(lookVec.scale(Mth.sin(angle)));
             if (slapEndAngle < slapStartAngle) swingDir = swingDir.reverse();
             DamageSource damageSource = owner instanceof Player player ? damageSources().playerAttack(player) : damageSources().mobAttack(owner);
-            for (LivingEntity hitTarget : level().getEntitiesOfClass(LivingEntity.class, new AABB(prevPos, position()).inflate(0.6), e -> canHookEntity(e, owner))) {
+            for (LivingEntity hitTarget : level().getEntitiesOfClass(LivingEntity.class, new AABB(prevPos, position()).inflate(0.6), e -> canHookEntity(e, owner) && FriendlyFireCheck.isAllowedToHurt(owner, e))) {
                 if (hitTarget.hurt(damageSource, 4)) {
                     hitTarget.knockback(0.7, -swingDir.x, -swingDir.z);
                     level().playSound(null, hitTarget.blockPosition(), SoundEvents.CHAIN_HIT, getSoundSource(), 0.9F, 0.9F);

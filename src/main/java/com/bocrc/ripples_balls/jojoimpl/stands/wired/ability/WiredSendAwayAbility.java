@@ -3,10 +3,13 @@ package com.bocrc.ripples_balls.jojoimpl.stands.wired.ability;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.WiredPortalEffect;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.WiredUtil;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.entity.WiredHookEntity;
+import com.github.standobyte.jojo.init.ModEntityAttributes;
 import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 import com.github.standobyte.jojo.powersystem.ability.condition.ConditionCheck;
+import com.github.standobyte.jojo.subsystems.target.ActionTarget;
+import com.github.standobyte.jojo.subsystems.target.HitResultUtil;
 import it.unimi.dsi.fastutil.ints.IntOpenHashSet;
 import it.unimi.dsi.fastutil.ints.IntSet;
 import net.minecraft.core.BlockPos;
@@ -14,9 +17,8 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.projectile.ProjectileUtil;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
@@ -29,12 +31,10 @@ public class WiredSendAwayAbility extends WiredAbility {
     private static LivingEntity findTarget(LivingEntity user, List<WiredHookEntity> hooks) {
         IntSet hookedIds = new IntOpenHashSet();
         hooks.stream().filter(hook -> hook.hookedEntity != null).forEach(hook -> hookedIds.add(hook.hookedEntity.getId()));
-        Vec3 reachVec = user.getLookAngle().scale(12);
-        EntityHitResult hit = ProjectileUtil.getEntityHitResult(user, user.getEyePosition(), user.getEyePosition().add(reachVec),
-                user.getBoundingBox().expandTowards(reachVec).inflate(1),
-                e -> e instanceof LivingEntity && e != user && e != user.getVehicle() && e.isAlive() && e.isPickable() && !hookedIds.contains(e.getId()),
-                144);
-        return hit != null && hit.getEntity() instanceof LivingEntity living? living: null;
+        ActionTarget hit = HitResultUtil.clip(user.getEyePosition(), user.getLookAngle(), 12, 12, user.level(),
+                e -> WiredHookEntity.canHookEntity(e, user) && e.isPickable() && !hookedIds.contains(e.getId()),
+                ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, user, user.getAttributeValue(ModEntityAttributes.STAND_PRECISION));
+        return hit.getEntity() instanceof LivingEntity living? living: null;
     }
 
     @Override
