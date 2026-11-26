@@ -2,22 +2,33 @@ package com.bocrc.ripples_balls.util;
 
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonItemComponents;
+import com.bocrc.ripples_balls.init.power.AddonStands;
 import com.bocrc.ripples_balls.jojoimpl.corpse.CorpseData;
+import com.github.standobyte.jojo.mechanics.resolve.ResolveCounter;
+import com.github.standobyte.jojo.powersystem.playerpower.PlayerPower;
+import com.github.standobyte.jojo.powersystem.standpower.StandPower;
+import com.github.standobyte.jojo.powersystem.standpower.type.StandType;
+import com.github.standobyte.jojo.powersystem.standpower.type.StandTypePersistentData;
+import com.github.standobyte.jojo.util.functions.IsEntityBoss;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.damagesource.DamageSources;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Equipable;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
+
+import java.util.List;
 
 @EventBusSubscriber(modid = RipplesAddon.MOD_ID)
 public class GameplayEventHandler {
@@ -47,6 +58,7 @@ public class GameplayEventHandler {
     @SubscribeEvent(priority = EventPriority.NORMAL)
     public static void onLivingDeath(LivingDeathEvent event) {
         triggerKamikaze(event.getEntity());
+        giveExp(event);
     }
 
 
@@ -67,6 +79,65 @@ public class GameplayEventHandler {
                             itemStack.get(AddonItemComponents.DETONATIVE).explodeAndShrink(livingEntity, itemStack);
                         }
                     }
+                }
+            }
+        }
+    }
+    // todo move to config
+    public static final List<DeferredHolder<StandType, ?>> WEAK_STANDS = List.of(
+            AddonStands.CTR, AddonStands.CREAM_STARTER, AddonStands.SCARY_MONSTERS,
+            AddonStands.SILENT_WAE, AddonStands.TOMB_OF_THE_BOOM);
+
+    /**
+     * {@link com.github.standobyte.jojo.powersystem.standpower.GainStandExpOnEnemyDefeat#onLivingDeath(net.neoforged.neoforge.event.entity.living.LivingDeathEvent)}
+     * */
+    private static void giveExp(LivingDeathEvent event) {
+        LivingEntity target = event.getEntity();
+        Level level = target.level();
+        if (!level.isClientSide()) {
+            DamageSource dmgSource = event.getSource();
+            Entity attacker = dmgSource.getEntity();
+            if (attacker instanceof LivingEntity user) {
+                StandPower userPower = StandPower.get(user);
+                if (userPower == null) return;
+                boolean ownerFarmsExp = WEAK_STANDS.stream().anyMatch(s -> s.get() == userPower.getPowerType());
+                if (ownerFarmsExp && ResolveCounter.attackingTargetGivesResolve(target)) {
+                    StandTypePersistentData standData = userPower.getCurTypeData();
+
+                    // exp based on the target's max hp
+                    float exp = target.getMaxHealth() / 20;
+
+                    // more exp from boss mobs
+                    if (target instanceof Mob mob && IsEntityBoss.check(mob)) {
+                        exp *= 20;
+                        if (target.getType() == EntityType.ENDER_DRAGON
+                                && !((ServerLevel) level).getServer().getWorldData().endDragonFightData().previouslyKilled()) {
+                            // 600 exp from ender dragon the first time it's defeated
+                            exp *= 3;
+                        }
+                    }
+
+                    // multiplier from unique characters
+                    else if (target.getType() == EntityType.PLAYER && standData.defeatedCharacters.add(target.getUUID())) {
+                        exp *= 5;
+                    }
+
+                    // multiplier from unique stands
+                    StandPower targetStand = StandPower.get(target);
+                    if (targetStand != null && targetStand.hasPower()) {
+                        ResourceLocation targetStandType = targetStand.getPowerType().getId();
+                        if (standData.defeatedStands.add(targetStandType)) {
+                            exp *= 20;
+                        }
+                    }
+
+                    // multiplier from characters with powers
+                    PlayerPower targetPower = PlayerPower.get(target);
+                    if (targetPower != null && targetPower.hasPower()) {
+                        exp *= 10;
+                    }
+
+                    standData.addExp(exp, user);
                 }
             }
         }

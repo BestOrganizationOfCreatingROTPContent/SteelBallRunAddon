@@ -16,13 +16,14 @@
         },
         "ripples_balls:item_spin_charge": {
           "id": [
-            -593313005,
-            229853232,
-            -1596684934,
-            -1485286345
+            -1206718554,
+            -1086566461,
+            -1219593470,
+            -2076044050
           ],
           "maxSpinCharge": 50.0,
-          "spinCharge": 20.0
+          "spinCharge": 20.0,
+          "ticksUntilSlowdown": 100
         }
       },
       "count": 1,

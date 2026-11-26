@@ -57,8 +57,8 @@ public class StandInitTombOfTheBoom {
                         .addToHotbar("blademail", 0, InputMethod.CLICK)
                         .finalizeControlScheme()
 
-                        .addSkill(StandUnlockableSkill.unlockableAbility("absorb_iron", 30))
-                        .addSkill(StandUnlockableSkill.unlockableAbility("absorb_iron_from_item", 0).prerequisiteSkill("absorb_iron"))
+                        .addSkill(StandUnlockableSkill.startingAbility("absorb_iron"))
+                        .addSkill(StandUnlockableSkill.unlockableAbility("absorb_iron_from_item", 30).prerequisiteSkill("absorb_iron"))
                         .addSkill(StandUnlockableSkill.unlockableAbility("magnify_particles", 75).withAbility("cancel_magnify_particles"))
                         .addSkill(StandUnlockableSkill.unlockableAbility("magnet_binding", 70).withAbility("cancel_magnet_binding"))
                         .addSkill(StandUnlockableSkill.unlockableAbility("chase_target", 60).prerequisiteSkill("magnet_binding"))
