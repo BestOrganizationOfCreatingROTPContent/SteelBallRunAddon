@@ -193,8 +193,12 @@ public class ChaseEntityAbility extends StandEntityAbility {
             pathNavigation.range = (float) (totb.distanceTo(user) + totb.getMaxRangeForMovement(user));
             pathNavigation.moveTo(curTarget, 1);
             pathNavigation.tick();
-            double distanceToTarget = totb.position().vectorTo(curTarget.position()).lengthSqr();
-            if (distanceToTarget < 2.25d) {
+            Vec3 toTarget = totb.position().vectorTo(curTarget.position());
+            if (pathNavigation.isDone()) {
+                float speed = pathNavigation.getSpeed();
+                totb.setDeltaMovement(toTarget.lengthSqr() > speed * speed ? toTarget.normalize().scale(speed) : toTarget);
+            }
+            if (toTarget.lengthSqr() < 2.25d || totb.getBoundingBox().inflate(0.5).intersects(curTarget.getBoundingBox())) {
                 MagnetBindingEffect bindingEffect = new MagnetBindingEffect(curTarget, totb);
                 bindingEffect.withStand(stand);
                 bindingEffect.setChainLength(2d, 2d);
