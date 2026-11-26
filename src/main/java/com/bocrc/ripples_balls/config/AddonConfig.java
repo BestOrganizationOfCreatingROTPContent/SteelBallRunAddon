@@ -18,6 +18,7 @@ public class AddonConfig {
     }
 
     public final static class Common {
-
+        // TODO: Add Anti Spoiler system
+//        public final ConfigBool antiSpoiler = new ConfigBool(false);
     }
 }
