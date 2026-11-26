@@ -6,6 +6,7 @@ import com.github.standobyte.jojo.powersystem.MovesetBuilder;
 import com.github.standobyte.jojo.powersystem.ability.controls.InputKey;
 import com.github.standobyte.jojo.powersystem.ability.controls.InputMethod;
 import com.github.standobyte.jojo.powersystem.standpower.StandStats;
+import com.github.standobyte.jojo.powersystem.standpower.StandUnlockableSkill;
 import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.ApiStatus;
 
@@ -26,6 +27,9 @@ public class StandInitChocolateDisco {
                         .withBind(InputMethod.HOLD, InputKey.MMB)
                         .addAbility("cs_select_entity", AddonStandAbilities.CS_SELECT_ENTITY)
                         .withBind(InputMethod.CLICK, InputKey.LMB)
+
+                        .addSkill(StandUnlockableSkill.startingAbility("cs_select_grid"))
+                        .addSkill(StandUnlockableSkill.startingAbility("cs_select_entity"))
                 , id)
                 .init(stand -> stand.discStoryPartPriority = 65);
     }
