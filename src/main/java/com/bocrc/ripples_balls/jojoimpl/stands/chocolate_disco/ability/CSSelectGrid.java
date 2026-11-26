@@ -1,19 +1,15 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.chocolate_disco.ability;
 
-import com.bocrc.ripples_balls.client.entityanim.FirstPersonParts;
+import com.bocrc.ripples_balls.client.entityanim._animbase.FirstPersonParts;
 import com.bocrc.ripples_balls.init.power.AddonStandEffects;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 import com.github.standobyte.jojo.powersystem.ability.EntityActionAbility;
-import com.github.standobyte.jojo.powersystem.ability.controls.InputMethod;
-import com.github.standobyte.jojo.powersystem.ability.input.ActionInputBuffer.BufferingState;
 import com.github.standobyte.jojo.powersystem.entityaction.ActionAnimIdentifier;
 import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
-import com.github.standobyte.jojo.powersystem.entityaction.HeldInput;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
-import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;

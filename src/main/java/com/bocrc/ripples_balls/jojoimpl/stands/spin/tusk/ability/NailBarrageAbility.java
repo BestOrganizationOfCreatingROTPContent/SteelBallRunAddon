@@ -17,6 +17,7 @@ public class NailBarrageAbility extends TuskAbility {
     public NailBarrageAbility(AbilityType<?> abilityType, AbilityId abilityId) {
         super(abilityType, abilityId, NailBarrage::new);
         setButtonHoldPhase(ActionPhase.PERFORM);
+        setDefaultPhaseLength(ActionPhase.RECOVERY, 3);
     }
 
     @Override

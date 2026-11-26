@@ -1,4 +1,4 @@
-package com.bocrc.ripples_balls.client.entityanim;
+package com.bocrc.ripples_balls.client.entityanim._animbase;
 
 import com.github.standobyte.jojo.client.entityanim.LivingAnimState;
 import com.github.standobyte.jojo.client.entityanim.RotpAnimDefinition;
@@ -28,21 +28,9 @@ public class SmoothAnimTransition extends RotpAnimDefinition {
     public ActionAnimIdentifier animId;
     public float time;
     public float animTicks = Float.NaN;
-    public boolean wasInAir, jumpFlip;
-    public boolean longFall, landHard;
-    public boolean wasShooting;
-    @Nullable
-    public RotpAnimDefinition overlayAnim;
-    public float overlayTicks, overlayAmount, overlayLastTime;
-    public boolean overlayAims;
-    public float shootStart;
-    public float airStart, minVy, landStart = -1000;
     public boolean instantSwap;
     public float swingProgress;
     public boolean swingRightArm = true;
-    public Object punchAction;
-    public int punchCombo;
-    public float punchLastTime = -1000;
     public float transitionStart = -1;
     public final AnimFramePose transitionFrom = new AnimFramePose();
     @Nullable
@@ -50,6 +38,11 @@ public class SmoothAnimTransition extends RotpAnimDefinition {
     @Nullable
     public Consumer<AnimFramePose> overlayPose = null;
     public final AnimFramePose basePose = new AnimFramePose();
+
+    @Nullable public RotpAnimDefinition overlayAnim;
+    public float overlayTicks;
+    public float overlayAmount;
+    public float overlayLastTime;
 
     public SmoothAnimTransition() {
         super(0, OptionalFloat.empty(), Map.of(), new AnimInstructionTimelines(), null);
@@ -91,7 +84,6 @@ public class SmoothAnimTransition extends RotpAnimDefinition {
         applySwing(dest);
     }
 
-    //HumanoidModel#setupAttackAnimation
     protected void applySwing(AnimFramePose dest) {
         if (swingProgress <= 0) return;
         applyArmSwing(dest, swingRightArm, swingProgress);
@@ -121,24 +113,23 @@ public class SmoothAnimTransition extends RotpAnimDefinition {
         }
         for (var modelPartPose : dest.pose.entrySet()) {
             ModelPartFrame from = transitionFrom.getIfPresent(modelPartPose.getKey());
-            lerp(from != null ? from : ZERO, modelPartPose.getValue(), t);
+            lerpModelFrame(from != null ? from : ZERO, modelPartPose.getValue(), t);
         }
     }
 
     protected static final ModelPartFrame ZERO = new ModelPartFrame();
 
-    protected static void lerp(ModelPartFrame from, ModelPartFrame to, float t) {
+    protected static void lerpModelFrame(ModelPartFrame from, ModelPartFrame to, float t) {
         from.positionOffset.lerp(to.positionOffset, t, to.positionOffset);
         from.rotationOffset.lerp(to.rotationOffset, t, to.rotationOffset);
         from.scaleOffset.lerp(to.scaleOffset, t, to.scaleOffset);
     }
 
-    public void updateOverlay(@Nullable RotpAnimDefinition target, float animTicks, float nowTicks, boolean aims) {
+    public void updateOverlay(@Nullable RotpAnimDefinition target, float animTicks, float nowTicks) {
         float dt = Mth.clamp(nowTicks - overlayLastTime, 0, 3);
         overlayLastTime = nowTicks;
         if (target != null) {
             overlayAnim = target;
-            overlayAims = aims;
             overlayTicks = animTicks;
             overlayAmount = Math.min(1, overlayAmount + dt / 3F);
         }
@@ -162,7 +153,7 @@ public class SmoothAnimTransition extends RotpAnimDefinition {
             }
             ModelPartFrame base = dest.getForModelPart(boneName);
             ModelPartFrame target = entry.getValue();
-            lerp(base, target, weight);
+            lerpModelFrame(base, target, weight);
             base.positionOffset.set(target.positionOffset);
             base.rotationOffset.set(target.rotationOffset);
             base.scaleOffset.set(target.scaleOffset);
@@ -173,5 +164,4 @@ public class SmoothAnimTransition extends RotpAnimDefinition {
         ReplacePlayerModel lastFrame = ReplacePlayerModel.get(entity);
         return lastFrame != null && lastFrame.animation instanceof SmoothAnimTransition __ ? __ : new SmoothAnimTransition();
     }
-
 }

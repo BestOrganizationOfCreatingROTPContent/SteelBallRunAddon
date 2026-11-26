@@ -1,5 +1,6 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.catchtr;
 
+import com.bocrc.ripples_balls.client.entityanim._animbase.FirstPersonParts;
 import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
@@ -13,7 +14,7 @@ import net.minecraft.world.entity.LivingEntity;
 
 import java.util.function.Function;
 
-public class CatchTheAbility extends EntityActionAbility {
+public class CatchTheAbility extends EntityActionAbility implements FirstPersonParts {
 
 
     public CatchTheAbility(AbilityType<?> abilityType, AbilityId abilityId) {

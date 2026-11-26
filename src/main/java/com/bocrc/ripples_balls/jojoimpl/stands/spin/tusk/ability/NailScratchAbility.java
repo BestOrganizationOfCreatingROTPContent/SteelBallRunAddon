@@ -4,6 +4,7 @@ import com.bocrc.ripples_balls.init.AddonSoundEvents;
 import com.github.standobyte.jojo.init.ModDamageTypes;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
+import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.LivingComponentAction;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
@@ -16,6 +17,7 @@ import net.minecraft.world.entity.Entity;
 public class NailScratchAbility extends TuskAbility {
     public NailScratchAbility(AbilityType<?> abilityType, AbilityId abilityId) {
         super(abilityType, abilityId, NailScratch::new);
+        setDefaultPhaseLength(ActionPhase.RECOVERY, 7);
     }
 
     @Override

@@ -1,6 +1,6 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.chocolate_disco.ability;
 
-import com.bocrc.ripples_balls.client.entityanim.FirstPersonParts;
+import com.bocrc.ripples_balls.client.entityanim._animbase.FirstPersonParts;
 import com.bocrc.ripples_balls.init.power.AddonStandEffects;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;

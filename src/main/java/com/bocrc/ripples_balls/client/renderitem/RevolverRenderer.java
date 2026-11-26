@@ -1,7 +1,7 @@
 package com.bocrc.ripples_balls.client.renderitem;
 
 import com.bocrc.ripples_balls.RipplesAddon;
-import com.bocrc.ripples_balls.client.entityanim.GunPlayerAnim;
+import com.bocrc.ripples_balls.client.entityanim.GunPlayerAnimDefinition;
 import com.bocrc.ripples_balls.item.guns.GunItem;
 import com.github.standobyte.jojo.client.entityanim.AnimationLoader;
 import com.github.standobyte.jojo.client.entityanim.AnimationSet;
@@ -91,8 +91,8 @@ public class RevolverRenderer extends CustomItemRenderer {
             float turn = Math.min(GunItem.secondsSinceShot(itemStack, Minecraft.getInstance().level, partialTick) / turnSeconds, 1);
             cylinder.zRot = (spent - 1 + turn) * chamberAngle;
 
-            float equipSeconds = GunPlayerAnim.equipSeconds(itemStack);
-            float equipSpinSeconds = 0.65f; // 67 67 67? 🫴🫴
+            float equipSeconds = GunPlayerAnimDefinition.equipSeconds(itemStack);
+            float equipSpinSeconds = 0.65f;
             float equipSpin = 1 - Math.min(equipSeconds / equipSpinSeconds, 1);
             cylinder.zRot += equipSpin * equipSpin * Mth.TWO_PI * 3;
 
