@@ -102,7 +102,7 @@ public class ClientSetUp {
 
         StandSkinsScreen.skinViewTypes.put(StandInitTwentyCenturyBoy.SKIN_UI_TYPE, TwentyCenturyBoyStandSkinView::new);
 		StandSkinsScreen.skinViewTypes.put(StandInitScaryMonsters.SKIN_VIEW_TYPE, ScaryMonstersSkinView::new);
-        PowerHud.abilityHUDInstance.addElement(new NailHudElement("nail_hud", 81, 36, 32, 32));
+        PowerHud.abilityHUDInstance.addElement(new NailHudElement("nail_hud", 89, 36, 98, 8));
     }
 
     @SubscribeEvent
