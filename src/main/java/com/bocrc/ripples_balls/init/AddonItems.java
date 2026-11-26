@@ -11,8 +11,8 @@ import com.bocrc.ripples_balls.item.guns.WinchesterRifleItem;
 import com.bocrc.ripples_balls.jojoimpl.corpse.CorpseInventory;
 import com.bocrc.ripples_balls.jojoimpl.horse_clothes.NumberPlate;
 import com.bocrc.ripples_balls.jojoimpl.horse_clothes.NumberPlateDyeRecipe;
-import com.bocrc.ripples_balls.jojoimpl.horse_clothes.NumberPlateRecipe;
 import com.bocrc.ripples_balls.jojoimpl.horse_clothes.NumberPlateItem;
+import com.bocrc.ripples_balls.jojoimpl.horse_clothes.NumberPlateRecipe;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.WreckingBallItem;
@@ -40,9 +40,9 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.DyedItemColor;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer;
-import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -62,30 +62,6 @@ public final class AddonItems {
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, RipplesAddon.MOD_ID);
 	public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(RipplesAddon.MOD_ID);
     public static final DeferredRegister<RecipeSerializer<?>> RECIPE_SERIALIZERS = DeferredRegister.create(Registries.RECIPE_SERIALIZER, RipplesAddon.MOD_ID);
-
-	public static final DeferredItem<Item> CREAM_STARTER = ITEMS.registerItem("cream_starter", CreamStarterItem::new, new Item.Properties().stacksTo(1));
-    public static final DeferredItem<Item> MEAT_MASK = ITEMS.registerItem("meat_mask", MeatMaskItem::new, new Item.Properties().stacksTo(1));
-
-	public static final DeferredItem<Item> STEEL_BALL = ITEMS.register("steel_ball", () -> new SteelBallItem(new SteelBallItem.Properties()
-            .component(AddonItemComponents.SPIN_CHARGE, new ItemSpinCharge(UUID.fromString("00000000-0000-0000-0000-000000000000"), 10, 0, false, false, 100))
-            .component(DataComponents.DYED_COLOR, new DyedItemColor(0xFFFFFF, true))
-            .stacksTo(1)));
-
-
-    public static final DeferredItem<Item> WRECKING_BALL = ITEMS.register("wrecking_ball", () -> new WreckingBallItem(new WreckingBallItem.Properties()
-            .component(AddonItemComponents.SPIN_CHARGE, new ItemSpinCharge(UUID.fromString("00000000-0000-0000-0000-000000000000"), 10, 0, false, false, 100))
-            .component(DataComponents.DYED_COLOR, new DyedItemColor(0xFFFFFF, true))
-            .stacksTo(1)));
-
-    public static final DeferredItem<BlockItem> CHOCO_SPIKE = ITEMS.registerSimpleBlockItem(AddonBlocks.CHOCO_SPIKE);
-
-    public static final DeferredItem<Item> RINGO_CLOCK = ITEMS.registerItem("ringo_clock", RingosWatchItem::new, new RingosWatchItem.Properties()
-            .stacksTo(1));
-
-    public static final DeferredItem<Item> ACHIEVEMENT_ICON = ITEMS.registerSimpleItem("achievement_icon", new Item.Properties().stacksTo(1));
-
-    public static final DeferredItem<Item> RAIN_BLADE = ITEMS.registerItem("rain_knife", RainBladeItem::new,new RainBladeItem.Properties().attributes(RainBladeItem.createAttributes(4,-2.4F)));
-
     public static final DeferredRegister<Attribute> ATTRIBUTES = DeferredRegister.create(BuiltInRegistries.ATTRIBUTE, RipplesAddon.MOD_ID);
 
     // <====== Attributes ======>
@@ -146,57 +122,71 @@ public final class AddonItems {
 
 
     // <====== Items ======>
+    public static final DeferredItem<Item> ACHIEVEMENT_ICON = ITEMS.registerSimpleItem("achievement_icon", new Item.Properties()
+            .stacksTo(1));
+
+    public static final DeferredItem<Item> RAIN_BLADE = ITEMS.registerItem("rain_knife", RainBladeItem::new, new RainBladeItem.Properties()
+            .attributes(RainBladeItem.createAttributes(4, -2.4F)));
+
+    public static final DeferredItem<Item> CREAM_STARTER = ITEMS.registerItem("cream_starter", CreamStarterItem::new, new Item.Properties()
+            .stacksTo(1));
+
+    public static final DeferredItem<Item> MEAT_MASK = ITEMS.registerItem("meat_mask", MeatMaskItem::new, new Item.Properties()
+            .stacksTo(1));
+
+    public static final DeferredItem<Item> STEEL_BALL = ITEMS.register("steel_ball", () -> new SteelBallItem(new SteelBallItem.Properties()
+            .component(AddonItemComponents.SPIN_CHARGE, new ItemSpinCharge(UUID.fromString("00000000-0000-0000-0000-000000000000"), 10, 0, false, false, 100))
+            .component(DataComponents.DYED_COLOR, new DyedItemColor(0xFFFFFF, true))
+            .stacksTo(1)));
+
+    public static final DeferredItem<Item> WRECKING_BALL = ITEMS.register("wrecking_ball", () -> new WreckingBallItem(new WreckingBallItem.Properties()
+            .component(AddonItemComponents.SPIN_CHARGE, new ItemSpinCharge(UUID.fromString("00000000-0000-0000-0000-000000000000"), 10, 0, false, false, 100))
+            .component(DataComponents.DYED_COLOR, new DyedItemColor(0xFFFFFF, true))
+            .stacksTo(1)));
+
+    public static final DeferredItem<BlockItem> CHOCO_SPIKE = ITEMS.registerSimpleBlockItem(AddonBlocks.CHOCO_SPIKE);
+
     public static final DeferredItem<Item> RINGOS_WATCH = ITEMS.registerItem("ringos_watch", RingosWatchItem::new, new RingosWatchItem.Properties()
             .stacksTo(1));
 
-    public static final DeferredItem<Item> EXPLOSIVE = ITEMS.registerItem("explosive",
-            ThrowableExplosiveItem::new, new Item.Properties()
-                    .stacksTo(16));
-    public static final DeferredItem<Item> KAMIKAZE_BELT = ITEMS.register("kamikaze_belt",
-            () -> new KamikazeBeltItem(new Item.Properties()
-                    .component(AddonItemComponents.DETONATIVE, new DetonativeItemComponent(Optional.empty(), 3f))
-                    .stacksTo(1)));
-    public static final DeferredItem<Item> DETONATOR = ITEMS.register("detonator",
-            () -> new DetonatorItem(new Item.Properties()
-                    .component(AddonItemComponents.DETONATOR, new DetonatorItemComponent(DetonatorItem.DEFAULT_DELAY, -1))
-                    .stacksTo(1)));
+    public static final DeferredItem<Item> EXPLOSIVE = ITEMS.registerItem("explosive", ThrowableExplosiveItem::new, new Item.Properties()
+            .stacksTo(16));
+    public static final DeferredItem<Item> KAMIKAZE_BELT = ITEMS.register("kamikaze_belt", () -> new KamikazeBeltItem(new Item.Properties()
+            .component(AddonItemComponents.DETONATIVE, new DetonativeItemComponent(Optional.empty(), 3f))
+            .stacksTo(1)));
+    public static final DeferredItem<Item> DETONATOR = ITEMS.register("detonator", () -> new DetonatorItem(new Item.Properties()
+            .component(AddonItemComponents.DETONATOR, new DetonatorItemComponent(DetonatorItem.DEFAULT_DELAY, -1))
+            .stacksTo(1)));
 
-    public static final DeferredItem<Item> CIGARETTE = ITEMS.registerItem("cigarette",
-            CigaretteItem::new, new Item.Properties()
-                    .stacksTo(8));
-    public static final DeferredItem<Item> CIGARETTE_PACK = ITEMS.register("cigarette_pack",
-            () -> new CigarettePackItem(new Item.Properties()
-                    .component(AddonItemComponents.CIGARETTE_COUNT, 0)
-                    .stacksTo(1)));
+    public static final DeferredItem<Item> CIGARETTE = ITEMS.registerItem("cigarette", CigaretteItem::new, new Item.Properties()
+            .stacksTo(8));
 
-    public static final DeferredItem<Item> REVOLVER = ITEMS.register("revolver",
-            () -> new RevolverGunItem(new Item.Properties()
-                    .component(ModItemDataComponents.GUN_AMMO, RevolverGunItem.MAX_AMMO)
-                    .stacksTo(1)));
+    public static final DeferredItem<Item> CIGARETTE_PACK = ITEMS.register("cigarette_pack", () -> new CigarettePackItem(new Item.Properties()
+            .component(AddonItemComponents.CIGARETTE_COUNT, 0)
+            .stacksTo(1)));
 
-    public static final DeferredItem<Item> SHOTGUN = ITEMS.register("shotgun",
-            () -> new ShotgunItem(new Item.Properties()
-                    .component(ModItemDataComponents.GUN_AMMO, ShotgunItem.MAX_AMMO)
-                    .stacksTo(1)));
+    public static final DeferredItem<Item> REVOLVER = ITEMS.register("revolver", () -> new RevolverGunItem(new Item.Properties()
+            .component(ModItemDataComponents.GUN_AMMO, RevolverGunItem.MAX_AMMO)
+            .stacksTo(1)));
 
-    public static final DeferredItem<Item> WINCHESTER_RIFLE = ITEMS.register("winchester_rifle",
-            () -> new WinchesterRifleItem(new Item.Properties()
-                    .component(ModItemDataComponents.GUN_AMMO, WinchesterRifleItem.MAX_AMMO)
-                    .stacksTo(1)));
+    public static final DeferredItem<Item> SHOTGUN = ITEMS.register("shotgun", () -> new ShotgunItem(new Item.Properties()
+            .component(ModItemDataComponents.GUN_AMMO, ShotgunItem.MAX_AMMO)
+            .stacksTo(1)));
 
-    public static final DeferredItem<Item> NUMBER_PLATE = ITEMS.register("number_plate",
-            () -> new NumberPlateItem(new Item.Properties()
-                    .component(AddonItemComponents.NUMBER_PLATE, NumberPlate.DEFAULT)
-                    .stacksTo(1)));
+    public static final DeferredItem<Item> WINCHESTER_RIFLE = ITEMS.register("winchester_rifle", () -> new WinchesterRifleItem(new Item.Properties()
+            .component(ModItemDataComponents.GUN_AMMO, WinchesterRifleItem.MAX_AMMO)
+            .stacksTo(1)));
 
-    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<NumberPlateRecipe>> NUMBER_PLATE_RECIPE = RECIPE_SERIALIZERS.register("number_plate",
-            NumberPlateRecipe.Serializer::new);
+    public static final DeferredItem<Item> NUMBER_PLATE = ITEMS.register("number_plate", () -> new NumberPlateItem(new Item.Properties()
+            .component(AddonItemComponents.NUMBER_PLATE, NumberPlate.DEFAULT)
+            .stacksTo(1)));
 
-    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<NumberPlateDyeRecipe>> NUMBER_PLATE_DYE = RECIPE_SERIALIZERS.register("number_plate_dye",
-            () -> new SimpleCraftingRecipeSerializer<>(NumberPlateDyeRecipe::new));
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<NumberPlateRecipe>> NUMBER_PLATE_RECIPE = RECIPE_SERIALIZERS.register("number_plate", NumberPlateRecipe.Serializer::new);
 
-    public static final DeferredItem<Item> KUMA_CHAN = ITEMS.register("kuma_chan",
-            () -> new Item(new Item.Properties().stacksTo(1)) {
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<NumberPlateDyeRecipe>> NUMBER_PLATE_DYE = RECIPE_SERIALIZERS.register("number_plate_dye", () -> new SimpleCraftingRecipeSerializer<>(NumberPlateDyeRecipe::new));
+
+    public static final DeferredItem<Item> KUMA_CHAN = ITEMS.register("kuma_chan", () -> new Item(new Item.Properties()
+            .stacksTo(1)) {
                 @Override
                 public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
                     tooltipComponents.add(Component.translatable(String.format("tooltip.%s.kuma_chan", RipplesAddon.MOD_ID)).withStyle(ChatFormatting.GRAY));
@@ -204,7 +194,7 @@ public final class AddonItems {
             });
 
 
-    // <====== Saint's corpse ======>
+    // <====== Saint's Corpse ======>
     public static final DeferredItem<CorpsePartItem> SAINTS_EYE = ITEMS.registerItem("saints_eye",
             p -> new CorpsePartItem(p, CorpseInventory.CorpseParts.EYES), new Item.Properties()
                     .stacksTo(2)
