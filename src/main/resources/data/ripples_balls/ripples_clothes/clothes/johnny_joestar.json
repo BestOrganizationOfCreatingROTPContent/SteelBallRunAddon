@@ -1,0 +1,41 @@
+{
+  "character": "jojo_ripples:johnny",
+  "story_part": "jojo_ripples:p7",
+  "pieces": {
+    "head": {
+      "asset_id": "ripples_balls:johnny_joestar",
+      "item_model": "ripples_balls:johnny_joestar_head",
+      "item_name": {
+        "translate": "item.ripples_balls.johnny_joestar_head"
+      },
+      "equip_sound": "item.armor.equip_generic"
+    },
+
+    "chest": {
+      "asset_id": "ripples_balls:johnny_joestar",
+      "item_model": "ripples_balls:johnny_joestar_chest",
+      "item_name": {
+        "translate": "item.ripples_balls.johnny_joestar_chest"
+      },
+      "equip_sound": "item.armor.equip_generic"
+    },
+
+    "legs": {
+      "asset_id": "ripples_balls:johnny_joestar",
+      "item_model": "ripples_balls:johnny_joestar_legs",
+      "item_name": {
+        "translate": "item.ripples_balls.johnny_joestar_legs"
+      },
+      "equip_sound": "item.armor.equip_generic"
+    },
+
+    "feet": {
+      "asset_id": "ripples_balls:johnny_joestar",
+      "item_model": "ripples_balls:johnny_joestar_feet",
+      "item_name": {
+        "translate": "item.ripples_balls.johnny_joestar_feet"
+      },
+      "equip_sound": "item.armor.equip_generic"
+    }
+  }
+}
