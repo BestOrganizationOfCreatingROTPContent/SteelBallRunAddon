@@ -16,8 +16,9 @@ public class AddonParticleUtil {
         return particle;
     }
 
-    public static IronSandParticle createIronSandParticle(Vec3 pos, Vec3 movement) {
+    public static IronSandParticle createIronSandParticle(Vec3 pos) {
         Minecraft mc = Minecraft.getInstance();
-        return (IronSandParticle) mc.particleEngine.createParticle(AddonParticles.IRON_SAND.get(), pos.x(), pos.y(), pos.z(), movement.x(), movement.y(), movement.z());
+        IronSandParticle particle = (IronSandParticle) mc.particleEngine.createParticle(AddonParticles.IRON_SAND.get(), pos.x(), pos.y(), pos.z(), 0, 0, 0);
+        return particle;
     }
 }

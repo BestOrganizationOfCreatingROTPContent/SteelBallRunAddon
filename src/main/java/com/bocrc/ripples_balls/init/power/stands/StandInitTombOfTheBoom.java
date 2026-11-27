@@ -3,6 +3,7 @@ package com.bocrc.ripples_balls.init.power.stands;
 import com.bocrc.ripples_balls.init.power.AddonStandAbilities;
 import com.bocrc.ripples_balls.powersystem.standpower.type.TombOfTheBoomPowerType;
 import com.github.standobyte.jojo.client.ui.utils.Orientation;
+import com.github.standobyte.jojo.init.power.ModStandAbilities;
 import com.github.standobyte.jojo.powersystem.MovesetBuilder;
 import com.github.standobyte.jojo.powersystem.ability.controls.InputKey;
 import com.github.standobyte.jojo.powersystem.ability.controls.InputMethod;
@@ -39,9 +40,13 @@ public class StandInitTombOfTheBoom {
                         .addAbility("blademail", AddonStandAbilities.BLADEMAIL)
                         .addAbility("absorb_iron", AddonStandAbilities.ABSORB_IRON)
                         .addAbility("absorb_iron_from_item", AddonStandAbilities.ABSORB_IRON_FROM_ITEM)
+                        .addAbility("guard", ModStandAbilities.GUARD)
+                        .addAbility("guard_disassemble", AddonStandAbilities.GUARD_DISASSEMBLE)
 
                         .makeControlScheme("hotbar")
                         .bind("absorb_iron", InputMethod.HOLD, InputKey.LMB)
+                        .bind("guard", InputMethod.CLICK, InputKey.MMB)
+                        .bind("guard_disassemble", InputMethod.CLICK, InputKey.MMB.withModifier(InputKey.Modifier.CONTROL))
 
                         .bind("absorb_iron_from_item", InputMethod.HOLD, InputKey.I)
 
@@ -60,7 +65,7 @@ public class StandInitTombOfTheBoom {
 
                     .addSkill(StandUnlockableSkill.startingAbility("absorb_iron"))
                     .addSkill(StandUnlockableSkill.unlockableAbility("absorb_iron_from_item", 15).prerequisiteSkill("absorb_iron"))
-                    .addSkill(StandUnlockableSkill.unlockableAbility("magnify_particles", 45).withAbility("cancel_magnify_particles"))
+                    .addSkill(StandUnlockableSkill.unlockableAbility("magnify_particles", 35).withAbility("cancel_magnify_particles"))
                     .addSkill(StandUnlockableSkill.unlockableAbility("magnet_binding", 60).withAbility("cancel_magnet_binding"))
                     .addSkill(StandUnlockableSkill.unlockableAbility("chase_target", 30).prerequisiteSkill("magnet_binding"))
                     .addSkill(StandUnlockableSkill.unlockableAbility("entity_magnets", 70).withAbility("cancel_entity_magnets"))
@@ -69,7 +74,9 @@ public class StandInitTombOfTheBoom {
                     .addSkill(StandUnlockableSkill.unlockableAbility("sand_projectiles", 30).prerequisiteSkill("entity_magnets"))
                     .addSkill(StandUnlockableSkill.unlockableAbility("disguise", 25))
                     .addSkill(StandUnlockableSkill.unlockableAbility("blademail", 50))
+                    .addSkill(StandUnlockableSkill.unlockableAbility("guard_disassemble", 40).prerequisiteSkill("guard"))
                     .addSkill(new StandUnlockableSkill("item_use").setIsStartingSkill())
+                    .addSkill(new StandUnlockableSkill("guard").setIsStartingSkill())
                     .addHumanoidStandStuff()
                 .generateSkillTreeUI(layout -> {
                     layout.setPosition("absorb_iron", 27, 55);

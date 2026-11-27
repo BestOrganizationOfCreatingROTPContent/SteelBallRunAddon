@@ -148,7 +148,7 @@ public class ChaseEntityAbility extends StandEntityAbility {
             Vec3 movement = totb.position().vectorTo(trailPoint).normalize().scale(0.15f);
             Vec3 source = ModelUtil.getModelPartPos(totb, "tail_pos", new Vec3(0, 0.0f, 0));
             for (int i = 0; i < 3; i++) {
-                AddonParticleUtil.createIronSandParticle(trailPoint.add(source == null ? Vec3.ZERO : source), movement);
+                AddonParticleUtil.createIronSandParticle(trailPoint.add(source == null ? Vec3.ZERO : source));
             }
         }
 

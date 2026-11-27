@@ -54,7 +54,7 @@ public class MagnetBindingEffect extends StandEffectInstance {
     private void createParticleConnection() {
         if (this.particles == null) this.particles = new IronSandParticle[(int)(Math.ceil(6 + Math.pow(safeDistance + threshold, 2)) * DETAILING_LEVEL)];
         for (int i = 0; i < particles.length; i++) {
-            particles[i] = AddonParticleUtil.createIronSandParticle(Vec3.ZERO, Vec3.ZERO);
+            particles[i] = AddonParticleUtil.createIronSandParticle(Vec3.ZERO);
             particles[i].setRemovable(false);
         }
     }
