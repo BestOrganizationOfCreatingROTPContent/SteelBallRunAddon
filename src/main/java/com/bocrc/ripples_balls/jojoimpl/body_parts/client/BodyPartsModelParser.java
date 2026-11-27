@@ -157,7 +157,7 @@ public class BodyPartsModelParser {
 		return parts;
 	}
 
-	private static Map<String, ModelPart> collectNamedParts(Model model) {
+	public static Map<String, ModelPart> collectNamedParts(Model model) {
 		Map<String, ModelPart> named = new HashMap<>();
 		ModelPart root = null;
 		if (model instanceof HierarchicalModel<?> hierarchical) {

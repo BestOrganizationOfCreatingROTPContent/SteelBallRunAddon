@@ -75,6 +75,7 @@
     "client.PowerHudMixin",
     "client.StandSkinActAnimMixin",
     "client.TuskSummonSoundMixin",
+    "client.accessor.AgeableListModelAccessor",
     "client.accessor.CameraAccessor",
     "client.accessor.CompositeRenderTypeAccessor",
     "client.accessor.CompositeStateAccessor",
