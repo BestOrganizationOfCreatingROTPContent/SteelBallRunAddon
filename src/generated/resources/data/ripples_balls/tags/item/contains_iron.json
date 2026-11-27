@@ -55,6 +55,7 @@
     "jojo_ripples:cassette_blank",
     "jojo_ripples:cassette_recorded",
     "ripples_balls:steel_ball",
+    "#minecraft:arrows",
     "#ripples_balls:gun"
   ]
 }

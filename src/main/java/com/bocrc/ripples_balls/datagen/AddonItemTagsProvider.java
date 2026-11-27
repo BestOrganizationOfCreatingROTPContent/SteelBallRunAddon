@@ -7,6 +7,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.ItemTagsProvider;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -43,6 +44,7 @@ public class AddonItemTagsProvider extends ItemTagsProvider {
                 .add(Items.CHAINMAIL_HELMET, Items.CHAINMAIL_CHESTPLATE, Items.CHAINMAIL_LEGGINGS, Items.CHAINMAIL_BOOTS)
                 .add(ModItems.TOMMY_GUN.getKey(), ModItems.SEWING_NEEDLE.getKey(), ModItems.KNIFE.getKey(), ModItems.METAL_BALL_CROSSBOW.getKey(), ModItems.METAL_BALL.getKey(), ModItems.POLAROID.getKey(), ModItems.WALKMAN.getKey(), ModItems.CASSETTE_BLANK.getKey(), ModItems.CASSETTE_RECORDED.getKey())
                 .add(AddonItems.STEEL_BALL.getKey())
+                .addTag(ItemTags.ARROWS)
                 .addTag(AddonItemTagsProvider.GUN);
     }
 
