@@ -112,7 +112,7 @@ public class ChocoSpikeBlock extends BaseEntityBlock {
 
     @Override
     protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return Block.box(4, 0, 4, 12, 14, 12);
+        return Shapes.empty();
     }
 
     @Override
