@@ -2,7 +2,6 @@ package com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.entity;
 
 import com.bocrc.ripples_balls.init.AddonSoundEvents;
 import com.bocrc.ripples_balls.RipplesAddon;
-import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.ProjectileWithTracer;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.ability.InfiniteRotationBarrageAbility;
@@ -72,8 +71,6 @@ public class NailProjectile extends ModdedProjectileEntity implements Projectile
     @Override
     public void tick() {
         super.tick();
-        NailData nails = getOwner().getData(AddonDataAttachmentTypes.NAILS.get());
-        RipplesAddon.getLogger().debug("{} {}", nails.getNails()[0].getSpinCharge(), spinCharge);
         if (level().isClientSide()) this.updateRotation();
 
     }

@@ -1,7 +1,9 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk;
 
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.entity.NailProjectile;
+import com.bocrc.ripples_balls.powersystem.standpower.act.ActDataStandEffect;
 import com.bocrc.ripples_balls.powersystem.standpower.type.TuskPowerType;
+import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.entityattachment.SynchronizablePlayerData;
 import com.github.standobyte.jojo.entityattachment.TickingEntityData;
 import net.minecraft.core.HolderLookup;
@@ -19,8 +21,9 @@ public class NailData implements INBTSerializable<CompoundTag>, TickingEntityDat
 
     private final Nail[] nails = new Nail[10];
 
-    public static int NAIL_RECHARGE_TIME = 60;
+    public static int[] NAIL_RECHARGE_TIME = { 60, 180, 260, 380 };
     public static int GOLDEN_NAIL_RECHARGE_TIME = 200;
+    public boolean lastShotFromOffHand;
     public static int NAIL_MAX_SPIN_CHARGE = 25;
 
     public NailData(LivingEntity entity){
@@ -106,11 +109,23 @@ public class NailData implements INBTSerializable<CompoundTag>, TickingEntityDat
         return charged;
     }
 
+    public boolean hasNailOnHand(boolean offHand) {
+        for (int i = offHand ? 5 : 0; i < (offHand ? 10 : 5); i++) {
+            if (nails[i].readyToShoot()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public NailProjectile nailToShoot() {
-        for (Nail nail : nails) {
+        for (int i = 0; i < nails.length; i++) {
+            Nail nail = nails[i];
             if (nail != null && nail.readyToShoot()) {
                 NailProjectile nailProjectile = new NailProjectile(thisLivingEntity, thisLivingEntity.level(), nail);
-                nail.setTicksUntilRegrowth(nail.isGoldenRectangle() ? GOLDEN_NAIL_RECHARGE_TIME : NAIL_RECHARGE_TIME);
+                int act = Mth.clamp(ActDataStandEffect.currentAct(StandPower.get(thisLivingEntity)), 0, NAIL_RECHARGE_TIME.length - 1);
+                nail.setTicksUntilRegrowth(nail.isGoldenRectangle() ? GOLDEN_NAIL_RECHARGE_TIME : NAIL_RECHARGE_TIME[act]);
+                lastShotFromOffHand = i >= 5;
                 nail.setSpinCharge(0);
                 nail.setGoldenRectangle(false);
                 return nailProjectile;

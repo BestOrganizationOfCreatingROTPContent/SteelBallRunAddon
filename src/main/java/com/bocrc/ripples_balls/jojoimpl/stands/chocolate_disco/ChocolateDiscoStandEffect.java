@@ -48,6 +48,9 @@ public class ChocolateDiscoStandEffect extends StandEffectInstance implements Sy
     public static final EntityDataAccessor<Integer> GRID_FACING = SynchedEntityData.defineId(ChocolateDiscoStandEffect.class, EntityDataSerializers.INT);
     public static final EntityDataAccessor<Integer> TRACKED_ENTITY = SynchedEntityData.defineId(ChocolateDiscoStandEffect.class, EntityDataSerializers.INT);
 
+    public record GridHeights(BlockPos origin, Direction facing, long gameTime, double[][] values) {}
+    public GridHeights clientHeights;
+
     public ChocolateDiscoStandEffect(@NotNull EntityCustomEffectType<?> effectType) {
         super(effectType);
         this.removeOnStandChanged = true;

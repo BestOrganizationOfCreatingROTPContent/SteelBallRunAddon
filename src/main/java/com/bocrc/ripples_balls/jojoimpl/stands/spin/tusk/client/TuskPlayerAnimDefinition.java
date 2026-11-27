@@ -2,8 +2,10 @@ package com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.client;
 
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.client.entityanim._animbase.PlayerAnimDefinition;
+import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.jojoimpl.body_parts.BodyPartType;
 import com.bocrc.ripples_balls.jojoimpl.body_parts.LivingBodyPartsData;
+import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.NailData;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.ability.*;
 import com.bocrc.ripples_balls.powersystem.standpower.act.ActDataStandEffect;
 import com.bocrc.ripples_balls.powersystem.standpower.type.TuskPowerType;
@@ -23,16 +25,23 @@ public class TuskPlayerAnimDefinition extends PlayerAnimDefinition {
         if (event.animVariables.animId != null || !(event.entity instanceof Player player) || isUnavailableToAnimPlayer(player) || player.isUsingItem()) {
             return false;
         }
-        if (!LivingBodyPartsData.hasPart(player, BodyPartType.fromArm(player.getMainArm()))) {
-            return false;
-        }
-
         StandPower power = StandPower.get(player);
         if (power == null || !(power.getPowerType() instanceof TuskPowerType) || power.getSummonedStandEntity() == null || ActDataStandEffect.currentAct(power) >= 3 && !TuskAbility.isAct4ShootMode(player)) {
             return false;
         }
 
         EntityActionInstance action = LivingComponentAction.getCurEntityAction(power.getSummonedStandEntity());
+        NailData nails = player.getData(AddonDataAttachmentTypes.NAILS.get());
+        if (action instanceof ShootNailAbility.ShootNail || action instanceof ShootYourselfAbility.ShootYourself) {
+            arm = nails.lastShotFromOffHand ? player.getMainArm().getOpposite() : player.getMainArm();
+        }
+        else {
+            arm = !nails.hasNailOnHand(false) && nails.hasNailOnHand(true) ? player.getMainArm().getOpposite() : player.getMainArm();
+        }
+        if (!LivingBodyPartsData.hasPart(player, BodyPartType.fromArm(arm))) {
+            return false;
+        }
+
         if (action == null) {
             return playAnim(player, "tusk_hold", 0);
         }
@@ -58,7 +67,9 @@ public class TuskPlayerAnimDefinition extends PlayerAnimDefinition {
         return false;
     }
 
+    private HumanoidArm arm;
+
     private boolean playAnim(Player player, String name, float seconds) {
-        return playAnimation(RipplesAddon.resLoc("tusk_player"), player.getMainArm() == HumanoidArm.LEFT ? name + "_l" : name, seconds);
+        return playAnimation(RipplesAddon.resLoc("tusk_player"), arm == HumanoidArm.LEFT ? name + "_l" : name, seconds);
     }
 }

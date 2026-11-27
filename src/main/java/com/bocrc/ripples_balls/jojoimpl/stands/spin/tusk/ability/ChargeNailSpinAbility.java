@@ -35,6 +35,9 @@ public class ChargeNailSpinAbility extends TuskAbility {
         if (context.getUser() == null || !TuskPowerType.hasSpin(context.getUser())) {
             return ConditionCheck.createNegative(Component.translatable("ripples_balls.message.need_spin"));
         }
+        if (!context.getUser().getData(AddonDataAttachmentTypes.NAILS.get()).hasNailToShoot()) {
+            return ConditionCheck.createNegative(Component.translatable("ripples_balls.message.no_nails"));
+        }
         return super.checkSpecificConditions(context);
     }
 
