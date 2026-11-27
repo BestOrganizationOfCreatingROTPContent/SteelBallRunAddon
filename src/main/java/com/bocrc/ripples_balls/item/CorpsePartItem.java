@@ -134,7 +134,13 @@ public class CorpsePartItem extends Item {
 
     private static List<AddonStands.CorpseStand> getEnabledStands() {
         return AddonStands.STANDS_FROM_CORPSE.stream()
-                .filter(corpseStand -> corpseStand.stand.get().isEnabled() && !AddonItemsCreativeTab.isExperimental(corpseStand.stand.get())).toList();
+                .filter(corpseStand -> corpseStand.stand.get().isEnabled()
+                        && !AddonItemsCreativeTab.isExperimental(corpseStand.stand.get())
+
+                        // TODO: remove / replace with better system
+                        && corpseStand.stand.get() != AddonStands.SCARY_MONSTERS.get()
+                        && corpseStand.stand.get() != AddonStands.CIVIL_WAR.get()
+                ).toList();
     }
 
     /** {@link com.github.standobyte.jojo.mechanics.standarrow.StandArrowItem#pickStandToGive(LivingEntity entity)} */
