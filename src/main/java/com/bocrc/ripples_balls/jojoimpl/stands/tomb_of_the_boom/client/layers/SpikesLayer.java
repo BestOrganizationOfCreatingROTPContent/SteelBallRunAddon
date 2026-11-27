@@ -28,6 +28,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import org.joml.Quaternionf;
 
 import java.util.LinkedHashSet;
@@ -57,26 +58,25 @@ public class SpikesLayer<T extends LivingEntity, M extends EntityModel<T>> exten
         ModelPart spike = spikeRoot.getChild("spike");
 
         AABB bounds = livingEntity.getBoundingBox();
-        int spikesPerPart = (int) Math.ceil(bounds.getXsize() * bounds.getYsize() * bounds.getZsize()) * 10;
+        int spikesPerPart = (int) Math.ceil(bounds.getXsize() * bounds.getYsize() * bounds.getZsize()) * 3;
         if (spikesPerPart <= 0) return;
         RandomSource random = RandomSource.create(livingEntity.getId());
         VertexConsumer vertices = buffer.getBuffer(RenderType.entityTranslucent(skin.getTexture(TEXTURE_ID)));
         PartRenderer renderer = new PartRenderer(spike, vertices, packedLight, spikesPerPart, random);
 
         M model = getParentModel();
-        if (model instanceof HierarchicalModel<?> hierarchical) {
-            renderer.renderPart(poseStack, hierarchical.root());
-        } else if (model instanceof AgeableListModel<?> ageable) {
-            renderAgeableParts(poseStack, ageable, renderer);
-        } else if (model instanceof ListModel<?> list) {
-            renderer.renderParts(poseStack, list.parts());
-        } else {
-            var parts = new LinkedHashSet<>(BodyPartsModelParser.collectNamedParts(model).values());
-            var roots = new LinkedHashSet<>(parts);
-            for (ModelPart part : parts) {
-                part.children.values().forEach(child -> child.getAllParts().forEach(roots::remove));
+        switch (model) {
+            case HierarchicalModel<?> hierarchical -> renderer.renderPart(poseStack, hierarchical.root());
+            case AgeableListModel<?> ageable -> renderAgeableParts(poseStack, ageable, renderer);
+            case ListModel<?> list -> renderer.renderParts(poseStack, list.parts());
+            default -> {
+                var parts = new LinkedHashSet<>(BodyPartsModelParser.collectNamedParts(model).values());
+                var roots = new LinkedHashSet<>(parts);
+                for (ModelPart part : parts) {
+                    part.children.values().forEach(child -> child.getAllParts().forEach(roots::remove));
+                }
+                renderer.renderParts(poseStack, roots);
             }
-            renderer.renderParts(poseStack, roots);
         }
     }
 
@@ -87,8 +87,6 @@ public class SpikesLayer<T extends LivingEntity, M extends EntityModel<T>> exten
             renderer.renderParts(poses, parts.ripples_balls$bodyParts());
             return;
         }
-
-        // Match the two transforms in AgeableListModel.renderToBuffer.
         poses.pushPose();
         if (parts.ripples_balls$scaleHead()) {
             float scale = 1.5F / parts.ripples_balls$babyHeadScale();
@@ -158,9 +156,9 @@ public class SpikesLayer<T extends LivingEntity, M extends EntityModel<T>> exten
 
             poses.pushPose();
             poses.translate(x / 16F, y / 16F, z / 16F);
-            // The geo importer flips Y, so the tip points along local -Y.
-            poses.mulPose(new Quaternionf().rotationTo(0, -1, 0, face.getStepX(), face.getStepY(), face.getStepZ()));
-            // Attach the bone's pivot to the face, cancelling the geo importer's root offset.
+            Vec3 center = new Vec3((cube.maxX - cube.minX) / 2, (cube.maxY - cube.minY) / 2,(cube.maxZ - cube.minZ) / 2);
+            Vec3 vecToCenter = (new Vec3(x, y, z)).vectorTo(center).reverse().normalize();
+            poses.mulPose(new Quaternionf().rotationTo(0, -1, 0, (float) vecToCenter.x(), (float) vecToCenter.y(), (float) vecToCenter.z()));
             poses.translate(-spike.x / 16F, -spike.y / 16F, -spike.z / 16F);
             spike.render(poses, vertices, packedLight, OverlayTexture.NO_OVERLAY);
             poses.popPose();
