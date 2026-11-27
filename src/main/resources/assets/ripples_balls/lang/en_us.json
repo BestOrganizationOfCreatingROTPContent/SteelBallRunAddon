@@ -383,6 +383,7 @@
 
   "clothes.ripples_balls.hot_pants_race": "Hot Pants' race clothes",
   "clothes.ripples_balls.gyro_zeppeli": "Gyro Zeppeli's clothes",
+  "clothes.ripples_balls.johnny_joestar": "Johnny Joestar's clothes",
   "clothes.ripples_balls.valkyrie": "Valkyrie's horse clothes",
   "clothes.ripples_balls.slow_dancer": "Slow Dancer's horse clothes",
   "clothes.ripples_balls.silver_bullet": "Silver Bullet's horse clothes",
@@ -397,6 +398,11 @@
   "item.ripples_balls.gyro_zeppeli_chest": "Gyro's studded shirt",
   "item.ripples_balls.gyro_zeppeli_legs": "Gyro's riding pants",
   "item.ripples_balls.gyro_zeppeli_feet": "Gyro's boots",
+
+  "item.ripples_balls.johnny_joestar_head": "Johnny's horseshoe beanie",
+  "item.ripples_balls.johnny_joestar_chest": "Johnny's shirt",
+  "item.ripples_balls.johnny_joestar_legs": "Johnny's pants",
+  "item.ripples_balls.johnny_joestar_feet": "Johnny's shoes",
 
   "item.ripples_balls.valkyrie_head": "Valkyrie's Bridle",
   "item.ripples_balls.valkyrie_chest": "Valkyrie's Blanket",
