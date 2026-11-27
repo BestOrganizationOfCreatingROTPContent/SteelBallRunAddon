@@ -1,9 +1,10 @@
 {
-	"format_version": "26.3",
+	"format_version": "1.9.0",
 	"credit": "Made with Blockbench",
 	"texture_size": [64, 64],
 	"textures": {
-		"0": "ripples_balls:item/steel_ball_uncolored"
+      "0": "ripples_balls:item/steel_ball_uncolored",
+      "particle": "ripples_balls:item/steel_ball_uncolored"
 	},
 	"elements": [
 		{
