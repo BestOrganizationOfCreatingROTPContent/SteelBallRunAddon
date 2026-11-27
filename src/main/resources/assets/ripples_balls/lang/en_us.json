@@ -6,7 +6,6 @@
   "ripples_balls.config.client.wiredMouth.tooltip2": "Note: Other players can see your choice",
   "ripples_balls.wip": "%s is not implemented yet",
   "item.jojo_ripples.stand_disc.stand_author": "Stand created by: %s",
-  "ripples_sbr.msg.cant_control_stand": "You cant control this Stand",
   "jojo.message.action_condition.balls.summon": "You need to summon at least once your stand",
   "ripples_balls.stand.temporary": "%s (Temporary)",
 
