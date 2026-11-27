@@ -45,6 +45,7 @@ public class StandInitTombOfTheBoom {
 
                         .makeControlScheme("hotbar")
                         .bind("absorb_iron", InputMethod.HOLD, InputKey.LMB)
+                        // fixme base guard is available during guard_disassemble
                         .bind("guard", InputMethod.CLICK, InputKey.MMB)
                         .bind("guard_disassemble", InputMethod.CLICK, InputKey.MMB.withModifier(InputKey.Modifier.CONTROL))
 
