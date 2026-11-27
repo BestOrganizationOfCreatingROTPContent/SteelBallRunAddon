@@ -63,5 +63,6 @@ public class AddonDamageType {
             ModDamageTypes.CAN_HURT_STANDS,
             DamageTypeTags.PANIC_CAUSES,
             DamageTypeTags.BYPASSES_SHIELD,
+            DamageTypeTags.NO_KNOCKBACK,
             Tags.DamageTypes.IS_ENVIRONMENT);
 }
