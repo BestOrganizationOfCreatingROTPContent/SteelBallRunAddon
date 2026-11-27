@@ -15,6 +15,7 @@ public class AddonConfig {
 
     public final static class ClientBroadcast {
         public final ConfigBool totbMagnifyProjectiles = new ConfigBool(true);
+        public final ConfigBool wiredMouth = new ConfigBool(true);
     }
 
     public final static class Common {

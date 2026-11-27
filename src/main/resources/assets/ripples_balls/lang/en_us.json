@@ -1,6 +1,9 @@
 {
   "itemGroup.ripples_balls_main": "JoJo: Steel Ball Run",
   "ripples_balls.config.title": "Steel Ball Run Addon",
+  "ripples_balls.config.client.wiredMouth": "Winch in the Mouth",
+  "ripples_balls.config.client.wiredMouth.tooltip": "Winch is inside your mouth and jaw opens. But if you disable it - winch hangs on a \"teeth\" in front of your face",
+  "ripples_balls.config.client.wiredMouth.tooltip2": "Note: Other players can see your choice",
   "ripples_balls.wip": "%s is not implemented yet",
   "item.jojo_ripples.stand_disc.stand_author": "Stand created by: %s",
   "ripples_sbr.msg.cant_control_stand": "You cant control this Stand",

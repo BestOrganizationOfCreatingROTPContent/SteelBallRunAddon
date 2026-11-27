@@ -60,13 +60,16 @@ import com.github.standobyte.jojo.client.ui.marker.MarkerRenderer;
 import com.github.standobyte.jojo.config.client.ClientModSettingsScreen;
 import com.github.standobyte.jojo.config.client.ConfigGuiHelper;
 import com.github.standobyte.jojo.config.client.RegisterRotpConfigScreenTabEvent;
+import com.github.standobyte.jojo.config.core.ModConfigType;
 import com.github.standobyte.jojo.powersystem.PowerClass;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidArmorModel;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.renderer.entity.*;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.horse.Mule;
@@ -109,6 +112,21 @@ public class ClientSetUp {
     @SubscribeEvent
     public static void registerConfigScreenTab(RegisterRotpConfigScreenTabEvent event) {
         event.register(RipplesAddon.MOD_ID, (screen, tab, stand) -> {
+            if (tab == ClientModSettingsScreen.ConfigTabType.CLIENT) {
+                ConfigGuiHelper helper = new ConfigGuiHelper(screen, RipplesAddon.MOD_ID);
+                helper.addModSettingsList(RipplesAddon.config);
+                ConfigGuiHelper.ConfigButton wiredMouthButton = helper.addBooleanOptionButton(RipplesAddon.config.getPlayerBroadcast(null).wiredMouth, ModConfigType.CLIENT_BROADCAST, null);
+                wiredMouthButton.optionName = ConfigGuiHelper.prependIcon(wiredMouthButton.optionName, RipplesAddon.resLoc("textures/gui/sprites/settings/wired_mouth.png"));
+                Component wiredMouthMessage = wiredMouthButton.getValueMessage.apply(wiredMouthButton.optionName, wiredMouthButton.configOption.get());
+                wiredMouthButton.setMessage(wiredMouthMessage);
+                wiredMouthButton.tooltip.setTitle(wiredMouthMessage.copy().withStyle(ChatFormatting.BOLD));
+
+                wiredMouthButton.tooltip.body.add(
+                        Component.translatable("ripples_balls.config.client.wiredMouth.tooltip2",
+                                        Component.translatable("ripples_balls.config.client.wiredMouth.tooltip2"))
+                                .withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
+                return;
+            }
             if (tab != ClientModSettingsScreen.ConfigTabType.STANDS) return;
             if (stand instanceof ActedStandType actedStand) {
                 ActedStandConfigScreen.populateUI(screen, RipplesAddon.MOD_ID, actedStand, ConfigGuiHelper.getStandConfig(stand));

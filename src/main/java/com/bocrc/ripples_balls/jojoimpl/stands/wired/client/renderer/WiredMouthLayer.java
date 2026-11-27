@@ -1,6 +1,7 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.wired.client.renderer;
 
 import com.bocrc.ripples_balls.RipplesAddon;
+import com.bocrc.ripples_balls.config.AddonConfig;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.WiredUtil;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.entity.WiredHookEntity;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.entity.WiredPotHookEntity;
@@ -94,16 +95,18 @@ public class WiredMouthLayer<T extends LivingEntity, M extends HumanoidModel<T>>
         float openAmount = state.open.lerp(partialTicks);
         if (openAmount <= 0.001f) return;
 
-        ModelPart root = RotpGeckoModelLoader.getInstance().getModelContainer(RipplesAddon.resLoc("wired_mouth")).getModelRoot();
+
+        boolean inMouth = true;
+        if (entity instanceof Player player) {
+            AddonConfig.ClientBroadcast config = RipplesAddon.config.getPlayerBroadcast(player);
+            inMouth = config != null && config.wiredMouth.getAsBoolean();
+        }
+        ModelPart root = RotpGeckoModelLoader.getInstance().getModelContainer(RipplesAddon.resLoc(inMouth? "wired_mouth": "wired_winch")).getModelRoot();
         if (root == null) return;
 
         ModelPart mouth = root.getChild("mouth");
         ModelPart drum = mouth.getChild("drum");
-        ModelPart jaw = mouth.getChild("jaw");
-
-        drum.z = -3.5f - 0.6f * Mth.clamp((openAmount - 0.35f) / 0.65f, 0, 1);
         drum.xRot = state.drumAngle.lerp(partialTicks);
-        jaw.xRot = openAmount * 22 * Mth.DEG_TO_RAD;
 
         poseStack.pushPose();
         if (((IHumanoidAnimModel) getParentModel()).jojo_rippes$isPlayingAnimation()) {
@@ -111,6 +114,17 @@ public class WiredMouthLayer<T extends LivingEntity, M extends HumanoidModel<T>>
                 part.part().translateAndRotate(poseStack);
             }
         } else getParentModel().head.translateAndRotate(poseStack);
+
+        if (!inMouth) {
+            mouth.render(poseStack, buffer.getBuffer(RenderType.entityCutoutNoCull(RipplesAddon.resLoc("textures/entity/wired_mouth.png"))),
+                    packedLight, OverlayTexture.NO_OVERLAY);
+            poseStack.popPose();
+            return;
+        }
+
+        ModelPart jaw = mouth.getChild("jaw");
+        drum.z = -3.5f - 0.6f * Mth.clamp((openAmount - 0.35f) / 0.65f, 0, 1);
+        jaw.xRot = openAmount * 22 * Mth.DEG_TO_RAD;
 
         jaw.getChild("tongue_hooks").visible = !state.hasCables;
         jaw.getChild("tongue_empty").visible = state.hasCables;
