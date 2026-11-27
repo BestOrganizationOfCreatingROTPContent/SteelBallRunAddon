@@ -14,6 +14,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -25,72 +26,55 @@ import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
-import java.util.Optional;
 
 @EventBusSubscriber(modid = RipplesAddon.MOD_ID, value = Dist.CLIENT)
 public class ChocolateDiscoGridRenderer {
     private static final int GRID_SIZE = ChocolateDiscoStandEffect.maxGridSize;
 
-    private static BlockPos cachedOrigin;
-    private static Direction cachedFacing;
-    private static long cachedGameTime = Long.MIN_VALUE;
     // indexed [letter][number]
     private static double[][] heights = new double[GRID_SIZE][GRID_SIZE];
 
     @SubscribeEvent
     public static void onRenderLevelStage(RenderLevelStageEvent event) {
         if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_BLOCK_ENTITIES) return;
-
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.level == null) return;
+        StandPower viewerPower = StandPower.get(mc.player);
+        if(viewerPower == null || !viewerPower.hasPower()) return;
 
-        StandPower standPower = StandPower.get(mc.player);
-        if (standPower == null || !standPower.hasPower()) return;
-
-        Optional<ChocolateDiscoStandEffect> effectOpt = standPower.userStandEffects
-                .getEffectOfType(AddonStandEffects.CHOCOLATE_DISCO.get());
-        if (effectOpt.isEmpty()) return;
-
-        ChocolateDiscoStandEffect effect = effectOpt.get();
-        Optional<BlockPos> originOpt = effect.getGridOrigin();
-        if (originOpt.isEmpty()) return;
-        BlockPos origin = originOpt.get();
-        Direction facing = effect.getGridFacing();
-
-        BlockPos centerCell = cellPos(origin, facing, GRID_SIZE / 2, GRID_SIZE / 2);
-        if (mc.player.position().distanceToSqr(Vec3.atCenterOf(centerCell)) > 128.0 * 128.0) return;
-
-        updateHeights(mc.level, origin, facing);
-
-        int selL = effect.getSelectedLetter();
-        int selN = effect.getSelectedNumber();
         float time = event.getRenderTick() + event.getPartialTick().getGameTimeDeltaPartialTick(true);
-
         PoseStack poseStack = event.getPoseStack();
         Vec3 cam = event.getCamera().getPosition();
-        poseStack.pushPose();
-        poseStack.translate(-cam.x, -cam.y, -cam.z);
-        PoseStack.Pose pose = poseStack.last();
+        var buffers = mc.renderBuffers().bufferSource();
 
-        MultiBufferSource.BufferSource buffers = mc.renderBuffers().bufferSource();
+        for (Player user : mc.level.players()) {
+            StandPower standPower = StandPower.get(user);
+            ChocolateDiscoStandEffect effect = standPower != null && standPower.hasPower()? standPower.userStandEffects.getEffectOfType(AddonStandEffects.CHOCOLATE_DISCO.get()).orElse(null): null;
+            if (effect == null || effect.getGridOrigin().isEmpty()) continue;
+            BlockPos origin = effect.getGridOrigin().get();
+            Direction facing = effect.getGridFacing();
+            if (mc.player.position().distanceToSqr(Vec3.atCenterOf(cellPos(origin, facing, GRID_SIZE / 2, GRID_SIZE / 2))) > 128.0 * 128.0) continue;
 
-        renderGrid(pose, buffers, mc.level, cam, origin, facing, selL, selN, time);
-        renderLabels(poseStack, buffers, mc.font, origin, facing, selL, selN);
-        buffers.endBatch();
+            var cached = effect.clientHeights;
+            if (cached == null
+                    || !origin.equals(cached.origin())
+                    || facing != cached.facing()
+                    || mc.level.getGameTime() != cached.gameTime()) {
+                cached = new ChocolateDiscoStandEffect.GridHeights(origin.immutable(), facing, mc.level.getGameTime(), ChocolateDiscoStandEffect.scanGridHeights(mc.level, origin, facing));
+                effect.clientHeights = cached;
+            }
+            heights = cached.values();
 
-        poseStack.popPose();
+            poseStack.pushPose();
+            poseStack.translate(-cam.x, -cam.y, -cam.z);
+            renderGrid(poseStack.last(), buffers, mc.level, cam, origin, facing, effect.getSelectedLetter(), effect.getSelectedNumber(), time);
+            renderLabels(poseStack, buffers, mc.font, origin, facing, effect.getSelectedLetter(), effect.getSelectedNumber());
+            buffers.endBatch();
+            poseStack.popPose();
+        }
     }
 
     private static BlockPos cellPos(BlockPos origin, Direction facing, int letter, int number) { return ChocolateDiscoStandEffect.cellPos(origin, facing, letter, number); }
-
-    private static void updateHeights(Level level, BlockPos origin, Direction facing) {
-        long gameTime = level.getGameTime();
-        if (origin.equals(cachedOrigin) && facing == cachedFacing && gameTime == cachedGameTime) return;
-        cachedOrigin = origin.immutable();
-        cachedFacing = facing;
-        cachedGameTime = gameTime;
-        heights = ChocolateDiscoStandEffect.scanGridHeights(level, origin, facing);
-    }
 
     private static void renderGrid(PoseStack.Pose pose, MultiBufferSource.BufferSource buffers, Level level, Vec3 cam, BlockPos origin,
                                    Direction facing, int selL, int selN, float time) {
