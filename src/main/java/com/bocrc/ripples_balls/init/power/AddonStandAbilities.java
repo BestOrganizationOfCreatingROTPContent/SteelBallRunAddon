@@ -328,7 +328,7 @@ public final class AddonStandAbilities {
     // <================================== Other ==================================>
 
     public static final DeferredHolder<AbilityType<?>, AbilityType<GiveSpinAbility>> _PLACEHOLDER = ABILITY_TYPES.register(
-			"test_placeholder", key -> new AbilityType<>(key, GiveSpinAbility::new));
+			"sbr_placeholder", key -> new AbilityType<>(key, GiveSpinAbility::new));
 
 	public static final DeferredHolder<AbilityType<?>, AbilityType<ZipUnzipAbility>> TEST_ZIP_UNZIP = ABILITY_TYPES.register(
 			"test_zip_unzip", key -> new AbilityType<>(key, ZipUnzipAbility::new));
