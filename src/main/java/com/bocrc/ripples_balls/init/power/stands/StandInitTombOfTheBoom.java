@@ -2,6 +2,7 @@ package com.bocrc.ripples_balls.init.power.stands;
 
 import com.bocrc.ripples_balls.init.power.AddonStandAbilities;
 import com.bocrc.ripples_balls.powersystem.standpower.type.TombOfTheBoomPowerType;
+import com.github.standobyte.jojo.client.ui.utils.Orientation;
 import com.github.standobyte.jojo.powersystem.MovesetBuilder;
 import com.github.standobyte.jojo.powersystem.ability.controls.InputKey;
 import com.github.standobyte.jojo.powersystem.ability.controls.InputMethod;
@@ -55,21 +56,39 @@ public class StandInitTombOfTheBoom {
                         .addToHotbar("disguise", 0, InputMethod.CLICK)
                         .addToHotbar("chase_target", 0, InputMethod.CLICK)
                         .addToHotbar("blademail", 0, InputMethod.CLICK)
-                        .finalizeControlScheme()
+                    .finalizeControlScheme()
 
-                        .addSkill(StandUnlockableSkill.startingAbility("absorb_iron"))
-                        .addSkill(StandUnlockableSkill.unlockableAbility("absorb_iron_from_item", 15).prerequisiteSkill("absorb_iron"))
-                        .addSkill(StandUnlockableSkill.unlockableAbility("magnify_particles", 45).withAbility("cancel_magnify_particles"))
-                        .addSkill(StandUnlockableSkill.unlockableAbility("magnet_binding", 60).withAbility("cancel_magnet_binding"))
-                        .addSkill(StandUnlockableSkill.unlockableAbility("chase_target", 30).prerequisiteSkill("magnet_binding"))
-                        .addSkill(StandUnlockableSkill.unlockableAbility("entity_magnets", 70).withAbility("cancel_entity_magnets"))
-                        .addSkill(StandUnlockableSkill.unlockableAbility("projectile_magnets", 35).prerequisiteSkill("entity_magnets"))
-                        .addSkill(StandUnlockableSkill.unlockableAbility("projectile_share_magnetism", 45).prerequisiteSkill("entity_magnets"))
-                        .addSkill(StandUnlockableSkill.unlockableAbility("sand_projectiles", 30).prerequisiteSkill("entity_magnets"))
-                        .addSkill(StandUnlockableSkill.unlockableAbility("disguise", 25))
-                        .addSkill(StandUnlockableSkill.unlockableAbility("blademail", 50))
-                        .addSkill(new StandUnlockableSkill("item_use").setIsStartingSkill())
-                        .addHumanoidStandStuff()
+                    .addSkill(StandUnlockableSkill.startingAbility("absorb_iron"))
+                    .addSkill(StandUnlockableSkill.unlockableAbility("absorb_iron_from_item", 15).prerequisiteSkill("absorb_iron"))
+                    .addSkill(StandUnlockableSkill.unlockableAbility("magnify_particles", 45).withAbility("cancel_magnify_particles"))
+                    .addSkill(StandUnlockableSkill.unlockableAbility("magnet_binding", 60).withAbility("cancel_magnet_binding"))
+                    .addSkill(StandUnlockableSkill.unlockableAbility("chase_target", 30).prerequisiteSkill("magnet_binding"))
+                    .addSkill(StandUnlockableSkill.unlockableAbility("entity_magnets", 70).withAbility("cancel_entity_magnets"))
+                    .addSkill(StandUnlockableSkill.unlockableAbility("projectile_magnets", 35).prerequisiteSkill("entity_magnets"))
+                    .addSkill(StandUnlockableSkill.unlockableAbility("projectile_share_magnetism", 45).prerequisiteSkill("entity_magnets"))
+                    .addSkill(StandUnlockableSkill.unlockableAbility("sand_projectiles", 30).prerequisiteSkill("entity_magnets"))
+                    .addSkill(StandUnlockableSkill.unlockableAbility("disguise", 25))
+                    .addSkill(StandUnlockableSkill.unlockableAbility("blademail", 50))
+                    .addSkill(new StandUnlockableSkill("item_use").setIsStartingSkill())
+                    .addHumanoidStandStuff()
+                .generateSkillTreeUI(layout -> {
+                    layout.setPosition("absorb_iron", 27, 55);
+                    layout.setPosition("absorb_iron_from_item", 40, 89);
+                    layout.setConnectivityDirection("absorb_iron", "absorb_iron_from_item", Orientation.VERTICAL);
+                    layout.setPosition("entity_magnets", 100, 72);
+                    layout.setPosition("projectile_magnets", 74, 124);
+                    layout.setPosition("projectile_share_magnetism", 100, 124);
+                    layout.setPosition("sand_projectiles", 126, 124);
+                    layout.setConnectivityDirection("entity_magnets", "projectile_magnets", Orientation.VERTICAL);
+                    layout.setConnectivityDirection("entity_magnets", "projectile_share_magnetism", Orientation.VERTICAL);
+                    layout.setConnectivityDirection("entity_magnets", "sand_projectiles", Orientation.VERTICAL);
+                    layout.setPosition("magnet_binding", 173, 58);
+                    layout.setPosition("chase_target", 160, 89);
+                    layout.setConnectivityDirection("magnet_binding", "chase_target", Orientation.VERTICAL);
+                    layout.setPosition("magnify_particles", 160, 124);
+                    layout.setPosition("blademail", 40, 124);
+                    layout.setPosition("disguise", 100, 160);
+                }/*, true */) // <- left it in case you want to see how to hot-swap a layout
                 , id)
                 .standDimensions(0.466f, 1.4f)
                 .init(stand -> stand.discStoryPartPriority = 15);

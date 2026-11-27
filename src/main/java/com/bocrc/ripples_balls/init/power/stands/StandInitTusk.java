@@ -4,7 +4,6 @@ import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.init.power.AddonStandAbilities;
 import com.bocrc.ripples_balls.powersystem.standpower.type.TuskPowerType;
 import com.github.standobyte.jojo.client.ui.utils.Orientation;
-import com.github.standobyte.jojo.init.power.ModStandAbilities;
 import com.github.standobyte.jojo.init.power.ModStands;
 import com.github.standobyte.jojo.powersystem.MovesetBuilder;
 import com.github.standobyte.jojo.powersystem.ability.controls.InputKey;
@@ -128,6 +127,7 @@ public class StandInitTusk {
                 .addSkill(StandUnlockableSkill.startingAbility("guard").prerequisiteSkill("grab"))
 
                 // 200x200, skill box 26х26, for default abilities 26 + 10 and for humanoid skills 26 + 5
+                // com/bocrc/ripples_balls/init/power/stands/StandInitTombOfTheBoom.java:91 for hot-swaps
                 .generateSkillTreeUI(layout -> {
                     layout.setPosition("act_1", 		 0,  0);
                     layout.setPosition("act_2", 	 40,  0);
