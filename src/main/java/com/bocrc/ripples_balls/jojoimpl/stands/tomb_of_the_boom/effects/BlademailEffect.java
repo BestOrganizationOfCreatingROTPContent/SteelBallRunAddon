@@ -27,7 +27,7 @@ public class BlademailEffect extends StandEffectInstance {
             level.getEntitiesOfClass(LivingEntity.class, this.getTarget().getBoundingBox().inflate(0.3)).forEach(e -> {
                 if (e != this.getTarget()) {
                     if (e.hurt(level.damageSources().thorns(this.getTarget()), CONTACT_DAMAGE))
-                        userPower.addExp(0.03f);
+                        if (userPower != null) userPower.addExp(0.03f);
                 }
             });
         }
