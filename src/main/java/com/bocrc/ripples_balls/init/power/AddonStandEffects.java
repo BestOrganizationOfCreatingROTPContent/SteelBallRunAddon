@@ -10,6 +10,7 @@ import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.effects.EntityMa
 import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.effects.MagnetBindingEffect;
 import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.effects.MagnifyParticlesEffect;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.WiredPortalEffect;
+import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.effects.*;
 import com.bocrc.ripples_balls.powersystem.standpower.act.ActDataStandEffect;
 import com.github.standobyte.jojo.core.JojoRegistries;
 import com.github.standobyte.jojo.entityattachment.custom_effect.EntityCustomEffectType;
@@ -27,6 +28,8 @@ public final class AddonStandEffects {
 			"tomb_of_the_boom_entity_magnets", key -> new EntityCustomEffectType<>(key, EntityMagnetsEffect::new));
 	public static final DeferredHolder<EntityCustomEffectType<?>, EntityCustomEffectType<BlademailEffect>> EFFECT_BLADEMAIL = STAND_EFFECT_TYPES.register(
 			"tomb_of_the_boom_blademail", key -> new EntityCustomEffectType<>(key, BlademailEffect::new));
+    public static final DeferredHolder<EntityCustomEffectType<?>, EntityCustomEffectType<GuardDisassembleEffect>> EFFECT_GUARD_DISASSEMBLE = STAND_EFFECT_TYPES.register(
+            "tomb_of_the_boom_guard_disassemble", key -> new EntityCustomEffectType<>(key, GuardDisassembleEffect::new));
 
     public static final DeferredHolder<EntityCustomEffectType<?>, EntityCustomEffectType<BNRWKBombEffect>> EFFECT_BNRWK_BOMB = STAND_EFFECT_TYPES.register(
             "bnrwk_bomb", key -> new EntityCustomEffectType<>(key, effectType -> new BNRWKBombEffect(effectType, 0)));

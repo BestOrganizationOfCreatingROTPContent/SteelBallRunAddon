@@ -6,6 +6,8 @@ import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 import com.github.standobyte.jojo.powersystem.ability.condition.ConditionCheck;
+import com.github.standobyte.jojo.powersystem.ability.cooldown.AbilityCooldownTracker;
+import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.LivingComponentAction;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
@@ -17,6 +19,8 @@ import com.github.standobyte.jojo.subsystems.target.ActionTargetAim;
 import net.minecraft.world.entity.LivingEntity;
 
 public class EntityMagnetsAbility extends StandEntityAbility {
+    public static int COOLDOWN = 10;
+
     public EntityMagnetsAbility(AbilityType<?> abilityType, AbilityId abilityId) {
         super(abilityType, abilityId, EntityMagnets::new);
     }
@@ -54,6 +58,13 @@ public class EntityMagnetsAbility extends StandEntityAbility {
                     power.consumeStamina(20);
                 }
             }
+        }
+
+        @Override
+        public void setPhase(ActionPhase phase, int tick) {
+            if (phase == ActionPhase.RECOVERY)
+                AbilityCooldownTracker.setCooldown(getPowerUser(), this.ability.getAbilityId(), COOLDOWN);
+            super.setPhase(phase, tick);
         }
     }
 }

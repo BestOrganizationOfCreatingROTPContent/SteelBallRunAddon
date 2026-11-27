@@ -11,7 +11,6 @@ import net.minecraft.world.damagesource.DamageType;
 import net.neoforged.neoforge.common.Tags;
 
 public class AddonDamageType {
-    // todo REWRITE TS LIKE I DID WITH EXPLOSION IN ORDER TO AUTO-COMPLETE DATA (use run Data task)
     public static final TagHelper<DamageType> DAMAGE_TYPES = new TagHelper<>(RipplesAddon.MOD_ID, Registries.DAMAGE_TYPE);
 
     public static final ResourceKey<DamageType> ROTTEN = DAMAGE_TYPES.withTags(RipplesAddon.resLoc("rotten"),
@@ -56,5 +55,14 @@ public class AddonDamageType {
             DamageTypeTags.ALWAYS_HURTS_ENDER_DRAGONS,
             DamageTypeTags.BYPASSES_ENCHANTMENTS,
             DamageTypeTags.PANIC_CAUSES,
+            Tags.DamageTypes.IS_ENVIRONMENT);
+
+    public static final ResourceKey<DamageType> ABSORB = DAMAGE_TYPES.withTags(RipplesAddon.resLoc("absorb"),
+            ModDamageTypes.ADDS_RESOLVE,
+            ModDamageTypes.ARMOR_BREAK_COOLDOWN,
+            ModDamageTypes.CAN_HURT_STANDS,
+            DamageTypeTags.PANIC_CAUSES,
+            DamageTypeTags.BYPASSES_SHIELD,
+            DamageTypeTags.NO_KNOCKBACK,
             Tags.DamageTypes.IS_ENVIRONMENT);
 }

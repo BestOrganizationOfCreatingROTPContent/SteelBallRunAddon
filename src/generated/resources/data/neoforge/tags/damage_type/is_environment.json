@@ -3,6 +3,7 @@
     "ripples_balls:rotten",
     "ripples_balls:stand_explosion",
     "ripples_balls:explosion",
-    "ripples_balls:rain"
+    "ripples_balls:rain",
+    "ripples_balls:absorb"
   ]
 }

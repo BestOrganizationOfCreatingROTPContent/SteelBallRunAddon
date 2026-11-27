@@ -1,10 +1,13 @@
 package com.bocrc.ripples_balls.util;
 
+import com.bocrc.ripples_balls.RipplesAddon;
 import com.github.standobyte.jojo.customobjects.entity_projectile.DamagingEntity;
+import com.github.standobyte.jojo.powersystem.ability.condition.ConditionCheck;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.mojang.authlib.GameProfile;
 import com.mojang.authlib.ProfileLookupCallback;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -66,5 +69,9 @@ public class AddonUtil {
         } catch (RuntimeException e) {
             return null;
         }
+    }
+
+    public static ConditionCheck createNegative(String message) {
+        return ConditionCheck.createNegative(Component.translatable(String.format("%s.message.%s", RipplesAddon.MOD_ID, message)));
     }
 }

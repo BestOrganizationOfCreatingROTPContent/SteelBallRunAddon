@@ -49,7 +49,7 @@ public class MagnifyParticlesEffect extends StandEffectInstance {
 
     @Override
     protected void tick() {
-        if (!level.isClientSide()) {
+        //if (!level.isClientSide()) {
             LivingEntity target = getTargetLiving();
             if (target == null || !target.isAlive()) {
                 remove();
@@ -76,11 +76,12 @@ public class MagnifyParticlesEffect extends StandEffectInstance {
                     if (instance != null)
                         instance.addOrUpdateTransientModifier(new AttributeModifier(a.id, -slownessStrength * effectStrength, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
                 });
+                userPower.consumeStamina(0.2f, true);
+                userPower.addExp((float) effectStrength * 0.001f);
             } else {
                 removeModifiers(target);
             }
-        }
-        userPower.consumeStamina(0.5f, true);
+        //}
     }
 
     @Override

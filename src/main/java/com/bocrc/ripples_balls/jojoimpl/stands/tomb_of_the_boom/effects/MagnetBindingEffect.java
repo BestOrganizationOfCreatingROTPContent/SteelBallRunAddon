@@ -25,7 +25,7 @@ public class MagnetBindingEffect extends StandEffectInstance {
     private int _targetId = -1;
     private int _chainedWithId = -1;
 
-    private static int DETAILING_LEVEL = 10;
+    private static double DETAILING_LEVEL = 10d;
 
     private IronSandParticle[] particles;
 
@@ -52,17 +52,20 @@ public class MagnetBindingEffect extends StandEffectInstance {
     }
 
     private void createParticleConnection() {
-        if (this.particles == null) this.particles = new IronSandParticle[(int)Math.ceil(6 + Math.pow(safeDistance + threshold, 2)) * DETAILING_LEVEL];
+        if (this.particles == null) this.particles = new IronSandParticle[(int)(Math.ceil(6 + Math.pow(safeDistance + threshold, 2)) * DETAILING_LEVEL)];
         for (int i = 0; i < particles.length; i++) {
-            particles[i] = AddonParticleUtil.createIronSandParticle(Vec3.ZERO, Vec3.ZERO);
+            particles[i] = AddonParticleUtil.createIronSandParticle(Vec3.ZERO);
+            particles[i].setRemovable(false);
         }
     }
 
     private void deleteParticleConnection() {
-        if (this.particles == null) this.particles = new IronSandParticle[(int)Math.ceil(safeDistance + threshold) * DETAILING_LEVEL];
+        if (this.particles == null) return;
         for (IronSandParticle particle : particles) {
+            particle.setRemovable(true);
             particle.remove();
         }
+        this.particles = null;
     }
 
     @Override
@@ -72,20 +75,13 @@ public class MagnetBindingEffect extends StandEffectInstance {
 
     private void updateParticleConnection(Vec3 start, Vec3 finish) {
         Vec3 between = start.vectorTo(finish);
-
         for (int i = 0; i < particles.length; i += 1) {
-            if (i < between.length() * DETAILING_LEVEL) {
-                particles[i].setVisible(true);
-                Vec3 offset = between.normalize().scale((float) i/DETAILING_LEVEL);
-                Vec3 particleOldpos = particles[i].getPos();
-                Vec3 particleNewPos = start.add(offset);
-                Vec3 delta = particleNewPos.subtract(particleOldpos);
-//                particles[i].move(delta.x(), delta.y(), delta.z());
-                particles[i].setPos(particleNewPos.x(), particleNewPos.y(), particleNewPos.z());
-            }
-            else {
-                particles[i].setVisible(false);
-            }
+            particles[i].setVisible(i < between.length() * DETAILING_LEVEL);
+            Vec3 offset = between.normalize().scale((double) i/DETAILING_LEVEL);
+            Vec3 particleOldPos = particles[i].getPos();
+            Vec3 particleNewPos = start.add(offset);
+            Vec3 delta = particleNewPos.subtract(particleOldPos);
+            particles[i].move(delta.x(), delta.y(), delta.z());
         }
     }
 
@@ -127,13 +123,15 @@ public class MagnetBindingEffect extends StandEffectInstance {
                     TotBUtil.pushOnControllingSide(this.chainedWith, resistance.reverse().scale(1 / sizeRatio));
             }
         }
+        // todo add range check
         userPower.consumeStamina(0.5f, true);
+        userPower.addExp(0.001f);
     }
 
     @Override
     protected void stop() {
         if (level.isClientSide()) {
-            deleteParticleConnection();
+             deleteParticleConnection();
         }
     }
 

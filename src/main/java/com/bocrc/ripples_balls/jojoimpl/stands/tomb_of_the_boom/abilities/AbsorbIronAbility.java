@@ -1,6 +1,8 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.abilities;
 
+import com.bocrc.ripples_balls.init.AddonDamageType;
 import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.TotBUtil;
+import com.bocrc.ripples_balls.util.AddonUtil;
 import com.github.standobyte.jojo.mechanics.JojoDefinitions;
 import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
@@ -15,6 +17,8 @@ import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntity;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntityAbility;
 import com.github.standobyte.jojo.subsystems.target.ActionTarget;
 import com.github.standobyte.jojo.subsystems.target.ActionTargetAim;
+import com.github.standobyte.jojo.util.functions.DamageUtil;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.state.BlockState;
@@ -40,7 +44,7 @@ public class AbsorbIronAbility extends StandEntityAbility {
                         if (target.getTarget().getEntity() instanceof LivingEntity livingEntity) {
                             if (livingEntity.getHealth() >= livingEntity.getMaxHealth()
                                     && !(livingEntity instanceof Player player && player.getAbilities().invulnerable)) {
-                                return ConditionCheck.createNegative("full_health");
+                                return AddonUtil.createNegative("target_full_health");
                             }
                             if (!JojoDefinitions.canBleed(livingEntity))
                                 return ConditionCheck.createNegative("cant_bleed");
@@ -82,16 +86,21 @@ public class AbsorbIronAbility extends StandEntityAbility {
                 StandPower standPower = stand.getUserPower();
                 if (standPower == null) return;
                 ActionTarget aimTarget = LivingComponentAction.getAim(performer).getTarget();
+                float staminaGain = 0.0f;
                 if (aimTarget.getEntity() != null && ((aimTarget.getEntity() instanceof LivingEntity livingTarget
                         && JojoDefinitions.canBleed(livingTarget)) || TotBUtil.entityContainsIron(aimTarget.getEntity()))/* && curPhaseTick % 3 == 0*/) {
-                    standPower.consumeStamina(-4.5f, true);
-                    aimTarget.getEntity().hurt(performer.damageSources().dryOut(), 2.0f);
+                    staminaGain = 4.5f;
+                    DamageSource source = new DamageSource(DamageUtil.type(level(), AddonDamageType.ABSORB), getPerformer(), getPowerUser());
+                    aimTarget.getEntity().hurt(source, 2.0f);
                 } else if (aimTarget.getBlockPos() != null) {
                     BlockState blockState = level().getBlockState(aimTarget.getBlockPos());
                     if (TotBUtil.blockContainsIron(blockState)) {
-                        standPower.consumeStamina(-2.5f, true);
+                        staminaGain = 2.5f;
                     }
                 }
+                standPower.addStamina(staminaGain, true);
+                if (!level().isClientSide())
+                    standPower.addExp(staminaGain / 20 / 5 / 100);
             //}
         }
     }

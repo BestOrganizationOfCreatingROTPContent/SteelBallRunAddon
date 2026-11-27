@@ -7,6 +7,7 @@
   "ripples_balls.wip": "%s is not implemented yet",
   "item.jojo_ripples.stand_disc.stand_author": "Stand created by: %s",
   "jojo.message.action_condition.balls.summon": "You need to summon at least once your stand",
+  "ripples_balls.message.target_full_health": "Target is not injured",
   "ripples_balls.stand.temporary": "%s (Temporary)",
 
   "attributes.ripples_balls.generic.base_ability_cooldown": "Ability Cooldown",

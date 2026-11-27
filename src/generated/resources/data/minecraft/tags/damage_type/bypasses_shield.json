@@ -1,5 +1,6 @@
 {
   "values": [
-    "ripples_balls:infinite_rotation"
+    "ripples_balls:infinite_rotation",
+    "ripples_balls:absorb"
   ]
 }

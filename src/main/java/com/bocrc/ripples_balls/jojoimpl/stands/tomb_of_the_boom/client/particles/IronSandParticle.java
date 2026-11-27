@@ -7,7 +7,9 @@ import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
 import net.minecraft.core.particles.SimpleParticleType;
+import net.minecraft.util.Mth;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 
 public class IronSandParticle extends TextureSheetParticle {
 
@@ -15,24 +17,14 @@ public class IronSandParticle extends TextureSheetParticle {
     private int UVmultiplier = 1;
 
     private boolean visible = true;
-
-    private Lerp.DoubleValue lerpX;
-    private Lerp.DoubleValue lerpY;
-    private Lerp.DoubleValue lerpZ;
-
+    private boolean removable = true;
 
     protected IronSandParticle(ClientLevel level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
         super(level, x, y, z, xSpeed, ySpeed, zSpeed);
-        this.lerpX = new Lerp.DoubleValue(x);
-        this.lerpY = new Lerp.DoubleValue(y);
-        this.lerpZ = new Lerp.DoubleValue(z);
     }
 
     public IronSandParticle(ClientLevel level, double x, double y, double z) {
         super(level, x, y, z, 0, 0, 0);
-        this.lerpX = new Lerp.DoubleValue(x);
-        this.lerpY = new Lerp.DoubleValue(y);
-        this.lerpZ = new Lerp.DoubleValue(z);
     }
 
     protected void randomizeSand() {
@@ -41,30 +33,36 @@ public class IronSandParticle extends TextureSheetParticle {
     }
 
     @Override
-    public void tick() {
-//        this.xo = this.x;
-//        this.yo = this.y;
-//        this.zo = this.z;
-
-//        if (this.age++ >= this.lifetime) {
-//            this.remove();
-//        } else {
-//        this.move(this.xd, this.yd, this.zd);
-//        }
+    public void move(double x, double y, double z) {
+        this.xo = this.x;
+        this.yo = this.y;
+        this.zo = this.z;
+        super.move(x, y, z);
     }
 
     @Override
-    public void render(VertexConsumer buffer, Camera renderInfo, float partialTicks) {
-        if (visible) {
-            this.xo = this.x;
-            this.yo = this.y;
-            this.zo = this.z;
-            super.render(buffer, renderInfo, partialTicks);
+    public void tick() {
+        if (this.age++ >= this.lifetime) {
+            this.remove();
         }
+    }
+
+    @Override
+    public void remove() {
+        if (removable) super.remove();
+    }
+
+    @Override
+    public void render(VertexConsumer buffer, Camera camera, float partialTick) {
+        if (visible) super.render(buffer, camera, partialTick);
     }
 
     public void setVisible(boolean visible) {
         this.visible = visible;
+    }
+
+    public void setRemovable(boolean removable) {
+        this.removable = removable;
     }
 
     @Override

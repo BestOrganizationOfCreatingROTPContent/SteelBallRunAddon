@@ -18,23 +18,25 @@ public class TotBDisguiseData {
     private final UUID playerUUID;
 
     private ResolvableProfile profile;
-    public static final float HEALTH_LIMIT = 10.0f;
-    private float health;
+    public static final float DURABILITY_LIMIT = 10.0f;
+    private float durability;
+
+    public static final ResolvableProfile EMPTY_PROFILE = new ResolvableProfile(Optional.empty(), Optional.empty(), new PropertyMap());
 
     public TotBDisguiseData(Player player) {
         this.playerUUID = player.getUUID();
-        this.health = HEALTH_LIMIT;
+        this.durability = DURABILITY_LIMIT;
     }
 
-    public TotBDisguiseData(Player player, float health) {
+    public TotBDisguiseData(Player player, float durability) {
         this.playerUUID = player.getUUID();
-        this.health = health;
+        this.durability = durability;
     }
 
-    public TotBDisguiseData(UUID uuid, ResolvableProfile profile, float health) {
+    public TotBDisguiseData(UUID uuid, ResolvableProfile profile, float durability) {
         this.playerUUID = uuid;
         this.profile = profile;
-        this.health = health;
+        this.durability = durability;
     }
 
     public void setProfile(ResolvableProfile profile) {
@@ -43,21 +45,21 @@ public class TotBDisguiseData {
 
     public ResolvableProfile getProfile() {
         if (this.profile == null)
-            return new ResolvableProfile(Optional.empty(), Optional.empty(), new PropertyMap());
+            return EMPTY_PROFILE;
         return this.profile;
     }
 
-    public void setHealth(float health) {
-        this.health = health;
+    public void setDurability(float durability) {
+        this.durability = durability;
     }
 
-    public float getHealth() {
-        return this.health;
+    public float getdurability() {
+        return this.durability;
     }
 
     public boolean damage(float damage) {
-        setHealth(getHealth() - damage);
-        return this.health <= 0;
+        setDurability(getdurability() - damage);
+        return this.durability <= 0;
     }
 
     public UUID getPlayerUUID() {
@@ -68,12 +70,12 @@ public class TotBDisguiseData {
             builder -> builder.group(
                     UUIDUtil.CODEC.optionalFieldOf("playerUUID", RipplesAddon.DEFAULT_UUID).forGetter(TotBDisguiseData::getPlayerUUID),
                     ResolvableProfile.CODEC.optionalFieldOf("profile", null).forGetter(TotBDisguiseData::getProfile),
-                    Codec.FLOAT.optionalFieldOf("health", TotBDisguiseData.HEALTH_LIMIT).forGetter(TotBDisguiseData::getHealth)
+                    Codec.FLOAT.optionalFieldOf("durability", TotBDisguiseData.DURABILITY_LIMIT).forGetter(TotBDisguiseData::getdurability)
     ).apply(builder, TotBDisguiseData::new));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, TotBDisguiseData> STREAM_CODEC = StreamCodec.composite(
             UUIDUtil.STREAM_CODEC, TotBDisguiseData::getPlayerUUID,
             ResolvableProfile.STREAM_CODEC, TotBDisguiseData::getProfile,
-            ByteBufCodecs.FLOAT, TotBDisguiseData::getHealth,
+            ByteBufCodecs.FLOAT, TotBDisguiseData::getdurability,
     TotBDisguiseData::new);
 }

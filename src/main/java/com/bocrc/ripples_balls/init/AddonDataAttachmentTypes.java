@@ -88,4 +88,7 @@ public final class AddonDataAttachmentTypes {
 
 	public static final Supplier<AttachmentType<UUID>> MAGNET_BINDING_LATEST_TARGET_ID = ATTACHMENT_TYPES.register("magnet_binding_latest_target_id",
 			() -> AttachmentType.builder(() -> RipplesAddon.DEFAULT_UUID).serialize(UUIDUtil.CODEC).sync(UUIDUtil.STREAM_CODEC).build());
+
+    public static final Supplier<AttachmentType<Integer>> DISASSEMBLE_TICKS = ATTACHMENT_TYPES.register("disassemble_ticks",
+            () -> AttachmentType.builder(obj -> obj instanceof Projectile? 0: null).serialize(Codec.INT).build());
 }

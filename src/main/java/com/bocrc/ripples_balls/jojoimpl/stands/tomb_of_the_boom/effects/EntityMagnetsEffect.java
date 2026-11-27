@@ -32,14 +32,17 @@ public class EntityMagnetsEffect extends StandEffectInstance {
         userPower.userStandEffects.getEffectsOfType((EntityCustomEffectType<? extends StandEffectInstance>) this.effectType).forEach(effect -> {
             if (effect != this && effect.getTarget() != null) {
                 Entity entity = effect.getTarget();
-                moveTowards(entity);
-                userPower.consumeStamina(0.3f, true);
+                float effectStrength = moveTowards(entity);
+                if (effectStrength > 0) {
+                    userPower.consumeStamina(0.3f, true);
+                }
                 if (!level.isClientSide()) {
                     // this feels like something off to this stand, gotta focus on natural knife storage tm
 //                    level.getEntities(entity, entity.getBoundingBox().inflate(0.2)).forEach(e -> {
 //                        float movementDif = (float) e.getDeltaMovement().subtract(entity.getDeltaMovement()).length();
 //                        e.hurt(e.damageSources().cramming(), movementDif);
 //                    });
+                    userPower.addExp(0.001f * effectStrength);
                 }
             }
         });
@@ -53,7 +56,7 @@ public class EntityMagnetsEffect extends StandEffectInstance {
     /**
      * Moves entity towards effect target entity
      */
-    private void moveTowards(Entity entity) {
+    private float moveTowards(Entity entity) {
         double distanceToOwner = MathUtil.getAABBDistance(this.userPower.getUser().getBoundingBox(), getTarget().getBoundingBox());
         float effectStrength;
         double sizeRatio = this.getTarget().getBoundingBox().getSize() / entity.getBoundingBox().getSize();
@@ -78,5 +81,6 @@ public class EntityMagnetsEffect extends StandEffectInstance {
 
             TotBUtil.pushOnControllingSide(entity, deltaMovement);
         }
+        return effectStrength;
     }
 }
