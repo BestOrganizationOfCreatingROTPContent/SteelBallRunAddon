@@ -1,17 +1,32 @@
 {
   "stand_skin.name": "Wired",
   "stand_skin.desc": "Basic stand skin",
-  
-  "jojo_ripples.ability.wired_hook": "Hook",
-  "jojo_ripples.skill.wired_hook": "Hook",
-  "jojo_ripples.skill.wired_hook.desc": "Shoot a hook and reel in whoever it catches",
-  "jojo_ripples.skill.wired_hook.controls": "\uEAFD",
-  "jojo_ripples.ability.wired_ambush": "Water Ambush",
-  "jojo_ripples.skill.wired_ambush": "Water Ambush",
-  "jojo_ripples.skill.wired_ambush.desc": "Send a hook through water to come out of a far away item you're holding too, and drag whoever stands next to it back",
-  "jojo_ripples.skill.wired_ambush.controls": "\uEAFE (aim at water, or a water bucket in the off hand)",
-  "jojo_ripples.ability.wired_send_away": "Send Away",
-  "jojo_ripples.skill.wired_send_away": "Send Away",
-  "jojo_ripples.skill.wired_send_away.desc": "Drag the entity you're looking at into the water and spit it out at the farthest matching item",
-  "jojo_ripples.skill.wired_send_away.controls": "Sneak + \uEAFE (look at entity)"
+
+  "jojo_ripples.ability.wired_hook": "Use Left Hook",
+  "jojo_ripples.ability.wired_hook_right": "Use Right Hook",
+  "jojo_ripples.skill.wired_hook": "Use Hook",
+  "jojo_ripples.skill.wired_hook.desc": "Throws a hook on a cable from your mouth. It hooks a mob, items. Also you can fish if you hook on water",
+  "jojo_ripples.skill.wired_hook.controls": "\uEAFD left hook, \uEAFE right hook",
+
+  "jojo_ripples.ability.wired_reel": "Reel Left Hook",
+  "jojo_ripples.ability.wired_reel_right": "Reel Right Hook",
+  "jojo_ripples.skill.wired_reel": "Reel",
+  "jojo_ripples.skill.wired_reel.desc": "Reels a hook in or out",
+  "jojo_ripples.skill.wired_reel.controls": "Hold \uEAFD / \uEAFE + mouse wheel (UP - out, DOWN - in)",
+
+  "jojo_ripples.ability.wired_slap": "Left Hook Swing",
+  "jojo_ripples.ability.wired_slap_right": "Right Hook Swing",
+  "jojo_ripples.skill.wired_slap": "Hook Swing",
+  "jojo_ripples.skill.wired_slap.desc": "Swings the hook in front  of you",
+  "jojo_ripples.skill.wired_slap.controls": "Sneak + \uEAFD / \uEAFE",
+
+  "jojo_ripples.ability.wired_next_bait": "Switch Bait",
+  "jojo_ripples.skill.wired_next_bait": "Switch Bait",
+  "jojo_ripples.skill.wired_next_bait.desc": "Switches to another place where the same item as the bait lies",
+  "jojo_ripples.skill.wired_next_bait.controls": "Special ability",
+
+  "jojo_ripples.ability.wired_send_away": "Drag Through Water",
+  "jojo_ripples.skill.wired_send_away": "Drag Through Water",
+  "jojo_ripples.skill.wired_send_away.desc": "Hooks an entity you look at, drags it into the cauldron and moves out at the bait",
+  "jojo_ripples.skill.wired_send_away.controls": "Ctrl + \uEAFE, look at the target"
 }

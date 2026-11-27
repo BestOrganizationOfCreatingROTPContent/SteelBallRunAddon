@@ -42,15 +42,15 @@ public class WiredSendAwayAbility extends WiredAbility {
         LivingEntity user = power.getUser();
         BlockPos potPos = WiredUtil.getActivePotPos(user);
         if (potPos == null) {
-            return ConditionCheck.createNegative(Component.translatable("jojo_ripples.ability.wired.no_pot"));
+            return ConditionCheck.createNegative(Component.translatable("ripples_balls.message.no_pot"));
         }
         if (user.distanceToSqr(Vec3.atCenterOf(potPos)) > 8 * 8) {
-            return ConditionCheck.createNegative(Component.translatable("jojo_ripples.ability.wired.pot_too_far"));
+            return ConditionCheck.createNegative(Component.translatable("ripples_balls.message.pot_too_far"));
         }
 
         List<WiredHookEntity> hooks = WiredUtil.getUserHooks(user);
         if (hooks.stream().anyMatch(hook -> hook.getSlot() == slot) || WiredUtil.hasPotHook(user, slot)) {
-            return ConditionCheck.createNegative(Component.translatable("jojo_ripples.ability.wired.hooks_busy"));
+            return ConditionCheck.createNegative(Component.translatable("ripples_balls.message.hooks_busy"));
         }
 
         return findTarget(user, hooks) == null? ConditionCheck.NEGATIVE: ConditionCheck.POSITIVE;

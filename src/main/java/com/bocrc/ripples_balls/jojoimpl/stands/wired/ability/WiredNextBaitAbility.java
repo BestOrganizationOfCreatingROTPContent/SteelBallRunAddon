@@ -24,16 +24,16 @@ public class WiredNextBaitAbility extends WiredAbility {
         LivingEntity user = power.getUser();
         BlockPos potPos = WiredUtil.getActivePotPos(user);
         if (potPos == null) {
-            return ConditionCheck.createNegative(Component.translatable("jojo_ripples.ability.wired.no_pot"));
+            return ConditionCheck.createNegative(Component.translatable("ripples_balls.message.no_pot"));
         }
         if (user.distanceToSqr(Vec3.atCenterOf(potPos)) > 16 * 16) {
-            return ConditionCheck.createNegative(Component.translatable("jojo_ripples.ability.wired.pot_too_far"));
+            return ConditionCheck.createNegative(Component.translatable("ripples_balls.message.pot_too_far"));
         }
 
         WiredPortalEffect portal = WiredUtil.getPortal(user);
         boolean holding = user.level().isClientSide()? WiredPotView.hasHookedEntity(): portal != null && portal.hasHookedEntity();
         if (holding) {
-            return ConditionCheck.createNegative(Component.translatable("jojo_ripples.ability.wired.hook_holding"));
+            return ConditionCheck.createNegative(Component.translatable("ripples_balls.message.hook_holding"));
         }
         return ConditionCheck.POSITIVE;
     }

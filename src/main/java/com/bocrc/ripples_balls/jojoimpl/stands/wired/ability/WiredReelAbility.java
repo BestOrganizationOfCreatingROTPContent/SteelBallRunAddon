@@ -26,7 +26,7 @@ public class WiredReelAbility extends WiredAbility {
         if (WiredUtil.getMouthHook(user, slot) != null || WiredUtil.hasPotHook(user, slot)) {
             return ConditionCheck.POSITIVE;
         }
-        return ConditionCheck.createNegative(Component.translatable("jojo_ripples.ability.wired.no_hooks"));
+        return ConditionCheck.createNegative(Component.translatable("ripples_balls.message.no_hooks"));
     }
 
     @Override

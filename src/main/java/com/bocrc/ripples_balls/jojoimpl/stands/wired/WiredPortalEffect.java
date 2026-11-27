@@ -112,7 +112,7 @@ public class WiredPortalEffect extends StandEffectInstance {
 
         if (tickCount % 20 == 0 || exitEntity == null || !exitEntity.isAlive()) {
             if (!findAndPickExit(false)) {
-                JojoModUtil.sendOverlayMsg(user, Component.translatable("jojo_ripples.ability.wired.bait_lost"));
+                JojoModUtil.sendOverlayMsg(user, Component.translatable("ripples_balls.message.bait_lost"));
                 remove();
                 return;
             }

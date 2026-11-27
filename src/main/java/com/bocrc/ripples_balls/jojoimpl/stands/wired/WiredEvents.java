@@ -37,7 +37,7 @@ public class WiredEvents {
         WiredPortalEffect portal = new WiredPortalEffect(AddonStandEffects.WIRED_PORTAL.get(), cauldronPos, itemEntity.getItem().copyWithCount(1));
         portal.withStand(power);
         if (!portal.findAndPickExit(false)) {
-            JojoModUtil.sendOverlayMsg(user, Component.translatable("jojo_ripples.ability.wired.no_exit"));
+            JojoModUtil.sendOverlayMsg(user, Component.translatable("ripples_balls.message.no_bait_spot"));
             return;
         }
 
