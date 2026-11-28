@@ -40,12 +40,11 @@ public class StandInitTombOfTheBoom {
                         .addAbility("blademail", AddonStandAbilities.BLADEMAIL)
                         .addAbility("absorb_iron", AddonStandAbilities.ABSORB_IRON)
                         .addAbility("absorb_iron_from_item", AddonStandAbilities.ABSORB_IRON_FROM_ITEM)
-                        .addAbility("guard", ModStandAbilities.GUARD)
+                        .addAbility("guard", AddonStandAbilities.TOTB_GUARD)
                         .addAbility("guard_disassemble", AddonStandAbilities.GUARD_DISASSEMBLE)
 
                         .makeControlScheme("hotbar")
                         .bind("absorb_iron", InputMethod.HOLD, InputKey.LMB)
-                        // fixme base guard is available during guard_disassemble
                         .bind("guard", InputMethod.CLICK, InputKey.MMB)
                         .bind("guard_disassemble", InputMethod.CLICK, InputKey.MMB.withModifier(InputKey.Modifier.CONTROL))
 

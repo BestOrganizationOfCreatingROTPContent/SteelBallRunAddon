@@ -28,7 +28,7 @@ public class GuardDisassembleAbility extends StandEntityGuardAbility {
     @Override
     public boolean isAbilityAvailable(Power<?> context) {
         boolean isGuardActive = context instanceof StandPower power && StandEntityGuardAbility.isGuardActive(power);
-        return super.isAbilityAvailable(context) && isGuardActive;
+        return super.isAbilityAvailable(context) && !isGuardActive;
     }
 
     @Override
