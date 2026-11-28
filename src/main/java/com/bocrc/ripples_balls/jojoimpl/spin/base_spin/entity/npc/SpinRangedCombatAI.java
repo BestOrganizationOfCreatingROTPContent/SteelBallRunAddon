@@ -104,10 +104,7 @@ public class SpinRangedCombatAI extends NpcCombatAiPrototype {
         if (this.entity instanceof SpinMaster spinMaster) {
             if (spinMaster.shouldTightenSkin(this, mainTarget)) {
                 this.ticksWithoutRangedThreat = 0;
-                if (heldAbility != null && heldAbility.action instanceof ChargeSpinAbility.ChargeSpin) {
-                    AbilityInput.keyRelease(heldAbility.keyId, entity);
-                    heldAbility = null;
-                }
+                releaseChargeSpin();
                 if (!(LivingComponentAction.getCurEntityAction(this.entity) instanceof TightenSkinAbility.TightenSkin)) {
                     EntityActionInputState.HeldInputEntry heldTightenSkin =
                             AbilityInput.keyPressMob(PlayerPower.get(spinMaster).getAbility("tighten_skin"), this.entity, null, InputMethod.HOLD);
@@ -485,9 +482,7 @@ public class SpinRangedCombatAI extends NpcCombatAiPrototype {
         if (entity instanceof SpinMaster spinMaster) {
             if (target != null && !entity.level().getEntitiesOfClass(SteelBallProjectile.class, entity.getBoundingBox().inflate(64), ball -> ball.getOwner() == entity).isEmpty()
                     && hasBall(entity) && isBallToThrowCharged(entity)) {
-                if (heldAbility != null && heldAbility.action instanceof ChargeSpinAbility.ChargeSpin) {
-                    AbilityInput.keyRelease(heldAbility.keyId, entity);
-                }
+                releaseChargeSpin();
                 return;
             }
             ChargeSpinAbility chargeSpin = (ChargeSpinAbility) PlayerPower.get(spinMaster).getAbility("charge_spin");
@@ -496,14 +491,21 @@ public class SpinRangedCombatAI extends NpcCombatAiPrototype {
             ItemSpinCharge mainHandBallSpinCharge = hasSword(entity) ? null : SpinUtil.getOrCreateStackSpinCharge(mainHandBall);
             ItemSpinCharge offHandBallSpinCharge = SpinUtil.getOrCreateStackSpinCharge(offHandBall);
             if (shouldKeepCharging(target, mainHandBallSpinCharge, offHandBallSpinCharge)) {
-                EntityActionInputState.HeldInputEntry heldAbility =
-                        AbilityInput.keyPressMob(chargeSpin, this.entity, null, InputMethod.HOLD);
-                if (heldAbility != null) this.heldAbility = heldAbility;
+                boolean charging = LivingComponentAction.getCurEntityAction(this.entity) instanceof ChargeSpinAbility.ChargeSpin;
+                if (!charging) releaseChargeSpin();
+                if (heldAbility == null && !charging) {
+                    heldAbility = AbilityInput.keyPressMob(chargeSpin, this.entity, null, InputMethod.HOLD);
+                }
             } else {
-                if (heldAbility != null && heldAbility.action instanceof ChargeSpinAbility.ChargeSpin)
-                    AbilityInput.keyRelease(heldAbility.keyId, entity);
+                releaseChargeSpin();
             }
         }
+    }
+
+    private void releaseChargeSpin() {
+        if (heldAbility == null) return;
+        AbilityInput.keyRelease(heldAbility.keyId, entity);
+        heldAbility = null;
     }
 
     protected void checkAndPerformDefence(LivingEntity target) {
