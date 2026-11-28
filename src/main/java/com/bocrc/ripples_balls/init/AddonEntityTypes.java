@@ -20,6 +20,7 @@ import com.bocrc.ripples_balls.jojoimpl.stands.catchtr.core.RainBladeEntity;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile.MeatDeformEntity;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile.MeatHarmEntity;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile.MeatHealEntity;
+import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.entity.ScaryMonstersHitboxPart;
 import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.entity.minions.ScaryMonstersFlyableMinion;
 import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.entity.minions.ScaryMonstersMinion;
 import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.entity.minions.ScaryMonstersSwimmableMinion;
@@ -188,6 +189,12 @@ public final class AddonEntityTypes {
 					.sized(0.25F, 0.25F)
 					.clientTrackingRange(8)
 					.updateInterval(1)
+					.build(createIDFor(key)));
+
+	public static final DeferredHolder<EntityType<?>, EntityType<ScaryMonstersHitboxPart>> SCARY_MONSTERS_HITBOX_PART = ENTITY_TYPES.register("scary_monsters_hitbox_part", key ->
+			EntityType.Builder.<ScaryMonstersHitboxPart>of((type, level) -> null, MobCategory.MISC)
+					.noSave()
+					.noSummon()
 					.build(createIDFor(key)));
 
 	public static final DeferredHolder<EntityType<?>, EntityType<ScaryMonstersWalkableMinion>> SCARY_MONSTERS_WALKABLE_MINION = ENTITY_TYPES.register("scary_monsters_walkable_minion", key ->

@@ -1,12 +1,15 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.entity;
 
+import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ScaryMonstersStandSummon;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -36,6 +39,16 @@ public class ScaryMonstersHitboxPart extends PartEntity<Player> {
     public void placeAt(Vec3 center) {
         setOldPosAndRot();
         setPos(center.x, center.y - size.height() / 2, center.z);
+    }
+
+    @Override
+    public EntityType<?> getType() {
+        return AddonEntityTypes.SCARY_MONSTERS_HITBOX_PART.get();
+    }
+
+    @Override
+    public Component getName() {
+        return getParent().getName();
     }
 
     @Override
