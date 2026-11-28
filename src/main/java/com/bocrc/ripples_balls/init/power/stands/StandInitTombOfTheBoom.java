@@ -34,7 +34,7 @@ public class StandInitTombOfTheBoom {
                         .addAbility("cancel_magnet_binding", AddonStandAbilities.CANCEL_MAGNET_BINDING)
                         .addAbility("entity_magnets", AddonStandAbilities.ENTITY_MAGNETS)
                         .addAbility("cancel_entity_magnets", AddonStandAbilities.CANCEL_ENTITY_MAGNETS)
-                        .addAbility("sand_projectiles", AddonStandAbilities.SAND_PROJECTILES)
+                        //.addAbility("sand_projectiles", AddonStandAbilities.SAND_PROJECTILES)
                         .addAbility("disguise", AddonStandAbilities.DISGUISE)
                         .addAbility("chase_target", AddonStandAbilities.CHASE_TARGET)
                         .addAbility("blademail", AddonStandAbilities.BLADEMAIL)
@@ -57,7 +57,7 @@ public class StandInitTombOfTheBoom {
                         .addHotbarSlotVariation("cancel_magnet_binding", "magnet_binding", InputKey.Modifier.CONTROL, InputMethod.CLICK)
                         .addToHotbar("entity_magnets", 0, InputMethod.CLICK)
                         .addHotbarSlotVariation("cancel_entity_magnets", "entity_magnets", InputKey.Modifier.CONTROL, InputMethod.CLICK)
-                        .addToHotbar("sand_projectiles", 0, InputMethod.CLICK)
+                        //.addToHotbar("sand_projectiles", 0, InputMethod.CLICK)
                         .addToHotbar("disguise", 0, InputMethod.CLICK)
                         .addToHotbar("chase_target", 0, InputMethod.CLICK)
                         .addToHotbar("blademail", 0, InputMethod.CLICK)
@@ -71,21 +71,21 @@ public class StandInitTombOfTheBoom {
                     .addSkill(StandUnlockableSkill.unlockableAbility("entity_magnets", 70).withAbility("cancel_entity_magnets"))
                     .addSkill(StandUnlockableSkill.unlockableAbility("projectile_magnets", 35).prerequisiteSkill("entity_magnets"))
                     .addSkill(StandUnlockableSkill.unlockableAbility("projectile_share_magnetism", 45).prerequisiteSkill("entity_magnets"))
-                    .addSkill(StandUnlockableSkill.unlockableAbility("sand_projectiles", 30).prerequisiteSkill("entity_magnets"))
+                    //.addSkill(StandUnlockableSkill.unlockableAbility("sand_projectiles", 30).prerequisiteSkill("entity_magnets"))
                     .addSkill(StandUnlockableSkill.unlockableAbility("disguise", 25))
                     .addSkill(StandUnlockableSkill.unlockableAbility("blademail", 50))
+                    .addSkill(new StandUnlockableSkill("guard").setIsStartingSkill())
                     .addSkill(StandUnlockableSkill.unlockableAbility("guard_disassemble", 40).prerequisiteSkill("guard"))
                     .addSkill(new StandUnlockableSkill("item_use").setIsStartingSkill())
-                    .addSkill(new StandUnlockableSkill("guard").setIsStartingSkill())
                     .addHumanoidStandStuff()
                 .generateSkillTreeUI(layout -> {
                     layout.setPosition("absorb_iron", 27, 55);
                     layout.setPosition("absorb_iron_from_item", 40, 89);
                     layout.setConnectivityDirection("absorb_iron", "absorb_iron_from_item", Orientation.VERTICAL);
                     layout.setPosition("entity_magnets", 100, 72);
-                    layout.setPosition("projectile_magnets", 74, 124);
-                    layout.setPosition("projectile_share_magnetism", 100, 124);
-                    layout.setPosition("sand_projectiles", 126, 124);
+                    layout.setPosition("projectile_magnets", 82, 124);
+                    layout.setPosition("projectile_share_magnetism", 118, 124);
+                    //layout.setPosition("sand_projectiles", 126, 124);
                     layout.setConnectivityDirection("entity_magnets", "projectile_magnets", Orientation.VERTICAL);
                     layout.setConnectivityDirection("entity_magnets", "projectile_share_magnetism", Orientation.VERTICAL);
                     layout.setConnectivityDirection("entity_magnets", "sand_projectiles", Orientation.VERTICAL);
@@ -95,7 +95,10 @@ public class StandInitTombOfTheBoom {
                     layout.setPosition("magnify_particles", 160, 124);
                     layout.setPosition("blademail", 40, 124);
                     layout.setPosition("disguise", 100, 160);
-                }/*, true */) // <- left it in case you want to see how to hot-swap a layout
+                    layout.setPosition("guard", 82, 42);
+                    layout.setPosition("guard_disassemble", 118, 42);
+                    layout.setConnectivityDirection("guard", "guard_disassemble", Orientation.HORIZONTAL);
+                }, true ) // <- left it in case you want to see how to hot-swap a layout
                 , id)
                 .standDimensions(0.466f, 1.4f)
                 .init(stand -> stand.discStoryPartPriority = 15);

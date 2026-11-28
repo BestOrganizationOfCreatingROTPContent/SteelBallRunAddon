@@ -46,7 +46,7 @@ public class GuardDisassembleEffect extends StandEntityGuardAbility.GuardToggle 
                         Vec3 toUser = userPos.subtract(p.position()).normalize();
                         if (p.getDeltaMovement().dot(toUser) > 0.2) {
                             double length = Math.max(1, p.getDeltaMovement().length());
-                            p.setDeltaMovement(p.getDeltaMovement().scale(0.4 / length));
+                            p.setDeltaMovement(p.getDeltaMovement().scale(0.31 / length));
                             //p.addDeltaMovement(toUser.reverse().scale(0.5));
                         }
                         int ticks = p.getData(AddonDataAttachmentTypes.DISASSEMBLE_TICKS);
