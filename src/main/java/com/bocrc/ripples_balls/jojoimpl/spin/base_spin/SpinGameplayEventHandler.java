@@ -5,6 +5,7 @@ import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.init.power.AddonPlayerPowers;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.abilities.TightenSkinAbility;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.IllusionEntity;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.npc.SpinMaster;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
 import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
@@ -109,6 +110,9 @@ public class SpinGameplayEventHandler {
                     event.setCanceled(true);
                     event.getProjectile().deflect(ProjectileDeflection.REVERSE, performer, event.getProjectile().getOwner(), true);
                     ((TightenSkinAbility) tightenSkin.ability).gainSpinMastery(performer, 3f);
+                    if (performer instanceof SpinMaster master && event.getProjectile().getOwner() instanceof LivingEntity shooter && master.canAttack(shooter)) {
+                        master.setLastHurtByMob(shooter);
+                    }
                 }
             }
         }
