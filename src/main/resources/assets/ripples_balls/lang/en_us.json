@@ -450,6 +450,8 @@
   "ripples_balls.config.absorb_iron_from_item#breakEfficiency.tooltip": "The amount of stamina get from absorbing item's durability.",
   "ripples_balls.config.absorb_iron_from_item#breakSpeed": "Break speed",
   "ripples_balls.config.absorb_iron_from_item#breakSpeed.tooltip": "The amount of durability will be spent to recover stamina.",
+  "ripples_balls.config.absorb_iron_from_item#THORNS_CONTACT_DAMAGE": "Thorns contact damage",
+  "ripples_balls.config.absorb_iron_from_item#THORNS_CONTACT_DAMAGE.tooltip": "The damage contacting entities would receive.",
   "ripples_balls.config.blademail#THORNS_DAMAGE_MULTIPLIER": "Thorns damage multiplier",
   "ripples_balls.config.blademail#THORNS_DAMAGE_MULTIPLIER.tooltip": "The percentage of damage attacking entities would get back."
 }
