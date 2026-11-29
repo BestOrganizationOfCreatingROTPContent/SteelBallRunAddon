@@ -215,6 +215,14 @@ public class SteelBallProjectile extends ModdedProjectileEntity implements ItemS
     }
 
     @Override
+    protected boolean hurtTarget(Entity target, LivingEntity owner) {
+        if (target instanceof LivingEntity living && living.getLastDamageSource() != null && living.getLastDamageSource().getDirectEntity() instanceof SteelBallProjectile ball && ball != this) {
+            living.invulnerableTime = 0;
+        }
+        return super.hurtTarget(target, owner);
+    }
+
+    @Override
     protected void onHitEntity(EntityHitResult entityRayTraceResult) {
         super.onHitEntity(entityRayTraceResult);
         Entity hitEntity = entityRayTraceResult.getEntity();
