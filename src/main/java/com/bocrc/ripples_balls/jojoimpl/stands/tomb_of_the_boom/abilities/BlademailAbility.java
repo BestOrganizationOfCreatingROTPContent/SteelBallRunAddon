@@ -1,8 +1,9 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.abilities;
 
 import com.bocrc.ripples_balls.init.power.AddonStandEffects;
-import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.effects.BlademailEffect;
 import com.github.standobyte.jojo.client.input.InputHandler;
+import com.github.standobyte.jojo.config.core.types.ConfigFloat;
+import com.github.standobyte.jojo.config.stand.AbilityConfigField;
 import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
@@ -24,8 +25,17 @@ import net.neoforged.neoforge.client.settings.KeyModifier;
 public class BlademailAbility extends StandEntityAbility {
     public static int COOLDOWN = 10;
     public static final float STAMINA_COST = 50f;
+    @AbilityConfigField
+    public static ConfigFloat THORNS_DAMAGE_MULTIPLIER;
+    @AbilityConfigField
+    public static ConfigFloat THORNS_CONTACT_DAMAGE;
     // todo split ts for mobs with powers compatability
-    public BlademailAbility(AbilityType<?> abilityType, AbilityId abilityId) { super(abilityType, abilityId, Blademail::new); }
+    public BlademailAbility(AbilityType<?> abilityType, AbilityId abilityId) {
+        super(abilityType, abilityId, Blademail::new);
+
+        THORNS_DAMAGE_MULTIPLIER = new ConfigFloat(0.15f);
+        THORNS_CONTACT_DAMAGE = new ConfigFloat(2.0f);
+    }
 
     @Override
     public ConditionCheck checkMainModLogicConditions(AbilityUsageContext context) {
@@ -113,7 +123,7 @@ public class BlademailAbility extends StandEntityAbility {
         }
 
         private static void castAbilityOn(StandPower power, Entity target) {
-            float damage = BlademailEffect.CONTACT_DAMAGE;
+            float damage = BlademailAbility.THORNS_CONTACT_DAMAGE.getAsFloat();
             if (target == power.getUser()) damage *= 2;
             target.hurt(target.level().damageSources().thorns(target), damage);
 

@@ -1,14 +1,13 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.effects;
 
 import com.bocrc.ripples_balls.init.power.AddonStandEffects;
+import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.abilities.BlademailAbility;
 import com.github.standobyte.jojo.entityattachment.custom_effect.EntityCustomEffectType;
 import com.github.standobyte.jojo.powersystem.standpower.effect.StandEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import org.jetbrains.annotations.NotNull;
 
 public class BlademailEffect extends StandEffectInstance {
-    public static final float CONTACT_DAMAGE = 2.0f; // todo move this to ability config
-
     public BlademailEffect(@NotNull EntityCustomEffectType<?> effectType) {
         super(effectType);
         needsTarget = true;
@@ -26,7 +25,7 @@ public class BlademailEffect extends StandEffectInstance {
         if (!level.isClientSide() && this.getTarget() != null) {
             level.getEntitiesOfClass(LivingEntity.class, this.getTarget().getBoundingBox().inflate(0.3)).forEach(e -> {
                 if (e != this.getTarget()) {
-                    if (e.hurt(level.damageSources().thorns(this.getTarget()), CONTACT_DAMAGE))
+                    if (e.hurt(level.damageSources().thorns(this.getTarget()), BlademailAbility.THORNS_CONTACT_DAMAGE.getAsFloat()))
                         if (userPower != null) userPower.addExp(0.03f);
                 }
             });

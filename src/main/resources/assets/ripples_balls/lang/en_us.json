@@ -444,5 +444,12 @@
   "advancements.ripples_balls.spin.description": "Obtain the Spin",
   "advancements.ripples_balls.break_disguise.title": "Pretty sneaky, sis...",
   "advancements.ripples_balls.break_disguise.description": "but there's only one person who calls this town 'Metrócity'!",
-  "item.ripples_balls.achievement_icon": "Achievement Icon"
+  "item.ripples_balls.achievement_icon": "Achievement Icon",
+
+  "ripples_balls.config.absorb_iron_from_item#breakEfficiency": "Break efficiency",
+  "ripples_balls.config.absorb_iron_from_item#breakEfficiency.tooltip": "The amount of stamina get from absorbing item's durability.",
+  "ripples_balls.config.absorb_iron_from_item#breakSpeed": "Break speed",
+  "ripples_balls.config.absorb_iron_from_item#breakSpeed.tooltip": "The amount of durability will be spent to recover stamina.",
+  "ripples_balls.config.blademail#THORNS_DAMAGE_MULTIPLIER": "Thorns damage multiplier",
+  "ripples_balls.config.blademail#THORNS_DAMAGE_MULTIPLIER.tooltip": "The percentage of damage attacking entities would get back."
 }

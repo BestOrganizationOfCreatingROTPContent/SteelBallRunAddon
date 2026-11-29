@@ -4,6 +4,7 @@ import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonAchievements;
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.power.AddonStandEffects;
+import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.abilities.BlademailAbility;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.powersystem.standpower.effect.StandEffectsTarget;
 import net.minecraft.world.entity.LivingEntity;
@@ -44,8 +45,7 @@ public class TotBEvents {
     private static void blademailThorns(LivingDamageEvent.Post event) {
         if (!event.getEntity().level().isClientSide() && event.getSource().getEntity() instanceof LivingEntity attacking) {
             if (StandEffectsTarget.getEffectsTargetedBy(event.getEntity(), AddonStandEffects.EFFECT_BLADEMAIL.get()).findAny().isPresent()) {
-                float thornsStrength = 0.15f; // todo move it to ability config
-                float damageBack = event.getNewDamage() * thornsStrength;
+                float damageBack = event.getNewDamage() * BlademailAbility.THORNS_DAMAGE_MULTIPLIER.getAsFloat();
                 attacking.hurt(attacking.level().damageSources().thorns(event.getEntity()), damageBack);
             }
         }

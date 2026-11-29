@@ -3,6 +3,9 @@ package com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.abilities;
 import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.TotBUtil;
 import com.github.standobyte.jojo.client.input.AbilityInputState;
 import com.github.standobyte.jojo.client.input.InputHandler;
+import com.github.standobyte.jojo.config.core.types.ConfigFloat;
+import com.github.standobyte.jojo.config.core.types.ConfigInt;
+import com.github.standobyte.jojo.config.stand.AbilityConfigField;
 import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
@@ -30,14 +33,18 @@ import org.jetbrains.annotations.Nullable;
 import java.util.Optional;
 
 public class AbsorbIronFromItemAbility extends StandEntityAbility {
-    // todo move to ability config
-    public static final float BREAK_EFFICIENCY = 4f;
-    public static final int BREAK_SPEED = 1;
+    @AbilityConfigField
+    public ConfigFloat breakEfficiency;
+    @AbilityConfigField
+    public ConfigInt breakSpeed;
 
     public AbsorbIronFromItemAbility(AbilityType<?> abilityType, AbilityId abilityId) {
         super(abilityType, abilityId, AbsorbIronFromItem::new);
         usageGroup = AbilityUsageGroup.INVENTORY;
         setButtonHoldPhase(ActionPhase.PERFORM);
+
+        breakEfficiency = new ConfigFloat(4f).initNonNegative();
+        breakSpeed = new ConfigInt(1).initNonNegative();
     }
 
     @Override
@@ -113,11 +120,11 @@ public class AbsorbIronFromItemAbility extends StandEntityAbility {
         @Override
         public void actionTick() {
             //if (!level().isClientSide() && TotBUtil.itemContainsIron(drainedStack)) {
-                if (performer instanceof StandEntity stand) {
-                    StandPower power = stand.getUserPower();
-                    if (power == null) return;
-                    drainItem(power);
-                }
+            if (performer instanceof StandEntity stand) {
+                StandPower power = stand.getUserPower();
+                if (power == null) return;
+                drainItem(power);
+            }
             //}
         }
 
@@ -131,18 +138,21 @@ public class AbsorbIronFromItemAbility extends StandEntityAbility {
         }
 
         private void drainAndBreak(StandPower power) {
-            int drainedValue = Math.min(BREAK_SPEED, drainedStack.getMaxDamage() - drainedStack.getDamageValue());
-            float multiplier = switch (drainedStack.getRarity()) {
-                case UNCOMMON -> 1.5f;
-                case RARE -> 2.5f;
-                case EPIC -> 4.0f;
-                default -> 1.0f;
-            };
-            if (power.getUser() instanceof ServerPlayer player) {
-                drainedStack.hurtAndBreak(drainedValue, player.serverLevel(), player, i -> {});
-                power.addExp(drainedValue * multiplier / 20 / 100);
+            if (ability instanceof AbsorbIronFromItemAbility absorb) {
+                int drainedValue = Math.min(absorb.breakSpeed.getAsInt(), drainedStack.getMaxDamage() - drainedStack.getDamageValue());
+                float multiplier = switch (drainedStack.getRarity()) {
+                    case UNCOMMON -> 1.5f;
+                    case RARE -> 2.5f;
+                    case EPIC -> 4.0f;
+                    default -> 1.0f;
+                };
+                if (power.getUser() instanceof ServerPlayer player) {
+                    drainedStack.hurtAndBreak(drainedValue, player.serverLevel(), player, i -> {
+                    });
+                    power.addExp(drainedValue * multiplier / 20 / 100);
+                }
+                power.addStamina(drainedValue * absorb.breakEfficiency.get() * multiplier, true);
             }
-            power.addStamina(drainedValue * BREAK_EFFICIENCY * multiplier, true);
         }
     }
 }
