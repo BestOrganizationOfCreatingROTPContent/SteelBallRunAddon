@@ -55,8 +55,15 @@ public class StandInitWired {
                         .addSkill(StandUnlockableSkill.startingAbility("wired_hook"))
                         .addSkill(StandUnlockableSkill.startingAbility("wired_reel"))
                         .addSkill(StandUnlockableSkill.startingAbility("wired_slap"))
-                        .addSkill(StandUnlockableSkill.unlockableAbility("wired_next_bait", 100))
-                        .addSkill(StandUnlockableSkill.unlockableAbility("wired_send_away", 200)),
+                        .addSkill(new StandUnlockableSkill("wired_pot").setExpToUnlock(50))
+                        .addSkill(StandUnlockableSkill.unlockableAbility("wired_next_bait", 100).prerequisiteSkill("wired_pot"))
+                        .addSkill(StandUnlockableSkill.unlockableAbility("wired_send_away", 200).prerequisiteSkill("wired_pot"))
+                        .addSkill(new StandUnlockableSkill("wired_bait_holders").setExpToUnlock(75).prerequisiteSkill("wired_pot"))
+                        .addSkill(new StandUnlockableSkill("wired_bait_mob_drops").setExpToUnlock(100).prerequisiteSkill("wired_bait_holders"))
+                        .addSkill(new StandUnlockableSkill("wired_bait_eggs").setExpToUnlock(125).prerequisiteSkill("wired_bait_mob_drops"))
+                        .addSkill(new StandUnlockableSkill("wired_bait_inventories").setExpToUnlock(150).prerequisiteSkill("wired_bait_holders"))
+                        .addSkill(new StandUnlockableSkill("wired_bait_containers").setExpToUnlock(125).prerequisiteSkill("wired_pot"))
+                        .addSkill(new StandUnlockableSkill("wired_bait_ender_chests").setExpToUnlock(200).prerequisiteSkill("wired_bait_containers")),
                 id)
                 .init(stand -> stand.discStoryPartPriority = 26);
     }

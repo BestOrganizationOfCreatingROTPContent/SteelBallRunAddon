@@ -17,6 +17,7 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
 
+// maybe it's better to do global util for everyone
 public class WiredUtil {
     public static WiredPortalEffect getPortal(LivingEntity user) {
         StandPower power = StandPower.get(user);
@@ -26,6 +27,11 @@ public class WiredUtil {
     public static boolean isWiredSummoned(LivingEntity user) {
         StandPower stand = StandPower.get(user);
         return stand != null && stand.getPowerType() == AddonStands.WIRED.get() && stand.isSummoned();
+    }
+
+    public static boolean hasSkill(LivingEntity user, String skill) {
+        StandPower stand = StandPower.get(user);
+        return stand != null && stand.getCurTypeData() != null && stand.getCurTypeData().isSkillUnlocked(skill);
     }
 
     public static BlockPos getActivePotPos(LivingEntity user) {

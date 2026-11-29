@@ -8,6 +8,8 @@ import com.github.standobyte.jojo.subsystems.target.ActionTarget;
 import com.github.standobyte.jojo.subsystems.target.HitResultUtil;
 import com.github.standobyte.jojo.powersystem.standpower.effect.StandEffectInstance;
 import com.github.standobyte.jojo.util.functions.JojoModUtil;
+import com.google.gson.JsonElement;
+import com.mojang.serialization.JsonOps;
 import it.unimi.dsi.fastutil.ints.IntOpenHashSet;
 import it.unimi.dsi.fastutil.ints.IntSet;
 import net.minecraft.core.BlockPos;
@@ -22,17 +24,25 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.Container;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.npc.InventoryCarrier;
+import net.minecraft.world.entity.vehicle.ContainerEntity;
 import net.minecraft.world.entity.decoration.ItemFrame;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.SpawnEggItem;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.EnderChestBlockEntity;
+import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -42,6 +52,9 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.WeakHashMap;
 
 public class WiredPortalEffect extends StandEffectInstance {
     public static final int TERRAIN_RADIUS = 36;
@@ -56,6 +69,7 @@ public class WiredPortalEffect extends StandEffectInstance {
     public BlockPos pos = BlockPos.ZERO;
     public ItemStack bait = ItemStack.EMPTY;
     public Entity exitEntity;
+    public BlockPos exitBlock;
     public Vec3 exitPos = Vec3.ZERO;
     public int exitIndex;
 
@@ -94,7 +108,7 @@ public class WiredPortalEffect extends StandEffectInstance {
             remove();
             return;
         }
-        if (exitEntity == null && !findAndPickExit(false)) {
+        if (exitEntity == null && exitBlock == null && !findAndPickExit(false)) {
             remove();
         }
     }
@@ -110,13 +124,13 @@ public class WiredPortalEffect extends StandEffectInstance {
             return;
         }
 
-        if (tickCount % 20 == 0 || exitEntity == null || !exitEntity.isAlive()) {
+        if (tickCount % 20 == 0 || (exitBlock == null && (exitEntity == null || !exitEntity.isAlive()))) {
             if (!findAndPickExit(false)) {
                 JojoModUtil.sendOverlayMsg(user, Component.translatable("ripples_balls.message.bait_lost"));
                 remove();
                 return;
             }
-        } else {
+        } else if (exitEntity != null) {
             exitPos = entityExitPos(exitEntity);
         }
 
@@ -258,44 +272,103 @@ public class WiredPortalEffect extends StandEffectInstance {
         LivingEntity user = getStandUser();
         if (user == null) return false;
 
-        List<Entity> candidates = new ArrayList<>();
+        List<BaitSpot> candidates = new ArrayList<>();
         AABB searchBox = new AABB(pos).inflate(96);
 
-        if (bait.getItem() instanceof SpawnEggItem eggItem) {
-            candidates.addAll(level.getEntitiesOfClass(LivingEntity.class, searchBox, e -> e != user && e.isAlive() && e.getType() == eggItem.getType(bait)));
+        if (bait.getItem() instanceof SpawnEggItem eggItem && WiredUtil.hasSkill(user, "wired_bait_eggs")) {
+            for (LivingEntity mob : level.getEntitiesOfClass(LivingEntity.class, searchBox, e -> e != user && e.isAlive() && e.getType() == eggItem.getType(bait))) {
+                candidates.add(new BaitSpot(mob, null));
+            }
         } else {
-            candidates.addAll(level.getEntitiesOfClass(ItemEntity.class, searchBox, e -> e.isAlive() && e.getItem().is(bait.getItem()) && !e.blockPosition().equals(pos)));
-            for (LivingEntity holder : level.getEntitiesOfClass(LivingEntity.class, searchBox, e -> e != user && e.isAlive())) {
-                for (ItemStack stack : holder.getAllSlots()) {
-                    if (stack.is(bait.getItem())) {
-                        candidates.add(holder);
-                        break;
-                    }
+            for (ItemEntity itemEntity : level.getEntitiesOfClass(ItemEntity.class, searchBox, e -> e.isAlive() && isBait(e.getItem()) && !e.blockPosition().equals(pos))) {
+                candidates.add(new BaitSpot(itemEntity, null));
+            }
+
+            if (WiredUtil.hasSkill(user, "wired_bait_holders")) {
+                boolean inventories = WiredUtil.hasSkill(user, "wired_bait_inventories");
+                boolean mobDrops = WiredUtil.hasSkill(user, "wired_bait_mob_drops");
+                for (LivingEntity holder : level.getEntitiesOfClass(LivingEntity.class, searchBox,
+                        e -> e != user && e.isAlive() && (carriesBait(e, inventories) || mobDrops && dropsBait(e)))) {
+                    candidates.add(new BaitSpot(holder, null));
+                }
+                for (ItemFrame frame : level.getEntitiesOfClass(ItemFrame.class, searchBox, e -> e.isAlive() && isBait(e.getItem()))) {
+                    candidates.add(new BaitSpot(frame, null));
                 }
             }
-            candidates.addAll(level.getEntitiesOfClass(ItemFrame.class, searchBox, e -> e.isAlive() && e.getItem().is(bait.getItem())));
+
+            boolean containers = WiredUtil.hasSkill(user, "wired_bait_containers");
+            boolean enderChests = WiredUtil.hasSkill(user, "wired_bait_ender_chests")
+                    && user instanceof Player player && player.getEnderChestInventory().hasAnyMatching(this::isBait);
+            if (containers) {
+                for (Entity cart : level.getEntities((Entity) null, searchBox, e -> e.isAlive() && e instanceof ContainerEntity container && container.hasAnyMatching(this::isBait))) {
+                    candidates.add(new BaitSpot(cart, null));
+                }
+            }
+            if (containers || enderChests) {
+                ChunkPos.rangeClosed(new ChunkPos(pos), 6).forEach(chunkPos -> {
+                    LevelChunk chunk = level.getChunkSource().getChunkNow(chunkPos.x, chunkPos.z);
+                    if (chunk == null) return;
+                    for (BlockEntity blockEntity : chunk.getBlockEntities().values()) {
+                        if (searchBox.contains(Vec3.atCenterOf(blockEntity.getBlockPos()))
+                                && (containers && blockEntity instanceof Container container && container.hasAnyMatching(this::isBait)
+                                || enderChests && blockEntity instanceof EnderChestBlockEntity)) {
+                            candidates.add(new BaitSpot(null, blockEntity.getBlockPos()));
+                        }
+                    }
+                });
+            }
         }
 
         if (candidates.isEmpty()) return false;
 
         Vec3 potCenter = Vec3.atCenterOf(pos);
-        candidates.sort(Comparator.comparingDouble(e -> entityExitPos(e).distanceToSqr(potCenter)));
+        candidates.sort(Comparator.comparingDouble(spot -> spot.exitPos().distanceToSqr(potCenter)));
 
-        int matched = exitEntity != null? candidates.indexOf(exitEntity): -1;
+        int matched = exitEntity != null || exitBlock != null? candidates.indexOf(new BaitSpot(exitEntity, exitBlock)): -1;
         if (matched >= 0) exitIndex = matched;
         if (advance) exitIndex++;
         exitIndex = Math.floorMod(exitIndex, candidates.size());
 
-        Entity chosen = candidates.get(exitIndex);
-        if (chosen != exitEntity) {
+        BaitSpot chosen = candidates.get(exitIndex);
+        if (chosen.entity() != exitEntity || !Objects.equals(chosen.block(), exitBlock)) {
             lastTerrainX = Integer.MIN_VALUE;
             lastTerrainZ = Integer.MIN_VALUE;
             syncedEntityIds.clear();
         }
 
-        exitEntity = chosen;
-        exitPos = entityExitPos(chosen);
+        exitEntity = chosen.entity();
+        exitBlock = chosen.block();
+        exitPos = chosen.exitPos();
         return true;
+    }
+
+    private boolean isBait(ItemStack stack) {
+        return stack.is(bait.getItem());
+    }
+
+    private boolean carriesBait(LivingEntity holder, boolean inventories) {
+        for (ItemStack stack : holder.getAllSlots()) {
+            if (isBait(stack)) return true;
+        }
+        if (!inventories) return false;
+        return holder instanceof Player player? player.getInventory().hasAnyMatching(this::isBait)
+                : holder instanceof InventoryCarrier carrier && carrier.getInventory().hasAnyMatching(this::isBait);
+    }
+
+    private static final Map<LootTable, String> LOOT_JSON = new WeakHashMap<>();
+    private boolean dropsBait(LivingEntity mob) {
+        LootTable table = ((ServerLevel) level).getServer().reloadableRegistries().getLootTable(mob.getLootTable());
+        String json = LOOT_JSON
+                .computeIfAbsent(table, lootTable -> LootTable.DIRECT_CODEC.encodeStart(level.registryAccess().createSerializationContext(JsonOps.INSTANCE), table)
+                .result().map(JsonElement::toString).orElse(""));
+
+        return json.contains("\"" + BuiltInRegistries.ITEM.getKey(bait.getItem()) + "\"");
+    }
+
+    public record BaitSpot(Entity entity, BlockPos block) {
+        public Vec3 exitPos() {
+            return entity != null? entityExitPos(entity): Vec3.atBottomCenterOf(block).add(0, 1.6, 0);
+        }
     }
 
     public void nextExit() {

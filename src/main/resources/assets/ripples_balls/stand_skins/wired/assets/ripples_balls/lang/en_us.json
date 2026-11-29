@@ -20,6 +20,34 @@
   "jojo_ripples.skill.wired_slap.desc": "Swings the hook in front  of you",
   "jojo_ripples.skill.wired_slap.controls": "Sneak + \uEAFD / \uEAFE",
 
+  "jojo_ripples.skill.wired_pot": "Hooks Into Water",
+  "jojo_ripples.skill.wired_pot.desc": "Throw an item into a water cauldron near you to use baits to hook someone",
+  "jojo_ripples.skill.wired_pot.controls": "Drop an item into a water cauldron and use hooks",
+
+  "jojo_ripples.skill.wired_bait_holders": "Bait: Held Items",
+  "jojo_ripples.skill.wired_bait_holders.desc": "Hooks come out above anyone who holds or wears the bait item, and at item frames with it",
+  "jojo_ripples.skill.wired_bait_holders.controls": "Passive",
+
+  "jojo_ripples.skill.wired_bait_mob_drops": "Bait: Mob Drops",
+  "jojo_ripples.skill.wired_bait_mob_drops.desc": "The hooks also come out above mobs that drop the bait item: a phantom for a membrane, a creeper for gunpowder, a zombie for rotten flesh",
+  "jojo_ripples.skill.wired_bait_mob_drops.controls": "Passive",
+
+  "jojo_ripples.skill.wired_bait_eggs": "Bait: Spawn Eggs",
+  "jojo_ripples.skill.wired_bait_eggs.desc": "Why do you have a spawn egg? Oh... Okay, just upgrade this and use spawn eggs...",
+  "jojo_ripples.skill.wired_bait_eggs.controls": "Passive",
+
+  "jojo_ripples.skill.wired_bait_inventories": "Bait: Inventories",
+  "jojo_ripples.skill.wired_bait_inventories.desc": "The bait item anywhere in a player's or a mob's inventory counts too, not only in the hands",
+  "jojo_ripples.skill.wired_bait_inventories.controls": "Passive",
+
+  "jojo_ripples.skill.wired_bait_containers": "Bait: Chests",
+  "jojo_ripples.skill.wired_bait_containers.desc": "Hooks come out from chests, barrels, shulker boxes and other containers that have the bait item, and at chest minecarts and boats",
+  "jojo_ripples.skill.wired_bait_containers.controls": "Passive",
+
+  "jojo_ripples.skill.wired_bait_ender_chests": "Bait: Ender Chests",
+  "jojo_ripples.skill.wired_bait_ender_chests.desc": "Hooks come out from enderchests",
+  "jojo_ripples.skill.wired_bait_ender_chests.controls": "Passive",
+
   "jojo_ripples.ability.wired_next_bait": "Switch Bait",
   "jojo_ripples.skill.wired_next_bait": "Switch Bait",
   "jojo_ripples.skill.wired_next_bait.desc": "Switches to another place where the same item as the bait lies",

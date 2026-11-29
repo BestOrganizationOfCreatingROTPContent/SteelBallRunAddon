@@ -22,7 +22,7 @@ public class WiredEvents {
     public static void onItemTick(EntityTickEvent.Post event) {
         if (!(event.getEntity() instanceof ItemEntity itemEntity)) return;
         if (itemEntity.level().isClientSide() || itemEntity.tickCount % 4 != 0 || !itemEntity.isAlive()) return;
-        if (!(itemEntity.getOwner() instanceof LivingEntity user) || !WiredUtil.isWiredSummoned(user)) return;
+        if (!(itemEntity.getOwner() instanceof LivingEntity user) || !WiredUtil.isWiredSummoned(user) || !WiredUtil.hasSkill(user, "wired_pot")) return;
 
         BlockPos cauldronPos = itemEntity.blockPosition();
         if (!itemEntity.level().getBlockState(cauldronPos).is(Blocks.WATER_CAULDRON)) return;
