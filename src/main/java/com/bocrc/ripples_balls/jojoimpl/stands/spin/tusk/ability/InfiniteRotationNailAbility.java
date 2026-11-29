@@ -52,7 +52,7 @@ public class InfiniteRotationNailAbility extends TuskAbility {
                 actData.resync();
                 nail.infiniteRotation = true;
                 nail.setSpinCharge(NailData.NAIL_MAX_SPIN_CHARGE);
-                nail.shootFromRotation(getPowerUser(), 1.5F, 0.0f);
+                ShootNailAbility.ShootNail.shootFromFinger(getPowerUser(), nail, 1.5F, 0.0f);
                 level().addFreshEntity(nail);
             }
         }

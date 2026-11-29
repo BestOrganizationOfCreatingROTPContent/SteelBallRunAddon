@@ -7,7 +7,10 @@ import com.bocrc.ripples_balls.jojoimpl.body_parts.BodyPartType;
 import com.bocrc.ripples_balls.jojoimpl.body_parts.LivingBodyPartsData;
 import com.bocrc.ripples_balls.jojoimpl.body_parts.SeveredPartEntity;
 import com.github.standobyte.jojo.customobjects.EntityWithStandSkin;
+import com.github.standobyte.jojo.init.ModEntityAttributes;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
+import com.github.standobyte.jojo.subsystems.target.ActionTarget;
+import com.github.standobyte.jojo.subsystems.target.HitResultUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -21,6 +24,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
@@ -134,8 +138,12 @@ public class WormholeEntity extends Entity implements EntityWithStandSkin {
     public static Vec3 aimPoint(LivingEntity owner, double reach) {
         SeveredPartEntity head = partThrough(owner, BodyPartType.HEAD);
         Vec3 eye = head != null ? head.getEyePosition() : owner.getEyePosition();
-        return owner.level().clip(new ClipContext(eye, eye.add(owner.getLookAngle().scale(reach)),
-                ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, head != null ? head : owner)).getLocation();
+        Vec3 look = owner.getLookAngle();
+        ActionTarget aimed = HitResultUtil.clip(eye, look, reach, reach, owner.level(),
+                e -> e != owner && e != head && !e.isSpectator() && e.isPickable()
+                        && !(e instanceof Projectile) && !(e instanceof WormholeEntity) && !(e.getVehicle() instanceof WormholeEntity),
+                ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, head != null ? head : owner, owner.getAttributeValue(ModEntityAttributes.STAND_PRECISION));
+        return aimed.getClipPos().orElse(eye.add(look.scale(reach)));
     }
 
     public boolean isOwnedBy(LivingEntity owner) {
