@@ -35,10 +35,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Inventory;
@@ -239,7 +236,13 @@ public class SteelBallProjectile extends ModdedProjectileEntity implements ItemS
                     hitLivingEntity.stopUsingItem();
                     hitLivingEntity.getHandSlots().forEach(itemStack -> {
                         ItemStack stack = itemStack.copyAndClear();
-                        hitLivingEntity.spawnAtLocation(stack, 0.1F);
+                        ItemEntity itemEntity = hitLivingEntity.spawnAtLocation(stack, 0.1F);
+                        if (itemEntity != null)
+                            itemEntity.setPickUpDelay(40);
+                        // todo move it to separate logic making entities to run for an item and making them not picking up items after this
+                        if (hitLivingEntity instanceof Mob mob) {
+                            mob.setCanPickUpLoot(true);
+                        }
                     });
                     return;
                 case REDIRECTING_THROW:
