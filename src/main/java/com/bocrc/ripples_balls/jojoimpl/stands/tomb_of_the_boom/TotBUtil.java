@@ -8,7 +8,6 @@ import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.effects.EntityMa
 import com.github.standobyte.jojo.entityattachment.ComponentUtil;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.mojang.authlib.GameProfile;
-import com.mojang.authlib.properties.PropertyMap;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -24,14 +23,16 @@ import javax.annotation.Nullable;
 import java.util.Optional;
 
 public class TotBUtil {
-    public static void setDisguise(ServerPlayer player, @Nullable GameProfile disguise) {
+    // @weever tf player was ServerPlayer when there is no sync (??) <- blunder
+    public static void setDisguise(Player player, @Nullable GameProfile disguise) {
         var data = new TotBDisguiseData(player);
         data.setProfile(disguise != null
                 ? new ResolvableProfile(disguise)
-                : new ResolvableProfile(Optional.empty(), Optional.empty(), new PropertyMap()));
+                : TotBDisguiseData.EMPTY_PROFILE);
         player.setData(AddonDataAttachmentTypes.PLAYER_DISGUISE, data);
         player.refreshDisplayName();
-        player.refreshTabListName();
+        if (player instanceof ServerPlayer)
+            ((ServerPlayer) player).refreshTabListName();
     }
 
     public static Optional<String> getDisguiseName(Entity entity) {

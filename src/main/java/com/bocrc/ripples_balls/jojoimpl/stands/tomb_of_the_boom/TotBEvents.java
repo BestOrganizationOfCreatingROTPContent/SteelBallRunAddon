@@ -31,12 +31,11 @@ public class TotBEvents {
                 if (data.getProfile() != TotBDisguiseData.EMPTY_PROFILE) {
                     boolean resetDisguise = data.damage(event.getNewDamage());
                     if (resetDisguise) {
-                        data = new TotBDisguiseData(player);
+                        TotBUtil.setDisguise(player, null);
                         if (event.getSource().getEntity() instanceof Player p) {
                             AddonAchievements.grant(p, "break_disguise");
                         }
-                    }
-                    player.setData(AddonDataAttachmentTypes.PLAYER_DISGUISE, data);
+                    } else player.setData(AddonDataAttachmentTypes.PLAYER_DISGUISE, data);
                 }
             }
         }
