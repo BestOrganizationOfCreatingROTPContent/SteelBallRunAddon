@@ -28,7 +28,7 @@ public class TotBEvents {
         if (event.getEntity() instanceof Player player && event.getSource().getEntity() != null) {
             if (player.hasData(AddonDataAttachmentTypes.PLAYER_DISGUISE)) {
                 var data = player.getData(AddonDataAttachmentTypes.PLAYER_DISGUISE);
-                if (data.getProfile() != TotBDisguiseData.EMPTY_PROFILE) {
+                if (!data.getProfile().equals(TotBDisguiseData.EMPTY_PROFILE)) {
                     boolean resetDisguise = data.damage(event.getNewDamage());
                     if (resetDisguise) {
                         TotBUtil.setDisguise(player, null);
