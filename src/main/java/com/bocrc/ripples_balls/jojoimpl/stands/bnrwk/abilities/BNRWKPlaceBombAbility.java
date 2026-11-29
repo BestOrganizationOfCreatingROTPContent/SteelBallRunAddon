@@ -3,11 +3,13 @@ package com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.abilities;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.BombUtil;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.client.BNRWKParticleAim;
+import com.github.standobyte.jojo.client.input.ClientsideAim;
 import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.ability.Ability;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 import com.github.standobyte.jojo.powersystem.ability.condition.AvailableAbilities;
+import com.github.standobyte.jojo.powersystem.ability.condition.ConditionCheck;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.LivingComponentAction;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
@@ -45,6 +47,13 @@ public class BNRWKPlaceBombAbility extends StandEntityAbility {
     }
 
     @Override
+    public ConditionCheck checkSpecificConditions(Power<?> power) {
+        var aim = power.getUser().level().isClientSide() ? ClientsideAim.playerAim : LivingComponentAction.getAim(power.getUser());
+        if (aim == null || aim.getTarget() == null || aim.getTarget().getType() == ActionTarget.TargetType.EMPTY) return ConditionCheck.NEGATIVE;
+        return super.checkSpecificConditions(power);
+    }
+
+    @Override
     public void writeExtraInput(FriendlyByteBuf serverboundBuf, LivingEntity user, boolean isClientPlayer) {
         if (isClientPlayer) {
             BNRWKParticleAim.writeAimedParticle(serverboundBuf, user);
@@ -52,7 +61,6 @@ public class BNRWKPlaceBombAbility extends StandEntityAbility {
     }
 
     public static class BokuNoRhythmWoKiitekurePlaceBomb extends EntityActionInstance {
-
         public BokuNoRhythmWoKiitekurePlaceBomb(EntityActionType ability) {
             super(ability);
         }
