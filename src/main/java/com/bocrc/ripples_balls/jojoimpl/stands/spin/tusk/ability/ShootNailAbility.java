@@ -5,6 +5,7 @@ import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.entity.NailProjectile;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.entity.WormholeEntity;
 import com.bocrc.ripples_balls.powersystem.standpower.act.ActDataStandEffect;
+import com.bocrc.ripples_balls.powersystem.standpower.type.TuskPowerType;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
@@ -34,6 +35,9 @@ public class ShootNailAbility extends TuskAbility {
         WormholeEntity arm = WormholeEntity.armOf(context.getUser());
         if (arm != null && arm.getArmNails() <= 0) {
             return ConditionCheck.createNegative(Component.translatable("ripples_balls.message.no_nails_through_wormhole"));
+        }
+        if (!context.getUser().getData(AddonDataAttachmentTypes.NAILS.get()).hasNailToShoot()) {
+            return ConditionCheck.createNegative(Component.translatable("ripples_balls.message.no_nails"));
         }
         return super.checkSpecificConditions(context);
     }
