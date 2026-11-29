@@ -49,5 +49,9 @@
   "jojo_ripples.skill.absorb_iron_from_item": "Absorb Iron from Inventory",
   "jojo_ripples.skill.absorb_iron_from_item.controls": "I on an item",
   "jojo_ripples.skill.absorb_iron_from_item.desc": "Absorbs iron from items.",
-  "jojo_ripples.ability.absorb_iron_from_item": "Absorb Iron from Inventory"
+  "jojo_ripples.ability.absorb_iron_from_item": "Absorb Iron from Inventory",
+  "jojo_ripples.skill.guard_disassemble": "Disassembling Guard",
+  "jojo_ripples.skill.guard_disassemble.controls": "Ctrl + \uEAFF (toggle)",
+  "jojo_ripples.skill.guard_disassemble.desc": "Use your Stand's stamina to guard against attacks from the front also disassembling projectiles contain iron.",
+  "jojo_ripples.ability.guard_disassemble": "Disassembling Guard"
 }
