@@ -112,8 +112,16 @@ public final class AddonStandAbilities {
 	public static final DeferredHolder<AbilityType<?>, AbilityType<AbsorbIronFromItemAbility>> ABSORB_IRON_FROM_ITEM = ABILITY_TYPES.register(
 			"totb_absorb_iron_from_item", key -> new AbilityType<>(key, AbsorbIronFromItemAbility::new));
 
-    public static final DeferredHolder<AbilityType<?>, AbilityType<GuardDisassembleAbility>> GUARD_DISASSEMBLE = ABILITY_TYPES.register(
-            "totb_guard_disassemble", key -> new AbilityType<>(key, GuardDisassembleAbility::new));
+	public static final DeferredHolder<AbilityType<?>, AbilityType<StandEntityGuardAbility>> TOTB_GUARD = ABILITY_TYPES.register(
+			"totb_guard", key -> new AbilityType<>(key, (AbilityType<StandEntityGuardAbility> abilityType, AbilityId abilityId) -> new StandEntityGuardAbility(abilityType, abilityId) {
+				@Override
+				public boolean isAbilityAvailable(Power<?> context) {
+					return super.isAbilityAvailable(context) && !(context instanceof StandPower power && GuardDisassembleAbility.isGuardActive(power));
+				}
+			}));
+
+	public static final DeferredHolder<AbilityType<?>, AbilityType<GuardDisassembleAbility>> GUARD_DISASSEMBLE = ABILITY_TYPES.register(
+			"totb_guard_disassemble", key -> new AbilityType<>(key, GuardDisassembleAbility::new));
 
     // <================================== Chocolate Disco ==================================>
 	public static final DeferredHolder<AbilityType<?>, AbilityType<CSSelectGrid>> CS_SELECT_GRID = ABILITY_TYPES.register("cs_select_grid", key -> new AbilityType<>(key, CSSelectGrid::new));
