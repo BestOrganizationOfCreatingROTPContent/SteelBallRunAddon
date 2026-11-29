@@ -25,6 +25,7 @@
 
   "stand.ripples_balls.bnrwk": "Boku no Rhythm wo Kiitekure",
   "stand.ripples_balls.bnrwk.desc": "A mid-ranged stand which can put bombs into any material he touches",
+  "entity.ripples_balls.bnrwk_bomb": "Bomb",
 
   "item.ripples_balls.explosive": "Explosive",
   "item.ripples_balls.kamikaze_belt": "Kamikaze Belt",
