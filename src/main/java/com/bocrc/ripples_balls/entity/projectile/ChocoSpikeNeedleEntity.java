@@ -19,7 +19,7 @@ public class ChocoSpikeNeedleEntity extends ModdedProjectileEntity {
 
 	@Override
 	protected float getBaseDamage() {
-		return 1;
+		return 0.8f;
 	}
 
 	@Override
