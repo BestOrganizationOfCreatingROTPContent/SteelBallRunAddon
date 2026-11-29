@@ -32,6 +32,10 @@ public class DevilPalmSpawner {
 
     @SubscribeEvent
     public static void onPlayerTick(PlayerTickEvent.Post event) {
+        //processDevilsPalm(event); <- this is the bullshit in a current state, thus we are removing it
+    }
+
+    private static void processDevilsPalm(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer player) || player.tickCount % 20 != 0) return;
         ServerLevel level = player.serverLevel();
         Vec3 prev = lastPos.put(player.getUUID(), player.position());
@@ -60,12 +64,12 @@ public class DevilPalmSpawner {
     @SubscribeEvent
     public static void registerCommands(RegisterCommandsEvent event) {
         if (FMLEnvironment.production) return;
-        event.getDispatcher().register(Commands.literal("devil_palm").requires(source -> source.hasPermission(2))
+        event.getDispatcher().register(Commands.literal(RipplesAddon.MOD_ID).then(Commands.literal("devil_palm").requires(source -> source.hasPermission(2))
                 .then(Commands.literal("spawn").executes(ctx -> {
                     if (trySpawn(ctx.getSource().getPlayerOrException())) return 1;
                     ctx.getSource().sendFailure(Component.literal("no place found (or there is one nearby already)"));
                     return 0;
-                })));
+                }))));
     }
 
     public static boolean trySpawn(ServerPlayer player) {
