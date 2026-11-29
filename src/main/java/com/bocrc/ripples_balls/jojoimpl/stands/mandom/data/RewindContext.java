@@ -47,6 +47,7 @@ import net.minecraft.world.entity.item.PrimedTnt;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.EyeOfEnder;
 import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.entity.vehicle.MinecartTNT;
 import net.minecraft.world.entity.vehicle.VehicleEntity;
 import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.ItemStack;
@@ -74,9 +75,9 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Supplier;
 import java.util.function.ToIntFunction;
 
+// TODO: rewrite ts
 public class RewindContext {
     private static final Map<ResourceKey<Level>, RewindContext> CONTEXTS = new ConcurrentHashMap<>();
-    private static final Map<UUID, PendingRestore> PENDING_RESTORES = new ConcurrentHashMap<>();
     private static final int RADIUS = 128;
     private static final int PLAYER_MARGIN = 16;
     private static final int HISTORY_TICKS = 160;
@@ -99,6 +100,7 @@ public class RewindContext {
     private final Map<UUID, UUID> _entityLinks = new HashMap<>();
     private final Map<UUID, Integer> _summonedSince = new HashMap<>();
     private final Map<UUID, Integer> _lastNearMandom = new HashMap<>();
+    private final Map<UUID, Integer> _lastInZone = new HashMap<>();
     private final Set<BlockPos> _dirtyContainers = new HashSet<>();
     private List<Spot> _spots = List.of();
 
@@ -138,6 +140,23 @@ public class RewindContext {
             }
         }
         _spots = List.copyOf(spots);
+
+        _lastInZone.values().removeIf(lastTick -> lastTick < tick - HISTORY_TICKS);
+        for (UUID uuid : _lastInZone.keySet()) {
+            Entity entity = level.getEntity(uuid);
+            if (entity == null || entity.isRemoved() || isNear(mandomUsers, entity, RADIUS - MARK_RADIUS)) continue;
+            UUID link = entityLink(entity);
+            if (link != null) {
+                spots.add(new Spot(entity.position(), MARK_RADIUS, link, true));
+            }
+        }
+        _spots = List.copyOf(spots);
+    }
+
+    private static final int MARK_RADIUS = 16;
+
+    private static boolean leavesMarks(Entity entity) {
+        return entity instanceof PrimedTnt || entity instanceof Projectile || entity instanceof FallingBlockEntity || entity instanceof MinecartTNT;
     }
 
     private static boolean isNear(Collection<ServerPlayer> mandomUsers, Entity entity, double radius) {
@@ -160,6 +179,7 @@ public class RewindContext {
         _entityLinks.clear();
         _summonedSince.clear();
         _lastNearMandom.clear();
+        _lastInZone.clear();
         _dirtyContainers.clear();
         _spots = List.of();
     }
@@ -455,6 +475,8 @@ public class RewindContext {
                 if (entity.position().distanceToSqr(spot.pos()) > limit * limit || !captured.add(entity.getUUID())) continue;
                 if (spot.followed()) {
                     _entityLinks.putIfAbsent(entity.getUUID(), spot.player());
+                } else if (leavesMarks(entity)) {
+                    _lastInZone.put(entity.getUUID(), tick);
                 }
                 if (!isResting(entity, tick)) {
                     saveSnapshot(level, entity, false);
@@ -521,8 +543,10 @@ public class RewindContext {
 
         int tick = level.getServer().getTickCount();
         boolean dying = entity instanceof LivingEntity living && living.isDeadOrDying();
+        boolean loggedOut = removed && entity instanceof ServerPlayer && entity.getRemovalReason() == Entity.RemovalReason.UNLOADED_WITH_PLAYER;
+        boolean leftDimension = removed && entity.getRemovalReason() == Entity.RemovalReason.CHANGED_DIMENSION;
         _entityHistory.computeIfAbsent(entity.getUUID(), uuid -> new EntityTimeline())
-                .recordSnapshot(new EntitySnapshot(tick, entity.getUUID(), typeId, tag, entity.position(), removed || dying), Math.max(0, tick - HISTORY_TICKS));
+                .recordSnapshot(new EntitySnapshot(tick, entity.getUUID(), typeId, tag, entity.position(), removed || dying, loggedOut, leftDimension), Math.max(0, tick - HISTORY_TICKS));
     }
 
     private static List<Slot> menuSlots(ServerPlayer player) {
@@ -737,7 +761,7 @@ public class RewindContext {
         for (Map.Entry<UUID, EntitySnapshot> entry : players.entrySet()) {
             ServerPlayer player = level.getServer().getPlayerList().getPlayer(entry.getKey());
             if (player == null) {
-                PENDING_RESTORES.put(entry.getKey(), new PendingRestore(level.dimension(), entry.getValue()));
+                MandomPendingRestores.get(level.getServer()).put(level.dimension(), entry.getValue());
                 continue;
             }
             restorePlayer(level, player, entry.getValue());
@@ -1174,24 +1198,21 @@ public class RewindContext {
     private record FreshEntity(int tick, Vec3 pos, @Nullable UUID followedPlayer) {
     }
 
-    private record PendingRestore(ResourceKey<Level> dimension, EntitySnapshot snapshot) {
-    }
 
 
     public static void restoreOnLogin(ServerPlayer player) {
-        PendingRestore pending = PENDING_RESTORES.remove(player.getUUID());
-        if (pending == null) return;
-        ServerLevel level = player.server.getLevel(pending.dimension());
+        MandomPendingRestores.PendingDataToRestore pendingDataToRestore = MandomPendingRestores.get(player.server).take(player.getUUID());
+        if (pendingDataToRestore == null) return;
+        ServerLevel level = player.server.getLevel(pendingDataToRestore.dimension());
         if (level == null) return;
 
         RewindContext context = get(level);
-        context.restorePlayer(level, player, pending.snapshot());
+        context.restorePlayer(level, player, pendingDataToRestore.snapshot());
         context.clearRewindState();
     }
 
     public static void clearAll() {
         CONTEXTS.clear();
-        PENDING_RESTORES.clear();
     }
 
     public static RewindContext get(ServerLevel level) {

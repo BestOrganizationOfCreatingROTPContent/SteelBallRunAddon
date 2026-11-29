@@ -5,5 +5,5 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.UUID;
 
-public record EntitySnapshot(int tick, UUID uuid, String entityTypeId, CompoundTag serializedNbt, Vec3 position, boolean removed) {
+public record EntitySnapshot(int tick, UUID uuid, String entityTypeId, CompoundTag serializedNbt, Vec3 position, boolean removed, boolean loggedOut, boolean leftDimension) {
 }

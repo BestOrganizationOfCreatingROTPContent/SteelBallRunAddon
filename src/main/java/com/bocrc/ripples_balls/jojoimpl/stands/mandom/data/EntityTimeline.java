@@ -45,7 +45,8 @@ public class EntityTimeline {
 
         EntitySnapshot previous = null;
         for (EntitySnapshot snapshot : snapshots) {
-            if (previous != null && snapshot.tick() > point.tick() && snapshot.tick() - previous.tick() > maxGap) {
+            if (snapshot.tick() > point.tick() && (snapshot.leftDimension()
+                    || previous != null && snapshot.tick() - previous.tick() > maxGap && !previous.loggedOut())) {
                 point = snapshot;
             }
             previous = snapshot;
