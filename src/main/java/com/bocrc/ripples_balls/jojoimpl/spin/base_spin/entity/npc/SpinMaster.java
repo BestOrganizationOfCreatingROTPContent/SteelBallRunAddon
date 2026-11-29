@@ -8,9 +8,12 @@ import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
 import com.bocrc.ripples_balls.network.toClient.SpinMasterInteractionPacket;
 import com.github.standobyte.jojo.adventure.npc.PowerUserMobEntity;
 import com.github.standobyte.jojo.init.ModItems;
+import com.github.standobyte.jojo.init.power.ModPlayerPowers;
 import com.github.standobyte.jojo.powersystem.PowerClass;
 import com.github.standobyte.jojo.powersystem.playerpower.PlayerPower;
+import com.github.standobyte.jojo.util.functions.JojoModUtil;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -125,7 +128,21 @@ public class SpinMaster extends PowerUserMobEntity {
     @Override
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
         if (player instanceof ServerPlayer serverPlayer && !player.isHolding(ModItems.CHARACTER_TEST.get())) {
-            PacketDistributor.sendToPlayer(serverPlayer, new SpinMasterInteractionPacket(getId()));
+            PlayerPower power = PlayerPower.get(player);
+            if (power == null || getTarget() == player) return InteractionResult.PASS;
+
+            if (!power.hasPower()) {
+                power.setPowerType(AddonPlayerPowers.SPIN.get());
+                JojoModUtil.sendOverlayMsg(player, Component.translatable("ripples_balls.message.spin_master.taught"));
+            } else if (SpinRangedCombatAI.isVampireOrZombie(player)) {
+                if (!player.isCreative()) setTarget(player);
+            }
+            else if (power.getPowerType() != AddonPlayerPowers.SPIN.get()) {
+                JojoModUtil.sendOverlayMsg(player, Component.translatable("ripples_balls.message.spin_master.other_power"));
+            } else {
+                PacketDistributor.sendToPlayer(serverPlayer, new SpinMasterInteractionPacket(getId()));
+            }
+            return InteractionResult.SUCCESS;
         }
         return super.mobInteract(player, hand);
     }

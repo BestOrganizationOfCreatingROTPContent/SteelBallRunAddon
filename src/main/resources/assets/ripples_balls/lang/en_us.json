@@ -336,6 +336,8 @@
   "ripples_balls.menu.player.left_leg": "Left Leg",
 
   "ripples_balls.message.corpse_stand_lost": "Your stand left along with the Corpse part",
+  "ripples_balls.message.spin_master.taught": "The master showed you Spin",
+  "ripples_balls.message.spin_master.other_power": "You already walk another path. Spin is not for you",
   "ripples_balls.message.devil_palm.bound": "The Devil's Palm bound your stand to you",
   "ripples_balls.message.devil_palm.stronger": "The Devil's Palm made your stand stronger...",
   "ripples_balls.message.devil_palm.awakened": "The Devil's Palm awakened something in you...",

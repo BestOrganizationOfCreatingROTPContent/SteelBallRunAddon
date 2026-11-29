@@ -13,6 +13,7 @@ import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.util.SpinUtil;
 import com.github.standobyte.jojo.adventure.npc.NpcPlayerActions;
 import com.github.standobyte.jojo.adventure.npc.ai.NpcCombatAiPrototype;
 import com.github.standobyte.jojo.adventure.npc.ai.player_crutch._MobAIVanillaClassesHelper;
+import com.github.standobyte.jojo.init.power.ModPlayerPowers;
 import com.github.standobyte.jojo.powersystem.ability.Ability;
 import com.github.standobyte.jojo.powersystem.ability.condition.AbilityUsageContext;
 import com.github.standobyte.jojo.powersystem.ability.condition.ConditionCheck;
@@ -33,7 +34,9 @@ import net.minecraft.world.entity.Saddleable;
 import net.minecraft.world.entity.ai.control.LookControl;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.ai.sensing.Sensing;
+import net.minecraft.world.entity.ai.targeting.TargetingConditions;
 import net.minecraft.world.entity.monster.RangedAttackMob;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.ItemStack;
@@ -129,6 +132,37 @@ public class SpinRangedCombatAI extends NpcCombatAiPrototype {
             checkAndPerformSpinRecharge(mainTarget);
         }
         super.tick();
+    }
+
+    @Override
+    public boolean canAttackTarget(LivingEntity attackTarget, boolean ticking) {
+        if (!ticking) return super.canAttackTarget(attackTarget, false);
+        if (!attackTarget.isAlive() || !entity.canAttack(attackTarget) || entity.isAlliedTo(attackTarget)
+                || attackTarget.isSpectator() || attackTarget instanceof Player player && player.isCreative()
+                || entity.distanceToSqr(attackTarget) > 48 * 48) {
+            return false;
+        }
+        if (_MobAIVanillaClassesHelper.getSensing(entity, _entityAsMob).hasLineOfSight(attackTarget)) {
+            unseenTargetTicks = 0;
+            return true;
+        }
+        return ++unseenTargetTicks <= 400;
+    }
+
+    @Override
+    public LivingEntity findTarget() {
+        LivingEntity monster = super.findTarget();
+        List<LivingEntity> undead = entity.level().getEntitiesOfClass(LivingEntity.class, entity.getBoundingBox().inflate(followRange, 4, followRange),
+                target -> isVampireOrZombie(target) && canAttackTarget(target, false));
+        if (monster != null) {
+            undead.add(monster);
+        }
+        return entity.level().getNearestEntity(undead, TargetingConditions.forCombat().range(followRange), entity, entity.getX(), entity.getEyeY(), entity.getZ());
+    }
+
+    public static boolean isVampireOrZombie(LivingEntity entity) {
+        PlayerPower power = PlayerPower.get(entity);
+        return power != null && (power.getPowerType() == ModPlayerPowers.VAMPIRISM.get() || power.getPowerType() == ModPlayerPowers.ZOMBIE.get());
     }
 
     @Override
