@@ -42,6 +42,7 @@ public class TuskNailsLayer<T extends LivingEntity, M extends HumanoidModel<T>> 
         StandPower stand = StandPower.get(entity);
         if (stand != null && stand.getPowerType() instanceof TuskPowerType && stand.isSummoned()) {
             for (HumanoidArm side : HumanoidArm.values()) {
+                if (!FirstPersonModelLayer.getArm(getParentModel(), side).visible) continue;
                 poseStack.pushPose();
                 getParentModel().translateToHand(side, poseStack);
                 renderHand(nailsModel, poseStack, buffer, entity, stand, side, ageInTicks, packedLight, 0xFFFFFFFF);
@@ -55,9 +56,10 @@ public class TuskNailsLayer<T extends LivingEntity, M extends HumanoidModel<T>> 
                                       LivingEntity entity, LivingEntityRenderer<?, ?> entityRenderer, float partialTick) {
         if (entity.isInvisible()) return;
         StandPower stand = StandPower.get(entity);
-        if (stand != null && stand.getPowerType() instanceof TuskPowerType && stand.isSummoned()) {
+        ModelPart arm = FirstPersonModelLayer.getArm(getParentModel(), side);
+        if (stand != null && stand.getPowerType() instanceof TuskPowerType && stand.isSummoned() && arm.visible) {
             poseStack.pushPose();
-            FirstPersonModelLayer.getArm(getParentModel(), side).translateAndRotate(poseStack);
+            arm.translateAndRotate(poseStack);
             if (ModelUtil.isSlimModel(entity)) {
                 poseStack.translate((side == HumanoidArm.RIGHT ? 0.5F : -0.5F) / 16, 0, 0);
             }
