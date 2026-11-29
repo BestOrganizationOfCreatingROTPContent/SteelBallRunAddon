@@ -9,6 +9,7 @@ import com.bocrc.ripples_balls.network.toServer.BNRWKParticleBombMovePacket;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.particle.ExplodeParticle;
+import net.minecraft.client.particle.HugeExplosionParticle;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.LivingEntity;
@@ -128,7 +129,7 @@ public class BNRWKParticleAim {
 
         for (Queue<Particle> particles : ((ParticleEngineAccessor) Minecraft.getInstance().particleEngine).ripples_balls$particles().values()) {
             for (Particle particle : particles) {
-                if (particle instanceof BNRWKBombParticle || particle instanceof ExplodeParticle || bombsOnParticles.containsValue(particle)) continue;
+                if (particle instanceof BNRWKBombParticle || particle instanceof ExplodeParticle || particle instanceof HugeExplosionParticle || bombsOnParticles.containsValue(particle)) continue;
                 Vec3 hit = particle.getBoundingBox().clip(user.getEyePosition(), rayEnd).orElse(null);
                 if (hit != null && hit.distanceTo(user.getEyePosition()) >= 1 && hit.distanceTo(user.getEyePosition()) < d0
                         && user.level().clip(new ClipContext(user.getEyePosition(), hit, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, user)).getType() == HitResult.Type.MISS) {
