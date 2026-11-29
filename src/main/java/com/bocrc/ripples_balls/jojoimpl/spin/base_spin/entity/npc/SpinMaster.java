@@ -7,6 +7,7 @@ import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
 import com.bocrc.ripples_balls.network.toClient.SpinMasterInteractionPacket;
 import com.github.standobyte.jojo.adventure.npc.PowerUserMobEntity;
+import com.github.standobyte.jojo.adventure.npc.debug.NpcFlags;
 import com.github.standobyte.jojo.init.ModItems;
 import com.github.standobyte.jojo.init.power.ModPlayerPowers;
 import com.github.standobyte.jojo.powersystem.PowerClass;
@@ -44,6 +45,9 @@ public class SpinMaster extends PowerUserMobEntity {
         super.onAddedToLevel();
         PlayerPower.get(this).setPowerType(AddonPlayerPowers.SPIN.get());
         if (!level().isClientSide()) {
+            setFlag(NpcFlags.SHOW_HP, false);
+            setFlag(NpcFlags.SHOW_HUNGER, false);
+            setFlag(NpcFlags.SHOW_POWER_VARIABLES, false);
             PlayerPower.get(this).getCurTypeData(AddonPlayerPowers.SPIN).ifPresent(spinData -> {
                 spinData.getAllSkills().keySet().forEach(skill -> spinData._setSkillUnlocked(skill, knows(skill)));
                 spinData.syncUnlockedSkills(this);
