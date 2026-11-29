@@ -2,19 +2,26 @@ package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.skilltree;
 
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.SpinData;
+import com.github.standobyte.jojo.client.textsymbols.IconSymbols;
 import com.github.standobyte.jojo.client.ui.hud_power.Bars;
 import com.github.standobyte.jojo.client.ui.screen_jojomenu.IJojoMenuScreen;
 import com.github.standobyte.jojo.client.ui.screen_jojomenu.Tab;
 import com.github.standobyte.jojo.client.ui.screen_jojomenu.TabCategory;
 import com.github.standobyte.jojo.client.ui.utils.BlitFloat;
-import com.github.standobyte.v1_21_4_stuff.missingmethods.ARGB;
+import com.github.standobyte.jojo.client.ui.utils.tooltip.TooltipParams;
+import net.minecraft.ChatFormatting;
+import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 import net.minecraft.util.FormattedCharSequence;
+
+import java.util.List;
 
 abstract class SpinMenuScreen extends Screen implements IJojoMenuScreen {
     public static final ResourceLocation PAPER = RipplesAddon.resLoc("textures/gui/paper_style/spin_scroll.png");
@@ -22,6 +29,7 @@ abstract class SpinMenuScreen extends Screen implements IJojoMenuScreen {
     protected static final int MUTED = 0xA88D68;
     protected static final int GREEN = 0xFF26C050;
     protected static final int GOLD = 0xAF852E;
+    protected static final int MASTERY_NUMBER_COLOR = 0x00A000;
     protected final TabCategory category;
     protected final Tab tab;
 
@@ -60,8 +68,22 @@ abstract class SpinMenuScreen extends Screen implements IJojoMenuScreen {
         float value = spinData.getSpinMastery();
         float maxValue = spinData.getMaxSpinMasteryPossible();
         if (maxValue <= 0) return;
-        int colorFill = ARGB.color(0.5f, GREEN);
-        Bars.renderHorizontalBar(guiGraphics.pose(), x, y, value/maxValue, colorFill, 0.5f);
+        RenderSystem.enableBlend();
+        RenderSystem.defaultBlendFunc();
+        Bars.renderHorizontalBar(guiGraphics.pose(), x, y, Math.min(value / maxValue, 1), GREEN, 1);
+    }
+
+    public static void renderSpinMasteryTooltip(GuiGraphics guiGraphics, int x, int y, SpinData spinData, int mouseX, int mouseY) {
+        if (mouseX < x || mouseX >= x + Bars.HORIZONTAL_LENGTH || mouseY < y || mouseY >= y + Bars.HORIZONTAL_WIDTH) return;
+        TooltipParams.set(TooltipParams.paperStyle(1));
+        guiGraphics.renderComponentTooltip(Minecraft.getInstance().font, List.of(
+                Component.translatable("ripples_balls.spin.menu.mastery").withStyle(ChatFormatting.BLACK),
+                masteryLine(spinData).append(" / " + Mth.floor(spinData.getMaxSpinMasteryPossible()))), mouseX, mouseY);
+    }
+
+    public static MutableComponent masteryLine(SpinData spinData) {
+        return Component.literal(IconSymbols.STAND_EXP + String.valueOf(Mth.floor(Math.min(spinData.getSpinMastery(), spinData.getMaxSpinMasteryPossible()))))
+                .withColor(MASTERY_NUMBER_COLOR);
     }
 
     @Override

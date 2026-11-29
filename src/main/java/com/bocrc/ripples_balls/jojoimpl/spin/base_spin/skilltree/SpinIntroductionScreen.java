@@ -19,7 +19,11 @@ public class SpinIntroductionScreen extends SpinMenuScreen {
         int y = getWindowY(this);
 
         SpinData data = minecraft.player == null ? null : PlayerPower.getPowerData(minecraft.player, AddonPlayerPowers.SPIN).orElse(null);
-        if (data != null) renderSpinMasteryBar(graphics, x + 13, y + 43, data);
+        if (data != null) {
+            renderSpinMasteryBar(graphics, x + 13, y + 43, data);
+            drawCenteredString(graphics, font, masteryLine(data), x + 115, y + 55, MASTERY_NUMBER_COLOR, false);
+        }
         renderTabTooltip(graphics, this, mouseX, mouseY);
+        if (data != null) renderSpinMasteryTooltip(graphics, x + 13, y + 43, data, mouseX, mouseY);
     }
 }

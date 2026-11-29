@@ -1,8 +1,8 @@
 package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.skilltree;
 
 import com.bocrc.ripples_balls.init.power.AddonPlayerPowers;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.SpinData;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.npc.SpinMaster;
-import com.github.standobyte.jojo.client.input.InputHandler;
 import com.github.standobyte.jojo.client.ui.utils.BlitFloat;
 import com.github.standobyte.jojo.powersystem.PowerClass;
 import com.github.standobyte.jojo.powersystem.playerpower.PlayerPowerData;
@@ -11,7 +11,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import net.neoforged.neoforge.client.settings.KeyModifier;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 import java.util.List;
@@ -48,6 +47,7 @@ public class SpinMasterScreen extends Screen {
 
     @Override
     public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
+        super.render(guiGraphics, mouseX, mouseY, partialTick);
         renderScreen(guiGraphics, mouseX, mouseY);
     }
 
@@ -60,43 +60,20 @@ public class SpinMasterScreen extends Screen {
 
         PlayerPowerData data = spinData();
         List<SpinSkillWidget> nodes = widgets(data);
+        SpinSkillWidget hovered = hoveredNode(nodes, treeX, treeY, treeRight, treeBottom, mouseX, mouseY);
         graphics.enableScissor(treeX, treeY, treeRight, treeBottom);
+        drawLinks(graphics, nodes, data, treeX, treeY, hovered);
         for (SpinSkillWidget node : nodes) {
-            for (String prerequisite : node.skill.prerequisiteSkills) {
-                SpinSkillsScreen.Point from = POSITIONS.get(prerequisite);
-                if (from == null) continue;
-                int x1 = treeX + from.x() + 13, y1 = treeY + from.y() + 13;
-                int x2 = treeX + node.worldX + 13, y2 = treeY + node.worldY + 13;
-                boolean learned = data != null && data.isSkillUnlocked(prerequisite);
-                int color = learned ? 0xFFFFFFFF : 0xFF9B907C;
-                int width = 2;
-                if (learned) {
-                    width = 1;
-                    graphics.fill(Math.min(x1, x2) - 1, y1 - 1, Math.max(x1, x2) + 2, y1 + 2, 0xFF000000);
-                    graphics.fill(x2 - 1, Math.min(y1, y2) - 1, x2 + 2, Math.max(y1, y2) + 2, 0xFF000000);
-                }
-                graphics.fill(Math.min(x1, x2), y1, Math.max(x1, x2) + 1, y1 + width, color);
-                graphics.fill(x2, Math.min(y1, y2), x2 + width, Math.max(y1, y2) + 1, color);
-            }
-        }
-        SpinSkillWidget hovered = null;
-        for (SpinSkillWidget node : nodes) {
-            int nodeX = treeX + node.worldX, nodeY = treeY + node.worldY;
             boolean learned = data != null && data.isSkillUnlocked(node.skill.skillName);
             boolean available = data != null && master.teaches(node.skill.skillName) && node.skill.prerequisiteSkills.stream().allMatch(data::isSkillUnlocked);
-            node.draw(graphics, nodeX, nodeY, learned, available, selected.equals(node.skill.skillName));
-            if (mouseX >= treeX && mouseX < treeRight && mouseY >= treeY && mouseY < treeBottom
-                    && node.contains(mouseX, mouseY, nodeX, nodeY)) hovered = node;
+            node.draw(graphics, treeX + node.worldX, treeY + node.worldY, learned, available, selected.equals(node.skill.skillName));
         }
         graphics.disableScissor();
-        boolean altHeld = InputHandler.getInstance().getCurModifier() == KeyModifier.ALT;
-        if (hovered != null) {
-            List<Component> lines = hovered.skillDetails(spinData(), altHeld);
-            if (!master.teaches(hovered.skill.skillName) && !data.isSkillUnlocked(hovered.skill.skillName)) {
-                lines.add(1, Component.translatable("ripples_balls.spin.menu.not_taught").withColor(MUTED));
-            }
-            graphics.renderComponentTooltip(font, lines, mouseX, mouseY);
+        if (data instanceof SpinData spin) {
+            renderSpinMasteryBar(graphics, x + 14, y + 214, spin);
+            renderSpinMasteryTooltip(graphics, x + 14, y + 214, spin, mouseX, mouseY);
         }
+        if (hovered != null && data instanceof SpinData spin) hovered.renderTooltip(graphics, font, spin, master.teaches(hovered.skill.skillName), mouseX, mouseY);
     }
 
     protected void heading(GuiGraphics graphics, Component title, String subtitle) {

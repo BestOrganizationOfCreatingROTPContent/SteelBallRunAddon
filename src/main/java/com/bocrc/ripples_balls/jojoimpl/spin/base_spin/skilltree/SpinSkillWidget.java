@@ -3,8 +3,14 @@ package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.skilltree;
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.SpinData;
 import com.github.standobyte.jojo.client.ui.utils.BlitFloat;
-import com.github.standobyte.jojo.powersystem.unlockableskill.UnlockableSkill;
+import com.mojang.blaze3d.systems.RenderSystem;
+import net.minecraft.ChatFormatting;
+import com.github.standobyte.jojo.client.textsymbols.IconSymbols;
+import com.github.standobyte.jojo.client.ui.utils.tooltip.TooltipParams;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -35,6 +41,8 @@ final class SpinSkillWidget {
             graphics.fill(x + 2, y + 23, x + 24, y + 24, SpinMenuScreen.INK);
         }
 
+        RenderSystem.enableBlend();
+        RenderSystem.defaultBlendFunc();
         BlitFloat.blit(graphics.pose(),
                 Minecraft.getInstance(),
                 skill.getIcon(),
@@ -45,46 +53,41 @@ final class SpinSkillWidget {
                 0, 0,
                 16, 16,
                 16, 16,
-                BlitFloat.NO_TINT);
+                learned || available ? BlitFloat.NO_TINT : 0x40000000);
     }
 
     boolean contains(int mouseX, int mouseY, int x, int y) {
         return mouseX >= x && mouseX < x + SIZE && mouseY >= y && mouseY < y + SIZE;
     }
 
-    List<Component> skillDetails(SpinData data, boolean altHeld) {
-        String state = skill.implemented != UnlockableSkill.DevStatus.IMPLEMENTED ? "future"
-                : data.isSkillUnlocked(skill.skillName) ? "learned"
-                : skill.prerequisiteSkills.stream().allMatch(data::isSkillUnlocked) ? "available" : "locked";
-        List<Component> lines = new ArrayList<>();
-        if (state.equals("learned") || state.equals("available")) {
-            lines.add(Component.translatable(skill.tlKeyName));
+    void renderTooltip(GuiGraphics graphics, Font font, SpinData data, boolean taught, int mouseX, int mouseY) {
+        boolean learned = data.isSkillUnlocked(skill.skillName);
+        List<String> missing = skill.prerequisiteSkills.stream().filter(prerequisite -> !data.isSkillUnlocked(prerequisite)).toList();
+        boolean available = taught && missing.isEmpty();
+        List<FormattedCharSequence> lines = new ArrayList<>();
+        lines.add(Component.translatable(skill.tlKeyName).withStyle(learned || available ? ChatFormatting.BLACK : ChatFormatting.GRAY).getVisualOrderText());
+        switch (skill.implemented) {
+            case WIP -> lines.add(Component.translatable("rotp_tag_wip").withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD).getVisualOrderText());
+            case NYI -> lines.add(Component.translatable("rotp_tag_nyi").withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD).getVisualOrderText());
+            case IMPLEMENTED -> {}
         }
-        else {
-            lines.add(Component.literal("???").withColor(GOLD));
+        if (!learned) {
+            int costColor = !available ? 0xB0B0B0 : data.getSpinMastery() >= skill.spinMasteryToUnlock ? 0x00A000 : ChatFormatting.RED.getColor();
+            lines.add(Component.literal(IconSymbols.STAND_EXP + String.valueOf(skill.spinMasteryToUnlock)).withColor(costColor).getVisualOrderText());
         }
-
-        lines.add(Component.translatable("ripples_balls.spin.menu.state." + state).withColor(GOLD));
-        if (!state.equals("learned")) {
-            lines.add(Component.translatable("ripples_balls.spin.menu.requires"));
-            lines.add(Component.translatable("ripples_balls.spin.menu.mastery_cost", skill.spinMasteryToUnlock).withColor(getRequirementComponentColor(skill.spinMasteryToUnlock <= data.getSpinMastery())));
-            if (!skill.prerequisiteSkills.isEmpty()) {
-                for (String prerequisite : skill.prerequisiteSkills) {
-                    lines.add(Component.translatable("jojo_ripples.skill." + prerequisite).withColor(getRequirementComponentColor(data.isSkillUnlocked(prerequisite))));
+        if (Screen.hasShiftDown()) {
+            if (!learned) {
+                if (!taught) {
+                    lines.addAll(font.split(Component.translatable("ripples_balls.spin.menu.not_taught").withStyle(ChatFormatting.RED), 200));
+                }
+                for (String prerequisite : missing) {
+                    lines.addAll(font.split(Component.translatable("ripples_balls.spin.menu.requires", Component.translatable("jojo_ripples.skill." + prerequisite))
+                            .withStyle(ChatFormatting.RED), 200));
                 }
             }
+            lines.addAll(font.split(skill.getDescription().copy().withStyle(ChatFormatting.DARK_GRAY), 200));
         }
-        lines.add(Component.empty());
-        if (altHeld) {
-           lines.add(skill.getDescription());
-        }
-        else {
-            lines.add(Component.translatable("ripples_balls.spin.menu.show_desc").withColor(SpinMenuScreen.INK));
-        }
-        return lines;
-    }
-
-    private int getRequirementComponentColor(boolean achieved) {
-        return achieved ? GREEN : MUTED;
+        TooltipParams.set(TooltipParams.paperStyle(1));
+        graphics.renderTooltip(font, lines, mouseX, mouseY);
     }
 }
