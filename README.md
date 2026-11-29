@@ -2,7 +2,7 @@
 	<img src="src/main/resources/banner.png" alt="Steel Ball Run Addon">
 </p>
 
-# Steel Ball Run Addon
+# Steel Ball Run Addon ![Modrinth Downloads](https://img.shields.io/modrinth/dt/sbraddon) ![CurseForge Downloads](https://img.shields.io/curseforge/dt/sbraddon)
 > This an addon for the [Ripples of The Past (1.21.1)](https://github.com/StandoByte/Ripples-of-the-Past-1-21-1) that adds Steel Ball Run related content
 
 ## License
