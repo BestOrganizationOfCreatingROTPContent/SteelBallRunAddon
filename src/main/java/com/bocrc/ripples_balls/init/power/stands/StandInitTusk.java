@@ -100,13 +100,21 @@ public class StandInitTusk {
                 .bind("grab", InputMethod.CLICK, InputKey.RMB.withModifier(InputKey.Modifier.CONTROL))
 //                .bind("guard", InputMethod.CLICK, InputKey.MMB)
                 .bind("act4_mode", InputMethod.CLICK, InputKey.MMB.withModifier(InputKey.Modifier.CONTROL))
-                .makeHotbar(0, ModStands.USE_SPECIAL, ModStands.SWITCH_SPECIAL)
-                .addToHotbar("shoot_yourself", 0, InputMethod.CLICK)
-                .addToHotbar("create_wormhole", 0, InputMethod.CLICK)
-                .addToHotbar("arm_wormhole", 0, InputMethod.CLICK)
-                .addToHotbar("head_wormhole", 0, InputMethod.CLICK)
-                .addToHotbar("infinite_rotation_nail", 0, InputMethod.CLICK)
-                .addToHotbar("space_distortion", 0, InputMethod.CLICK)
+
+                // Act 2
+                .makeHotbar(1, ModStands.USE_SPECIAL, ModStands.SWITCH_SPECIAL)
+                .addToHotbar("shoot_yourself", 1, InputMethod.CLICK)
+
+                // Act 3
+                .makeHotbar(2, ModStands.USE_SPECIAL, ModStands.SWITCH_SPECIAL)
+                .addToHotbar("create_wormhole", 2, InputMethod.CLICK)
+                .addToHotbar("arm_wormhole", 2, InputMethod.CLICK)
+                .addToHotbar("head_wormhole", 2, InputMethod.CLICK)
+
+                // Act 4
+                .makeHotbar(3, ModStands.USE_SPECIAL, ModStands.SWITCH_SPECIAL)
+                .addToHotbar("infinite_rotation_nail", 3, InputMethod.CLICK)
+                .addToHotbar("space_distortion", 3, InputMethod.CLICK)
                 .finalizeControlScheme()
                 // Act 1
                 .addSkill(StandUnlockableSkill.startingAbility("act_1"))

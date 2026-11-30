@@ -61,10 +61,16 @@ public class StandInitScaryMonsters {
 							.bind("sm_claw_strike", InputMethod.CLICK, InputKey.RMB)
 							.bind("sm_tail_swipe", InputMethod.CLICK, InputKey.RMB.withModifier(InputKey.Modifier.CONTROL))
 							.bind("sm_make_item_minion", InputMethod.CLICK, InputKey.RMB.withModifier(InputKey.Modifier.CONTROL))
+
 							.makeHotbar(0, USE_SPECIAL, SWITCH_SPECIAL)
-							.addToHotbar("sm_carry", 0, InputMethod.CLICK)
 							.addToHotbar("sm_make_minion", 0, InputMethod.CLICK)
 							.addToHotbar("sm_revert_minion", 0, InputMethod.CLICK)
+
+                            // full form
+                            .makeHotbar(1, USE_SPECIAL, SWITCH_SPECIAL)
+                            .addToHotbar("sm_carry", 0, InputMethod.CLICK)
+                            .addToHotbar("sm_make_minion", 0, InputMethod.CLICK)
+                            .addToHotbar("sm_revert_minion", 0, InputMethod.CLICK)
 						.finalizeControlScheme()
 
 						.addSkill(new StandUnlockableSkill("dinosaur_form").setIsStartingSkill().withAbility("sm_claw_slash", "sm_claw_barrage"))
