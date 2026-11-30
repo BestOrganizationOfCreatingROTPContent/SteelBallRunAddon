@@ -9,6 +9,8 @@ import org.jetbrains.annotations.ApiStatus;
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.power.AddonStandAbilities;
 import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ScaryMonstersStandSummon;
+import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ability.ScaryMonstersMakeMinionAbility;
+import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ability.ScaryMonstersRevertMinionAbility;
 import com.bocrc.ripples_balls.powersystem.standpower.type.ScaryMonstersPowerType;
 import com.github.standobyte.jojo.powersystem.MovesetBuilder;
 import com.github.standobyte.jojo.powersystem.ability.controls.InputMethod;
@@ -49,11 +51,12 @@ public class StandInitScaryMonsters {
 						.addAbility("sm_make_minion", AddonStandAbilities.SM_MAKE_MINION)
 						.addAbility("sm_make_item_minion", AddonStandAbilities.SM_MAKE_ITEM_MINION)
 						.addAbility("sm_revert_minion", AddonStandAbilities.SM_REVERT_MINION)
+						.addAbility("sm_make_minion_full", AddonStandAbilities.SM_MAKE_MINION, ScaryMonstersMakeMinionAbility::initFullForm)
+						.addAbility("sm_revert_minion_full", AddonStandAbilities.SM_REVERT_MINION, ScaryMonstersRevertMinionAbility::initFullForm)
 
 						.makeControlScheme("hotbar")
 							.bind("sm_claw_slash", InputMethod.CLICK, InputKey.LMB)
 							.bind("sm_claw_barrage", InputMethod.HOLD, InputKey.LMB)
-
 
 							.bind("sm_punch", InputMethod.CLICK, InputKey.LMB)
 							.bind("sm_barrage", InputMethod.HOLD, InputKey.LMB)
@@ -68,9 +71,9 @@ public class StandInitScaryMonsters {
 
                             // full form
                             .makeHotbar(1, USE_SPECIAL, SWITCH_SPECIAL)
-                            .addToHotbar("sm_carry", 0, InputMethod.CLICK)
-                            .addToHotbar("sm_make_minion", 0, InputMethod.CLICK)
-                            .addToHotbar("sm_revert_minion", 0, InputMethod.CLICK)
+                            .addToHotbar("sm_carry", 1, InputMethod.CLICK)
+                            .addToHotbar("sm_make_minion_full", 1, InputMethod.CLICK)
+                            .addToHotbar("sm_revert_minion_full", 1, InputMethod.CLICK)
 						.finalizeControlScheme()
 
 						.addSkill(new StandUnlockableSkill("dinosaur_form").setIsStartingSkill().withAbility("sm_claw_slash", "sm_claw_barrage"))

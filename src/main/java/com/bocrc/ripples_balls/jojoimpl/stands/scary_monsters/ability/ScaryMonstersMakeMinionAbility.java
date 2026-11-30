@@ -4,6 +4,8 @@ import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.entity.minions.ScaryMonstersMinion;
 import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.entity.minions.ScaryMonstersWalkableMinion;
 import com.github.standobyte.jojo.client.input.ClientsideAim;
+import com.bocrc.ripples_balls.jojoimpl.stands.scary_monsters.ScaryMonstersStandSummon;
+import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.ability.Ability;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
@@ -53,8 +55,21 @@ public class ScaryMonstersMakeMinionAbility extends Ability {
 	private static final byte FROM_ENTITY = 2;
 	private static final byte FROM_BLOCK = 3;
 
+	public boolean fullForm;
+
 	public ScaryMonstersMakeMinionAbility(AbilityType<?> abilityType, AbilityId abilityId) {
 		super(abilityType, abilityId);
+	}
+
+	public void initFullForm() {
+		fullForm = true;
+		spriteName = abilityId.nameInMoveset().replace("_full", "");
+		nameTlKey = tlKey(spriteName);
+	}
+
+	@Override
+	public boolean isAbilityAvailable(Power<?> context) {
+		return super.isAbilityAvailable(context) && ScaryMonstersStandSummon.isInFullForm(context.getUser()) == fullForm;
 	}
 
 	@Override
