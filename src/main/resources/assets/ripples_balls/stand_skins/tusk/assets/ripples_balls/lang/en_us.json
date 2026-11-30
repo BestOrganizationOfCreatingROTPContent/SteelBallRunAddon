@@ -12,6 +12,7 @@
   "jojo_ripples.ability.head_wormhole": "Put Head Through Wormhole",
   "jojo_ripples.ability.infinite_rotation_nail": "Infinite Rotation Nail",
   "jojo_ripples.ability.infinite_rotation_barrage": "Infinite Rotation Barrage",
+  "jojo_ripples.ability.space_distortion": "Space Distortion",
   "jojo_ripples.ability.act4_mode": "Switch Shooting / Fighting",
   "jojo_ripples.skill.act_1": "Act 1",
   "jojo_ripples.skill.act_1.desc": "Charge your fingernails with Spin to make them hit harder",
@@ -51,5 +52,8 @@
   "jojo_ripples.skill.head_wormhole.controls": "Special ability",
   "jojo_ripples.skill.infinite_rotation_nail": "Infinite Rotation Nail",
   "jojo_ripples.skill.infinite_rotation_nail.desc": "##############################################",
-  "jojo_ripples.skill.infinite_rotation_nail.controls": "Special ability\nNeeds the Golden Rectangle charge from ##############################################"
+  "jojo_ripples.skill.infinite_rotation_nail.controls": "Special ability\nNeeds the Golden Rectangle charge from ##############################################",
+  "jojo_ripples.skill.space_distortion": "Space Distortion",
+  "jojo_ripples.skill.space_distortion.desc": "##############################################",
+  "jojo_ripples.skill.space_distortion.controls": "Special ability"
 }

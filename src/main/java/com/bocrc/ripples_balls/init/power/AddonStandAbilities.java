@@ -174,6 +174,9 @@ public final class AddonStandAbilities {
 	public static final DeferredHolder<AbilityType<?>, AbilityType<InfiniteRotationBarrageAbility>> INFINITE_ROTATION_BARRAGE = ABILITY_TYPES.register(
 			"infinite_rotation_barrage", key -> new AbilityType<>(key, InfiniteRotationBarrageAbility::new));
 
+	public static final DeferredHolder<AbilityType<?>, AbilityType<SpaceDistortionAbility>> SPACE_DISTORTION = ABILITY_TYPES.register(
+			"space_distortion", key -> new AbilityType<>(key, SpaceDistortionAbility::new));
+
 	public static final DeferredHolder<AbilityType<?>, AbilityType<StandEntityPunchAbility>> TUSK_PUNCH = ABILITY_TYPES.register(
 			"tusk_punch", key -> new AbilityType<>(key, (AbilityType<StandEntityPunchAbility> abilityType, AbilityId abilityId) -> new StandEntityPunchAbility(abilityType, abilityId) {
 				@Override

@@ -57,6 +57,7 @@ public class StandInitTusk {
                 .addAbility("head_wormhole", AddonStandAbilities.HEAD_WORMHOLE)
                 .addAbility("infinite_rotation_nail", AddonStandAbilities.INFINITE_ROTATION_NAIL)
                 .addAbility("infinite_rotation_barrage", AddonStandAbilities.INFINITE_ROTATION_BARRAGE)
+                .addAbility("space_distortion", AddonStandAbilities.SPACE_DISTORTION)
                 .addAbility("punch", AddonStandAbilities.TUSK_PUNCH)
                 .addAbility("punch2", AddonStandAbilities.TUSK_PUNCH)
                 .addAbility("punch3", AddonStandAbilities.TUSK_PUNCH)
@@ -105,6 +106,7 @@ public class StandInitTusk {
                 .addToHotbar("arm_wormhole", 0, InputMethod.CLICK)
                 .addToHotbar("head_wormhole", 0, InputMethod.CLICK)
                 .addToHotbar("infinite_rotation_nail", 0, InputMethod.CLICK)
+                .addToHotbar("space_distortion", 0, InputMethod.CLICK)
                 .finalizeControlScheme()
                 // Act 1
                 .addSkill(StandUnlockableSkill.startingAbility("act_1"))
@@ -126,6 +128,7 @@ public class StandInitTusk {
                 // Act 4
                 .addSkill(StandUnlockableSkill.unlockableAbility("act_4", 125).prerequisiteSkill("act_1","act_2", "act_3"))
                 .addSkill(StandUnlockableSkill.unlockableAbility("infinite_rotation_nail", 250).prerequisiteSkill("act_4"))
+                .addSkill(StandUnlockableSkill.unlockableAbility("space_distortion", 150).prerequisiteSkill("act_4"))
                 .addSkill(StandUnlockableSkill.startingAbility("punch").prerequisiteSkill("act_4"))
                 .addSkill(StandUnlockableSkill.startingAbility("heavy_punch").prerequisiteSkill("punch"))
                 .addSkill(StandUnlockableSkill.startingAbility("barrage").prerequisiteSkill("heavy_punch"))
@@ -175,6 +178,8 @@ public class StandInitTusk {
 
                     layout.setPosition("infinite_rotation_nail", 				 154, 39);
                     layout.setConnectivityDirection("act_4", "infinite_rotation_nail", Orientation.VERTICAL);
+                    layout.setPosition("space_distortion", 				 154, 75);
+                    layout.setConnectivityDirection("infinite_rotation_nail", "space_distortion", Orientation.VERTICAL);
                 })
                 , AddonEntityTypes.ACTED_STAND.get(),
                 id)
