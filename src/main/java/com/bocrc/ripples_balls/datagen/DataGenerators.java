@@ -32,5 +32,7 @@ public class DataGenerators {
         AddonBlockTagsProvider blockTags = new AddonBlockTagsProvider(output, lookupProvider, existingFileHelper);
         generator.addProvider(event.includeServer(), blockTags);
         generator.addProvider(event.includeServer(), new AddonItemTagsProvider(output, lookupProvider, blockTags.contentsGetter(), existingFileHelper));
+
+        generator.addProvider(event.includeServer(), new AddonStandTypeTagsProvider(output, lookupProvider, existingFileHelper));
     }
 }
