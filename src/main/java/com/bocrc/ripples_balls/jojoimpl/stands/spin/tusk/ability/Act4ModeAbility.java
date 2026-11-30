@@ -5,6 +5,7 @@ import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
+import com.github.standobyte.jojo.powersystem.entityaction.LivingComponentAction;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 
@@ -36,6 +37,12 @@ public class Act4ModeAbility extends TuskAbility {
 
             actData.act4ShootMode = !actData.act4ShootMode;
             actData.resync();
+
+            EntityActionInstance userAction = LivingComponentAction.getCurEntityAction(getPowerUser());
+            if (userAction != null && userAction.ability instanceof TuskAbility) {
+                userAction.forceStop();
+                userAction.syncPhaseChanges();
+            }
         }
     }
 }
