@@ -75,9 +75,10 @@ public class MagnetBindingEffect extends StandEffectInstance {
 
     private void updateParticleConnection(Vec3 start, Vec3 finish) {
         Vec3 between = start.vectorTo(finish);
+        double stretchValue = Math.clamp(between.length()/(safeDistance + threshold), 1.0d, 2.0d);
         for (int i = 0; i < particles.length; i += 1) {
-            particles[i].setVisible(i < between.length() * DETAILING_LEVEL);
-            Vec3 offset = between.normalize().scale((double) i/DETAILING_LEVEL);
+            particles[i].setVisible(i < between.length() * DETAILING_LEVEL / stretchValue);
+            Vec3 offset = between.normalize().scale((double) i/DETAILING_LEVEL).scale(stretchValue);
             Vec3 particleOldPos = particles[i].getPos();
             Vec3 particleNewPos = start.add(offset);
             Vec3 delta = particleNewPos.subtract(particleOldPos);
