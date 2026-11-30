@@ -32,7 +32,7 @@ public final class AddonDataAttachmentTypes {
 			() -> AttachmentType.builder(() -> 100).serialize(Codec.INT).build());
 
 	public static final Supplier<AttachmentType<UUID>> CREAM_STARTER_TRACKER = ATTACHMENT_TYPES.register("cream_starter_tracker",
-			() -> AttachmentType.builder(() -> UUID.fromString("96c5cfec-3457-4a6a-aab2-b1d6e7f91ca6")).serialize(UUIDUtil.CODEC).build());
+			() -> AttachmentType.builder(() -> RipplesAddon.DEFAULT_UUID).serialize(UUIDUtil.CODEC).build());
 
     public static final Supplier<AttachmentType<NailData>> NAILS = ATTACHMENT_TYPES.register("nails",
             () -> AttachmentType.serializable(obj -> obj instanceof LivingEntity entity ? new NailData(entity) : null).build());
@@ -72,7 +72,7 @@ public final class AddonDataAttachmentTypes {
 			() -> AttachmentType.builder(() -> false).serialize(Codec.BOOL).build());
 
 	public static final Supplier<AttachmentType<UUID>> OPTICAL_ILLUSION_ID = ATTACHMENT_TYPES.register("optical_illusion_id",
-			() -> AttachmentType.builder(() -> UUID.fromString("681a5650-b715-4b39-b1b5-86b399dbba69")).serialize(UUIDUtil.CODEC).build());
+			() -> AttachmentType.builder(() -> RipplesAddon.DEFAULT_UUID).serialize(UUIDUtil.CODEC).build());
 
 	public static final Supplier<AttachmentType<Vec3>> OPTICAL_ILLUSION_OFFSET = ATTACHMENT_TYPES.register("optical_illusion_offset",
 			() -> AttachmentType.builder(() -> Vec3.ZERO).serialize(Vec3.CODEC).build());

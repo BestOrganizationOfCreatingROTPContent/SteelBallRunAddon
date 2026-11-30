@@ -24,7 +24,6 @@ import java.util.UUID;
 public class RipplesAddon {
     public static final String MOD_ID = "ripples_balls";
     public static final Logger LOGGER = LogUtils.getLogger();
-    // todo replace all the default uuid with this
     public static final UUID DEFAULT_UUID = UUID.fromString("681a5650-b715-4b39-b1b5-86b399dbba69");
 
     public RipplesAddon(IEventBus modEventBus, ModContainer modContainer) {

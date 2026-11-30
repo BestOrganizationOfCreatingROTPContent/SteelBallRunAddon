@@ -96,7 +96,7 @@ public class BNRWKItemBombComponent {
 
     public static final Codec<BNRWKItemBombComponent> CODEC = RecordCodecBuilder.create(
             builder -> builder.group(
-                            UUIDUtil.CODEC.optionalFieldOf("trackerUUID", UUID.fromString("ca537edb-6596-4623-9141-7c8f815f4163")).forGetter(BNRWKItemBombComponent::trackerUUID),
+                            UUIDUtil.CODEC.optionalFieldOf("trackerUUID", RipplesAddon.DEFAULT_UUID).forGetter(BNRWKItemBombComponent::trackerUUID),
                             BombData.CODEC.listOf().optionalFieldOf("bombList", new ArrayList<>()).forGetter(BNRWKItemBombComponent::getBombs)
                     )
                     .apply(builder, BNRWKItemBombComponent::new));
@@ -111,7 +111,7 @@ public class BNRWKItemBombComponent {
     public static class BombData {
         private final UUID ownerUUID;
         private int ticksUntilBombSpawn;
-        
+
 
         public BombData(UUID ownerUUID, int ticksUntilBombSpawn) {
             this.ownerUUID = ownerUUID;
@@ -136,7 +136,7 @@ public class BNRWKItemBombComponent {
 
         public static final Codec<BombData> CODEC = RecordCodecBuilder.create(
                 builder -> builder.group(
-                                UUIDUtil.CODEC.optionalFieldOf("ownerUUID", UUID.fromString("ca537edb-6596-4623-9141-7c8f815f4163")).forGetter(BombData::ownerUUID),
+                                UUIDUtil.CODEC.optionalFieldOf("ownerUUID", RipplesAddon.DEFAULT_UUID).forGetter(BombData::ownerUUID),
                                 Codec.INT.optionalFieldOf("ticksUntilBombSpawn", 0).forGetter(BombData::ticksUntilBombSpawn)
 
                         )

@@ -18,7 +18,7 @@ import java.util.UUID;
 
 public class IllusionEntity extends LivingEntity implements IEntityWithComplexSpawn {
 
-    private UUID originalID = UUID.fromString("681a5650-b715-4b39-b1b5-86b399dbba69");
+    private UUID originalID = RipplesAddon.DEFAULT_UUID;
 
     public Vec3 offsetFromOriginal = Vec3.ZERO;
 
@@ -96,7 +96,7 @@ public class IllusionEntity extends LivingEntity implements IEntityWithComplexSp
     public void onRemovedFromLevel() {
         super.onRemovedFromLevel();
         if (getOriginal() != null) {
-            getOriginal().setData(AddonDataAttachmentTypes.OPTICAL_ILLUSION_ID,  UUID.fromString("681a5650-b715-4b39-b1b5-86b399dbba69"));
+            getOriginal().setData(AddonDataAttachmentTypes.OPTICAL_ILLUSION_ID,  RipplesAddon.DEFAULT_UUID);
             if (getOriginal() instanceof Mob mob) mob.setTarget(null);
         }
     }

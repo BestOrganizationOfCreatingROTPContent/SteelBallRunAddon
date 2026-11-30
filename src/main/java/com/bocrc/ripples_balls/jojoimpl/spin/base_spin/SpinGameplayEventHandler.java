@@ -1,5 +1,6 @@
 package com.bocrc.ripples_balls.jojoimpl.spin.base_spin;
 
+import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.init.power.AddonPlayerPowers;
@@ -81,7 +82,7 @@ public class SpinGameplayEventHandler {
         LivingEntity attacker = event.getEntity();
         UUID illusionId = originalTarget.getData(AddonDataAttachmentTypes.OPTICAL_ILLUSION_ID);
         Entity potentialIllusion = attacker.level().getEntities().get(illusionId);
-        if (!illusionId.toString().equals("681a5650-b715-4b39-b1b5-86b399dbba69")
+        if (!illusionId.equals(RipplesAddon.DEFAULT_UUID)
                 && potentialIllusion instanceof IllusionEntity illusion) {
             event.setNewAboutToBeSetTarget(illusion);
         }

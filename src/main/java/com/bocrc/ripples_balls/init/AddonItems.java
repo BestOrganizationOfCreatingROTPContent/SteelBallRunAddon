@@ -55,7 +55,6 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.List;
 import java.util.Optional;
-import java.util.UUID;
 
 @EventBusSubscriber(modid = RipplesAddon.MOD_ID)
 public final class AddonItems {
@@ -135,12 +134,12 @@ public final class AddonItems {
             .stacksTo(1));
 
     public static final DeferredItem<Item> STEEL_BALL = ITEMS.register("steel_ball", () -> new SteelBallItem(new SteelBallItem.Properties()
-            .component(AddonItemComponents.SPIN_CHARGE, new ItemSpinCharge(UUID.fromString("00000000-0000-0000-0000-000000000000"), 10, 0, false, false, 100))
+            .component(AddonItemComponents.SPIN_CHARGE, new ItemSpinCharge(RipplesAddon.DEFAULT_UUID, 10, 0, false, false, 100))
             .component(DataComponents.DYED_COLOR, new DyedItemColor(0xFFFFFF, true))
             .stacksTo(1)));
 
     public static final DeferredItem<Item> WRECKING_BALL = ITEMS.register("wrecking_ball", () -> new WreckingBallItem(new WreckingBallItem.Properties()
-            .component(AddonItemComponents.SPIN_CHARGE, new ItemSpinCharge(UUID.fromString("00000000-0000-0000-0000-000000000000"), 10, 0, false, false, 100))
+            .component(AddonItemComponents.SPIN_CHARGE, new ItemSpinCharge(RipplesAddon.DEFAULT_UUID, 10, 0, false, false, 100))
             .component(DataComponents.DYED_COLOR, new DyedItemColor(0xFFFFFF, true))
             .stacksTo(1)));
 

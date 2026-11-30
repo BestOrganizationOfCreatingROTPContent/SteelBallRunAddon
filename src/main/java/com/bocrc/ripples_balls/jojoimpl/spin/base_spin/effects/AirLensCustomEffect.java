@@ -1,5 +1,6 @@
 package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.effects;
 
+import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.power.AddonCustomEffects;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.IllusionEntity;
@@ -7,7 +8,6 @@ import com.github.standobyte.jojo.entityattachment.custom_effect.EntityCustomEff
 import com.github.standobyte.jojo.entityattachment.custom_effect.EntityCustomEffectType;
 import com.github.standobyte.jojo.entityattachment.custom_effect.EntityCustomEffectsClass;
 import com.github.standobyte.jojo.entityattachment.custom_effect.EntityCustomEffectsMap;
-import com.github.standobyte.jojo.subsystems.target.ActionTarget;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -48,7 +48,7 @@ public class AirLensCustomEffect extends EntityCustomEffect {
     protected void tick() {
         level.getEntitiesOfClass(LivingEntity.class, this.entity.getBoundingBox().inflate(32),
                 target -> !(target instanceof IllusionEntity)).forEach(entity1 -> {
-            if (entity1.getData(AddonDataAttachmentTypes.OPTICAL_ILLUSION_ID).toString().equals("681a5650-b715-4b39-b1b5-86b399dbba69")) {
+            if (entity1.getData(AddonDataAttachmentTypes.OPTICAL_ILLUSION_ID).equals(RipplesAddon.DEFAULT_UUID)) {
                 IllusionEntity illusion = new IllusionEntity(entity1, level);
                 illusion.moveTo(entity1.position());
                 level.addFreshEntity(illusion);

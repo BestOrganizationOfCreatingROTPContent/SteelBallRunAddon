@@ -1,22 +1,16 @@
 package com.bocrc.ripples_balls.powersystem.standpower.type;
 
+import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.init.power.AddonStands;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.CreamStarterUtil;
-import com.github.standobyte.jojo.client.entityanim.pose.AnimFramePose;
-import com.github.standobyte.jojo.client.entityrender.ModelUtil;
 import com.github.standobyte.jojo.client.standskin.StandSkin;
 import com.github.standobyte.jojo.client.standskin.StandSkinsScreen;
-import com.github.standobyte.jojo.init.ModSoundEvents;
-import com.github.standobyte.jojo.mechanics.clothes.mannequin.MannequinEntity;
-import com.github.standobyte.jojo.network.s2c.StandSkinSoundPacket;
-import com.github.standobyte.jojo.network.s2c.TrNonEntityStandSummonPacket;
 import com.github.standobyte.jojo.powersystem.MovesetBuilder;
 import com.github.standobyte.jojo.powersystem.PowerClass;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.powersystem.standpower.StandStats;
-import com.github.standobyte.jojo.powersystem.standpower.entity.EntityStandType;
 import com.github.standobyte.jojo.powersystem.standpower.type.StandCreationSource;
 import com.github.standobyte.jojo.powersystem.standpower.type.StandType;
 import com.github.standobyte.jojo.powersystem.standpower.type.SummonedStand;
@@ -39,11 +33,9 @@ import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
-import net.neoforged.neoforge.network.PacketDistributor;
 import org.joml.Quaternionf;
 
 import java.util.Optional;
-import java.util.UUID;
 
 public class CreamStarterType extends StandType {
     public CreamStarterType(StandStats stats, MovesetBuilder moveset, ResourceLocation id) {
@@ -72,7 +64,7 @@ public class CreamStarterType extends StandType {
                 }
                 ItemTracking.getItemTracking(user.level()).stopTracking(tracker.trackerId, (ServerLevel) user.level());
             }
-            user.setData(AddonDataAttachmentTypes.CREAM_STARTER_TRACKER, UUID.fromString("c5ea3500-0000-4000-8000-000000000000"));
+            user.setData(AddonDataAttachmentTypes.CREAM_STARTER_TRACKER, RipplesAddon.DEFAULT_UUID);
         }
     }
 
