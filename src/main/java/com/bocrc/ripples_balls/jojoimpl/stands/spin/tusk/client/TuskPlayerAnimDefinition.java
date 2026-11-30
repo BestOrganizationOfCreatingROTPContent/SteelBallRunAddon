@@ -12,7 +12,6 @@ import com.bocrc.ripples_balls.powersystem.standpower.type.TuskPowerType;
 import com.github.standobyte.jojo.event.client.ReplacePlayerModelEvent;
 import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
-import com.github.standobyte.jojo.powersystem.entityaction.LivingComponentAction;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.player.Player;
@@ -30,7 +29,7 @@ public class TuskPlayerAnimDefinition extends PlayerAnimDefinition {
             return false;
         }
 
-        EntityActionInstance action = LivingComponentAction.getCurEntityAction(power.getSummonedStandEntity());
+        EntityActionInstance action = TuskAbility.getNailAction(player, power.getSummonedStandEntity());
         NailData nails = player.getData(AddonDataAttachmentTypes.NAILS.get());
         if (action instanceof ShootNailAbility.ShootNail || action instanceof ShootYourselfAbility.ShootYourself) {
             arm = nails.lastShotFromOffHand ? player.getMainArm().getOpposite() : player.getMainArm();

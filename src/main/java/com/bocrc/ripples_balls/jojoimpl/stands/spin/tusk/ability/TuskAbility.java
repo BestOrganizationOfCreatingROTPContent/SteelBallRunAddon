@@ -8,7 +8,15 @@ import com.github.standobyte.jojo.powersystem.entityaction.ActionAnimIdentifier;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
+import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntity;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntityAbility;
+import com.github.standobyte.jojo.powersystem.ability.controls.InputMethod;
+import com.github.standobyte.jojo.powersystem.ability.input.ActionInputBuffer;
+import com.github.standobyte.jojo.powersystem.entityaction.HeldInput;
+import com.github.standobyte.jojo.powersystem.entityaction.LivingComponentAction;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.world.entity.LivingEntity;
 
@@ -30,6 +38,27 @@ public class TuskAbility extends StandEntityAbility {
     public static boolean isAct4ShootMode(LivingEntity user) {
         ActDataStandEffect actData = ActDataStandEffect.get(StandPower.get(user));
         return actData != null && actData.act4ShootMode;
+    }
+
+    @Override
+    public HeldInput onKeyPress(Level level, LivingEntity user, FriendlyByteBuf extraClientInput, InputMethod inputMethod, float clickHoldResolveTime, ActionInputBuffer.BufferingState bufferingState) {
+        if (isNailAttack() && ActDataStandEffect.currentAct(StandPower.get(user)) == 3) {
+            if (level.isClientSide()) return null;
+            return setOrBufferAction(level, user, user, inputMethod, extraClientInput, clickHoldResolveTime, bufferingState);
+        }
+        return super.onKeyPress(level, user, extraClientInput, inputMethod, clickHoldResolveTime, bufferingState);
+    }
+
+    @Override
+    protected LivingEntity getPerformer(LivingEntity user) {
+        return isNailAttack() && ActDataStandEffect.currentAct(StandPower.get(user)) == 3 ? user : super.getPerformer(user);
+    }
+
+    @Nullable
+    public static EntityActionInstance getNailAction(LivingEntity user, StandEntity stand) {
+        return LivingComponentAction.getCurEntityAction(user) instanceof EntityActionInstance userAction && userAction.ability instanceof TuskAbility ? userAction
+                : LivingComponentAction.getCurEntityAction(stand) instanceof EntityActionInstance standAction && standAction.ability instanceof TuskAbility ? standAction
+                : null;
     }
 
     @Override

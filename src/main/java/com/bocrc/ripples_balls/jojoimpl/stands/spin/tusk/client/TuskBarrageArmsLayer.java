@@ -4,7 +4,7 @@ import com.bocrc.ripples_balls.client.entityrenderer.BarrageArmsLayer;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.ability.NailBarrageAbility;
 import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
-import com.github.standobyte.jojo.powersystem.entityaction.LivingComponentAction;
+import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.ability.TuskAbility;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
@@ -19,7 +19,7 @@ public class TuskBarrageArmsLayer<T extends LivingEntity, M extends HumanoidMode
     protected boolean isBarraging(T entity) {
         StandPower power = StandPower.get(entity);
         if (power == null || power.getSummonedStandEntity() == null) return false;
-        EntityActionInstance action = LivingComponentAction.getCurEntityAction(power.getSummonedStandEntity());
+        EntityActionInstance action = TuskAbility.getNailAction(entity, power.getSummonedStandEntity());
         return action instanceof NailBarrageAbility.NailBarrage && action.getPhase() == ActionPhase.PERFORM;
     }
 
