@@ -79,7 +79,7 @@ public final class AddonStandAbilities {
 			"time_rewind", key -> new AbilityType<>(key, TimeRewindAbility::new));
 
 	// <================================== Tomb of the Boom ==================================>
-	// todo de-separate abilities and its cancellable
+
 	public static final DeferredHolder<AbilityType<?>, AbilityType<MagnifyParticlesAbility>> MAGNIFY_PARTICLES = ABILITY_TYPES.register(
 			"totb_magnify_particles", key -> new AbilityType<>(key, MagnifyParticlesAbility::new));
 	public static final DeferredHolder<AbilityType<?>, AbilityType<CancelMagnifyParticlesAbility>> CANCEL_MAGNIFY_PARTICLES = ABILITY_TYPES.register(

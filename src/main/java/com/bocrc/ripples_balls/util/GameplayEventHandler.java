@@ -83,7 +83,7 @@ public class GameplayEventHandler {
             }
         }
     }
-    // todo move to config
+    // todo move to config after stando implementing jojo config list
     public static final List<DeferredHolder<StandType, ?>> WEAK_STANDS = List.of(
             AddonStands.CTR, AddonStands.CREAM_STARTER, AddonStands.SCARY_MONSTERS,
             AddonStands.SILENT_WAE, AddonStands.TOMB_OF_THE_BOOM);
