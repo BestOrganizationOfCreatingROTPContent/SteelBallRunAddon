@@ -16,6 +16,9 @@ import com.github.standobyte.jojo.powersystem.standpower.StandStats;
 import com.github.standobyte.jojo.powersystem.standpower.type.StandCreationSource;
 import com.github.standobyte.jojo.powersystem.standpower.type.StandType;
 import com.github.standobyte.jojo.powersystem.standpower.type.SummonedStand;
+import com.github.standobyte.v1_21_4_stuff.renderstate.HumanoidRenderState;
+import com.github.standobyte.v1_21_4_stuff.renderstate.RenderStateCrutches;
+
 import com.mojang.blaze3d.platform.Lighting;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.ChatFormatting;
@@ -76,13 +79,23 @@ public class MandomPowerType extends StandType {
                     standPower.setSelectedSkin(Optional.of(skin.skinId));
                 }
 
+                RenderStateCrutches.currentEntityRenderState = new HumanoidRenderState();
                 RenderSystem.runAsFancy(()->{
                     renderManager.render(zombie, 0.0, 0.0, 0.0, 0.0F, ticks,gui.pose(),gui.bufferSource(), 15728880);
                 });
+                RenderStateCrutches.currentEntityRenderState = null;
                 gui.flush();
                 renderManager.setRenderShadow(true);
                 gui.pose().popPose();
                 Lighting.setupFor3DItems();
+            }
+
+            @Override
+            public void renderInStandInfo(GuiGraphics gui, int mouseX, int mouseY, float ticks, float windowX, float windowY, float scale) {
+                gui.pose().pushPose();
+                gui.pose().translate(0, 0, -100);
+                renderStand(gui, mouseX, mouseY, ticks, false, windowX + 45, windowY + 150, scale, 1, 0, 0, 0, 0);
+                gui.pose().popPose();
             }
         };
     }

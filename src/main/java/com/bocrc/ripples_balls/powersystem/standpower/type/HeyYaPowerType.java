@@ -47,7 +47,6 @@ public class HeyYaPowerType extends StandType {
             @Override
             public void renderInStandInfo(GuiGraphics gui, int mouseX, int mouseY, float ticks,
                                           float windowX, float windowY, float scale) {
-                // windowY += StandInfoScreen.spHairTmpCrutch(standType);
                 gui.pose().pushPose();
                 gui.pose().translate(0, 0, -100);
                 renderArmoredMannequin(gui, skin, windowX + 45, windowY + 150, scale, 1, (float) Math.PI, 0, 0, 0, ticks);

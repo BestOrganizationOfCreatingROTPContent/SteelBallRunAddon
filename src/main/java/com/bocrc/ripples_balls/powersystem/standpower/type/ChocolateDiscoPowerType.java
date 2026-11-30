@@ -18,6 +18,8 @@ import com.github.standobyte.jojo.powersystem.standpower.effect.StandEffectInsta
 import com.github.standobyte.jojo.powersystem.standpower.type.StandCreationSource;
 import com.github.standobyte.jojo.powersystem.standpower.type.StandType;
 import com.github.standobyte.jojo.powersystem.standpower.type.SummonedStand;
+import com.github.standobyte.v1_21_4_stuff.renderstate.HumanoidRenderState;
+import com.github.standobyte.v1_21_4_stuff.renderstate.RenderStateCrutches;
 import com.mojang.blaze3d.platform.Lighting;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.ChatFormatting;
@@ -45,22 +47,36 @@ public class ChocolateDiscoPowerType extends StandType {
             public void renderStand(GuiGraphics gui, int mouseX, int mouseY, float ticks, boolean isHovered,
                                     float posX, float posY, float scale, float scaleZoom,
                                     float yRot, float xRot, float xOffsetRatio, float yOffsetRatio) {
-                Quaternionf rotation = (new Quaternionf()).rotateX(-xRot).rotateY(-yRot+.75F);
+                renderMannequin(gui, skin, posX, posY, scale, scaleZoom, yRot, xRot, xOffsetRatio, yOffsetRatio, ticks);
+            }
+
+            @Override
+            public void renderInStandInfo(GuiGraphics gui, int mouseX, int mouseY, float ticks, float windowX, float windowY, float scale) {
+                gui.pose().pushPose();
+                gui.pose().translate(0, 0, -100);
+                renderMannequin(gui, skin, windowX + 45, windowY + 150, scale, 1, 0, 0, 0, 0, ticks);
+                gui.pose().popPose();
+            }
+
+            private void renderMannequin(GuiGraphics gui, StandSkin skin, float posX, float posY,
+                                         float scale, float scaleZoom, float yRot, float xRot,
+                                         float xOffsetRatio, float yOffsetRatio, float ticks) {
+                Quaternionf rotation = new Quaternionf().rotateX(-xRot).rotateY(-yRot + .75F);
                 gui.pose().pushPose();
                 gui.pose().translate(posX, posY, 350.0);
                 gui.pose().translate(xOffsetRatio, yOffsetRatio, 0.0F);
                 gui.pose().scale(scale, -scale, scale);
                 gui.pose().translate(0.0, 1.25, 0.0);
-                gui.pose().scale(scaleZoom, scaleZoom, scaleZoom);
+                gui.pose().scale(scaleZoom * 3, scaleZoom * 3, scaleZoom * 3);
                 gui.pose().mulPose(rotation);
-                gui.pose().translate(0.0, -1.25, 0.0);
+                gui.pose().translate(-0.375, -1.15, 0.0);
                 gui.flush();
                 Lighting.setupForEntityInInventory();
                 EntityRenderDispatcher renderManager = Minecraft.getInstance().getEntityRenderDispatcher();
                 renderManager.setRenderShadow(false);
 
                 MannequinEntity mannequin = new MannequinEntity(Minecraft.getInstance().level);
-//                mannequin.setInvisible(true);
+                mannequin.setInvisible(true);
                 mannequin.setSlim(ModelUtil.isSlimModel(Minecraft.getInstance().player));
                 PowerClass.STAND.attachPower(mannequin);
                 StandPower standPower = StandPower.get(mannequin);
@@ -70,15 +86,15 @@ public class ChocolateDiscoPowerType extends StandType {
                     standPower.setSelectedSkin(Optional.of(skin.skinId));
                 }
 
-                RenderSystem.runAsFancy(()->{
-                    renderManager.render(mannequin, 0.0, 0.0, 0.0, 0.0F, ticks,gui.pose(),gui.bufferSource(), 15728880);
-                });
+                RenderStateCrutches.currentEntityRenderState = new HumanoidRenderState();
+                RenderSystem.runAsFancy(() ->
+                        renderManager.render(mannequin, 0.0, 0.0, 0.0, 0.0F, ticks, gui.pose(), gui.bufferSource(), 15728880));
+                RenderStateCrutches.currentEntityRenderState = null;
                 gui.flush();
                 renderManager.setRenderShadow(true);
                 gui.pose().popPose();
                 Lighting.setupFor3DItems();
             }
-
         };
     }
 
