@@ -9,6 +9,7 @@ import com.bocrc.ripples_balls.jojoimpl.body_parts.SeveredPartEntity;
 import com.github.standobyte.jojo.customobjects.EntityWithStandSkin;
 import com.github.standobyte.jojo.init.ModEntityAttributes;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
+import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntity;
 import com.github.standobyte.jojo.subsystems.target.ActionTarget;
 import com.github.standobyte.jojo.subsystems.target.HitResultUtil;
 import net.minecraft.core.BlockPos;
@@ -141,7 +142,8 @@ public class WormholeEntity extends Entity implements EntityWithStandSkin {
         Vec3 look = owner.getLookAngle();
         ActionTarget aimed = HitResultUtil.clip(eye, look, reach, reach, owner.level(),
                 e -> e != owner && e != head && !e.isSpectator() && e.isPickable()
-                        && !(e instanceof Projectile) && !(e instanceof WormholeEntity) && !(e.getVehicle() instanceof WormholeEntity),
+                        && !(e instanceof Projectile) && !(e instanceof WormholeEntity) && !(e.getVehicle() instanceof WormholeEntity)
+                        && !(e instanceof StandEntity stand && stand.getUser() == owner),
                 ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, head != null ? head : owner, owner.getAttributeValue(ModEntityAttributes.STAND_PRECISION));
         return aimed.getClipPos().orElse(eye.add(look.scale(reach)));
     }

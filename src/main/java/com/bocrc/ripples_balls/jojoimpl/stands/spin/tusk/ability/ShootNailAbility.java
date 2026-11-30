@@ -50,6 +50,7 @@ public class ShootNailAbility extends TuskAbility {
         @Override
         public void actionPerformStart() {
             shoot(getPowerUser());
+            StandPower.addExp(getPowerUser(), 0.5f);
         }
 
         public static void shoot(LivingEntity user) {
