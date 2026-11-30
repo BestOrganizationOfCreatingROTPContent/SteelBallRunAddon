@@ -2,6 +2,7 @@ package com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.effects;
 
 import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.TotBUtil;
 import com.github.standobyte.jojo.entityattachment.custom_effect.EntityCustomEffectType;
+import com.github.standobyte.jojo.init.ModEntityAttributes;
 import com.github.standobyte.jojo.powersystem.standpower.effect.StandEffectInstance;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandStatFormulas;
 import com.github.standobyte.jojo.util.functions.MathUtil;
@@ -60,8 +61,8 @@ public class EntityMagnetsEffect extends StandEffectInstance {
         double distanceToOwner = MathUtil.getAABBDistance(this.userPower.getUser().getBoundingBox(), getTarget().getBoundingBox());
         float effectStrength;
         double sizeRatio = this.getTarget().getBoundingBox().getSize() / entity.getBoundingBox().getSize();
-        double rangeEffective = userPower.getPowerType().getStandStats().rangeEffective() * RANGE_MULTIPLIER;
-        double rangeMax = userPower.getPowerType().getStandStats().rangeMax() * RANGE_MULTIPLIER;
+        double rangeEffective = getStandUser().getAttribute(ModEntityAttributes.STAND_EFFECTIVE_RANGE).getValue() * RANGE_MULTIPLIER;
+        double rangeMax = getStandUser().getAttribute(ModEntityAttributes.STAND_MAX_RANGE).getValue() * RANGE_MULTIPLIER;
         if (distanceToOwner <= rangeMax) {
             effectStrength = StandStatFormulas.rangeStrengthFactor(
                     rangeEffective,

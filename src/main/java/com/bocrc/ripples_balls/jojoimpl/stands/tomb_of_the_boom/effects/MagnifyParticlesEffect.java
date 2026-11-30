@@ -5,6 +5,7 @@ import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.TotBUtil;
 import com.bocrc.ripples_balls.util.AddonMathUtil;
 import com.bocrc.ripples_balls.util.AddonUtil;
 import com.github.standobyte.jojo.entityattachment.custom_effect.EntityCustomEffectType;
+import com.github.standobyte.jojo.init.ModEntityAttributes;
 import com.github.standobyte.jojo.powersystem.standpower.effect.StandEffectInstance;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandStatFormulas;
 import com.github.standobyte.jojo.util.functions.MathUtil;
@@ -61,9 +62,9 @@ public class MagnifyParticlesEffect extends StandEffectInstance {
                 return;
             _cachedDistance = distance;
 
-            double rangeEffective = userPower.getPowerType().getStandStats().rangeEffective() * RANGE_MULTIPLIER;
-            double rangeMaxMultiplied = userPower.getPowerType().getStandStats().rangeMax() * RANGE_MULTIPLIER;
-            double standStrength = userPower.getPowerType().getStandStats().power() / 5.0;
+            double rangeEffective = getStandUser().getAttribute(ModEntityAttributes.STAND_EFFECTIVE_RANGE).getValue() * RANGE_MULTIPLIER;
+            double rangeMaxMultiplied = getStandUser().getAttribute(ModEntityAttributes.STAND_MAX_RANGE).getValue() * RANGE_MULTIPLIER;
+            double standStrength = getStandUser().getAttribute(ModEntityAttributes.STAND_STRENGTH).getValue() / 5.0;
 
             if (distance <= rangeMaxMultiplied) {
                 double effectStrength = StandStatFormulas.rangeStrengthFactor(rangeEffective, rangeMaxMultiplied, distance);

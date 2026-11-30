@@ -5,8 +5,10 @@ import com.bocrc.ripples_balls.init.power.AddonStandEffects;
 import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.TotBUtil;
 import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.client.particles.IronSandParticle;
 import com.github.standobyte.jojo.entityattachment.custom_effect.EntityCustomEffectType;
+import com.github.standobyte.jojo.init.ModEntityAttributes;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.powersystem.standpower.effect.StandEffectInstance;
+import com.github.standobyte.jojo.powersystem.standpower.entity.StandStatFormulas;
 import com.github.standobyte.jojo.util.functions.MathUtil;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.LivingEntity;
@@ -98,12 +100,23 @@ public class MagnetBindingEffect extends StandEffectInstance {
                     target.position().add(0, target.getBbHeight() * 0.4f, 0),
                     chainedWith.position().add(0, target.getBbHeight() * 0.4f, 0));
 
-        } else if (chainedWith == null || target == null || !chainedWith.isAlive() || !target.isAlive() || chainDistance() > 6 + Math.pow(safeDistance + threshold, 2)) {
+        } else if (chainedWith == null || target == null || !chainedWith.isAlive() || !target.isAlive()) {
             remove();
             return;
         }
         if (userPower == null) return;
 
+        double rangeEffective = getStandUser().getAttribute(ModEntityAttributes.STAND_EFFECTIVE_RANGE).getValue() * 3.0;
+        double rangeMax = getStandUser().getAttribute(ModEntityAttributes.STAND_MAX_RANGE).getValue() * 3.0;
+        double standStrength = getStandUser().getAttribute(ModEntityAttributes.STAND_STRENGTH).getValue() / 5.0;
+        double distance = target.distanceTo(userPower.getUser());
+
+        if (chainDistance() > rangeEffective || target.distanceTo(getStandUser()) > rangeMax) {
+            remove();
+            return;
+        }
+
+        double rangeFactor = StandStatFormulas.rangeStrengthFactor(rangeEffective, rangeMax, distance);
         if (startsResisting()) {
             double spaceLeft = chainDistance() - safeDistance;
             double leftRatio = spaceLeft / threshold;
@@ -111,7 +124,8 @@ public class MagnetBindingEffect extends StandEffectInstance {
             Vec3 chainedWithPos = chainedWith.position().add(0, target.getBbHeight() * 0.4f, 0);
             Vec3 toChained = chainedWithPos.subtract(targetPos).normalize();
 
-            Vec3 resistance = toChained.scale(Math.min(0.1 * Math.pow(leftRatio, 4), 0.4));
+
+            Vec3 resistance = toChained.scale(Math.min(0.1 * Math.pow(leftRatio, 4), 0.4)).scale(standStrength * rangeFactor);
             if (chainedWith instanceof Mob mob && mob.isNoAi()) {
                 TotBUtil.pushOnControllingSide(this.target, resistance);
             } else if (userPower.getSummonedStandEntity() != target) {
@@ -123,7 +137,6 @@ public class MagnetBindingEffect extends StandEffectInstance {
                     TotBUtil.pushOnControllingSide(this.chainedWith, resistance.reverse().scale(1 / sizeRatio));
             }
         }
-        // todo add range check
         userPower.consumeStamina(0.5f, true);
         userPower.addExp(0.001f);
     }
