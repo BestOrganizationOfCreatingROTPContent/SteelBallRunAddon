@@ -52,7 +52,7 @@ public class AbsorbIronAbility extends StandEntityAbility {
                     }
                     case BLOCK -> {
                         if (!TotBUtil.blockContainsIron(aiming.level().getBlockState(target.getTarget().getBlockPos())))
-                            return ConditionCheck.createNegative("contains_no_iron");
+                            return AddonUtil.createNegative("contains_no_iron");
                     }
                     case EMPTY -> { return ConditionCheck.NEGATIVE; }
                 }
