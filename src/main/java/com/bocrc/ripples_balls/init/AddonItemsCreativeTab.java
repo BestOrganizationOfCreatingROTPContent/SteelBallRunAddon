@@ -29,6 +29,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.neoforged.fml.loading.FMLLoader;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -60,7 +61,7 @@ public class AddonItemsCreativeTab extends CreativeModeTab implements CustomRend
         Stream<StandType> stands = StandType.getAllEnabledStands()
                 .filter(stand -> !ModStands.EXCLUDE_FROM_CREATIVE_TAB.contains(stand)
                         && stand.getId().getNamespace().equals(RipplesAddon.MOD_ID)
-                        && (!JojoMod.disableDevStuff() || !isExperimental(stand)));
+                        && (!FMLLoader.isProduction() || !isExperimental(stand)));
 
         stands
                 .map(StandInstance::new)
@@ -81,6 +82,7 @@ public class AddonItemsCreativeTab extends CreativeModeTab implements CustomRend
     }
 
     public static boolean isExperimental(StandType stand) {
+        if (stand == null) return false;
         return stand.discCategoryPriority == 300;
     }
 

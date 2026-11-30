@@ -8,6 +8,7 @@ import com.bocrc.ripples_balls.client.entityrenderer.WormholeEntityRenderer;
 import com.bocrc.ripples_balls.client.renderitem.SteelBallRenderer;
 import com.bocrc.ripples_balls.client.ui.ActSelectionWheel;
 import com.bocrc.ripples_balls.client.ui.screen_jojomenu.SBRMenuTabs;
+import com.bocrc.ripples_balls.config.AddonConfig;
 import com.bocrc.ripples_balls.config.stand_toggles.AddonStandToggles;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.init.AddonParticles;
@@ -53,16 +54,24 @@ import com.github.standobyte.jojo.client.entityrender.entities.SimpleEntityModel
 import com.github.standobyte.jojo.client.entityrender.entities.SimpleEntityRenderer;
 import com.github.standobyte.jojo.client.input.InputHandler;
 import com.github.standobyte.jojo.client.input.VanillaKeyMappingExtended;
+import com.github.standobyte.jojo.client.standskin.StandSkin;
+import com.github.standobyte.jojo.client.standskin.StandSkinsLoader;
 import com.github.standobyte.jojo.client.standskin.StandSkinsScreen;
+import com.github.standobyte.jojo.client.ui.screen_widgets.ScrolleableButtonList;
 import com.github.standobyte.jojo.client.ui.StandStatsRenderer;
 import com.github.standobyte.jojo.client.ui.hud_power.PowerHud;
 import com.github.standobyte.jojo.client.ui.marker.MarkerRenderer;
 import com.github.standobyte.jojo.config.client.ClientModSettingsScreen;
 import com.github.standobyte.jojo.config.client.ConfigGuiHelper;
 import com.github.standobyte.jojo.config.client.RegisterRotpConfigScreenTabEvent;
+import com.github.standobyte.jojo.config.core.ModConfig;
 import com.github.standobyte.jojo.config.core.ModConfigType;
+import com.github.standobyte.jojo.config.internal.ConfigEventHandler;
+import com.github.standobyte.jojo.config.stand.StandCommonConfig;
+import com.github.standobyte.jojo.core.JojoRegistries;
 import com.github.standobyte.jojo.powersystem.PowerClass;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
+import com.github.standobyte.jojo.powersystem.standpower.type.StandType;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidArmorModel;
@@ -70,6 +79,7 @@ import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.renderer.entity.*;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.horse.Mule;
@@ -78,10 +88,12 @@ import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.fml.loading.FMLLoader;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 
+import static com.bocrc.ripples_balls.init.AddonItemsCreativeTab.isExperimental;
 import static com.github.standobyte.jojo.client.ModEntityTypeRenderers.castToHumanoid;
 
 @EventBusSubscriber(modid = RipplesAddon.MOD_ID, value = Dist.CLIENT)
@@ -111,31 +123,54 @@ public class ClientSetUp {
 
     @SubscribeEvent
     public static void registerConfigScreenTab(RegisterRotpConfigScreenTabEvent event) {
-        event.register(RipplesAddon.MOD_ID, (screen, tab, stand) -> {
-            if (tab == ClientModSettingsScreen.ConfigTabType.CLIENT) {
-                ConfigGuiHelper helper = new ConfigGuiHelper(screen, RipplesAddon.MOD_ID);
-                helper.addModSettingsList(RipplesAddon.config);
-                ConfigGuiHelper.ConfigButton wiredMouthButton = helper.addBooleanOptionButton(RipplesAddon.config.getPlayerBroadcast(null).wiredMouth, ModConfigType.CLIENT_BROADCAST, null);
-                wiredMouthButton.optionName = ConfigGuiHelper.prependIcon(wiredMouthButton.optionName, RipplesAddon.resLoc("textures/gui/sprites/settings/wired_mouth.png"));
-                Component wiredMouthMessage = wiredMouthButton.getValueMessage.apply(wiredMouthButton.optionName, wiredMouthButton.configOption.get());
-                wiredMouthButton.setMessage(wiredMouthMessage);
-                wiredMouthButton.tooltip.setTitle(wiredMouthMessage.copy().withStyle(ChatFormatting.BOLD));
+        event.register(RipplesAddon.MOD_ID, (screen, tab, standInStandTab) -> {
+            switch (tab) {
+                case CLIENT -> {
+                    ConfigGuiHelper helper = new ConfigGuiHelper(screen, RipplesAddon.MOD_ID);
+                    helper.addModSettingsList(RipplesAddon.config);
+                    ConfigGuiHelper.ConfigButton wiredMouthButton = helper.addBooleanOptionButton(RipplesAddon.config.getPlayerBroadcast(null).wiredMouth, ModConfigType.CLIENT_BROADCAST, null);
+                    wiredMouthButton.optionName = ConfigGuiHelper.prependIcon(wiredMouthButton.optionName, RipplesAddon.resLoc("textures/gui/sprites/settings/wired_mouth.png"));
+                    Component wiredMouthMessage = wiredMouthButton.getValueMessage.apply(wiredMouthButton.optionName, wiredMouthButton.configOption.get());
+                    wiredMouthButton.setMessage(wiredMouthMessage);
+                    wiredMouthButton.tooltip.setTitle(wiredMouthMessage.copy().withStyle(ChatFormatting.BOLD));
 
-                wiredMouthButton.tooltip.body.add(
-                        Component.translatable("ripples_balls.config.client.wiredMouth.tooltip2",
-                                        Component.translatable("ripples_balls.config.client.wiredMouth.tooltip2"))
-                                .withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
-                return;
-            }
-            if (tab != ClientModSettingsScreen.ConfigTabType.STANDS) return;
-            if (stand instanceof ActedStandType actedStand) {
-                ActedStandConfigScreen.populateUI(screen, RipplesAddon.MOD_ID, actedStand, ConfigGuiHelper.getStandConfig(stand));
-            }
-            else {
-                new ConfigGuiHelper(screen, RipplesAddon.MOD_ID).generateStandConfigUI(RipplesAddon.MOD_ID, stand, ConfigGuiHelper.getStandConfig(stand));
+                    wiredMouthButton.tooltip.body.add(
+                            Component.translatable("ripples_balls.config.client.wiredMouth.tooltip2",
+                                            Component.translatable("ripples_balls.config.client.wiredMouth.tooltip2"))
+                                    .withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
+                }
+                case COMMON -> {
+
+                }
+                case STANDS -> {
+                    if (standInStandTab instanceof ActedStandType actedStand) {
+                        ActedStandConfigScreen.populateUI(screen, AddonConfig.ID, actedStand, ConfigGuiHelper.getStandConfig(standInStandTab));
+                    } else {
+                        ConfigGuiHelper helper = new ConfigGuiHelper(screen, AddonConfig.ID);
+                        ModConfig<?, ?, ?> standConfig = ConfigGuiHelper.getStandConfig(standInStandTab);
+                        helper.config = standConfig;
+                        addStandsList(screen, AddonConfig.ID);
+                        if (standInStandTab != null && standConfig != null && standConfig.commonConfig instanceof StandCommonConfig commonConfig) {
+                            helper.addStandSettingsList(standInStandTab);
+                            helper.addStandAbilityConfigSettings(commonConfig);
+                        }
+                    }
+                }
             }
         });
         event.registerIcon(RipplesAddon.MOD_ID, RipplesAddon.resLoc("textures/gui/addon_icon.png"));
+    }
+
+    public static void addStandsList(ClientModSettingsScreen screen, String modId) {
+        Minecraft mc = Minecraft.getInstance();
+        ScrolleableButtonList standsList = new ScrolleableButtonList(mc, screen.width - 50, 33, 50, screen.height - 66, 18);
+        for (ResourceLocation standId : ConfigEventHandler.ALL_CONFIGS.getAllConfigsFromMod(modId).standConfigs.keySet()) {
+            StandType standType = JojoRegistries.DEFAULT_STANDS_REG.get(standId);
+            if (standType == null || FMLLoader.isProduction() && isExperimental(standType)) continue;
+            StandSkin standSkin = StandSkinsLoader.getInstance().getDefaultSkin(standId);
+            standsList.addEntry(new ScrolleableButtonList.EntryWithButtons().add(new ClientModSettingsScreen.StandSelectionButton(screen, standType, standSkin), 20, 0));
+        }
+        screen.addConfigWidget(standsList);
     }
 
     @SubscribeEvent(priority = EventPriority.LOW)

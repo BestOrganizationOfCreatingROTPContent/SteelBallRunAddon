@@ -1,5 +1,6 @@
 package com.bocrc.ripples_balls.powersystem.standpower.act.client;
 
+import com.bocrc.ripples_balls.client.ClientSetUp;
 import com.bocrc.ripples_balls.powersystem.standpower.act.ActedStandCommonConfig;
 import com.bocrc.ripples_balls.powersystem.standpower.act.ActedStandType;
 import com.github.standobyte.jojo.client.ui.screen_widgets.ScrolleableButtonList;
@@ -30,7 +31,7 @@ public class ActedStandConfigScreen {
     public static void populateUI(ClientModSettingsScreen screen, String modId, ActedStandType standType, ModConfig<?, ?, ?> standConfig) {
         ConfigGuiHelper helper = new ConfigGuiHelper(screen, modId);
         helper.config = standConfig;
-        helper.addStandsList(modId);
+        ClientSetUp.addStandsList(screen, modId);
         if (!(standConfig.commonConfig instanceof ActedStandCommonConfig actedConfig)) return;
 
         int act = Math.min(_selectedAct, standType.getMaxAct());
