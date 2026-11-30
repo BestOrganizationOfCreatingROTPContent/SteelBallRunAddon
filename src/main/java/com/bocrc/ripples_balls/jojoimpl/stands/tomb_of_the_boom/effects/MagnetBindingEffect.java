@@ -106,6 +106,7 @@ public class MagnetBindingEffect extends StandEffectInstance {
         }
         if (userPower == null) return;
 
+        // ставлю свои 0 на 100, что эта параша не будет крашить (в противном случае юзать AttributeUtil)
         double rangeEffective = getStandUser().getAttribute(ModEntityAttributes.STAND_EFFECTIVE_RANGE).getValue() * 3.0;
         double rangeMax = getStandUser().getAttribute(ModEntityAttributes.STAND_MAX_RANGE).getValue() * 3.0;
         double standStrength = getStandUser().getAttribute(ModEntityAttributes.STAND_STRENGTH).getValue() / 5.0;
