@@ -18,6 +18,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.Level;
@@ -42,7 +43,7 @@ public class SoundBarrageAbility extends StandEntityBarrageAbility {
 
 
         @Override
-        protected void hitEntity(ActionTarget target, Level level, StandEntity stand) {
+        protected boolean hitEntity(ActionTarget target, DamageSource dmgSource, Level level, StandEntity stand) {
             boolean sound = false;
             StandPower power = stand.getUserPower();
             ItemStack stack = stand.getWeaponItem();
@@ -62,8 +63,9 @@ public class SoundBarrageAbility extends StandEntityBarrageAbility {
                     }
                 }
             }
-            if(!sound) {
-                super.hitEntity(target, level, stand);
+            if(sound) return true;
+            boolean hit = super.hitEntity(target, dmgSource, level, stand);
+            if(power != null) {
                 power.userStandEffects.getEffectOfType(AddonStandEffects.OWN_SOUND.get()).ifPresent(effect -> {
                     if(stack.isEnchanted()){
                         ItemEnchantments enchantments = stack.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY);
@@ -89,12 +91,12 @@ public class SoundBarrageAbility extends StandEntityBarrageAbility {
                     }
                 });
             }
-
+            return hit;
         }
 
 
         @Override
-        protected void hitBlock(ActionTarget target, Level level, StandEntity stand) {
+        protected boolean hitBlock(ActionTarget target, Level level, StandEntity stand) {
             BlockPos pos= target.getBlockPos().immutable();
             boolean sound = false;
             StandPower power = stand.getUserPower();
@@ -120,10 +122,9 @@ public class SoundBarrageAbility extends StandEntityBarrageAbility {
                 }
             }
             if(!sound){
-                super.hitBlock(target, level, stand);
+                return super.hitBlock(target, level, stand);
             }
-
-
+            return true;
         }
     }
 }

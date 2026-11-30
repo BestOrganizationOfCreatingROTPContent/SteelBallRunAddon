@@ -14,6 +14,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.Level;
@@ -36,8 +37,7 @@ public class SoundPunchAbility extends StandEntityPunchAbility {
         }
 
         @Override
-        protected void hitEntity(ActionTarget target, Level level, StandEntity stand) {
-            super.hitEntity(target, level, stand);
+        protected boolean hitEntity(ActionTarget target, DamageSource dmgSource, Level level, StandEntity stand) {
             StandPower standPower = stand.getUserPower();
             ItemStack stack = stand.getWeaponItem();
             if(standPower != null){
@@ -66,6 +66,7 @@ public class SoundPunchAbility extends StandEntityPunchAbility {
                     }
                 });
             }
+            return super.hitEntity(target, dmgSource, level, stand);
         }
     }
 }

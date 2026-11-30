@@ -20,8 +20,7 @@ public class CrazyDHealAbilityMixin {
 	private void ripples_balls$healSeveredPart(Level level, LivingEntity entity, StandEntity crazyDiamond,
 			CrazyDHealAbility.HealingAction.HealResult result, CallbackInfoReturnable<CrazyDHealAbility.HealingAction.HealResult> cir) {
 		if (!(entity instanceof SeveredPartEntity part)) return;
-		// closed beta: HealResult.Synched.isHealing is renamed to restoringHealth (+ new field stayAtTarget)
-		result.synched.isHealing = true;
+		result.synched.restoringHealth = true;
 		if (!level.isClientSide()) {
 			part.startReturning();
 			result.hpForExp = 1;
@@ -36,9 +35,8 @@ public class CrazyDHealAbilityMixin {
 		LivingBodyPartsData bodyParts = LivingBodyPartsData.getExisting(StandUtil.getStandUser(entity));
 		if (bodyParts == null || !bodyParts.hasMissingParts()) return;
 
-		result.synched.isHealing = true;
-		// closed beta: synched.isHealing -> synched.restoringHealth, barrageVisuals moved into HealResult itself (result.barrageVisuals)
-		result.synched.barrageVisuals = true;
+		result.synched.restoringHealth = true;
+		result.barrageVisuals = true;
 		if (!level.isClientSide() && bodyParts.heal()) {
 			result.hpForExp += 1;
 		}
