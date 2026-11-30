@@ -41,8 +41,8 @@ import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.client.TotBMagni
 import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.client.particles.IronSandParticle;
 import com.bocrc.ripples_balls.jojoimpl.stands.twentycenturyboy.client.TwentyCenturyBoyStandSkinView;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.client.renderer.WiredHookRenderer;
-import com.bocrc.ripples_balls.jojoimpl.stands.wired.client.renderer.WiredPotHookRenderer;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.client.renderer.WiredMouthLayer;
+import com.bocrc.ripples_balls.jojoimpl.stands.wired.client.renderer.WiredPotHookRenderer;
 import com.bocrc.ripples_balls.powersystem.standpower.act.ActedStandType;
 import com.bocrc.ripples_balls.powersystem.standpower.act.client.ActedCosmeticStandStats;
 import com.bocrc.ripples_balls.powersystem.standpower.act.client.ActedStandConfigScreen;
@@ -57,10 +57,10 @@ import com.github.standobyte.jojo.client.input.VanillaKeyMappingExtended;
 import com.github.standobyte.jojo.client.standskin.StandSkin;
 import com.github.standobyte.jojo.client.standskin.StandSkinsLoader;
 import com.github.standobyte.jojo.client.standskin.StandSkinsScreen;
-import com.github.standobyte.jojo.client.ui.screen_widgets.ScrolleableButtonList;
 import com.github.standobyte.jojo.client.ui.StandStatsRenderer;
 import com.github.standobyte.jojo.client.ui.hud_power.PowerHud;
 import com.github.standobyte.jojo.client.ui.marker.MarkerRenderer;
+import com.github.standobyte.jojo.client.ui.screen_widgets.ScrolleableButtonList;
 import com.github.standobyte.jojo.config.client.ClientModSettingsScreen;
 import com.github.standobyte.jojo.config.client.ConfigGuiHelper;
 import com.github.standobyte.jojo.config.client.RegisterRotpConfigScreenTabEvent;
@@ -126,21 +126,30 @@ public class ClientSetUp {
         event.register(RipplesAddon.MOD_ID, (screen, tab, standInStandTab) -> {
             switch (tab) {
                 case CLIENT -> {
-                    ConfigGuiHelper helper = new ConfigGuiHelper(screen, RipplesAddon.MOD_ID);
+                    ConfigGuiHelper helper = new ConfigGuiHelper(screen, AddonConfig.ID);
                     helper.addModSettingsList(RipplesAddon.config);
+
                     ConfigGuiHelper.ConfigButton wiredMouthButton = helper.addBooleanOptionButton(RipplesAddon.config.getPlayerBroadcast(null).wiredMouth, ModConfigType.CLIENT_BROADCAST, null);
                     wiredMouthButton.optionName = ConfigGuiHelper.prependIcon(wiredMouthButton.optionName, RipplesAddon.resLoc("textures/gui/sprites/settings/wired_mouth.png"));
                     Component wiredMouthMessage = wiredMouthButton.getValueMessage.apply(wiredMouthButton.optionName, wiredMouthButton.configOption.get());
                     wiredMouthButton.setMessage(wiredMouthMessage);
                     wiredMouthButton.tooltip.setTitle(wiredMouthMessage.copy().withStyle(ChatFormatting.BOLD));
-
                     wiredMouthButton.tooltip.body.add(
                             Component.translatable("ripples_balls.config.client.wiredMouth.tooltip2",
                                             Component.translatable("ripples_balls.config.client.wiredMouth.tooltip2"))
                                     .withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
                 }
                 case COMMON -> {
+                    ConfigGuiHelper helper = new ConfigGuiHelper(screen, AddonConfig.ID);
+                    helper.addModSettingsList(RipplesAddon.config);
 
+                    ConfigGuiHelper.ConfigButton spoilerButton = helper.addBooleanOptionButton(RipplesAddon.config.getCommon().enableSpoilerStands, ModConfigType.COMMON, null);
+                    spoilerButton.optionName = ConfigGuiHelper.prependIcon(spoilerButton.optionName, RipplesAddon.resLoc("textures/gui/sprites/settings/enable_spoiler_stands.png"));
+                    Component spoilerMessage = spoilerButton.getValueMessage.apply(spoilerButton.optionName, spoilerButton.configOption.get());
+                    spoilerButton.setMessage(spoilerMessage);
+                    spoilerButton.tooltip.setTitle(spoilerMessage.copy().withStyle(ChatFormatting.BOLD));
+                    spoilerButton.tooltip.body.add(Component.translatable("ripples_balls.config.enableSpoilerStands.tooltip2")
+                            .withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
                 }
                 case STANDS -> {
                     if (standInStandTab instanceof ActedStandType actedStand) {

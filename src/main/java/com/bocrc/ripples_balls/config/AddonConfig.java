@@ -2,8 +2,13 @@ package com.bocrc.ripples_balls.config;
 
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.config.stand_toggles.AddonStandToggles;
+import com.bocrc.ripples_balls.network.toClient.RefreshAddonTabPacket;
+import com.bocrc.ripples_balls.util.AddonUtil;
 import com.github.standobyte.jojo.config.core.types.ClientConfigKeyBinding;
 import com.github.standobyte.jojo.config.core.types.ConfigBool;
+import com.github.standobyte.jojo.core.JojoRegistries;
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.server.ServerLifecycleHooks;
 
 public class AddonConfig {
     public static final String ID = RipplesAddon.MOD_ID;
@@ -19,7 +24,13 @@ public class AddonConfig {
     }
 
     public final static class Common {
-        // TODO: Add Anti Spoiler system
-//        public final ConfigBool antiSpoiler = new ConfigBool(false);
+        public final ConfigBool enableSpoilerStands = new ConfigBool(false)
+                .withOnChangeCallback(value -> {
+                    JojoRegistries.DEFAULT_STANDS_REG.stream()
+                            .filter(AddonUtil::isSpoilerStand)
+                            .forEach(s -> s.setEnabled(value));
+                    if (ServerLifecycleHooks.getCurrentServer() != null)
+                        PacketDistributor.sendToAllPlayers(new RefreshAddonTabPacket());
+                }, true);
     }
 }

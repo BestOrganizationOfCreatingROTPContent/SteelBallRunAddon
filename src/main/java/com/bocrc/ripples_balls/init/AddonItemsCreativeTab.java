@@ -3,6 +3,7 @@ package com.bocrc.ripples_balls.init;
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.jojoimpl.horse_clothes.NumberPlate;
 import com.bocrc.ripples_balls.jojoimpl.horse_clothes.NumberPlateItem;
+import com.bocrc.ripples_balls.util.AddonUtil;
 import com.github.standobyte.jojo.client.CustomRenderCreativeTab;
 import com.github.standobyte.jojo.client.ui.utils.BlitFloat;
 import com.github.standobyte.jojo.core.JojoMod;
@@ -61,7 +62,8 @@ public class AddonItemsCreativeTab extends CreativeModeTab implements CustomRend
         Stream<StandType> stands = StandType.getAllEnabledStands()
                 .filter(stand -> !ModStands.EXCLUDE_FROM_CREATIVE_TAB.contains(stand)
                         && stand.getId().getNamespace().equals(RipplesAddon.MOD_ID)
-                        && (!FMLLoader.isProduction() || !isExperimental(stand)));
+                        && (!FMLLoader.isProduction() || !isExperimental(stand))
+                        && (AddonUtil.isSpoilerStandEnabled(stand)));
 
         stands
                 .map(StandInstance::new)

@@ -1,9 +1,12 @@
 package com.bocrc.ripples_balls.util;
 
 import com.bocrc.ripples_balls.RipplesAddon;
+import com.bocrc.ripples_balls.datagen.AddonStandTypeTagsProvider;
+import com.github.standobyte.jojo.core.JojoRegistries;
 import com.github.standobyte.jojo.customobjects.entity_projectile.DamagingEntity;
 import com.github.standobyte.jojo.powersystem.ability.condition.ConditionCheck;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
+import com.github.standobyte.jojo.powersystem.standpower.type.StandType;
 import com.mojang.authlib.GameProfile;
 import com.mojang.authlib.ProfileLookupCallback;
 import net.minecraft.core.BlockPos;
@@ -73,5 +76,13 @@ public class AddonUtil {
 
     public static ConditionCheck createNegative(String message) {
         return ConditionCheck.createNegative(Component.translatable(String.format("%s.message.%s", RipplesAddon.MOD_ID, message)));
+    }
+
+    public static boolean isSpoilerStand(StandType standType) {
+        return JojoRegistries.DEFAULT_STANDS_REG.wrapAsHolder(standType).is(AddonStandTypeTagsProvider.SPOILER_STANDS);
+    }
+
+    public static boolean isSpoilerStandEnabled(StandType standType) {
+        return !isSpoilerStand(standType) || (isSpoilerStand(standType) && RipplesAddon.config.getCommon().enableSpoilerStands.getAsBoolean());
     }
 }

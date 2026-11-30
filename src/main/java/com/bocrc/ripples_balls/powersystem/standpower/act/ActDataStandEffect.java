@@ -1,5 +1,6 @@
 package com.bocrc.ripples_balls.powersystem.standpower.act;
 
+import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.power.AddonStandEffects;
 import com.github.standobyte.jojo.entityattachment.custom_effect.EntityCustomEffectType;
 import com.github.standobyte.jojo.entityattachment.custom_effect.EntityCustomEffectsClass;
@@ -7,8 +8,8 @@ import com.github.standobyte.jojo.entityattachment.custom_effect.TrEntityCustomE
 import com.github.standobyte.jojo.init.ModEntityAttributes;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.powersystem.standpower.StandStats;
-import com.github.standobyte.jojo.powersystem.standpower.type.StandTypePersistentData;
 import com.github.standobyte.jojo.powersystem.standpower.effect.StandEffectInstance;
+import com.github.standobyte.jojo.powersystem.standpower.type.StandTypePersistentData;
 import com.github.standobyte.jojo.util.functions.AttributeUtil;
 import com.github.standobyte.jojoimpl.stands._entitybase.StandEntityManualControlToggle;
 import net.minecraft.core.HolderLookup;
@@ -53,6 +54,8 @@ public class ActDataStandEffect extends StandEffectInstance {
 
     public static int maxUnlockedAct(StandPower standPower) {
         if (standPower == null || !(standPower.getPowerType() instanceof ActedStandType actedStandType)) return 0;
+        if (!RipplesAddon.config.getCommon().enableSpoilerStands.getAsBoolean())
+            return 0;
         StandTypePersistentData skills = standPower.getCurTypeData();
         if (skills != null){
             for (int act = actedStandType.getMaxAct(); act > 0; act--) {

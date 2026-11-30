@@ -27,6 +27,7 @@ public class PacketsAddonRegister {
         PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToClient, new BodyPartsSyncPacket.Handler(RipplesAddon.resLoc("body_parts")));
         PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToClient, new UpdateAmountPacket.Handler(RipplesAddon.resLoc("sound_storage")));
         PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToClient, new WiredViewPacket.Handler(RipplesAddon.resLoc("wired_view")));
+        PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToClient, new RefreshAddonTabPacket.Handler(RipplesAddon.resLoc("refresh_addon_tab")));
 
 
         PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToServer, new CorpseScreenOpenPacket.Handler(RipplesAddon.resLoc("corpse_menu")));
