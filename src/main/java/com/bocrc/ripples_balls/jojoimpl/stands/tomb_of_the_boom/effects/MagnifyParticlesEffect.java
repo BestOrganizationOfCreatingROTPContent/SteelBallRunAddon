@@ -6,6 +6,7 @@ import com.bocrc.ripples_balls.util.AddonMathUtil;
 import com.bocrc.ripples_balls.util.AddonUtil;
 import com.github.standobyte.jojo.entityattachment.custom_effect.EntityCustomEffectType;
 import com.github.standobyte.jojo.powersystem.standpower.effect.StandEffectInstance;
+import com.github.standobyte.jojo.powersystem.standpower.entity.StandStatFormulas;
 import com.github.standobyte.jojo.util.functions.MathUtil;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
@@ -62,14 +63,11 @@ public class MagnifyParticlesEffect extends StandEffectInstance {
 
             double rangeEffective = userPower.getPowerType().getStandStats().rangeEffective() * RANGE_MULTIPLIER;
             double rangeMaxMultiplied = userPower.getPowerType().getStandStats().rangeMax() * RANGE_MULTIPLIER;
+            double standStrength = userPower.getPowerType().getStandStats().power() / 5.0;
 
             if (distance <= rangeMaxMultiplied) {
-                // todo use StandStatsFormulas.standStrengthFactor
-                // calculates multiplier based on point between range effective and range max
-                double effectStrength = rangeMaxMultiplied != rangeEffective ?
-                        1 - (Math.max(distance - rangeEffective, 0) / (rangeMaxMultiplied - rangeEffective))
-                        : 1;
-                double slownessStrength = SLOWDOWN_BASE + getSlowdownStrengthByLocation(target, (int) userPower.getPowerType().getStandStats().rangeMax());
+                double effectStrength = StandStatFormulas.rangeStrengthFactor(rangeEffective, rangeMaxMultiplied, distance);
+                double slownessStrength = (SLOWDOWN_BASE + getSlowdownStrengthByLocation(target, (int) userPower.getPowerType().getStandStats().rangeMax())) * standStrength;
 
                 Arrays.stream(AFFECTED_ATTRIBUTES.values()).forEach(a -> {
                     AttributeInstance instance = target.getAttribute(a.attribute);
