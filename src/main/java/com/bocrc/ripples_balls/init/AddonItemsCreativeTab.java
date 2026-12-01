@@ -18,6 +18,7 @@ import com.github.standobyte.jojo.mechanics.standdisc.StandDiscItem;
 import com.github.standobyte.jojo.powersystem.standpower.StandInstance;
 import com.github.standobyte.jojo.powersystem.standpower.type.StandType;
 import com.github.standobyte.jojo.subsystems.StoryPart;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
@@ -43,6 +44,7 @@ public class AddonItemsCreativeTab extends CreativeModeTab implements CustomRend
     protected int clothesRow = -1;
     protected int horseClothesRow = -1;
     private final List<HorseSetCell> _horseSetCells = new ArrayList<>();
+    private int hiddenSpoilerStands;
 
     public AddonItemsCreativeTab(Builder builder) {
         super(builder);
@@ -64,6 +66,10 @@ public class AddonItemsCreativeTab extends CreativeModeTab implements CustomRend
                         && stand.getId().getNamespace().equals(RipplesAddon.MOD_ID)
                         && (!FMLLoader.isProduction() || !isExperimental(stand))
                         && (AddonUtil.isSpoilerStandEnabled(stand)));
+
+        hiddenSpoilerStands = (int) JojoRegistries.DEFAULT_STANDS_REG.stream()
+                .filter(stand -> !AddonUtil.isSpoilerStandEnabled(stand) && (!FMLLoader.isProduction() || !isExperimental(stand)))
+                .count();
 
         stands
                 .map(StandInstance::new)
@@ -227,6 +233,7 @@ public class AddonItemsCreativeTab extends CreativeModeTab implements CustomRend
                     CATEGORY_STANDS,
                     Component.translatable("item.jojo_ripples.creative_tab.stand_discs"),
                     screen);
+            renderSpoilerWarning(guiGraphics, mouseX, mouseY, standsRow - rowScrolled, screen);
         }
 
         if (clothesRow >= 0) {
@@ -244,6 +251,20 @@ public class AddonItemsCreativeTab extends CreativeModeTab implements CustomRend
         }
 
         renderHorseSetCells(guiGraphics, mouseX, mouseY, screen, rowScrolled);
+    }
+
+    private void renderSpoilerWarning(GuiGraphics guiGraphics, int mouseX, int mouseY, int row, CreativeModeInventoryScreen screen) {
+        if (hiddenSpoilerStands == 0 || row < 0 || row > 4) return;
+        int x = screen.getGuiLeft() + 8 + 162 - 17;
+        int y = screen.getGuiTop() + 17 + row * 18 + 1;
+        guiGraphics.blitSprite(JojoMod.resLoc("warning"), x, y, 16, 16);
+        if (mouseX >= x && mouseX < x + 16 && mouseY >= y && mouseY < y + 16) {
+            guiGraphics.renderComponentTooltip(screen.getMinecraft().font, List.of(
+                    Component.translatable("ripples_balls.spoiler_warning.creative_tab").withStyle(ChatFormatting.YELLOW),
+                    Component.translatable("ripples_balls.spoiler_warning.creative_tab.hidden", hiddenSpoilerStands).withStyle(ChatFormatting.GRAY),
+                    Component.translatable("ripples_balls.spoiler_warning.creative_tab.how").withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC)),
+                    mouseX, mouseY);
+        }
     }
 
     private void renderHorseSetCells(GuiGraphics guiGraphics, int mouseX, int mouseY, CreativeModeInventoryScreen screen, int rowScrolled) {
