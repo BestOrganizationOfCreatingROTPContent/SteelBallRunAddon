@@ -292,8 +292,10 @@ public class WiredPortalEffect extends StandEffectInstance {
                 candidates.add(new BaitSpot(mob, null));
             }
         } else {
-            for (ItemEntity itemEntity : level.getEntitiesOfClass(ItemEntity.class, searchBox, e -> e.isAlive() && isBait(e.getItem()) && !e.blockPosition().equals(pos))) {
-                candidates.add(new BaitSpot(itemEntity, null));
+            if (WiredUtil.hasSkill(user, "wired_bait_items")) {
+                for (ItemEntity itemEntity : level.getEntitiesOfClass(ItemEntity.class, searchBox, e -> e.isAlive() && isBait(e.getItem()) && !e.blockPosition().equals(pos))) {
+                    candidates.add(new BaitSpot(itemEntity, null));
+                }
             }
 
             if (WiredUtil.hasSkill(user, "wired_bait_holders")) {

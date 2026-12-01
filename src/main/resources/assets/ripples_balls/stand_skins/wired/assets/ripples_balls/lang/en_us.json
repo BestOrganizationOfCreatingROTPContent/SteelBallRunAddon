@@ -24,6 +24,10 @@
   "jojo_ripples.skill.wired_pot.desc": "Throw an item into a water cauldron near you to use baits to hook someone",
   "jojo_ripples.skill.wired_pot.controls": "Drop an item into a water cauldron and use hooks",
 
+  "jojo_ripples.skill.wired_bait_items": "Bait: Dropped Items",
+  "jojo_ripples.skill.wired_bait_items.desc": "Hooks come out of the same items as the bait lying on the ground",
+  "jojo_ripples.skill.wired_bait_items.controls": "Passive",
+
   "jojo_ripples.skill.wired_bait_holders": "Bait: Held Items",
   "jojo_ripples.skill.wired_bait_holders.desc": "Hooks come out above anyone who holds or wears the bait item, and at item frames with it",
   "jojo_ripples.skill.wired_bait_holders.controls": "Passive",
