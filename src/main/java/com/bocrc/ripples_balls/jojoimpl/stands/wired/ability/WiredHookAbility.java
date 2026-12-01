@@ -33,7 +33,7 @@ public class WiredHookAbility extends WiredAbility {
     public ConditionCheck checkSpecificConditions(Power<?> power) {
         LivingEntity user = power.getUser();
         if (WiredUtil.hasPotHook(user, slot) && WiredUtil.getWaterAimOffset(user) == null) {
-            return ConditionCheck.createNegative(Component.translatable("ripples_balls.message.hooks_busy"));
+            return ConditionCheck.createNegative(Component.translatable("ripples_balls.message.hook_busy"));
         }
         return ConditionCheck.POSITIVE;
     }

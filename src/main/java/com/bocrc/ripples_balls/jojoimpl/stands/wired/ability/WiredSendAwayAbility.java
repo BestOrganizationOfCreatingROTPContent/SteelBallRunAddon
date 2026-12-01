@@ -50,7 +50,7 @@ public class WiredSendAwayAbility extends WiredAbility {
 
         List<WiredHookEntity> hooks = WiredUtil.getUserHooks(user);
         if (hooks.stream().anyMatch(hook -> hook.getSlot() == slot) || WiredUtil.hasPotHook(user, slot)) {
-            return ConditionCheck.createNegative(Component.translatable("ripples_balls.message.hooks_busy"));
+            return ConditionCheck.createNegative(Component.translatable("ripples_balls.message.hook_busy"));
         }
 
         return findTarget(user, hooks) == null? ConditionCheck.NEGATIVE: ConditionCheck.POSITIVE;

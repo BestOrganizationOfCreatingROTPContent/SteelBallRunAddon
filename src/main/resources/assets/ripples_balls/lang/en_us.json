@@ -181,7 +181,7 @@
 
   "stand.ripples_balls.wired": "Wired",
   "stand.ripples_balls.wired.desc": "Two hooked cables in the mouth. Can also be sent through water cauldron and used to fish",
-  "ripples_balls.message.hooks_busy": "Both hooks are already in use",
+  "ripples_balls.message.hook_busy": "This hook is already in use",
   "ripples_balls.message.hook_holding": "A hook is holding something",
   "ripples_balls.message.no_bait_spot": "Nothing like that bait is lying around",
   "ripples_balls.message.bait_lost": "The bait is gone",
