@@ -225,9 +225,11 @@ public class AddonItemsCreativeTab extends CreativeModeTab implements CustomRend
     public static final ResourceLocation CATEGORY_CLOTHES = JojoMod.resLoc("textures/gui/container/creative_clothes.png");
     public static final ResourceLocation CATEGORY_HORSE_CLOTHES = JojoMod.resLoc("textures/gui/container/creative_clothes.png");
 
+    public boolean spoilerWarningHovered;
     @Override
     public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick,
                        CreativeModeInventoryScreen screen, int rowScrolled) {
+        spoilerWarningHovered = false;
         if (standsRow >= 0) {
             renderCategoryNameAt(guiGraphics, standsRow - rowScrolled,
                     CATEGORY_STANDS,
@@ -258,7 +260,8 @@ public class AddonItemsCreativeTab extends CreativeModeTab implements CustomRend
         int x = screen.getGuiLeft() + 8 + 162 - 17;
         int y = screen.getGuiTop() + 17 + row * 18 + 1;
         guiGraphics.blitSprite(JojoMod.resLoc("warning"), x, y, 16, 16);
-        if (mouseX >= x && mouseX < x + 16 && mouseY >= y && mouseY < y + 16) {
+        spoilerWarningHovered = mouseX >= x && mouseX < x + 16 && mouseY >= y && mouseY < y + 16;
+        if (spoilerWarningHovered) {
             guiGraphics.renderComponentTooltip(screen.getMinecraft().font, List.of(
                     Component.translatable("ripples_balls.spoiler_warning.creative_tab").withStyle(ChatFormatting.YELLOW),
                     Component.translatable("ripples_balls.spoiler_warning.creative_tab.hidden", hiddenSpoilerStands).withStyle(ChatFormatting.GRAY),
