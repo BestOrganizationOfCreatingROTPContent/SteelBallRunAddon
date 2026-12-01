@@ -317,8 +317,8 @@ public final class AddonStandAbilities {
 			"sm_claw_strike", key -> new AbilityType<>(key, ScaryMonstersClawStrikeAbility::new));
 	public static final DeferredHolder<AbilityType<?>, AbilityType<ScaryMonstersMakeMinionAbility>> SM_MAKE_MINION = ABILITY_TYPES.register(
 			"sm_make_minion", key -> new AbilityType<>(key, ScaryMonstersMakeMinionAbility::new));
-	public static final DeferredHolder<AbilityType<?>, AbilityType<ScaryMonstersMakeItemMinionAbility>> SM_MAKE_ITEM_MINION = ABILITY_TYPES.register(
-			"sm_make_item_minion", key -> new AbilityType<>(key, ScaryMonstersMakeItemMinionAbility::new));
+//	public static final DeferredHolder<AbilityType<?>, AbilityType<ScaryMonstersMakeItemMinionAbility>> SM_MAKE_ITEM_MINION = ABILITY_TYPES.register(
+//			"sm_make_item_minion", key -> new AbilityType<>(key, ScaryMonstersMakeItemMinionAbility::new));
 	public static final DeferredHolder<AbilityType<?>, AbilityType<ScaryMonstersRevertMinionAbility>> SM_REVERT_MINION = ABILITY_TYPES.register(
 			"sm_revert_minion", key -> new AbilityType<>(key, ScaryMonstersRevertMinionAbility::new));
 

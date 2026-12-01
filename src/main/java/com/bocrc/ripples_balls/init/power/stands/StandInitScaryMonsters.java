@@ -49,7 +49,7 @@ public class StandInitScaryMonsters {
 						.addAbility("sm_carry", AddonStandAbilities.SM_CARRY)
 
 						.addAbility("sm_make_minion", AddonStandAbilities.SM_MAKE_MINION)
-						.addAbility("sm_make_item_minion", AddonStandAbilities.SM_MAKE_ITEM_MINION)
+//						.addAbility("sm_make_item_minion", AddonStandAbilities.SM_MAKE_ITEM_MINION)
 						.addAbility("sm_revert_minion", AddonStandAbilities.SM_REVERT_MINION)
 						.addAbility("sm_make_minion_full", AddonStandAbilities.SM_MAKE_MINION, ScaryMonstersMakeMinionAbility::initFullForm)
 						.addAbility("sm_revert_minion_full", AddonStandAbilities.SM_REVERT_MINION, ScaryMonstersRevertMinionAbility::initFullForm)
@@ -63,7 +63,7 @@ public class StandInitScaryMonsters {
 							.bind("sm_bite", InputMethod.CLICK, InputKey.LMB.withModifier(InputKey.Modifier.CONTROL))
 							.bind("sm_claw_strike", InputMethod.CLICK, InputKey.RMB)
 							.bind("sm_tail_swipe", InputMethod.CLICK, InputKey.RMB.withModifier(InputKey.Modifier.CONTROL))
-							.bind("sm_make_item_minion", InputMethod.CLICK, InputKey.RMB.withModifier(InputKey.Modifier.CONTROL))
+//							.bind("sm_make_item_minion", InputMethod.CLICK, InputKey.RMB.withModifier(InputKey.Modifier.CONTROL))
 
 							.makeHotbar(0, USE_SPECIAL, SWITCH_SPECIAL)
 							.addToHotbar("sm_make_minion", 0, InputMethod.CLICK)
