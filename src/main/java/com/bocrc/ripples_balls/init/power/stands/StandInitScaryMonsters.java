@@ -61,8 +61,8 @@ public class StandInitScaryMonsters {
 							.bind("sm_punch", InputMethod.CLICK, InputKey.LMB)
 							.bind("sm_barrage", InputMethod.HOLD, InputKey.LMB)
 							.bind("sm_bite", InputMethod.CLICK, InputKey.LMB.withModifier(InputKey.Modifier.CONTROL))
-							.bind("sm_claw_strike", InputMethod.CLICK, InputKey.RMB)
-							.bind("sm_tail_swipe", InputMethod.CLICK, InputKey.RMB.withModifier(InputKey.Modifier.CONTROL))
+							.bind("sm_claw_strike", InputMethod.HOLD, InputKey.LMB.withModifier(InputKey.Modifier.CONTROL))
+							.bind("sm_tail_swipe", InputMethod.CLICK, InputKey.RMB)
 //							.bind("sm_make_item_minion", InputMethod.CLICK, InputKey.RMB.withModifier(InputKey.Modifier.CONTROL))
 
 							.makeHotbar(0, USE_SPECIAL, SWITCH_SPECIAL)
