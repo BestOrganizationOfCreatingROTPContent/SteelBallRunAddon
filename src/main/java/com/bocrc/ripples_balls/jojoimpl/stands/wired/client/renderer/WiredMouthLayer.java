@@ -34,16 +34,23 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import org.joml.Vector3f;
 
 @EventBusSubscriber(modid = RipplesAddon.MOD_ID, value = Dist.CLIENT)
 public class WiredMouthLayer<T extends LivingEntity, M extends HumanoidModel<T>> extends RenderLayer<T, M> {
     private static final Int2ObjectMap<MouthState> MOUTH_STATES = new Int2ObjectOpenHashMap<>();
+    private static boolean renderingLevelEntities;
 
     public WiredMouthLayer(RenderLayerParent<T, M> renderer) {
         super(renderer);
     }
 
     public static Vec3 getMouthPos(LivingEntity entity, float partialTicks) {
+        MouthState state = MOUTH_STATES.get(entity.getId());
+        if (state != null && state.drumOffset != null && entity.tickCount - state.drumTick <= 1) {
+            return entity.getPosition(partialTicks).add(state.drumOffset);
+        }
         float yaw = Mth.lerp(partialTicks, entity.yHeadRotO, entity.yHeadRot);
         return entity.getEyePosition(partialTicks)
                 .add(entity.getViewVector(partialTicks).scale(0.24))
@@ -87,6 +94,15 @@ public class WiredMouthLayer<T extends LivingEntity, M extends HumanoidModel<T>>
                 level.getEntity(entry.getIntKey()) == null || entry.getValue().canRemove());
     }
 
+    @SubscribeEvent
+    public static void onRenderLevelStage(RenderLevelStageEvent event) {
+        if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_SKY) {
+            renderingLevelEntities = true;
+        } else if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_ENTITIES) {
+            renderingLevelEntities = false;
+        }
+    }
+
     @Override
     public void render(PoseStack poseStack, MultiBufferSource buffer, int packedLight, T entity, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
         MouthState state = MOUTH_STATES.get(entity.getId());
@@ -115,6 +131,21 @@ public class WiredMouthLayer<T extends LivingEntity, M extends HumanoidModel<T>>
             }
         } else getParentModel().head.translateAndRotate(poseStack);
 
+        if (inMouth) {
+            float slideOut = Mth.clamp((openAmount - 0.35f) / 0.65f, 0, 1);
+            drum.y = -1.25f + 0.5f * slideOut;
+            drum.z = -3.5f - 0.6f * slideOut;
+        }
+        if (renderingLevelEntities) {
+            poseStack.pushPose();
+            mouth.translateAndRotate(poseStack);
+            drum.translateAndRotate(poseStack);
+            Vector3f drumPos = poseStack.last().pose().transformPosition(new Vector3f());
+            poseStack.popPose();
+            state.drumOffset = new Vec3(drumPos).add(Minecraft.getInstance().gameRenderer.getMainCamera().getPosition()).subtract(entity.getPosition(partialTicks));
+            state.drumTick = entity.tickCount;
+        }
+
         if (!inMouth) {
             mouth.render(poseStack, buffer.getBuffer(RenderType.entityCutoutNoCull(RipplesAddon.resLoc("textures/entity/wired_mouth.png"))),
                     packedLight, OverlayTexture.NO_OVERLAY);
@@ -123,9 +154,6 @@ public class WiredMouthLayer<T extends LivingEntity, M extends HumanoidModel<T>>
         }
 
         ModelPart jaw = mouth.getChild("jaw");
-        float slideOut = Mth.clamp((openAmount - 0.35f) / 0.65f, 0, 1);
-        drum.y = -1.25f + 0.5f * slideOut;
-        drum.z = -3.5f - 0.6f * slideOut;
         jaw.xRot = openAmount * 22 * Mth.DEG_TO_RAD;
 
         jaw.getChild("tongue_hooks").visible = !state.hasCables;
@@ -147,6 +175,8 @@ public class WiredMouthLayer<T extends LivingEntity, M extends HumanoidModel<T>>
         private float drumSpeed;
         private double lastCableLength;
         private boolean hasCables;
+        private Vec3 drumOffset;
+        private int drumTick;
 
         public void tick(boolean wiredSummoned, boolean hasCables, double totalLength) {
             this.hasCables = hasCables;

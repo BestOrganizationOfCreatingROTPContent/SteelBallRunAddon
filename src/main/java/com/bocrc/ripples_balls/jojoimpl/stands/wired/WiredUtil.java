@@ -9,6 +9,7 @@ import com.github.standobyte.jojo.util.functions.MathUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.decoration.ItemFrame;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LayeredCauldronBlock;
@@ -106,6 +107,10 @@ public class WiredUtil {
 
     public static Vec3 getAttachPos(Entity entity) {
         return entity.position().add(0.0, entity.getBbHeight() * 0.55, 0.0);
+    }
+
+    public static Vec3 getBaitAttachPos(Entity bait, float partialTick) {
+        return bait instanceof ItemFrame? bait.getPosition(partialTick): bait.getPosition(partialTick).add(0.0, bait.getBbHeight() * 0.55, 0.0);
     }
 
     public static Vec3 predictTargetPos(Entity target, Vec3 fromPos, double speed) {

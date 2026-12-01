@@ -71,6 +71,7 @@ public class WiredPortalEffect extends StandEffectInstance {
     public Entity exitEntity;
     public BlockPos exitBlock;
     public Vec3 exitPos = Vec3.ZERO;
+    public Vec3 hookExitPos = Vec3.ZERO;
     public int exitIndex;
 
     public WiredPortalEffect(EntityCustomEffectType<?> effectType) {
@@ -132,6 +133,7 @@ public class WiredPortalEffect extends StandEffectInstance {
             }
         } else if (exitEntity != null) {
             exitPos = entityExitPos(exitEntity);
+            hookExitPos = WiredUtil.getBaitAttachPos(exitEntity, 1);
         }
 
         if (leftHook != null && leftHook.isRemoved()) leftHook = null;
@@ -339,6 +341,7 @@ public class WiredPortalEffect extends StandEffectInstance {
         exitEntity = chosen.entity();
         exitBlock = chosen.block();
         exitPos = chosen.exitPos();
+        hookExitPos = chosen.hookExitPos();
         return true;
     }
 
@@ -368,6 +371,10 @@ public class WiredPortalEffect extends StandEffectInstance {
     public record BaitSpot(Entity entity, BlockPos block) {
         public Vec3 exitPos() {
             return entity != null? entityExitPos(entity): Vec3.atBottomCenterOf(block).add(0, 1.6, 0);
+        }
+
+        public Vec3 hookExitPos() {
+            return entity != null? WiredUtil.getBaitAttachPos(entity, 1): Vec3.atCenterOf(block);
         }
     }
 

@@ -32,6 +32,7 @@ public class WiredPotHookEntity extends Entity {
     private static final EntityDataAccessor<Integer> TARGET = SynchedEntityData.defineId(WiredPotHookEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> OWNER = SynchedEntityData.defineId(WiredPotHookEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<BlockPos> POT = SynchedEntityData.defineId(WiredPotHookEntity.class, EntityDataSerializers.BLOCK_POS);
+    private static final EntityDataAccessor<Integer> BAIT = SynchedEntityData.defineId(WiredPotHookEntity.class, EntityDataSerializers.INT);
 
     public WiredPortalEffect portal;
     public float ropeLength;
@@ -54,8 +55,9 @@ public class WiredPotHookEntity extends Entity {
     public WiredPotHookEntity(WiredPortalEffect portal) {
         this(AddonEntityTypes.WIRED_POT_HOOK.get(), portal.level);
         this.portal = portal;
-        setPos(portal.exitPos);
-        this.entityData.set(ANCHOR, portal.exitPos.toVector3f());
+        setPos(portal.hookExitPos);
+        this.entityData.set(ANCHOR, portal.hookExitPos.toVector3f());
+        this.entityData.set(BAIT, portal.exitEntity != null? portal.exitEntity.getId(): -1);
         LivingEntity owner = portal.getStandUser();
         this.entityData.set(OWNER, owner != null? owner.getId(): -1);
         this.entityData.set(POT, portal.pos);
@@ -82,7 +84,7 @@ public class WiredPotHookEntity extends Entity {
             setPos(getX() + (lerpX - getX()) / lerpSteps, getY() + (lerpY - getY()) / lerpSteps, getZ() + (lerpZ - getZ()) / lerpSteps);
             lerpSteps--;
         }
-        Vec3 toHook = position().subtract(getAnchor());
+        Vec3 toHook = position().subtract(getLarpedAnchor(1));
         if (toHook.lengthSqr() > 0.0001) {
             WiredUtil.faceAlong(this, toHook);
         } else setXRot(90);
@@ -94,8 +96,9 @@ public class WiredPotHookEntity extends Entity {
             return;
         }
 
-        Vec3 anchor = portal.exitPos;
+        Vec3 anchor = portal.hookExitPos;
         this.entityData.set(ANCHOR, anchor.toVector3f());
+        this.entityData.set(BAIT, portal.exitEntity != null? portal.exitEntity.getId(): -1);
         if (ignoredTicks > 0) ignoredTicks--;
 
         if (hookedEntity != null) {
@@ -192,7 +195,7 @@ public class WiredPotHookEntity extends Entity {
         this.hookedEntity = entity;
         this.entityData.set(TARGET, entity.getId());
         if (portal != null) {
-            this.ropeLength = Math.min(this.ropeLength, (float) entity.position().distanceTo(portal.exitPos) + 0.5f);
+            this.ropeLength = Math.min(this.ropeLength, (float) entity.position().distanceTo(portal.hookExitPos) + 0.5f);
         }
         level().playSound(null, blockPosition(), SoundEvents.CHAIN_HIT, getSoundSource(), 0.8f, 1.15f);
     }
@@ -208,6 +211,11 @@ public class WiredPotHookEntity extends Entity {
 
     public Vec3 getAnchor() {
         return new Vec3(this.entityData.get(ANCHOR));
+    }
+
+    public Vec3 getLarpedAnchor(float partialTick) {
+        Entity bait = level().getEntity(this.entityData.get(BAIT));
+        return bait != null? WiredUtil.getBaitAttachPos(bait, partialTick): getAnchor();
     }
 
     public boolean isHooked() {
@@ -228,6 +236,7 @@ public class WiredPotHookEntity extends Entity {
         builder.define(TARGET, -1);
         builder.define(OWNER, -1);
         builder.define(POT, BlockPos.ZERO);
+        builder.define(BAIT, -1);
     }
 
     @Override

@@ -23,7 +23,7 @@ public class WiredPotHookRenderer extends SimpleEntityRenderer<WiredPotHookEntit
     public void render(WiredPotHookEntity entity, float yRotation, float partialTick, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
         super.render(entity, yRotation, partialTick, poseStack, buffer, packedLight);
         Vec3 hookPos = entity.getPosition(partialTick);
-        Vec3 anchorOffset = entity.getAnchor().subtract(hookPos);
+        Vec3 anchorOffset = entity.getLarpedAnchor(partialTick).subtract(hookPos);
         WiredHookRenderer.renderRope(poseStack, buffer, anchorOffset, new Vec3(0, entity.getBbHeight() / 2, 0).add(entity.getViewVector(partialTick).scale(1 / 16.0)), entity.isHooked()? 0: 0.02F * (float) anchorOffset.length(), packedLight, 0.035F);
 
         if (entity.getOwner() instanceof LivingEntity owner) {
