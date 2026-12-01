@@ -22,7 +22,7 @@ public class AddonGlobalLootModifierProvider extends GlobalLootModifierProvider 
 
     @Override
     protected void start() {
-        // fixme move not working loot tables
+        // Moved to gameplayEventHandler
         // addCorpseItem(AddonItems.SAINTS_LEFT_ARM.getId().getPath(), BuiltInLootTables.DESERT_PYRAMID_ARCHAEOLOGY);
         // addCorpseItem(AddonItems.SAINTS_LEFT_ARM.getId().getPath(), BuiltInLootTables.DESERT_WELL_ARCHAEOLOGY);
 
@@ -32,6 +32,7 @@ public class AddonGlobalLootModifierProvider extends GlobalLootModifierProvider 
 
         addCorpseItem(AddonItems.SAINTS_SPINE.getId().getPath(), BuiltInLootTables.PILLAGER_OUTPOST);
 
+        // moved to HeroGiftMixing or however it is named
         // addCorpseItem(AddonItems.SAINTS_RIGHT_ARM.getId().getPath(), BuiltInLootTables.CLERIC_GIFT); // ts doesn't work, perhaps luck attribute doesn't allow generation when there is no player's luck
         addCorpseItem(AddonItems.SAINTS_RIGHT_ARM.getId().getPath(), BuiltInLootTables.TRIAL_CHAMBERS_REWARD_RARE);
 
