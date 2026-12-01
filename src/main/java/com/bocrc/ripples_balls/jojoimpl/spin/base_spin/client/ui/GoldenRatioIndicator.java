@@ -2,14 +2,21 @@ package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.client.ui;
 
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.power.AddonPlayerPowers;
+import com.bocrc.ripples_balls.init.power.AddonStands;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.SpinPowerType;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.util.SpinUtil;
+import com.bocrc.ripples_balls.powersystem.standpower.act.ActDataStandEffect;
 import com.github.standobyte.jojo.client.ClientPowerCache;
 import com.github.standobyte.jojo.client.input.ClientsideAim;
+import com.github.standobyte.jojo.client.input.InputHandler;
+import com.github.standobyte.jojo.client.input.controlscheme.AbilityControlScheme;
+import com.github.standobyte.jojo.client.input.controlscheme.AllControlSchemes;
 import com.github.standobyte.jojo.client.ui.hud_power.HudElement;
 import com.github.standobyte.jojo.client.ui.hud_power.PowerHud;
 import com.github.standobyte.jojo.client.ui.utils.BlitFloat;
 import com.github.standobyte.jojo.powersystem.Power;
+import com.github.standobyte.jojo.powersystem.PowerClass;
+import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.subsystems.target.ActionTarget;
 import com.github.standobyte.v1_21_4_stuff.missingmethods.ARGB;
 import net.minecraft.client.DeltaTracker;
@@ -46,10 +53,25 @@ public class GoldenRatioIndicator extends HudElement {
         SpinPowerType spin = AddonPlayerPowers.SPIN.get();
         Power<?> power = ClientPowerCache.getPower(spin.getPowerClass());
         if (power == null || power.getPowerType() != spin) return false;
+        AbilityControlScheme controls = InputHandler.getInstance().getActiveControlScheme();
+        if (controls == null) return false;
+        if (controls == AllControlSchemes.getForPowerType(spin)) {
+            if (!knowsGoldenRectangle(power)) return false;
+        }
+        else if (controls == AllControlSchemes.getForPowerType(AddonStands.TUSK.get())) {
+            StandPower tusk = ClientPowerCache.getPower(PowerClass.STAND);
+            if (!knowsGoldenRectangle(tusk) || ActDataStandEffect.currentAct(tusk) < 1) return false;
+        }
+        else {
+            return false;
+        }
         ActionTarget aimTarget = ClientsideAim.cameraEntityAimTarget;
-        return (SpinUtil.isBlockGoldenRatioExample(power.getUser().level(), aimTarget.getBlockPos())
-                || SpinUtil.isEntityGoldenRatioExample(aimTarget.getEntity()))
-                && aimTarget.getType() != ActionTarget.TargetType.EMPTY;
+        return SpinUtil.isBlockGoldenRatioExample(power.getUser().level(), aimTarget.getBlockPos())
+                || SpinUtil.isEntityGoldenRatioExample(aimTarget.getEntity());
+    }
+
+    private static boolean knowsGoldenRectangle(Power<?> power) {
+        return power != null && power.getCurTypeData() != null && power.getCurTypeData().isSkillUnlocked("golden_rectangle");
     }
 
     @Override
