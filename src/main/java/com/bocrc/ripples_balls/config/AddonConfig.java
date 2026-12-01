@@ -16,6 +16,7 @@ public class AddonConfig {
     public final static class Client {
         public final ConfigBool toggleVisible_totbMagnifyProjectiles = new ConfigBool(false);
         public final ClientConfigKeyBinding toggleKeybind_totbMagnifyProjectiles = new ClientConfigKeyBinding(() -> AddonStandToggles.standToggle_totbMagnifyProjectiles);
+        public final ConfigBool spoilerWarningShown = new ConfigBool(false);
     }
 
     public final static class ClientBroadcast {
