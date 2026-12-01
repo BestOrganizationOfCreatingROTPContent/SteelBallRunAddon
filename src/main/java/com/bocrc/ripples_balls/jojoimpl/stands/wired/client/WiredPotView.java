@@ -10,6 +10,7 @@ import com.github.standobyte.jojo.client.input.InputHandler;
 import com.github.standobyte.jojo.client.util.functions.ClientUtil;
 import com.mojang.authlib.GameProfile;
 import com.mojang.blaze3d.pipeline.TextureTarget;
+import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.platform.Lighting;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.*;
@@ -22,10 +23,13 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.RemotePlayer;
 import net.minecraft.client.renderer.FogRenderer;
 import net.minecraft.client.renderer.GameRenderer;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.BlockRenderDispatcher;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -38,6 +42,7 @@ import net.minecraft.world.level.ColorResolver;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -58,7 +63,9 @@ import net.neoforged.neoforge.client.model.data.ModelData;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.joml.Matrix4f;
 import org.joml.Matrix4fStack;
+import org.lwjgl.opengl.GL11;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @EventBusSubscriber(modid = RipplesAddon.MOD_ID, value = Dist.CLIENT)
@@ -207,8 +214,11 @@ public class WiredPotView {
         dispatcher.setRenderShadow(false);
 
         float partialTick = event.getPartialTick().getGameTimeDeltaPartialTick(false);
+        boolean wasPanoramic = mc.gameRenderer.isPanoramicMode();
+        mc.gameRenderer.setPanoramicMode(true);
         renderRemoteView(mc, partialTick, modelView);
         renderPotReflection(mc, partialTick, modelView);
+        mc.gameRenderer.setPanoramicMode(wasPanoramic);
 
         dispatcher.setRenderShadow(true);
         modelView.popMatrix();
@@ -239,6 +249,11 @@ public class WiredPotView {
         renderHook(LEFT_HOOK, poseStack, buffers, centerPos, partialTick);
         renderHook(RIGHT_HOOK, poseStack, buffers, centerPos, partialTick);
         buffers.endBatch();
+
+        RenderSystem.colorMask(false, false, false, true);
+        RenderSystem.clearColor(0f, 0f, 0f, 1f);
+        RenderSystem.clear(GL11.GL_COLOR_BUFFER_BIT, Minecraft.ON_OSX);
+        RenderSystem.colorMask(true, true, true, true);
     }
 
     private static void renderHook(HookView hook, PoseStack poseStack, MultiBufferSource buffers, Vec3 centerPos, float partialTick) {
@@ -279,6 +294,15 @@ public class WiredPotView {
         PoseStack poseStack = new PoseStack();
         Lighting.setupLevel();
         RenderSystem.enableDepthTest();
+
+        if (terrainView != null) {
+            for (BlockEntity blockEntity : terrainView.blockEntities) {
+                poseStack.pushPose();
+                poseStack.translate(blockEntity.getBlockPos().getX() - center.x, blockEntity.getBlockPos().getY() - center.y, blockEntity.getBlockPos().getZ() - center.z);
+                mc.getBlockEntityRenderDispatcher().getRenderer(blockEntity).render(blockEntity, partialTick, poseStack, buffers, LightTexture.pack(0, 15), OverlayTexture.NO_OVERLAY);
+                poseStack.popPose();
+            }
+        }
 
         for (RemoteEntity entry : remoteEntities.values()) {
             renderEntity(dispatcher, buffers, poseStack, entry.entity, center, partialTick, true);
@@ -329,20 +353,23 @@ public class WiredPotView {
         modelView.set(event.getModelViewMatrix());
         RenderSystem.applyModelViewMatrix();
 
+        if (Minecraft.useShaderTransparency()) mc.levelRenderer.getTranslucentTarget().bindWrite(false);
         RenderSystem.enableBlend();
-        RenderSystem.defaultBlendFunc();
+        RenderSystem.blendFuncSeparate(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA, GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA);
         RenderSystem.enableDepthTest();
         RenderSystem.depthMask(false);
         RenderSystem.disableCull();
         RenderSystem.setShader(GameRenderer::getPositionTexShader);
 
-        drawPotQuad(viewTarget.getColorTextureId(), x0, x1, y, z0, z1, false, 0.86f, 0.93f, 1f, 1f);
+        drawPotQuad(viewTarget.getColorTextureId(), x0, x1, y, z0, z1, false, 1f, 1f, 1f, 1f);
         drawPotQuad(reflectionTarget.getColorTextureId(), x0, x1, y + 0.001f, z0, z1, true, 1.0f, 1f, 1.0f, 0.3f);
 
         RenderSystem.setShaderColor(1.0f, 1f, 1f, 1f);
         RenderSystem.enableCull();
         RenderSystem.depthMask(true);
+        RenderSystem.defaultBlendFunc();
         RenderSystem.disableBlend();
+        if (Minecraft.useShaderTransparency()) mc.getMainRenderTarget().bindWrite(false);
         modelView.popMatrix();
         RenderSystem.applyModelViewMatrix();
     }
@@ -488,6 +515,7 @@ public class WiredPotView {
         private final byte[] columnDepths;
         private final int[] columnStarts;
         private final int[] blockIds;
+        private final List<BlockEntity> blockEntities = new ArrayList<>();
         private VertexBuffer solidBuffer;
         private VertexBuffer translucentBuffer;
         private boolean built;
@@ -600,6 +628,7 @@ public class WiredPotView {
 
         private void buildMeshes() {
             BlockRenderDispatcher blockRenderer = Minecraft.getInstance().getBlockRenderer();
+            BlockEntityRenderDispatcher blockEntityRenderer = Minecraft.getInstance().getBlockEntityRenderDispatcher();
             RandomSource random = RandomSource.create();
             PoseStack poseStack = new PoseStack();
             BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
@@ -621,6 +650,12 @@ public class WiredPotView {
                             if (state.isAir()) continue;
 
                             pos.set(x, surfaceY - depth, z);
+                            BlockEntity blockEntity = state.getBlock() instanceof EntityBlock entityBlock? entityBlock.newBlockEntity(pos.immutable(), state): null;
+                            if (blockEntity != null && blockEntityRenderer.getRenderer(blockEntity) != null) {
+                                blockEntity.setLevel(level);
+                                blockEntities.add(blockEntity);
+                            }
+
                             if (state.getRenderShape() == RenderShape.MODEL) {
                                 poseStack.pushPose();
                                 poseStack.translate(x - originX, pos.getY(), z - originZ);
