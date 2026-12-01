@@ -4,18 +4,18 @@
 
   "jojo_ripples.ability.place_bomb": "Place Bomb",
   "jojo_ripples.skill.place_bomb": "Place Bomb",
-  "jojo_ripples.ability.place_bomb.desc": "Place Bomb",
-  "jojo_ripples.ability.place_bomb.controls": "Click Special",
+  "jojo_ripples.skill.place_bomb.desc": "Plants a bomb into a target.",
+  "jojo_ripples.skill.place_bomb.controls": "\uEAFE",
 
   "jojo_ripples.ability.place_item_bomb": "Place Item Bomb",
   "jojo_ripples.skill.place_item_bomb": "Place Item Bomb",
-  "jojo_ripples.ability.place_item_bomb.desc": "Place Item Bomb",
-  "jojo_ripples.ability.place_item_bomb.controls": "Click Special",
+  "jojo_ripples.skill.place_item_bomb.desc": "Plants a bomb into an item.",
+  "jojo_ripples.skill.place_item_bomb.controls": "Ctrl + \uEAFE with item in offhand or I on an inventory item",
 
   "jojo_ripples.ability.place_particle_bomb": "Place Bomb Particle",
   "jojo_ripples.skill.place_particle_bomb": "Place Bomb Particle",
-  "jojo_ripples.skill.place_particle_bomb.desc": "Plant a bomb into any particle you are looking at",
-  "jojo_ripples.skill.place_particle_bomb.controls": "Click Special",
+  "jojo_ripples.skill.place_particle_bomb.desc": "Plants a bomb into any particle you are looking at",
+  "jojo_ripples.skill.place_particle_bomb.controls": "\uEAFE aiming at a particle",
 
   "jojo_ripples.ability.place_inventory_item_bomb": "Place Item Bomb"
 }
