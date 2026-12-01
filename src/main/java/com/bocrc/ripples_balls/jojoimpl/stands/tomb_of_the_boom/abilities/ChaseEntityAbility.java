@@ -5,6 +5,7 @@ import com.bocrc.ripples_balls.init.power.AddonStandEffects;
 import com.bocrc.ripples_balls.jojoimpl.simple_navigation.FlyingPathNavigation2;
 import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.effects.MagnetBindingEffect;
 import com.github.standobyte.jojo.client.entityrender.ModelUtil;
+import com.github.standobyte.jojo.client.standskin.StandSkin;
 import com.github.standobyte.jojo.client.standskin.StandSkinsLoader;
 import com.github.standobyte.jojo.client.ui.hud_power.PowerHud;
 import com.github.standobyte.jojo.client.util.functions.ClientUtil;
@@ -101,21 +102,27 @@ public class ChaseEntityAbility extends StandEntityAbility {
     private void renderStand(Power<?> context, GuiGraphics guiGraphics, float x, float y, int color) {
         StandPower standPower = PowerClass.STAND.cast(context);
         if (standPower != null) {
-            PoseStack poseStack = guiGraphics.pose();
-            guiGraphics.enableScissor((int) x, (int) y, (int) x + 16, (int) y + 16);
-            RenderSystem.enableBlend();
-            RenderSystem.defaultBlendFunc();
+            cl_renderStand(StandSkinsLoader.getInstance().getSkin(standPower), standPower.getUser(), guiGraphics, x, y, color);
+        }
+    }
 
-            PowerHud.renderStandIcon(StandSkinsLoader.getInstance().getSkin(standPower), poseStack, (int) x + 4, y - 4, FastColor.ARGB32.multiply(color, 0x90FFFFFF));
-            RenderSystem.enableBlend();
-            RenderSystem.defaultBlendFunc();
+    public static void cl_renderStand(StandSkin skin, LivingEntity user, GuiGraphics guiGraphics, float x, float y, int color) {
+        PoseStack poseStack = guiGraphics.pose();
+        guiGraphics.enableScissor((int) x, (int) y, (int) x + 16, (int) y + 16);
+        RenderSystem.enableBlend();
+        RenderSystem.defaultBlendFunc();
+
+        PowerHud.renderStandIcon(skin, poseStack, (int) x + 4, y - 4, FastColor.ARGB32.multiply(color, 0x90FFFFFF));
+        RenderSystem.enableBlend();
+        RenderSystem.defaultBlendFunc();
+        if (user != null) {
             poseStack.pushPose();
             poseStack.scale(1f, 1f, 1);
             poseStack.translate(x, y, 0);
-            ClientUtil.renderEntityFace(poseStack, x + 4, y + 10, standPower.getUser(), color, false);
+            ClientUtil.renderEntityFace(poseStack, x + 4, y + 10, user, color, false);
             poseStack.popPose();
-            guiGraphics.disableScissor();
         }
+        guiGraphics.disableScissor();
     }
 
     public static class ChaseEntity extends EntityActionInstance {
