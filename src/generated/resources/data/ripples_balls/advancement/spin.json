@@ -10,6 +10,16 @@
       "translate": "advancements.ripples_balls.spin.description"
     },
     "icon": {
+      "components": {
+        "minecraft:dyed_color": {
+          "rgb": 7660544
+        },
+        "ripples_balls:item_spin_charge": {
+          "maxSpinCharge": 50.0,
+          "spinCharge": 20.0,
+          "ticksUntilSlowdown": 100
+        }
+      },
       "count": 1,
       "id": "ripples_balls:steel_ball"
     },

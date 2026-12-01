@@ -5,6 +5,7 @@ import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.init.AddonItems;
 import com.bocrc.ripples_balls.init.power.AddonStands;
 import com.bocrc.ripples_balls.item.component.AchievementIconComponent;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.AdvancementType;
@@ -16,7 +17,6 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.data.advancements.AdvancementProvider;
 import net.minecraft.data.advancements.AdvancementSubProvider;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
@@ -34,7 +34,7 @@ public class AddonAdvancementProvider extends AdvancementProvider {
         public void generate(HolderLookup.Provider registries, Consumer<AdvancementHolder> saver) {
             AdvancementHolder root = Advancement.Builder.advancement()
                     .display(icon(AchievementIconComponent.texture(RipplesAddon.resLoc("gui/addon_icon"))), title("root"), desc("root"),
-                            ResourceLocation.withDefaultNamespace("textures/gui/advancements/backgrounds/stone.png"),
+                            RipplesAddon.resLoc("textures/gui/advancements/backgrounds/sandstone.png"),
                             AdvancementType.TASK, false, false, false)
                     .addCriterion("done", PlayerTrigger.TriggerInstance.tick())
                     .save(saver, RipplesAddon.resLoc("root").toString());
@@ -43,7 +43,7 @@ public class AddonAdvancementProvider extends AdvancementProvider {
             achievement(saver, root, "first_rewind", icon(AchievementIconComponent.stand(AddonStands.MANDOM.getId())), AdvancementType.TASK);
 
             // <=== Spin ===>
-            achievement(saver, root, "spin", new ItemStack(AddonItems.STEEL_BALL.get()), AdvancementType.TASK);
+            achievement(saver, root, "spin", SteelBallItem.withDefaultUUID(20f, 0x74E400), AdvancementType.TASK);
 
             // <=== Other ====>
             achievement(saver, root, "break_disguise", new ItemStack(Items.IRON_SWORD), AdvancementType.CHALLENGE, true);
