@@ -15,12 +15,12 @@ import java.util.List;
 import java.util.UUID;
 
 public record WiredViewPacket(boolean active, BlockPos potPos, Vec3 exitPos, int centerX, int centerZ,
-                              short[] surfaceHeights, int[] blockIds,
+                              short[] surfaceHeights, byte[] columnDepths, int[] blockIds,
                               List<EntityView> entities, HookSync leftHook, HookSync rightHook) implements CustomPacketPayload {
     private static CustomPacketPayload.Type<WiredViewPacket> type;
 
     public static WiredViewPacket inactive() {
-        return new WiredViewPacket(false, BlockPos.ZERO, Vec3.ZERO, 0, 0, null, null, List.of(),
+        return new WiredViewPacket(false, BlockPos.ZERO, Vec3.ZERO, 0, 0, null, null, null, List.of(),
                 HookSync.EMPTY, HookSync.EMPTY);
     }
 
@@ -63,6 +63,7 @@ public record WiredViewPacket(boolean active, BlockPos potPos, Vec3 exitPos, int
                 for (short height : packet.surfaceHeights) {
                     buf.writeShort(height);
                 }
+                buf.writeByteArray(packet.columnDepths);
                 buf.writeVarIntArray(packet.blockIds);
             }
 
@@ -116,12 +117,14 @@ public record WiredViewPacket(boolean active, BlockPos potPos, Vec3 exitPos, int
             int centerZ = buf.readInt();
 
             short[] surfaceHeights = null;
+            byte[] columnDepths = null;
             int[] blockIds = null;
             if (buf.readBoolean()) {
                 surfaceHeights = new short[buf.readVarInt()];
                 for (int i = 0; i < surfaceHeights.length; i++) {
                     surfaceHeights[i] = buf.readShort();
                 }
+                columnDepths = buf.readByteArray();
                 blockIds = buf.readVarIntArray();
             }
 
@@ -143,7 +146,7 @@ public record WiredViewPacket(boolean active, BlockPos potPos, Vec3 exitPos, int
 
             HookSync leftHook = readHook(buf);
             HookSync rightHook = readHook(buf);
-            return new WiredViewPacket(true, potPos, exitPos, centerX, centerZ, surfaceHeights, blockIds, entities, leftHook, rightHook);
+            return new WiredViewPacket(true, potPos, exitPos, centerX, centerZ, surfaceHeights, columnDepths, blockIds, entities, leftHook, rightHook);
         }
     }
 

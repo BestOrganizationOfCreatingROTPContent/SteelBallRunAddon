@@ -10,9 +10,11 @@ import com.github.standobyte.jojo.powersystem.standpower.effect.StandEffectInsta
 import com.github.standobyte.jojo.util.functions.JojoModUtil;
 import com.google.gson.JsonElement;
 import com.mojang.serialization.JsonOps;
+import it.unimi.dsi.fastutil.ints.IntArrayList;
 import it.unimi.dsi.fastutil.ints.IntOpenHashSet;
 import it.unimi.dsi.fastutil.ints.IntSet;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -219,6 +221,7 @@ public class WiredPortalEffect extends StandEffectInstance {
         int centerX = Mth.floor(exitPos.x);
         int centerZ = Mth.floor(exitPos.z);
         short[] surfaceHeights = null;
+        byte[] columnDepths = null;
         int[] blockIds = null;
 
         if (Math.abs(centerX - lastTerrainX) >= 2 || Math.abs(centerZ - lastTerrainZ) >= 2 || tickCount % 80 == 0) {
@@ -226,7 +229,8 @@ public class WiredPortalEffect extends StandEffectInstance {
             lastTerrainZ = centerZ;
             int terrainSize = TERRAIN_RADIUS * 2 + 1;
             surfaceHeights = new short[terrainSize * terrainSize];
-            blockIds = new int[terrainSize * terrainSize * TERRAIN_DEPTH];
+            columnDepths = new byte[terrainSize * terrainSize];
+            IntArrayList blocks = new IntArrayList();
             BlockPos.MutableBlockPos mutablePos = new BlockPos.MutableBlockPos();
             for (int dz = 0; dz < terrainSize; dz++) {
                 for (int dx = 0; dx < terrainSize; dx++) {
@@ -234,12 +238,18 @@ public class WiredPortalEffect extends StandEffectInstance {
                     int z = centerZ - TERRAIN_RADIUS + dz;
                     int columnIndex = dz * terrainSize + dx;
                     int surfaceY = level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) - 1;
+                    int lowest = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+                    for (Direction side : Direction.Plane.HORIZONTAL) {
+                        lowest = Math.min(lowest, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x + side.getStepX(), z + side.getStepZ()));
+                    }
                     surfaceHeights[columnIndex] = (short) surfaceY;
-                    for (int depth = 0; depth < TERRAIN_DEPTH; depth++) {
-                        blockIds[columnIndex * TERRAIN_DEPTH + depth] = Block.getId(level.getBlockState(mutablePos.set(x, surfaceY - depth, z)));
+                    columnDepths[columnIndex] = (byte) Math.min(surfaceY - lowest + 1 + TERRAIN_DEPTH, 48);
+                    for (int depth = 0; depth < columnDepths[columnIndex]; depth++) {
+                        blocks.add(Block.getId(level.getBlockState(mutablePos.set(x, surfaceY - depth, z))));
                     }
                 }
             }
+            blockIds = blocks.toIntArray();
         }
 
         List<WiredViewPacket.EntityView> entities = new ArrayList<>();
@@ -267,7 +277,7 @@ public class WiredPortalEffect extends StandEffectInstance {
         }
         syncedEntityIds.retainAll(visibleIds);
 
-        PacketDistributor.sendToPlayer(player, new WiredViewPacket(true, pos, exitPos, centerX, centerZ, surfaceHeights, blockIds, entities, hookSync(leftHook), hookSync(rightHook)));
+        PacketDistributor.sendToPlayer(player, new WiredViewPacket(true, pos, exitPos, centerX, centerZ, surfaceHeights, columnDepths, blockIds, entities, hookSync(leftHook), hookSync(rightHook)));
     }
 
     public boolean findAndPickExit(boolean advance) {

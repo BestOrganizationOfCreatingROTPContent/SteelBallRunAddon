@@ -105,7 +105,7 @@ public class WiredPotView {
 
         if (packet.surfaceHeights() != null && packet.blockIds() != null) {
             if (terrainView != null) terrainView.close();
-            terrainView = new ViewLevel(mc.level, packet.centerX(), packet.centerZ(), packet.surfaceHeights(), packet.blockIds());
+            terrainView = new ViewLevel(mc.level, packet.centerX(), packet.centerZ(), packet.surfaceHeights(), packet.columnDepths(), packet.blockIds());
         }
 
         syncEntities(mc.level, packet.entities());
@@ -485,17 +485,24 @@ public class WiredPotView {
         private final int originX;
         private final int originZ;
         private final short[] surfaceHeights;
+        private final byte[] columnDepths;
+        private final int[] columnStarts;
         private final int[] blockIds;
         private VertexBuffer solidBuffer;
         private VertexBuffer translucentBuffer;
         private boolean built;
 
-        private ViewLevel(ClientLevel level, int originX, int originZ, short[] surfaceHeights, int[] blockIds) {
+        private ViewLevel(ClientLevel level, int originX, int originZ, short[] surfaceHeights, byte[] columnDepths, int[] blockIds) {
             this.level = level;
             this.originX = originX;
             this.originZ = originZ;
             this.surfaceHeights = surfaceHeights;
+            this.columnDepths = columnDepths;
             this.blockIds = blockIds;
+            this.columnStarts = new int[columnDepths.length];
+            for (int i = 1; i < columnDepths.length; i++) {
+                columnStarts[i] = columnStarts[i - 1] + columnDepths[i - 1];
+            }
         }
 
         private static VertexBuffer uploadMesh(BufferBuilder builder) {
@@ -525,8 +532,7 @@ public class WiredPotView {
             int column = dz * SIZE + dx;
             int depth = surfaceHeights[column] - pos.getY();
             if (depth < 0) return Blocks.AIR.defaultBlockState();
-            if (depth >= WiredPortalEffect.TERRAIN_DEPTH) return Blocks.STONE.defaultBlockState();
-            return Block.stateById(blockIds[column * WiredPortalEffect.TERRAIN_DEPTH + depth]);
+            return depth >= columnDepths[column]? Blocks.STONE.defaultBlockState(): Block.stateById(blockIds[columnStarts[column] + depth]);
         }
 
         @Override
@@ -610,8 +616,8 @@ public class WiredPotView {
                         int z = originZ - WiredPortalEffect.TERRAIN_RADIUS + dz;
                         int surfaceY = surfaceHeights[column];
 
-                        for (int depth = 0; depth < WiredPortalEffect.TERRAIN_DEPTH; depth++) {
-                            BlockState state = Block.stateById(blockIds[column * WiredPortalEffect.TERRAIN_DEPTH + depth]);
+                        for (int depth = 0; depth < columnDepths[column]; depth++) {
+                            BlockState state = Block.stateById(blockIds[columnStarts[column] + depth]);
                             if (state.isAir()) continue;
 
                             pos.set(x, surfaceY - depth, z);
