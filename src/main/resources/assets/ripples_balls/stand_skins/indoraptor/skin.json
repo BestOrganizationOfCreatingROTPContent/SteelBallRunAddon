@@ -1,0 +1,9 @@
+{
+  "stand_type": "ripples_balls:scary_monsters",
+  "color": {
+    "primary": "#D29210",
+    "text_white_bg": "#9C400C",
+    "disc": "#37332F"
+  },
+  "story_part": "jojo_ripples:p7"
+}
