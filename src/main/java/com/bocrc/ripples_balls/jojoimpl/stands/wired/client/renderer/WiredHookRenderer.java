@@ -11,6 +11,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 
 public class WiredHookRenderer extends SimpleEntityRenderer<WiredHookEntity, SimpleEntityModel<WiredHookEntity>> {
@@ -76,6 +77,6 @@ public class WiredHookRenderer extends SimpleEntityRenderer<WiredHookEntity, Sim
         if (startPos == null) return;
 
         Vec3 anchorOffset = startPos.subtract(entity.getPosition(partialTick));
-        renderRope(poseStack, buffer, anchorOffset, Vec3.ZERO, entity.isHooked()? 0F: 0.04F * (float) anchorOffset.length(), packedLight, 0.035F);
+        renderRope(poseStack, buffer, anchorOffset, new Vec3(0, entity.getBbHeight() / 2, 0).add(entity.getViewVector(partialTick).scale(1 / 16.0)), entity.isHooked()? 0F: 0.04F * (float) anchorOffset.length(), packedLight, 0.035F);
     }
 }
