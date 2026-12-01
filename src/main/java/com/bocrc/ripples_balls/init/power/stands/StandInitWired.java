@@ -37,7 +37,11 @@ public class StandInitWired {
                             slap.slot = 1;
                             slap.isSubAbility = true;
                         })
-                        .addAbility("wired_send_away", AddonStandAbilities.WIRED_SEND_AWAY, send -> send.slot = 1)
+                        .addAbility("wired_send_away", AddonStandAbilities.WIRED_SEND_AWAY)
+                        .addAbility("wired_send_away_right", AddonStandAbilities.WIRED_SEND_AWAY, send -> {
+                            send.slot = 1;
+                            send.isSubAbility = true;
+                        })
                         .addAbility("wired_next_bait", AddonStandAbilities.WIRED_NEXT_BAIT)
 
                         .makeControlScheme("hotbar")
@@ -47,7 +51,8 @@ public class StandInitWired {
                         .bind("wired_reel_right", InputMethod.HOLD, InputKey.RMB)
                         .bind("wired_slap", InputMethod.CLICK, InputKey.LMB.withModifier(InputKey.Modifier.SHIFT))
                         .bind("wired_slap_right", InputMethod.CLICK, InputKey.RMB.withModifier(InputKey.Modifier.SHIFT))
-                        .bind("wired_send_away", InputMethod.CLICK, InputKey.RMB.withModifier(InputKey.Modifier.CONTROL))
+                        .bind("wired_send_away", InputMethod.CLICK, InputKey.LMB.withModifier(InputKey.Modifier.CONTROL))
+                        .bind("wired_send_away_right", InputMethod.CLICK, InputKey.RMB.withModifier(InputKey.Modifier.CONTROL))
                         .makeHotbar(0, ModStands.USE_SPECIAL, ModStands.SWITCH_SPECIAL)
                         .addToHotbar("wired_next_bait", 0, InputMethod.CLICK)
                         .finalizeControlScheme()

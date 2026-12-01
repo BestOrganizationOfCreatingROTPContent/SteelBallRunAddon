@@ -57,8 +57,9 @@
   "jojo_ripples.skill.wired_next_bait.desc": "Switches to another place where the same item as the bait lies",
   "jojo_ripples.skill.wired_next_bait.controls": "Special ability",
 
-  "jojo_ripples.ability.wired_send_away": "Drag Through Water",
+  "jojo_ripples.ability.wired_send_away": "Drag Through Water (Left Hook)",
+  "jojo_ripples.ability.wired_send_away_right": "Drag Through Water (Right Hook)",
   "jojo_ripples.skill.wired_send_away": "Drag Through Water",
   "jojo_ripples.skill.wired_send_away.desc": "Hooks an entity you look at, drags it into the cauldron and moves out at the bait",
-  "jojo_ripples.skill.wired_send_away.controls": "Ctrl + \uEAFE, look at the target"
+  "jojo_ripples.skill.wired_send_away.controls": "Ctrl + \uEAFD left hook, Ctrl + \uEAFE right hook, look at the target"
 }
