@@ -5,8 +5,10 @@ import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.init.AddonItems;
 import com.bocrc.ripples_balls.init.power.AddonStands;
 import com.bocrc.ripples_balls.item.component.AchievementIconComponent;
-import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
-import net.minecraft.advancements.*;
+import net.minecraft.advancements.Advancement;
+import net.minecraft.advancements.AdvancementHolder;
+import net.minecraft.advancements.AdvancementType;
+import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.advancements.critereon.ImpossibleTrigger;
 import net.minecraft.advancements.critereon.PlayerTrigger;
 import net.minecraft.core.HolderLookup;
@@ -41,7 +43,7 @@ public class AddonAdvancementProvider extends AdvancementProvider {
             achievement(saver, root, "first_rewind", icon(AchievementIconComponent.stand(AddonStands.MANDOM.getId())), AdvancementType.TASK);
 
             // <=== Spin ===>
-            achievement(saver, root, "spin", SteelBallItem.withSpinCharge(20), AdvancementType.TASK);
+            achievement(saver, root, "spin", new ItemStack(AddonItems.STEEL_BALL.get()), AdvancementType.TASK);
 
             // <=== Other ====>
             achievement(saver, root, "break_disguise", new ItemStack(Items.IRON_SWORD), AdvancementType.CHALLENGE, true);

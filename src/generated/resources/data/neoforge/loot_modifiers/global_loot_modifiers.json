@@ -1,0 +1,12 @@
+{
+  "entries": [
+    "ripples_balls:saints_corpse/saints_heart",
+    "ripples_balls:saints_corpse/saints_eyes",
+    "ripples_balls:saints_corpse/saints_spine",
+    "ripples_balls:saints_corpse/saints_right_arm",
+    "ripples_balls:saints_corpse/saints_left_leg",
+    "ripples_balls:saints_corpse/saints_body",
+    "ripples_balls:saints_corpse/saints_skull"
+  ],
+  "replace": false
+}

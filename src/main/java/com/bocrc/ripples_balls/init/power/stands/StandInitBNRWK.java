@@ -40,7 +40,7 @@ public class StandInitBNRWK {
                         .bind("punch", InputMethod.CLICK, InputKey.LMB)
                         .bind("place_bomb", InputMethod.CLICK, InputKey.RMB)
                         .bind("place_item_bomb", InputMethod.CLICK, InputKey.RMB.withModifier(InputKey.Modifier.CONTROL))
-                        .bind("place_inventory_item_bomb", InputMethod.CLICK, InputKey.X)
+                        .bind("place_inventory_item_bomb", InputMethod.CLICK, InputKey.I)
                         .finalizeControlScheme()
                 , id)
                 .init(stand -> stand.discStoryPartPriority = 23);
