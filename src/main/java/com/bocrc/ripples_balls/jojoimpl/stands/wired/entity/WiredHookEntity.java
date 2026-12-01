@@ -44,6 +44,8 @@ public class WiredHookEntity extends ModdedProjectileEntity {
     public Entity hookedEntity;
     public boolean isFlying;
     public BlockPos stuckBlockPos;
+    public Vec3 aimTargetPos;
+    public Entity trackedEntity;
     public int slapTicks;
     public float slapStartAngle;
     public float slapEndAngle;
@@ -71,7 +73,7 @@ public class WiredHookEntity extends ModdedProjectileEntity {
     }
 
     public static boolean canHookEntity(Entity entity, LivingEntity owner) {
-        return entity instanceof LivingEntity && entity != owner && entity.isAlive() && !entity.isSpectator() && entity != owner.getVehicle();
+        return (entity instanceof LivingEntity || entity instanceof ItemEntity) && entity != owner && entity.isAlive() && !entity.isSpectator() && entity != owner.getVehicle();
     }
 
     public static ItemEntity tryFish(ServerLevel serverLevel, Vec3 pos, Entity owner) {
@@ -99,10 +101,19 @@ public class WiredHookEntity extends ModdedProjectileEntity {
     public void release() {
         this.hookedEntity = null;
         this.stuckBlockPos = null;
+        this.aimTargetPos = null;
+        this.trackedEntity = null;
         this.isFlying = false;
         this.slapTicks = 0;
         this.entityData.set(LATCHED, false);
         this.entityData.set(TARGET, -1);
+    }
+
+    public void aimAt(Vec3 targetPos, Entity trackedEntity) {
+        release();
+        this.aimTargetPos = targetPos;
+        this.trackedEntity = trackedEntity;
+        this.ropeLength = getOwner() != null? (float) Math.min(getMouthOrigin(getOwner()).distanceTo(targetPos) + 0.5, 32): 32;
     }
 
     private void attachTo(Entity entity) {
@@ -232,6 +243,33 @@ public class WiredHookEntity extends ModdedProjectileEntity {
             if (slapTicks == 0) {
                 level().playSound(null, blockPosition(), SoundEvents.CHAIN_FALL, getSoundSource(), 0.4F, 1.4F);
             }
+            return;
+        }
+
+        if (aimTargetPos != null) {
+            if (trackedEntity != null && (!trackedEntity.isAlive() || trackedEntity.level() != level())) trackedEntity = null;
+            Vec3 fromPos = position();
+            Vec3 dest = trackedEntity != null? WiredUtil.getAttachPos(trackedEntity): aimTargetPos;
+            boolean arrives = dest.distanceTo(fromPos) <= 1;
+            Vec3 toPos = arrives? dest: fromPos.add(dest.subtract(fromPos).normalize());
+            BlockHitResult blockHit = level().clip(new ClipContext(fromPos, toPos.add(dest.subtract(fromPos).normalize().scale(0.1)), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
+            if (blockHit.getType() == HitResult.Type.BLOCK) toPos = blockHit.getLocation();
+
+            EntityHitResult entityHit = ProjectileUtil.getEntityHitResult(level(), this, fromPos, toPos, getBoundingBox().expandTowards(toPos.subtract(fromPos)).inflate(0.5), e -> canHookEntity(e, owner));
+            if (entityHit != null) {
+                attachTo(entityHit.getEntity());
+                return;
+            }
+
+            setPos(toPos);
+            setDeltaMovement(Vec3.ZERO);
+            if (blockHit.getType() == HitResult.Type.BLOCK) {
+                release();
+                this.stuckBlockPos = blockHit.getBlockPos();
+                this.entityData.set(LATCHED, true);
+                this.ropeLength = Math.max((float) position().distanceTo(mouthPos), 1);
+                level().playSound(null, blockPosition(), SoundEvents.CHAIN_PLACE, getSoundSource(), 0.6F, 1.1F);
+            } else if (arrives) release();
             return;
         }
 
