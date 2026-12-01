@@ -1,5 +1,7 @@
 package com.bocrc.ripples_balls.item.guns;
 
+import com.bocrc.ripples_balls.init.AddonSoundEvents;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
@@ -14,6 +16,21 @@ public class WinchesterRifleItem extends GunItem {
 
     public WinchesterRifleItem(Properties properties) {
         super(properties);
+    }
+
+    @Override
+    protected SoundEvent getShotSound() {
+        return AddonSoundEvents.WINCHESTER_SHOT.get();
+    }
+
+    @Override
+    protected SoundEvent getNoAmmoSound() {
+        return AddonSoundEvents.WINCHESTER_NO_AMMO.get();
+    }
+
+    @Override
+    protected SoundEvent getReloadSound() {
+        return AddonSoundEvents.WINCHESTER_RELOAD.get();
     }
 
     @Override

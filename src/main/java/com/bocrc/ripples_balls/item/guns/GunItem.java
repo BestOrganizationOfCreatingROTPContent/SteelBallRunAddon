@@ -1,14 +1,13 @@
 package com.bocrc.ripples_balls.item.guns;
 
 import com.bocrc.ripples_balls.init.AddonItemComponents;
+import com.bocrc.ripples_balls.init.AddonSoundEvents;
 import com.github.standobyte.jojo.init.ModItemDataComponents;
-import com.github.standobyte.jojo.init.ModSoundEvents;
 import com.github.standobyte.jojo.sidecontent.item.tommygun.BulletEntity;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
@@ -160,15 +159,15 @@ public abstract class GunItem extends Item {
     }
 
     protected SoundEvent getShotSound() {
-        return ModSoundEvents.BEARING_SHOT.get();
+        return AddonSoundEvents.GUN_SHOT.get();
     }
 
     protected SoundEvent getNoAmmoSound() {
-        return ModSoundEvents.TOMMY_GUN_NO_AMMO.get();
+        return AddonSoundEvents.GUN_NO_AMMO.get();
     }
 
     protected SoundEvent getReloadSound() {
-        return SoundEvents.CROSSBOW_LOADING_END.value();
+        return AddonSoundEvents.GUN_RELOAD.get();
     }
 
     public int getAmmo(ItemStack gun) {

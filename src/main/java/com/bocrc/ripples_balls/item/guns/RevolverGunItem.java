@@ -1,10 +1,12 @@
 package com.bocrc.ripples_balls.item.guns;
 
 import com.bocrc.ripples_balls.init.AddonEnchantments;
+import com.bocrc.ripples_balls.init.AddonSoundEvents;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
@@ -41,6 +43,21 @@ public class RevolverGunItem extends GunItem {
     @Override
     public Vector3f getFirstPersonView() {
         return new Vector3f(0.6f, -0.4f, -7);
+    }
+
+    @Override
+    protected SoundEvent getShotSound() {
+        return AddonSoundEvents.REVOLVER_SHOT.get();
+    }
+
+    @Override
+    protected SoundEvent getNoAmmoSound() {
+        return AddonSoundEvents.REVOLVER_NO_AMMO.get();
+    }
+
+    @Override
+    protected SoundEvent getReloadSound() {
+        return AddonSoundEvents.REVOLVER_RELOAD.get();
     }
 
     @Override

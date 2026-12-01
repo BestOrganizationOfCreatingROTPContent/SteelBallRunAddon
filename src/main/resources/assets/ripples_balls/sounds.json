@@ -58,5 +58,53 @@
   "tusk_wormhole_close": {
     "subtitle": "ripples_balls.subtitle.tusk_wormhole_close",
     "sounds": [ "ripples_balls:tusk/wormhole_close" ]
+  },
+  "gun_shot": {
+    "subtitle": "ripples_balls.subtitle.gun_shot",
+    "sounds": [ "jojo_ripples:bearing_shot_1", "jojo_ripples:bearing_shot_2", "jojo_ripples:bearing_shot_3", "jojo_ripples:bearing_shot_4" ]
+  },
+  "gun_no_ammo": {
+    "subtitle": "ripples_balls.subtitle.gun_no_ammo",
+    "sounds": [ "jojo_ripples:tommy_gun_trigger" ]
+  },
+  "gun_reload": {
+    "subtitle": "ripples_balls.subtitle.gun_reload",
+    "sounds": [ "minecraft:item/crossbow/loading_end" ]
+  },
+  "revolver_shot": {
+    "subtitle": "ripples_balls.subtitle.revolver_shot",
+    "sounds": [ "ripples_balls:gun/revolver_shot" ]
+  },
+  "revolver_no_ammo": {
+    "subtitle": "ripples_balls.subtitle.revolver_no_ammo",
+    "sounds": [ "ripples_balls:gun/revolver_no_ammo" ]
+  },
+  "revolver_reload": {
+    "subtitle": "ripples_balls.subtitle.revolver_reload",
+    "sounds": [ "ripples_balls:gun/revolver_reload" ]
+  },
+  "shotgun_shot": {
+    "subtitle": "ripples_balls.subtitle.shotgun_shot",
+    "sounds": [ "ripples_balls:gun/shotgun_shot" ]
+  },
+  "shotgun_no_ammo": {
+    "subtitle": "ripples_balls.subtitle.shotgun_no_ammo",
+    "sounds": [ "ripples_balls:gun/shotgun_no_ammo" ]
+  },
+  "shotgun_reload": {
+    "subtitle": "ripples_balls.subtitle.shotgun_reload",
+    "sounds": [ "ripples_balls:gun/shotgun_reload" ]
+  },
+  "winchester_shot": {
+    "subtitle": "ripples_balls.subtitle.winchester_shot",
+    "sounds": [ "ripples_balls:gun/winchester_shot" ]
+  },
+  "winchester_no_ammo": {
+    "subtitle": "ripples_balls.subtitle.winchester_no_ammo",
+    "sounds": [ "ripples_balls:gun/winchester_no_ammo" ]
+  },
+  "winchester_reload": {
+    "subtitle": "ripples_balls.subtitle.winchester_reload",
+    "sounds": [ "ripples_balls:gun/winchester_reload" ]
   }
 }

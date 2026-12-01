@@ -1,7 +1,9 @@
 package com.bocrc.ripples_balls.item.guns;
 
 import com.bocrc.ripples_balls.init.AddonEnchantments;
+import com.bocrc.ripples_balls.init.AddonSoundEvents;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
@@ -15,6 +17,21 @@ public class ShotgunItem extends GunItem {
 
     public ShotgunItem(Properties properties) {
         super(properties);
+    }
+
+    @Override
+    protected SoundEvent getShotSound() {
+        return AddonSoundEvents.SHOTGUN_SHOT.get();
+    }
+
+    @Override
+    protected SoundEvent getNoAmmoSound() {
+        return AddonSoundEvents.SHOTGUN_NO_AMMO.get();
+    }
+
+    @Override
+    protected SoundEvent getReloadSound() {
+        return AddonSoundEvents.SHOTGUN_RELOAD.get();
     }
 
     @Override

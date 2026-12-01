@@ -26,4 +26,17 @@ public class AddonSoundEvents {
 	public static final DeferredHolder<SoundEvent, SoundEvent> TUSK_SCRATCH = SOUNDS.register("tusk_scratch", SoundEvent::createVariableRangeEvent);
 	public static final DeferredHolder<SoundEvent, SoundEvent> TUSK_WORMHOLE_OPEN = SOUNDS.register("tusk_wormhole_open", SoundEvent::createVariableRangeEvent);
 	public static final DeferredHolder<SoundEvent, SoundEvent> TUSK_WORMHOLE_CLOSE = SOUNDS.register("tusk_wormhole_close", SoundEvent::createVariableRangeEvent);
+
+	public static final DeferredHolder<SoundEvent, SoundEvent> GUN_SHOT = SOUNDS.register("gun_shot", SoundEvent::createVariableRangeEvent);
+	public static final DeferredHolder<SoundEvent, SoundEvent> GUN_NO_AMMO = SOUNDS.register("gun_no_ammo", SoundEvent::createVariableRangeEvent);
+	public static final DeferredHolder<SoundEvent, SoundEvent> GUN_RELOAD = SOUNDS.register("gun_reload", SoundEvent::createVariableRangeEvent);
+	public static final DeferredHolder<SoundEvent, SoundEvent> REVOLVER_SHOT = SOUNDS.register("revolver_shot", SoundEvent::createVariableRangeEvent);
+	public static final DeferredHolder<SoundEvent, SoundEvent> REVOLVER_NO_AMMO = SOUNDS.register("revolver_no_ammo", SoundEvent::createVariableRangeEvent);
+	public static final DeferredHolder<SoundEvent, SoundEvent> REVOLVER_RELOAD = SOUNDS.register("revolver_reload", SoundEvent::createVariableRangeEvent);
+	public static final DeferredHolder<SoundEvent, SoundEvent> SHOTGUN_SHOT = SOUNDS.register("shotgun_shot", SoundEvent::createVariableRangeEvent);
+	public static final DeferredHolder<SoundEvent, SoundEvent> SHOTGUN_NO_AMMO = SOUNDS.register("shotgun_no_ammo", SoundEvent::createVariableRangeEvent);
+	public static final DeferredHolder<SoundEvent, SoundEvent> SHOTGUN_RELOAD = SOUNDS.register("shotgun_reload", SoundEvent::createVariableRangeEvent);
+	public static final DeferredHolder<SoundEvent, SoundEvent> WINCHESTER_SHOT = SOUNDS.register("winchester_shot", SoundEvent::createVariableRangeEvent);
+	public static final DeferredHolder<SoundEvent, SoundEvent> WINCHESTER_NO_AMMO = SOUNDS.register("winchester_no_ammo", SoundEvent::createVariableRangeEvent);
+	public static final DeferredHolder<SoundEvent, SoundEvent> WINCHESTER_RELOAD = SOUNDS.register("winchester_reload", SoundEvent::createVariableRangeEvent);
 }
