@@ -123,7 +123,9 @@ public class WiredMouthLayer<T extends LivingEntity, M extends HumanoidModel<T>>
         }
 
         ModelPart jaw = mouth.getChild("jaw");
-        drum.z = -3.5f - 0.6f * Mth.clamp((openAmount - 0.35f) / 0.65f, 0, 1);
+        float slideOut = Mth.clamp((openAmount - 0.35f) / 0.65f, 0, 1);
+        drum.y = -1.25f + 0.5f * slideOut;
+        drum.z = -3.5f - 0.6f * slideOut;
         jaw.xRot = openAmount * 22 * Mth.DEG_TO_RAD;
 
         jaw.getChild("tongue_hooks").visible = !state.hasCables;
