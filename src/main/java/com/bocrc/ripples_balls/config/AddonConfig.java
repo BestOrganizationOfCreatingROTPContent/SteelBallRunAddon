@@ -6,7 +6,11 @@ import com.bocrc.ripples_balls.network.toClient.RefreshAddonTabPacket;
 import com.bocrc.ripples_balls.util.AddonUtil;
 import com.github.standobyte.jojo.config.core.types.ClientConfigKeyBinding;
 import com.github.standobyte.jojo.config.core.types.ConfigBool;
+import com.github.standobyte.jojo.config.internal.ConfigEventHandler;
+import com.github.standobyte.jojo.config.internal.ConfigNetworkFunctions;
 import com.github.standobyte.jojo.core.JojoRegistries;
+import net.minecraft.server.MinecraftServer;
+import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
 
@@ -30,8 +34,14 @@ public class AddonConfig {
                     JojoRegistries.DEFAULT_STANDS_REG.stream()
                             .filter(AddonUtil::isSpoilerStand)
                             .forEach(s -> s.setEnabled(value));
-                    if (ServerLifecycleHooks.getCurrentServer() != null)
+                    MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
+                    if (server != null) {
+                        ConfigNetworkFunctions.srvSendCommonConfigStateToAllPlayers(server, RipplesAddon.config.configId(), ConfigEventHandler.ALL_CONFIGS.get(RipplesAddon.config.configId()).commonConfig);
                         PacketDistributor.sendToAllPlayers(new RefreshAddonTabPacket());
+                    }
+                    else if (FMLEnvironment.dist.isClient()) {
+                        RefreshAddonTabPacket.refreshTab();
+                    }
                 }, true);
     }
 }

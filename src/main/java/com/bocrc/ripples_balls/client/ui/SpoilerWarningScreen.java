@@ -2,6 +2,7 @@ package com.bocrc.ripples_balls.client.ui;
 
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonItems;
+import com.bocrc.ripples_balls.network.toClient.RefreshAddonTabPacket;
 import com.github.standobyte.jojo.config.client.ClientModSettingsScreen;
 import com.github.standobyte.jojo.config.client.ConfigGuiHelper;
 import com.github.standobyte.jojo.core.JojoMod;
@@ -44,6 +45,13 @@ public class SpoilerWarningScreen {
             mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
             mc.setScreen(new ClientModSettingsScreen(screen, RipplesAddon.MOD_ID, ClientModSettingsScreen.ConfigTabType.COMMON));
             event.setCanceled(true);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onCreativeOpening(ScreenEvent.Opening event) {
+        if (event.getNewScreen() instanceof CreativeModeInventoryScreen && RefreshAddonTabPacket.tabOutdated) {
+            RefreshAddonTabPacket.rebuildTab();
         }
     }
 

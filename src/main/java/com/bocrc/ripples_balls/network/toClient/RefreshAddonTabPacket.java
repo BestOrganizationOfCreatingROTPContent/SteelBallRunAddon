@@ -3,6 +3,7 @@ package com.bocrc.ripples_balls.network.toClient;
 import com.bocrc.ripples_balls.PacketsAddonRegister;
 import com.bocrc.ripples_balls.init.AddonItems;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -30,14 +31,32 @@ public record RefreshAddonTabPacket() implements CustomPacketPayload {
 
         @Override
         public void handle(RefreshAddonTabPacket payload, IPayloadContext context) {
-            Minecraft mc = Minecraft.getInstance();
-            if (mc.player == null) return;
-            CreativeModeTab.ItemDisplayParameters parameters =
-                    new CreativeModeTab.ItemDisplayParameters(mc.player.connection.enabledFeatures(), mc.options.operatorItemsTab().get() && mc.player.canUseGameMasterBlocks(), mc.level.registryAccess());
-            AddonItems.ADDON_TAB.get().buildContents(parameters);
+            refreshTab();
         }
 
         public static final StreamCodec<RegistryFriendlyByteBuf, RefreshAddonTabPacket> STREAM_CODEC = StreamCodec.unit(new RefreshAddonTabPacket());
+    }
+
+    public static boolean tabOutdated;
+    public static void refreshTab() {
+        if (Minecraft.getInstance().screen instanceof CreativeModeInventoryScreen screen) {
+            rebuildTab();
+            if (CreativeModeInventoryScreen.selectedTab == AddonItems.ADDON_TAB.get()) {
+                screen.refreshCurrentTabContents(AddonItems.ADDON_TAB.get().getDisplayItems());
+            }
+        }
+        else {
+            tabOutdated = true;
+        }
+    }
+
+    public static void rebuildTab() {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null || mc.level == null) return;
+        tabOutdated = false;
+        CreativeModeTab.ItemDisplayParameters parameters =
+                new CreativeModeTab.ItemDisplayParameters(mc.player.connection.enabledFeatures(), mc.options.operatorItemsTab().get() && mc.player.canUseGameMasterBlocks(), mc.level.registryAccess());
+        AddonItems.ADDON_TAB.get().buildContents(parameters);
     }
 
     @Override
