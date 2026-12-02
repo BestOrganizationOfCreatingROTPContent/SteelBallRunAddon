@@ -10,9 +10,12 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
-public record SyncCorpseDataPacket(int entityId, boolean hadCorpse, String tempStand) implements CustomPacketPayload {
+import java.util.List;
+
+public record SyncCorpseDataPacket(int entityId, boolean hadCorpse, String tempStand, List<ItemStack> items) implements CustomPacketPayload {
     private static CustomPacketPayload.Type<SyncCorpseDataPacket> type;
 
     public static class Handler implements PacketsAddonRegister.PacketCodecHandler<SyncCorpseDataPacket> {
@@ -33,6 +36,7 @@ public record SyncCorpseDataPacket(int entityId, boolean hadCorpse, String tempS
                 ByteBufCodecs.INT, SyncCorpseDataPacket::entityId,
                 ByteBufCodecs.BOOL, SyncCorpseDataPacket::hadCorpse,
                 ByteBufCodecs.STRING_UTF8, SyncCorpseDataPacket::tempStand,
+                ItemStack.OPTIONAL_STREAM_CODEC.apply(ByteBufCodecs.list()), SyncCorpseDataPacket::items,
             SyncCorpseDataPacket::new);
 
         @Override
@@ -42,6 +46,9 @@ public record SyncCorpseDataPacket(int entityId, boolean hadCorpse, String tempS
                 CorpseData data = CorpseData.get(player);
                 data.setHadCorpse(payload.hadCorpse());
                 data.tempStand = payload.tempStand();
+                for (int i = 0; i < payload.items().size(); i++) {
+                    data.getInventory().setStackInSlot(i, payload.items().get(i));
+                }
             }
         }
     }

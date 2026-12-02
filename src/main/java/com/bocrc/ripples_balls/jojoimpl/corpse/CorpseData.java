@@ -40,7 +40,7 @@ public class CorpseData implements INBTSerializable<CompoundTag>, Synchronizable
 
     @Override
     public void syncToPlayer(ServerPlayer entityAsPlayer) {
-        PacketDistributor.sendToPlayer(entityAsPlayer, new SyncCorpseDataPacket(entityAsPlayer.getId(), this.hadCorpse, this.tempStand));
+        PacketDistributor.sendToPlayer(entityAsPlayer, new SyncCorpseDataPacket(entityAsPlayer.getId(), this.hadCorpse, this.tempStand, this.corpseInventory.copyItems()));
     }
 
     @Override

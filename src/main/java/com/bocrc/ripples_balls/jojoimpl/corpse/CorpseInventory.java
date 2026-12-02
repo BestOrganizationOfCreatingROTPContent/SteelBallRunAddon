@@ -18,6 +18,8 @@ import net.neoforged.neoforge.items.IItemHandlerModifiable;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 import java.util.function.BiConsumer;
 
@@ -91,9 +93,9 @@ public class CorpseInventory extends ItemStackHandler implements IItemHandlerMod
             } else {
                 data.tempStand = "";
             }
-            if (data.player instanceof ServerPlayer serverPlayer) {
-                data.syncToPlayer(serverPlayer);
-            }
+        }
+        if (data.player instanceof ServerPlayer serverPlayer) {
+            data.syncToPlayer(serverPlayer);
         }
     }
 
@@ -165,6 +167,14 @@ public class CorpseInventory extends ItemStackHandler implements IItemHandlerMod
         for (int i = 0; i < this.stacks.size(); i++) {
             this.stacks.set(i, inventory.getStackInSlot(i));
         }
+    }
+
+    public List<ItemStack> copyItems() {
+        List<ItemStack> items = new ArrayList<>(getSlots());
+        for (int i = 0; i < getSlots(); i++) {
+            items.add(getStackInSlot(i).copy());
+        }
+        return items;
     }
 
     public enum CorpseParts {

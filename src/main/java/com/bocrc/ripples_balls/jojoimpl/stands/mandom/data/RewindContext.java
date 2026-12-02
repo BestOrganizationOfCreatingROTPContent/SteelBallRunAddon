@@ -1181,6 +1181,9 @@ public class RewindContext {
                 }
             }));
             corpse.deserializeNBT(player.registryAccess(), attachments.getCompound(corpseKey));
+            if (player instanceof ServerPlayer serverPlayer) {
+                corpse.syncToPlayer(serverPlayer);
+            }
         }
     }
 
