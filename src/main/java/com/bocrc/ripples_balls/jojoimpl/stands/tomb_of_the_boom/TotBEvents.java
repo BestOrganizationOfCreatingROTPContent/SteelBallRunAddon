@@ -6,6 +6,7 @@ import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.power.AddonStandEffects;
 import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.abilities.BlademailAbility;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
+import com.github.standobyte.jojo.powersystem.standpower.StandUtil;
 import com.github.standobyte.jojo.powersystem.standpower.effect.StandEffectsTarget;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -32,7 +33,8 @@ public class TotBEvents {
                     boolean resetDisguise = data.damage(event.getNewDamage());
                     if (resetDisguise) {
                         TotBUtil.setDisguise(player, null);
-                        if (event.getSource().getEntity() instanceof Player p) {
+                        if (event.getSource().getEntity() instanceof LivingEntity attacker
+                                && StandUtil.getStandUser(attacker) instanceof Player p && p != player) {
                             AddonAchievements.grant(p, "break_disguise");
                         }
                     } else player.setData(AddonDataAttachmentTypes.PLAYER_DISGUISE, data);
@@ -59,7 +61,7 @@ public class TotBEvents {
         LivingEntity entity = event.getEntity();
         if (entity instanceof Player player) {
             var data = player.getData(AddonDataAttachmentTypes.PLAYER_DISGUISE);
-            if (data.getProfile() != TotBDisguiseData.EMPTY_PROFILE) {
+            if (!data.getProfile().equals(TotBDisguiseData.EMPTY_PROFILE)) {
                 player.setData(AddonDataAttachmentTypes.PLAYER_DISGUISE, new TotBDisguiseData(player));
             }
         }
@@ -70,7 +72,7 @@ public class TotBEvents {
         Player player = event.getEntity();
         if (!player.level().isClientSide()) {
             var data = player.getData(AddonDataAttachmentTypes.PLAYER_DISGUISE);
-            if (data.getProfile() != TotBDisguiseData.EMPTY_PROFILE) {
+            if (!data.getProfile().equals(TotBDisguiseData.EMPTY_PROFILE)) {
                 StandPower standPower = StandPower.get(player);
                 if (standPower != null) {
                     standPower.addExp(0.1f / 20 / 100);
