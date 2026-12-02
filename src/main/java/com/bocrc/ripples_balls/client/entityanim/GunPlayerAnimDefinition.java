@@ -20,6 +20,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.EventPriority;
@@ -41,6 +42,7 @@ public class GunPlayerAnimDefinition extends PlayerAnimDefinition {
     private static final List<String> ARM_PARTS = List.of("_arm", "_arm_bend", "_item", "_shoulder"); // maybe Stando have utility for thi?
     private Player _player; // cached player if you can't understand
     private float _partialTick; // cached partia ltick
+    private GunAnim _mainAnim;
 
     private static boolean isGun(ItemStack stack) {
         return stack.getItem() instanceof GunItem;
@@ -51,22 +53,42 @@ public class GunPlayerAnimDefinition extends PlayerAnimDefinition {
     }
 
     @Nullable
-    private static GunAnim pickGunAnim(AnimationSet anims, Player player, ItemStack stack, float partialTick, float sinceEquip) {
+    private static GunAnim pickGunAnim(AnimationSet anims, Player player, ItemStack stack, float partialTick, float sinceEquip, boolean leftArm) {
         GunItem gun = (GunItem) stack.getItem();
-        RotpAnimDefinition reload = anims.getNamedAnim(ActionAnimIdentifier.getOrCreate(gun.getPlayerAnimName() + "_reload"));
-        RotpAnimDefinition shot = anims.getNamedAnim(ActionAnimIdentifier.getOrCreate(gun.getPlayerAnimName() + "_shot"));
-        RotpAnimDefinition equip = anims.getNamedAnim(ActionAnimIdentifier.getOrCreate(gun.getPlayerAnimName() + "_equip"));
-        float sinceShot = GunItem.secondsSinceShot(stack, player.level(), partialTick);
-
-        if (GunItem.isReloading(stack) && reload != null) {
-            return new GunAnim(reload, gun.reloadAnimSeconds(stack, player.level(), partialTick));
-        } else if (shot != null && sinceShot < shot.lengthInSeconds) {
-            return new GunAnim(shot, sinceShot);
-        } else if (equip != null && sinceEquip < equip.lengthInSeconds) {
-            return new GunAnim(equip, sinceEquip);
+        if (GunItem.isReloading(stack)) {
+            GunAnim reload = gunAnim(anims, gun, "reload", gun.reloadAnimSeconds(stack, player.level(), partialTick), leftArm);
+            if (reload != null) return reload;
         }
-        RotpAnimDefinition hold = anims.getNamedAnim(ActionAnimIdentifier.getOrCreate(gun.getPlayerAnimName() + "_hold"));
-        return hold != null ? new GunAnim(hold, 0) : null;
+
+        float sinceShot = GunItem.secondsSinceShot(stack, player.level(), partialTick);
+        GunAnim shot = gunAnim(anims, gun, "shot", sinceShot, leftArm);
+        if (shot != null && sinceShot < shot.anim.lengthInSeconds) return shot;
+
+        GunAnim equip = gunAnim(anims, gun, "equip", sinceEquip, leftArm);
+        if (equip != null && sinceEquip < equip.anim.lengthInSeconds) return equip;
+
+        return gunAnim(anims, gun, "hold", 0, leftArm);
+    }
+
+    @Nullable
+    private static GunAnim gunAnim(AnimationSet anims, GunItem gun, String kind, float seconds, boolean leftArm) {
+        RotpAnimDefinition anim = leftArm ? anims.getNamedAnim(ActionAnimIdentifier.getOrCreate(gun.getPlayerAnimName() + "_" + kind + "_l")) : null;
+        if (anim != null) return new GunAnim(anim, seconds, true);
+
+        anim = anims.getNamedAnim(ActionAnimIdentifier.getOrCreate(gun.getPlayerAnimName() + "_" + kind));
+        return anim != null ? new GunAnim(anim, seconds, false) : null;
+    }
+
+    public static boolean isLeftHand(ItemDisplayContext displayContext) {
+        return displayContext == ItemDisplayContext.THIRD_PERSON_LEFT_HAND || displayContext == ItemDisplayContext.FIRST_PERSON_LEFT_HAND;
+    }
+
+    @Nullable
+    public static RotpAnimDefinition itemAnim(@Nullable AnimationSet anims, String name, ItemDisplayContext displayContext) {
+        if (anims == null) return null;
+
+        RotpAnimDefinition anim = isLeftHand(displayContext) ? anims.getNamedAnim(ActionAnimIdentifier.getOrCreate(name + "_l")) : null;
+        return anim != null ? anim : anims.getNamedAnim(ActionAnimIdentifier.getOrCreate(name));
     }
 
     private static float secondsSinceEquip(Player player, float partialTick) {
@@ -80,7 +102,7 @@ public class GunPlayerAnimDefinition extends PlayerAnimDefinition {
     @SubscribeEvent
     public static void zoomWhenAiming(ComputeFovModifierEvent event) {
         float amount = GunItem.aimAmount(event.getPlayer(), ClientUtil.partialTick(event.getPlayer()));
-        if (amount > 0 && event.getPlayer().getMainHandItem().getItem() instanceof GunItem gun) {
+        if (amount > 0 && GunItem.getMainGun(event.getPlayer()).getItem() instanceof GunItem gun) {
             event.setNewFovModifier(event.getNewFovModifier() * Mth.lerp(amount, 1, gun.getAimFovModifier()));
         }
     }
@@ -100,6 +122,18 @@ public class GunPlayerAnimDefinition extends PlayerAnimDefinition {
         return frame;
     }
 
+    private static void mirrorArms(AnimFramePose pose) {
+        for (String part : ARM_PARTS) {
+            ModelPartFrame right = pose.pose.remove("right" + part);
+            ModelPartFrame left = pose.pose.remove("left" + part);
+            if (right != null) pose.pose.put("left" + part, mirrorPartFrame(right));
+            if (left != null) pose.pose.put("right" + part, mirrorPartFrame(left));
+        }
+        if (pose.getIfPresent("head") != null) {
+            mirrorPartFrame(pose.getIfPresent("head"));
+        }
+    }
+
     @Override
     protected boolean pickAnimation(ReplacePlayerModelEvent event) {
         if (event.animVariables.animId != null || !(event.entity instanceof Player player) || isUnavailableToAnimPlayer(player)) {
@@ -112,9 +146,11 @@ public class GunPlayerAnimDefinition extends PlayerAnimDefinition {
         AnimationSet anims = AnimationLoader.getInstance().getAnimSet(ANIMS);
         if (anims == null) return false;
 
-        GunAnim main = isMirrored(player) ? pickGunAnim(anims, player, player.getOffhandItem(), event.partialTick, Float.MAX_VALUE) : pickGunAnim(anims, player, player.getMainHandItem(), event.partialTick, secondsSinceEquip(player, event.partialTick));
+        boolean leftArm = (player.getMainArm() == HumanoidArm.LEFT) != isMirrored(player);
+        GunAnim main = isMirrored(player) ? pickGunAnim(anims, player, player.getOffhandItem(), event.partialTick, Float.MAX_VALUE, leftArm) : pickGunAnim(anims, player, player.getMainHandItem(), event.partialTick, secondsSinceEquip(player, event.partialTick), leftArm);
         if (main == null) return false;
 
+        _mainAnim = main;
         animationDefinition = main.anim;
         secondsOfAnimation = main.seconds;
         _player = player;
@@ -131,16 +167,17 @@ public class GunPlayerAnimDefinition extends PlayerAnimDefinition {
         GunItem gun = (GunItem) (mirrored ? offStack : mainStack).getItem();
         AnimationSet anims = AnimationLoader.getInstance().getAnimSet(ANIMS);
         float aimAmount = GunItem.aimAmount(player, _partialTick);
+        boolean leftHanded = (player.getMainArm() == HumanoidArm.LEFT) != mirrored;
 
-        animationDefinition.calcAnimPose(dest, seconds, animSpeed, animVariables, null);
+        _mainAnim.calcRightHanded(dest, seconds, animSpeed, animVariables);
 
-        RotpAnimDefinition aimAnim = anims.getNamedAnim(ActionAnimIdentifier.getOrCreate(gun.getPlayerAnimName() + "_aim"));
-        RotpAnimDefinition holdAnim = anims.getNamedAnim(ActionAnimIdentifier.getOrCreate(gun.getPlayerAnimName() + "_hold"));
+        GunAnim aimAnim = gunAnim(anims, gun, "aim", 0, leftHanded);
+        GunAnim holdAnim = gunAnim(anims, gun, "hold", 0, leftHanded);
         if (aimAmount > 0 && aimAnim != null && holdAnim != null) {
             AnimFramePose aimPose = new AnimFramePose();
             AnimFramePose holdPose = new AnimFramePose();
-            aimAnim.calcAnimPose(aimPose, 0, 1, animVariables, null);
-            holdAnim.calcAnimPose(holdPose, 0, 1, animVariables, null);
+            aimAnim.calcRightHanded(aimPose, 0, 1, animVariables);
+            holdAnim.calcRightHanded(holdPose, 0, 1, animVariables);
             for (var entry : aimPose.pose.entrySet()) {
                 ModelPartFrame frame = dest.getForModelPart(entry.getKey());
                 frame.positionOffset.add(new Vector3f(entry.getValue().positionOffset).sub(holdPose.getForModelPart(entry.getKey()).positionOffset).mul(aimAmount));
@@ -150,11 +187,11 @@ public class GunPlayerAnimDefinition extends PlayerAnimDefinition {
 
         GunItem offGun = null;
         if (isGun(mainStack) && isGun(offStack) && !mirrored && !GunItem.isReloading(mainStack)) {
-            GunAnim off = pickGunAnim(anims, player, offStack, _partialTick, Float.MAX_VALUE);
+            GunAnim off = pickGunAnim(anims, player, offStack, _partialTick, Float.MAX_VALUE, !leftHanded);
             if (off != null) {
                 offGun = (GunItem) offStack.getItem();
                 AnimFramePose offPose = new AnimFramePose();
-                off.anim.calcAnimPose(offPose, off.seconds, animSpeed, animVariables, null);
+                off.calcRightHanded(offPose, off.seconds, animSpeed, animVariables);
                 for (String part : ARM_PARTS) {
                     ModelPartFrame left = dest.getForModelPart("left" + part);
                     left.clear();
@@ -167,24 +204,15 @@ public class GunPlayerAnimDefinition extends PlayerAnimDefinition {
             }
         }
 
-        if (!isGun(mainStack) && !GunItem.isReloading(offStack)) {
+        if (!isGun(mainStack) && !mainStack.isEmpty() && !GunItem.isReloading(offStack)) {
             for (String part : ARM_PARTS) {
                 ModelPartFrame left = dest.pose.remove("left" + part);
                 if (left != null) left.clear();
             }
         }
 
-        boolean leftHanded = (player.getMainArm() == HumanoidArm.LEFT) != mirrored;
         if (leftHanded) {
-            for (String part : ARM_PARTS) {
-                ModelPartFrame right = dest.pose.remove("right" + part);
-                ModelPartFrame left = dest.pose.remove("left" + part);
-                if (right != null) dest.pose.put("left" + part, mirrorPartFrame(right));
-                if (left != null) dest.pose.put("right" + part, mirrorPartFrame(left));
-            }
-            if (dest.getIfPresent("head") != null) {
-                mirrorPartFrame(dest.getIfPresent("head"));
-            }
+            mirrorArms(dest);
         }
 
         float pitch = animVariables.xRot * Mth.DEG_TO_RAD;
@@ -230,14 +258,21 @@ public class GunPlayerAnimDefinition extends PlayerAnimDefinition {
             Quaternionf turn = new Quaternionf().rotationZYX(angles.z, angles.y, angles.x);
             if (dest.getIfPresent("right_arm") != null) {
                 dest.getForModelPart("right_shoulder").rotationOffset.set(angles);
-                turn.transform(dest.getForModelPart("right_shoulder").positionOffset).add(new Vector3f(1, -1.5f, 0).sub(turn.transform(new Vector3f(1, -1.5f, 0))).mul(aimAmount));
+                turn.transform(dest.getForModelPart("right_shoulder").positionOffset.add(0, aimAmount, 0)).add(new Vector3f(1, -1.5f, 0).sub(turn.transform(new Vector3f(1, -1.5f, 0))).mul(aimAmount));
             }
             if (dest.getIfPresent("left_arm") != null) {
                 dest.getForModelPart("left_shoulder").rotationOffset.set(angles);
-                turn.transform(dest.getForModelPart("left_shoulder").positionOffset).add(new Vector3f(-1, -1.5f, 0).sub(turn.transform(new Vector3f(-1, -1.5f, 0))).mul(aimAmount));
+                turn.transform(dest.getForModelPart("left_shoulder").positionOffset.add(0, aimAmount, 0)).add(new Vector3f(-1, -1.5f, 0).sub(turn.transform(new Vector3f(-1, -1.5f, 0))).mul(aimAmount));
             }
         }
     }
 
-    private record GunAnim(RotpAnimDefinition anim, float seconds) { }
+    private record GunAnim(RotpAnimDefinition anim, float seconds, boolean leftArm) {
+        private void calcRightHanded(AnimFramePose dest, float seconds, float animSpeed, AnimMolangVariables animVariables) {
+            anim.calcAnimPose(dest, seconds, animSpeed, animVariables, null);
+            if (leftArm) {
+                mirrorArms(dest);
+            }
+        }
+    }
 }

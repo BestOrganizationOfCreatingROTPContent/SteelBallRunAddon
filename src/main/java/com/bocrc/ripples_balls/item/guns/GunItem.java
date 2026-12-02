@@ -99,6 +99,14 @@ public abstract class GunItem extends Item {
         return entity.getMainHandItem().getItem() instanceof GunItem && entity.getOffhandItem().getItem() instanceof GunItem;
     }
 
+    public static boolean isOffhandOnly(LivingEntity entity) {
+        return entity.getMainHandItem().isEmpty() && entity.getOffhandItem().getItem() instanceof GunItem;
+    }
+
+    public static ItemStack getMainGun(LivingEntity entity) {
+        return isOffhandOnly(entity) ? entity.getOffhandItem() : entity.getMainHandItem();
+    }
+
     private static ItemStack otherHandItem(LivingEntity entity, ItemStack gun) {
         return entity.getOffhandItem() == gun ? entity.getMainHandItem() : entity.getOffhandItem();
     }
@@ -114,7 +122,7 @@ public abstract class GunItem extends Item {
     }
 
     public static float aimAmount(LivingEntity entity, float partialTick) {
-        ItemStack stack = entity.getMainHandItem();
+        ItemStack stack = getMainGun(entity);
         if (!(stack.getItem() instanceof GunItem gun) || !gun.canAim() || isReloading(stack) || isDoubleGun(entity)) {
             return 0;
         }
@@ -150,7 +158,7 @@ public abstract class GunItem extends Item {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack gun = player.getItemInHand(hand);
-        if (hand != InteractionHand.MAIN_HAND || !canAim() || isReloading(gun) || isDoubleGun(player)) {
+        if (hand != InteractionHand.MAIN_HAND && !isOffhandOnly(player) || !canAim() || isReloading(gun) || isDoubleGun(player)) {
             return InteractionResultHolder.pass(gun);
         }
 

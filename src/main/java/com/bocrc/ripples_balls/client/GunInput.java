@@ -26,14 +26,15 @@ public class GunInput {
         LocalPlayer player = mc.player;
         if (player == null || mc.screen != null || LivingComponentAction.getCurEntityAction(player) instanceof JojoPoseActionType.PosingInstance) return;
 
-        if (player.getMainHandItem().getItem() instanceof GunItem) {
+        boolean offhandOnly = GunItem.isOffhandOnly(player);
+        if (player.getMainHandItem().getItem() instanceof GunItem || offhandOnly) {
             boolean clicked = false;
             while (mc.options.keyAttack.consumeClick()) {
                 clicked = true;
             }
-            clickGun(player, mc.options.keyAttack, false, clicked);
+            clickGun(player, mc.options.keyAttack, offhandOnly, clicked);
         }
-        if (player.getOffhandItem().getItem() instanceof GunItem && !player.isUsingItem()) {
+        if (player.getOffhandItem().getItem() instanceof GunItem && !offhandOnly && !player.isUsingItem()) {
             clickGun(player, mc.options.keyUse, true, false);
         }
     }
@@ -48,7 +49,7 @@ public class GunInput {
     public static void fireOffhandGunOnUse(InputEvent.InteractionKeyMappingTriggered event) {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
-        if (!event.isUseItem() || event.getHand() != InteractionHand.OFF_HAND || !(player.getOffhandItem().getItem() instanceof GunItem)) return;
+        if (!event.isUseItem() || event.getHand() != InteractionHand.OFF_HAND || !(player.getOffhandItem().getItem() instanceof GunItem) || GunItem.isOffhandOnly(player)) return;
 
         event.setCanceled(true);
         event.setSwingHand(false);
@@ -79,7 +80,7 @@ public class GunInput {
 
     @SubscribeEvent
     public static void noMeleeWithGun(InputEvent.InteractionKeyMappingTriggered event) {
-        if (event.isAttack() && Minecraft.getInstance().player.getMainHandItem().getItem() instanceof GunItem) {
+        if (event.isAttack() && GunItem.getMainGun(Minecraft.getInstance().player).getItem() instanceof GunItem) {
             event.setCanceled(true);
             event.setSwingHand(false);
         }

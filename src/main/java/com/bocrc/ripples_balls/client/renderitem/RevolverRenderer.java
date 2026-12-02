@@ -9,7 +9,6 @@ import com.github.standobyte.jojo.client.entityanim.RotpAnimDefinition;
 import com.github.standobyte.jojo.client.entityanim.pose.AnimFramePose;
 import com.github.standobyte.jojo.client.itemrender.custommodel.CustomItemRenderer;
 import com.github.standobyte.jojo.client.util.functions.ClientUtil;
-import com.github.standobyte.jojo.powersystem.entityaction.ActionAnimIdentifier;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.geom.ModelPart;
@@ -34,9 +33,6 @@ public class RevolverRenderer extends CustomItemRenderer {
         }
     }
 
-    private static final ActionAnimIdentifier RELOAD_ANIM = ActionAnimIdentifier.getOrCreate("reload");
-    private static final ActionAnimIdentifier EQUIP_ANIM = ActionAnimIdentifier.getOrCreate("equip");
-
     // todo: better animation handler
     @Override
     protected void doRender(ItemStack itemStack, ItemDisplayContext displayContext, PoseStack poseStack, MultiBufferSource renderTypeBuffer, int light, int overlay) {
@@ -58,7 +54,7 @@ public class RevolverRenderer extends CustomItemRenderer {
         float ejectProgress = 0;
 
         AnimationSet anims = AnimationLoader.getInstance().getAnimSet(RipplesAddon.resLoc("revolver"));
-        RotpAnimDefinition anim = anims != null ? anims.getNamedAnim(RELOAD_ANIM) : null;
+        RotpAnimDefinition anim = GunPlayerAnimDefinition.itemAnim(anims, "reload", displayContext);
         if (anim != null && GunItem.isReloading(itemStack)) {
             GunItem.ReloadTiming timing = gun.getReloadTiming();
             float seconds = gun.reloadAnimSeconds(itemStack, Minecraft.getInstance().level, partialTick);
@@ -96,14 +92,18 @@ public class RevolverRenderer extends CustomItemRenderer {
             float equipSpin = 1 - Math.min(equipSeconds / equipSpinSeconds, 1);
             cylinder.zRot += equipSpin * equipSpin * Mth.TWO_PI * 3;
 
-            RotpAnimDefinition equip = anims != null ? anims.getNamedAnim(EQUIP_ANIM) : null;
+            RotpAnimDefinition equip = GunPlayerAnimDefinition.itemAnim(anims, "equip", displayContext);
             if (equip != null && equipSeconds < equip.lengthInSeconds) {
                 equip.calcAnimPose(equipSeconds, 1, null, null).getForModelPart("hammer").apply(hammer);
             }
         }
 
+        boolean leftHand = GunPlayerAnimDefinition.isLeftHand(displayContext);
+        if (leftHand) {
+            cylinder.zRot = -cylinder.zRot;
+        }
         for (int i = 0; i < gun.getMaxAmmo(); i++) {
-            ModelPart round = cylinder.getChild("round" + i);
+            ModelPart round = cylinder.getChild("round" + (leftHand ? (gun.getMaxAmmo() - i) % gun.getMaxAmmo() : i));
             round.resetPose();
             round.visible = !GunItem.isReloading(itemStack) || i >= spent || i < loaded;
             if (ejecting && i < spent && ejectProgress < 1) {
