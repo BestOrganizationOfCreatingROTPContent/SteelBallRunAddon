@@ -3,7 +3,9 @@ package com.bocrc.ripples_balls.util;
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.init.power.AddonStands;
+import com.bocrc.ripples_balls.item.CorpsePartItem;
 import com.bocrc.ripples_balls.jojoimpl.corpse.CorpseData;
+import com.github.standobyte.jojo.init.ModParticles;
 import com.github.standobyte.jojo.mechanics.resolve.ResolveCounter;
 import com.github.standobyte.jojo.powersystem.playerpower.PlayerPower;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
@@ -16,16 +18,19 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Equipable;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
+import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
 import java.util.List;
@@ -51,6 +56,30 @@ public class GameplayEventHandler {
                         CorpseData.get(player).getInventory().clearPart(slot);
                     });
                 }
+            }
+        }
+    }
+
+    @SubscribeEvent
+    public static void entityTickEvent(EntityTickEvent.Post event) {
+        pushCorpseParts(event);
+    }
+
+    private static void pushCorpseParts(EntityTickEvent.Post event) {
+        if (event.getEntity() instanceof ItemEntity item && item.getItem().getItem() instanceof CorpsePartItem) {
+            List<Player> nearbyPlayers = item.level().getEntitiesOfClass(Player.class, item.getBoundingBox().inflate(8), e -> {
+                if (e instanceof Player p) {
+                    StandPower power = StandPower.get(p);
+                    return power == null || power.getPowerType() == null;
+                } return false;
+            });
+            Player player = AddonUtil.getNearestEntity(nearbyPlayers, item);
+            if (player == null) return;
+            Vec3 toPlayer = player.position().subtract(item.position()).normalize();
+            item.addDeltaMovement(toPlayer.scale(0.01));
+            if (player.level().isClientSide()) {
+                if (item.getRandom().nextFloat() < 0.1f)
+                    player.level().addParticle(ModParticles.MENACING.get(), item.getRandomX(1), item.getRandomY() + 0.2, item.getRandomZ(1), 0, 0, 0);
             }
         }
     }

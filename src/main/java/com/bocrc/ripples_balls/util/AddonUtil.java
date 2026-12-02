@@ -12,9 +12,11 @@ import com.mojang.authlib.ProfileLookupCallback;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -84,5 +86,18 @@ public class AddonUtil {
 
     public static boolean isSpoilerStandEnabled(StandType standType) {
         return !isSpoilerStand(standType) || (isSpoilerStand(standType) && RipplesAddon.config.getCommon().enableSpoilerStands.getAsBoolean());
+    }
+
+    @Nullable
+    public static <T extends Entity> T getNearestEntity(List<T> list, Entity pivot) {
+        float distance = Float.MAX_VALUE;
+        T current = null;
+        for (T t: list) {
+            if (pivot.distanceTo(t) < distance) {
+                distance = pivot.distanceTo(t);
+                current = t;
+            }
+        }
+        return current;
     }
 }
