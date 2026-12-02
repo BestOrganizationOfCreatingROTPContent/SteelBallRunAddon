@@ -47,6 +47,7 @@ import com.bocrc.ripples_balls.powersystem.standpower.act.ActedStandType;
 import com.bocrc.ripples_balls.powersystem.standpower.act.client.ActedCosmeticStandStats;
 import com.bocrc.ripples_balls.powersystem.standpower.act.client.ActedStandConfigScreen;
 import com.bocrc.ripples_balls.powersystem.standpower.act.client.ActedStandRenderer;
+import com.bocrc.ripples_balls.powersystem.standpower.act.client.ActedStandSkinView;
 import com.github.standobyte.jojo.adventure.npc.client.CharacterMobRenderer;
 import com.github.standobyte.jojo.client.ClientPowerCache;
 import com.github.standobyte.jojo.client.entityrender.entities.BulletRenderer;
@@ -120,6 +121,7 @@ public class ClientSetUp {
 
         StandSkinsScreen.skinViewTypes.put(StandInitTwentyCenturyBoy.SKIN_UI_TYPE, TwentyCenturyBoyStandSkinView::new);
 		StandSkinsScreen.skinViewTypes.put(StandInitScaryMonsters.SKIN_VIEW_TYPE, ScaryMonstersSkinView::new);
+        StandSkinsScreen.skinViewTypes.put(ActedStandType.SKIN_VIEW_TYPE, ActedStandSkinView::new);
         PowerHud.abilityHUDInstance.addElement(new NailHudElement("nail_hud", 89, 36, 98, 8));
     }
 
