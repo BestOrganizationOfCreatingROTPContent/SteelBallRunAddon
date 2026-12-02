@@ -92,6 +92,7 @@ public class GameplayEventHandler {
     }
 
     private static void pickupCorpse(ItemEntityPickupEvent.Pre event) {
+        if (event.getPlayer().isCreative()) return;
         if (event.getItemEntity().getItem().getItem() instanceof CorpsePartItem part && !event.getItemEntity().hasPickUpDelay()) {
             var data = CorpseData.get(event.getPlayer());
             var inventory = data.getInventory();
