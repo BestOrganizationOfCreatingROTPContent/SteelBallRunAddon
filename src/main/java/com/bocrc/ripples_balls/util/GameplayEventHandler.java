@@ -30,6 +30,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
+import net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
@@ -60,17 +61,18 @@ public class GameplayEventHandler {
         }
     }
 
-    @SubscribeEvent
+    @SubscribeEvent(priority = EventPriority.LOW)
     public static void entityTickEvent(EntityTickEvent.Post event) {
-        pushCorpseParts(event);
+        pushCorpseParts(event); // (??) it sometimes desyncs for some reason fixme
     }
 
     private static void pushCorpseParts(EntityTickEvent.Post event) {
-        if (event.getEntity() instanceof ItemEntity item && item.getItem().getItem() instanceof CorpsePartItem) {
+        if (event.getEntity() instanceof ItemEntity item && !item.hasPickUpDelay() && item.getItem().getItem() instanceof CorpsePartItem part) {
             List<Player> nearbyPlayers = item.level().getEntitiesOfClass(Player.class, item.getBoundingBox().inflate(8), e -> {
                 if (e instanceof Player p) {
                     StandPower power = StandPower.get(p);
-                    return power == null || power.getPowerType() == null;
+                    return power == null || power.getPowerType() == null ||
+                            CorpseData.get(p).getInventory().getPart(part.getType()).isEmpty();
                 } return false;
             });
             Player player = AddonUtil.getNearestEntity(nearbyPlayers, item);
@@ -81,6 +83,21 @@ public class GameplayEventHandler {
                 if (item.getRandom().nextFloat() < 0.1f)
                     player.level().addParticle(ModParticles.MENACING.get(), item.getRandomX(1), item.getRandomY() + 0.2, item.getRandomZ(1), 0, 0, 0);
             }
+        }
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOW)
+    public static void onItemPickup(ItemEntityPickupEvent.Pre event) {
+        pickupCorpse(event);
+    }
+
+    private static void pickupCorpse(ItemEntityPickupEvent.Pre event) {
+        if (event.getItemEntity().getItem().getItem() instanceof CorpsePartItem part && !event.getItemEntity().hasPickUpDelay()) {
+            var data = CorpseData.get(event.getPlayer());
+            var inventory = data.getInventory();
+            if (!inventory.getPart(part.getType()).isEmpty()) return;
+            inventory.putPart(event.getItemEntity().getItem().copy());
+            event.getItemEntity().getItem().shrink(1);
         }
     }
 
