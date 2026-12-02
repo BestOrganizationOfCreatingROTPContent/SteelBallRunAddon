@@ -7,11 +7,17 @@ import com.github.standobyte.jojo.powersystem.MovesetBuilder;
 import com.github.standobyte.jojo.powersystem.playerpower.PlayerPower;
 import com.github.standobyte.jojo.powersystem.standpower.StandStats;
 import com.github.standobyte.jojo.powersystem.standpower.type.StandCreationSource;
+import com.github.standobyte.jojo.powersystem.standpower.type.StandTypePersistentData;
+import com.github.standobyte.jojo.powersystem.unlockableskill.UnlockableSkill;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+
+import java.util.List;
 
 public class TuskPowerType extends ActedStandType {
     public TuskPowerType(StandStats[] stats, MovesetBuilder moveset, EntityType<? extends ActedStandEntity> standEntityType, ResourceLocation id) {
@@ -25,6 +31,34 @@ public class TuskPowerType extends ActedStandType {
 
     public static boolean hasSpin(LivingEntity user) {
         return PlayerPower.getPowerData(user, AddonPlayerPowers.SPIN).isPresent();
+    }
+
+    @Override
+    public StandTypePersistentData newDataInstance() {
+        return new StandTypePersistentData(this) {
+            @Override
+            public boolean _setSkillUnlocked(UnlockableSkill skill, boolean unlocked) {
+                if (skill.skillName.equals("act_4")) {
+                    _setSkillUnlocked("punch", unlocked);
+                    _setSkillUnlocked("heavy_punch", unlocked);
+                    _setSkillUnlocked("barrage", unlocked);
+                    _setSkillUnlocked("grab", unlocked);
+                    _setSkillUnlocked("guard", unlocked);
+                }
+                return super._setSkillUnlocked(skill, unlocked);
+            }
+
+            @Override
+            public void deserializeNBT(HolderLookup.Provider provider, CompoundTag nbt) {
+                super.deserializeNBT(provider, nbt);
+                boolean act4 = isSkillUnlocked("act_4");
+                _setSkillUnlocked("punch", act4);
+                _setSkillUnlocked("heavy_punch", act4);
+                _setSkillUnlocked("barrage", act4);
+                _setSkillUnlocked("grab", act4);
+                _setSkillUnlocked("guard", act4);
+            }
+        };
     }
 
     @Override

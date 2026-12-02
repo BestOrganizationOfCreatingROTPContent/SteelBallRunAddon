@@ -126,22 +126,23 @@ public class StandInitTusk {
                 // Act 2
                 .addSkill(StandUnlockableSkill.unlockableAbility("act_2", 75).prerequisiteSkill("act_1"))
                 .addSkill(StandUnlockableSkill.unlockableAbility("golden_rectangle", 50).prerequisiteSkill("act_2", "charge_nail_spin"))
+                .addSkill(StandUnlockableSkill.unlockableAbility("voids", 50).prerequisiteSkill("golden_rectangle"))
 
                 // Act 3
                 .addSkill(StandUnlockableSkill.unlockableAbility("act_3", 100).prerequisiteSkill("act_1","act_2"))
-                .addSkill(StandUnlockableSkill.unlockableAbility("create_wormhole", 75).prerequisiteSkill("act_3"))
+                .addSkill(StandUnlockableSkill.unlockableAbility("create_wormhole", 75).prerequisiteSkill("act_3", "golden_rectangle"))
                 .addSkill(StandUnlockableSkill.unlockableAbility("arm_wormhole", 100).prerequisiteSkill("create_wormhole"))
                 .addSkill(StandUnlockableSkill.unlockableAbility("head_wormhole", 100).prerequisiteSkill("create_wormhole"))
 
                 // Act 4
-                .addSkill(StandUnlockableSkill.unlockableAbility("act_4", 125).prerequisiteSkill("act_1","act_2", "act_3"))
-                .addSkill(StandUnlockableSkill.unlockableAbility("infinite_rotation_nail", 250).prerequisiteSkill("act_4"))
-                .addSkill(StandUnlockableSkill.unlockableAbility("space_distortion", 150).prerequisiteSkill("act_4"))
-                .addSkill(StandUnlockableSkill.startingAbility("punch").prerequisiteSkill("act_4"))
-                .addSkill(StandUnlockableSkill.startingAbility("heavy_punch").prerequisiteSkill("punch"))
-                .addSkill(StandUnlockableSkill.startingAbility("barrage").prerequisiteSkill("heavy_punch"))
-                .addSkill(StandUnlockableSkill.startingAbility("grab").prerequisiteSkill("barrage"))
-                .addSkill(StandUnlockableSkill.startingAbility("guard").prerequisiteSkill("grab"))
+                .addSkill(StandUnlockableSkill.unlockableAbility("act_4", 350).prerequisiteSkill("act_1","act_2", "act_3"))
+                .addSkill(StandUnlockableSkill.unlockableAbility("infinite_rotation_nail", 250).prerequisiteSkill("act_4", "create_wormhole"))
+                .addSkill(StandUnlockableSkill.unlockableAbility("space_distortion", 150).prerequisiteSkill("infinite_rotation_nail"))
+                .addSkill(StandUnlockableSkill.unlockableAbility("punch", 0).prerequisiteSkill("act_4"))
+                .addSkill(StandUnlockableSkill.unlockableAbility("heavy_punch", 0).prerequisiteSkill("punch"))
+                .addSkill(StandUnlockableSkill.unlockableAbility("barrage", 0).prerequisiteSkill("heavy_punch"))
+                .addSkill(StandUnlockableSkill.unlockableAbility("grab", 0).prerequisiteSkill("barrage"))
+                .addSkill(StandUnlockableSkill.unlockableAbility("guard", 0).prerequisiteSkill("grab"))
 
                 // 200x200, skill box 26х26, for default abilities 26 + 10 and for humanoid skills 26 + 5
                 // com/bocrc/ripples_balls/init/power/stands/StandInitTombOfTheBoom.java:91 for hot-swaps
@@ -165,6 +166,8 @@ public class StandInitTusk {
 
                     layout.setPosition("golden_rectangle", 				 40, 39);
                     layout.setConnectivityDirection("act_2", "golden_rectangle", Orientation.VERTICAL);
+                    layout.setPosition("voids", 				 40, 75);
+                    layout.setConnectivityDirection("voids", "golden_rectangle", Orientation.VERTICAL);
 
                     layout.setPosition("create_wormhole", 				 80, 39);
                     layout.setConnectivityDirection("act_3", "create_wormhole", Orientation.VERTICAL);
