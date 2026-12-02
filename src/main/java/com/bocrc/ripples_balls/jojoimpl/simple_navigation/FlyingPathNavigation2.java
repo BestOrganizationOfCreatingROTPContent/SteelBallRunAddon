@@ -46,7 +46,11 @@ public class FlyingPathNavigation2 extends PathNavigation2 {
     protected void moveTowards(Vec3 pos) {
         Vec3 move = pos.subtract(entity.position());
         float speed = getSpeed();
-        entity.setDeltaMovement(move.lengthSqr() > speed * speed ? move.normalize().scale(speed) : move);
+        Vec3 motion = move.lengthSqr() > speed * speed ? move.normalize().scale(speed) : move;
+        if (entity.horizontalCollision) {
+            motion = new Vec3(motion.x, Math.max(motion.y, speed), motion.z);
+        }
+        entity.setDeltaMovement(motion);
         turnTo(move);
     }
 

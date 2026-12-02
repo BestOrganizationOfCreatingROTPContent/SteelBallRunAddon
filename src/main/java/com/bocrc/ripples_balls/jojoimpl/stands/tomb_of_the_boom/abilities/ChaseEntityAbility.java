@@ -38,9 +38,11 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 
@@ -81,6 +83,10 @@ public class ChaseEntityAbility extends StandEntityAbility {
             if (target.getEntity() == null) return ConditionCheck.NEGATIVE;
 
             LivingEntity living = (LivingEntity) target.getEntity();
+            if (power.userStandEffects.getEffectsOfType(AddonStandEffects.EFFECT_MAGNET_BINDING.get()).anyMatch(bindingEffect -> bindingEffect.target == living)
+                    || stand.isPresent() && living.distanceTo(power.getUser()) > stand.get().getMaxRange()) {
+                return ConditionCheck.NEGATIVE;
+            }
             if (!living.isInvulnerable() && living.isAlive()) {
                 if (living instanceof Mob mob && mob.isNoAi()) return ConditionCheck.NEGATIVE;
                 return ConditionCheck.POSITIVE;
@@ -143,8 +149,9 @@ public class ChaseEntityAbility extends StandEntityAbility {
             ActionTarget target = LivingComponentAction.getAim(getPerformer()).getTarget();
             if (target.getEntity() instanceof LivingEntity targetEntity) {
                 StandEntity totb = stand.getSummonedStandEntity();
-                if (totb == null) return;
+                if (totb == null || totb.isManuallyControlled()) return;
                 totb.setCanFollowUser(false);
+                totb.stopRetraction();
                 curTarget = targetEntity;
             }
         }
@@ -187,46 +194,82 @@ public class ChaseEntityAbility extends StandEntityAbility {
         }
 
         private void actionInAutomaticMode(StandPower stand, StandEntity totb) {
-            if (curTarget == null)
+            if (curTarget == null) {
                 if (curTargetId != -1) curTarget = (LivingEntity) level().getEntity(curTargetId);
                 else return;
-            if (totb.followingUserIsEnabled()) {
-                totb.setCanFollowUser(false);
             }
+            if (curTarget == null) return;
             if (pathNavigation == null) {
                 pathNavigation = new FlyingPathNavigation2(totb);
             }
-            LivingEntity user = getPowerUser();
-            pathNavigation.range = (float) (totb.distanceTo(user) + totb.getMaxRangeForMovement(user));
+            pathNavigation.range = (float) (totb.distanceTo(getPowerUser()) + totb.getMaxRangeForMovement(getPowerUser()));
+            if (!curTarget.isAlive() || curTarget.distanceTo(getPowerUser()) > totb.getMaxRange()
+                    || stand.userStandEffects.getEffectsOfType(AddonStandEffects.EFFECT_MAGNET_BINDING.get()).anyMatch(bindingEffect -> bindingEffect.target == curTarget)
+                    || !Optional.ofNullable(pathNavigation.createPath(curTarget, 1)).map(Path::canReach).orElse(false)) {
+                LivingEntity lastTarget = curTarget;
+                List<Entity> nearbyEntities = level().getEntities(
+                        getPowerUser(),
+                        getPowerUser().getBoundingBox().inflate(totb.getMaxRange()),
+                        entity -> stand.userStandEffects.getEffectsOfType(AddonStandEffects.EFFECT_MAGNET_BINDING.get()).noneMatch(otherBindingEffect -> otherBindingEffect.target == entity)
+                                && entity instanceof LivingEntity
+                                && entity.isAlive()
+                                && entity.distanceTo(getPowerUser()) <= totb.getMaxRange()
+                                && entity != stand.getUser()
+                                && entity != totb
+                                && entity != lastTarget
+                                && Optional.ofNullable(pathNavigation.createPath(entity, 1)).map(Path::canReach).orElse(false));
+                if (nearbyEntities.isEmpty()) {
+                    setPhase(ActionPhase.PERFORM, 119);
+                    syncPhaseChanges();
+                    return;
+                }
+                Optional<Entity> magneticEntity = nearbyEntities.stream().filter(entity ->
+                        stand.userStandEffects.getEffectsOfType(AddonStandEffects.EFFECT_ENTITY_MAGNETS.get())
+                                .anyMatch(magnetsEffect -> magnetsEffect.getTarget() == entity)).min(Comparator.comparingDouble(entity -> entity.distanceToSqr(lastTarget)));
+                boolean curTargetIsMagnetic = stand.userStandEffects.getEffectsOfType(AddonStandEffects.EFFECT_ENTITY_MAGNETS.get())
+                        .anyMatch(magnetsEffect -> magnetsEffect.getTarget() == lastTarget);
+
+                curTarget = magneticEntity.isPresent() && curTargetIsMagnetic ? (LivingEntity) magneticEntity.get() : (LivingEntity) nearbyEntities.stream().min(Comparator.comparingDouble(entity -> entity.distanceToSqr(lastTarget))).get();
+            }
+            if (totb.followingUserIsEnabled()) {
+                totb.setCanFollowUser(false);
+            }
             pathNavigation.moveTo(curTarget, 1);
             pathNavigation.tick();
             Vec3 toTarget = totb.position().vectorTo(curTarget.position());
             if (pathNavigation.isDone()) {
                 float speed = pathNavigation.getSpeed();
                 totb.setDeltaMovement(toTarget.lengthSqr() > speed * speed ? toTarget.normalize().scale(speed) : toTarget);
+                if (totb.horizontalCollision) {
+                    totb.setDeltaMovement(totb.getDeltaMovement().x(), Math.max(totb.getDeltaMovement().y(), speed), totb.getDeltaMovement().z());
+                }
             }
             if (toTarget.lengthSqr() < 2.25d || totb.getBoundingBox().inflate(0.5).intersects(curTarget.getBoundingBox())) {
                 MagnetBindingEffect bindingEffect = new MagnetBindingEffect(curTarget, totb);
                 bindingEffect.withStand(stand);
                 bindingEffect.setChainLength(2d, 2d);
                 stand.userStandEffects.addEffect(bindingEffect);
+                LivingEntity lastTarget = curTarget;
                 List<Entity> nearbyEntities = level().getEntities(
                         getPowerUser(),
                         getPowerUser().getBoundingBox().inflate(totb.getMaxRange()),
                         entity -> bindingEffect.getTarget() != entity
                                 && stand.userStandEffects.getEffectsOfType(AddonStandEffects.EFFECT_MAGNET_BINDING.get()).noneMatch(otherBindingEffect -> otherBindingEffect.target == entity)
                                 && entity instanceof LivingEntity
+                                && entity.isAlive()
+                                && entity.distanceTo(getPowerUser()) <= totb.getMaxRange()
                                 && entity != stand.getUser()
                                 && entity != totb
-                                && entity != curTarget);
+                                && entity != lastTarget
+                                && Optional.ofNullable(pathNavigation.createPath(entity, 1)).map(Path::canReach).orElse(false));
                 if (!nearbyEntities.isEmpty()) {
                     Optional<Entity> magneticEntity = nearbyEntities.stream().filter(entity ->
                             stand.userStandEffects.getEffectsOfType(AddonStandEffects.EFFECT_ENTITY_MAGNETS.get())
-                                    .anyMatch(magnetsEffect -> magnetsEffect.getTarget() == entity)).findFirst();
+                                    .anyMatch(magnetsEffect -> magnetsEffect.getTarget() == entity)).min(Comparator.comparingDouble(entity -> entity.distanceToSqr(lastTarget)));
                     boolean curTargetIsMagnetic = stand.userStandEffects.getEffectsOfType(AddonStandEffects.EFFECT_ENTITY_MAGNETS.get())
-                            .anyMatch(magnetsEffect -> magnetsEffect.getTarget() == curTarget);
+                            .anyMatch(magnetsEffect -> magnetsEffect.getTarget() == lastTarget);
 
-                    curTarget = magneticEntity.isPresent() && curTargetIsMagnetic ? (LivingEntity) magneticEntity.get() : (LivingEntity) nearbyEntities.getFirst();
+                    curTarget = magneticEntity.isPresent() && curTargetIsMagnetic ? (LivingEntity) magneticEntity.get() : (LivingEntity) nearbyEntities.stream().min(Comparator.comparingDouble(entity -> entity.distanceToSqr(lastTarget))).get();
                 } else {
                     setPhase(ActionPhase.PERFORM, 119);
                     syncPhaseChanges();
@@ -256,7 +299,7 @@ public class ChaseEntityAbility extends StandEntityAbility {
             }
             StandPower stand = StandPower.get(powerUser.getEntityLiving(level()));
             StandEntity totb = stand != null ? stand.getSummonedStandEntity() : null;
-            if (totb == null) return;
+            if (totb == null || stand.getSummonedStandEntity().isManuallyControlled()) return;
             totb.setCanFollowUser(true);
             totb.retract();
             totb.updateNoPhysics();
