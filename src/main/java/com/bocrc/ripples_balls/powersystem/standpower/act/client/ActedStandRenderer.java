@@ -41,6 +41,14 @@ public class ActedStandRenderer<
     }
 
     @Override
+    public void doRender(T entity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource bufferSource, int light) {
+        if (model.right_arm == null || model.left_arm == null) {
+            entity.clientStuff.barrageSwings.barrageSwings.clear();
+        }
+        super.doRender(entity, entityYaw, partialTicks, poseStack, bufferSource, light);
+    }
+
+    @Override
     public M getEntityModel(StandSkin standSkin) {
         int act = Math.max(ClientActCache.clientAct(), 0) + 1;
         M model = standSkin != null ?  this.createStandModel(standSkin.getModelDef(standSkin.standTypeId.withSuffix("_act" + act)))  : null;

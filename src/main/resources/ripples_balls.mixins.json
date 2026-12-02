@@ -70,6 +70,7 @@
     "client.LevelRendererMixin",
     "client.LivingEntityRendererMixin",
     "client.MarkerOffsetMixin",
+    "client.OnFrameApplyEntityAnimActMixin",
     "client.PigRendererMixin",
     "client.PlayerInfoMixin",
     "client.PlayerItemInHandLayerMixin",
