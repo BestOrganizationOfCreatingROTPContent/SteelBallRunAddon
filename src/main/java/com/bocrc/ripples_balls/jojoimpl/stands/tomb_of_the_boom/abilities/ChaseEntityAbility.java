@@ -25,6 +25,7 @@ import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntity;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntityAbility;
 import com.github.standobyte.jojo.subsystems.target.ActionTarget;
 import com.github.standobyte.jojo.subsystems.target.HitResultUtil;
+import com.github.standobyte.v1_21_4_stuff.GuiScissor;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.gui.GuiGraphics;
@@ -108,7 +109,9 @@ public class ChaseEntityAbility extends StandEntityAbility {
 
     public static void cl_renderStand(StandSkin skin, LivingEntity user, GuiGraphics guiGraphics, float x, float y, int color) {
         PoseStack poseStack = guiGraphics.pose();
-        guiGraphics.enableScissor((int) x, (int) y, (int) x + 16, (int) y + 16);
+        GuiScissor.enableScissor(guiGraphics, (int) x, (int) y, (int) x + 16, (int) y + 16);
+        poseStack.pushPose();
+        poseStack.translate(0, 0, ABILITY_ICON_BLIT_OFFSET);
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
 
@@ -116,12 +119,9 @@ public class ChaseEntityAbility extends StandEntityAbility {
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         if (user != null) {
-            poseStack.pushPose();
-            poseStack.scale(1f, 1f, 1);
-            poseStack.translate(x, y, 0);
             ClientUtil.renderEntityFace(poseStack, x + 4, y + 10, user, color, false);
-            poseStack.popPose();
         }
+        poseStack.popPose();
         guiGraphics.disableScissor();
     }
 

@@ -1,7 +1,11 @@
 package com.bocrc.ripples_balls.init.power.stands;
 
 import com.bocrc.ripples_balls.init.power.AddonStandAbilities;
+import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.abilities.ChaseEntityAbility;
 import com.bocrc.ripples_balls.powersystem.standpower.type.TombOfTheBoomPowerType;
+import com.github.standobyte.jojo.client.standskin.StandSkin;
+import com.github.standobyte.jojo.client.standskin.sprites.AbilityIconSprites;
+import com.github.standobyte.jojo.client.ui.skill_tree.StandSkillIconRenderer;
 import com.github.standobyte.jojo.client.ui.utils.Orientation;
 import com.github.standobyte.jojo.init.power.ModStandAbilities;
 import com.github.standobyte.jojo.powersystem.MovesetBuilder;
@@ -9,6 +13,9 @@ import com.github.standobyte.jojo.powersystem.ability.controls.InputKey;
 import com.github.standobyte.jojo.powersystem.ability.controls.InputMethod;
 import com.github.standobyte.jojo.powersystem.standpower.StandStats;
 import com.github.standobyte.jojo.powersystem.standpower.StandUnlockableSkill;
+import com.github.standobyte.jojo.powersystem.unlockableskill.UnlockableSkill;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.ApiStatus;
 
@@ -67,7 +74,15 @@ public class StandInitTombOfTheBoom {
                     .addSkill(StandUnlockableSkill.unlockableAbility("absorb_iron_from_item", 15).prerequisiteSkill("absorb_iron"))
                     .addSkill(StandUnlockableSkill.unlockableAbility("magnify_particles", 35).withAbility("cancel_magnify_particles"))
                     .addSkill(StandUnlockableSkill.unlockableAbility("magnet_binding", 60).withAbility("cancel_magnet_binding"))
-                    .addSkill(StandUnlockableSkill.unlockableAbility("chase_target", 30).prerequisiteSkill("magnet_binding"))
+                    .addSkill(StandUnlockableSkill.unlockableAbility("chase_target", 30).prerequisiteSkill("magnet_binding").withIconRender(new StandSkillIconRenderer() {
+                        @Override
+                        public void drawSkillIcon(UnlockableSkill skill, AbilityIconSprites abilityIconSprites, StandSkin standSkin,
+                                                  GuiGraphics guiGraphics, int x, int y, boolean drawAsSilhouette) {
+                            ChaseEntityAbility.cl_renderStand(standSkin, Minecraft.getInstance().player, guiGraphics, x, y,
+                                    StandSkillIconRenderer.skillSpriteColor(drawAsSilhouette));
+                            StandSkillIconRenderer.super.drawSkillIcon(skill, abilityIconSprites, standSkin, guiGraphics, x, y, drawAsSilhouette);
+                        }
+                    }))
                     .addSkill(StandUnlockableSkill.unlockableAbility("entity_magnets", 70).withAbility("cancel_entity_magnets"))
                     .addSkill(StandUnlockableSkill.unlockableAbility("projectile_magnets", 35).prerequisiteSkill("entity_magnets"))
                     .addSkill(StandUnlockableSkill.unlockableAbility("projectile_share_magnetism", 45).prerequisiteSkill("entity_magnets"))

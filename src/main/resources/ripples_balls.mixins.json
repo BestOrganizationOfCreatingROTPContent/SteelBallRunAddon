@@ -56,7 +56,6 @@
     "client.CharacterProfileScreenMixin",
     "client.ChestedHorseRendererMixin",
     "client.DinoItemRendererMixin",
-    "client.DrawStandSkillIconMixin",
     "client.ElytraLayerMixin",
     "client.EntityRenderDispatcherMixin",
     "client.HemispatialNeglectSoundEngineMixin",
