@@ -1,0 +1,8 @@
+{
+  "stand_skin.name": "20th Century BOY",
+  "stand_skin.desc": "Базовый скин",
+
+  "jojo_ripples.skill.20thcb_defense": "Абсолютная Защита",
+  "jojo_ripples.skill.20thcb_defense.desc": "Вы становитесь неуязвимы, в то же время Вы не можете двигаться или использовать предметы.",
+  "jojo_ripples.skill.20thcb_defense.controls": "С призванным стендом"
+}
