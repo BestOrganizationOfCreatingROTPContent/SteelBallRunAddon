@@ -5,11 +5,15 @@ import com.bocrc.ripples_balls.init.power.AddonStandEffects;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 import com.github.standobyte.jojo.powersystem.ability.EntityActionAbility;
+import com.github.standobyte.jojo.powersystem.ability.controls.InputMethod;
+import com.github.standobyte.jojo.powersystem.ability.input.ActionInputBuffer.BufferingState;
 import com.github.standobyte.jojo.powersystem.entityaction.ActionAnimIdentifier;
 import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
+import com.github.standobyte.jojo.powersystem.entityaction.HeldInput;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
@@ -36,6 +40,13 @@ public class CSSelectGrid extends EntityActionAbility implements FirstPersonPart
     public ActionAnimIdentifier getEntityAnim(EntityActionInstance action) {
         if (action.getPowerUser() instanceof LivingEntity user && user.getMainArm() == HumanoidArm.LEFT) return HOLD_ANIM_LEFT;
         return HOLD_ANIM;
+    }
+
+    @Override
+    public HeldInput onKeyPress(Level level, LivingEntity user, FriendlyByteBuf extraClientInput, InputMethod inputMethod, float clickHoldResolveTime, BufferingState bufferingState) {
+        HeldInput heldInput = super.onKeyPress(level, user, extraClientInput, inputMethod, clickHoldResolveTime, bufferingState);
+        selectAimedCell(level, user);
+        return heldInput;
     }
 
     private static void selectAimedCell(Level level, LivingEntity user) {
