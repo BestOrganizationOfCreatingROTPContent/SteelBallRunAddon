@@ -17,13 +17,12 @@ import net.minecraft.world.entity.LivingEntity;
 
 @Mixin(HumanoidArmorLayer.class)
 public class HumanoidArmorLayerMixin {
-
-	@Inject(method = "renderArmorPiece", at = @At(
+	@Inject(method = "renderArmorPiece(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/EquipmentSlot;ILnet/minecraft/client/model/HumanoidModel;FFFFFF)V", at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/client/renderer/entity/layers/HumanoidArmorLayer;setPartVisibility(Lnet/minecraft/client/model/HumanoidModel;Lnet/minecraft/world/entity/EquipmentSlot;)V",
 			shift = At.Shift.AFTER))
 	private void ripples_balls$hideSeveredArmor(PoseStack poseStack, MultiBufferSource buffer, LivingEntity entity, EquipmentSlot slot,
-			int packedLight, HumanoidModel<?> model, CallbackInfo ci) {
+			int packedLight, HumanoidModel<?> model, float limbSwing, float limbSwingAmount, float partialTick, float ageInTicks, float netHeadYaw, float headPitch, CallbackInfo ci) {
 		LivingBodyPartsData data = LivingBodyPartsData.getExisting(entity);
 		if (data == null) return;
 
