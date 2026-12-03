@@ -16,6 +16,9 @@
   "ripples_balls.config.enableSpoilerStands": "Enable Spoiler Stands",
   "ripples_balls.config.enableSpoilerStands.tooltip": "Enables stands these aren't shown in the anime yet.",
   "ripples_balls.config.enableSpoilerStands.tooltip2": "Note: This affects every player on the server",
+  "ripples_balls.options.common.spin": "Spin",
+  "ripples_balls.config.spinExpMultiplier": "Spin Experience Multiplier",
+  "ripples_balls.config.spinExpMultiplier.tooltip": "Multiplies gain experience from spin moves.",
 
   "ripples_balls.wip": "%s is not implemented yet",
   "item.jojo_ripples.stand_disc.stand_author": "Stand created by: %s",

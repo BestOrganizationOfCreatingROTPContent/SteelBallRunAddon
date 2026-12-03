@@ -1,8 +1,8 @@
 package com.bocrc.ripples_balls.jojoimpl.spin.base_spin;
 
 import com.bocrc.ripples_balls.RipplesAddon;
-import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
 import com.bocrc.ripples_balls.init.AddonAchievements;
+import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
 import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.playerpower.PlayerPowerData;
 import com.github.standobyte.jojo.util.objects_java.Lerp;
@@ -55,7 +55,8 @@ public class SpinData extends PlayerPowerData {
     }
 
     public void addSpinMastery(Entity user, float spinMastery){
-        this.spinMastery = Math.min(this.spinMastery + spinMastery, getMaxSpinMasteryPossible());
+        float multiplier = RipplesAddon.config.getCommon().spinExpMultiplier.getAsFloat();
+        this.spinMastery = Math.min(this.spinMastery + spinMastery * multiplier, getMaxSpinMasteryPossible());
         if (user instanceof ServerPlayer player) {
             syncToPlayer(player);
         }

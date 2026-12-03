@@ -16,6 +16,9 @@
   "ripples_balls.config.enableSpoilerStands": "Включить Стенды-Спойлеры",
   "ripples_balls.config.enableSpoilerStands.tooltip": "Возвращает стенды, которые ещё не были показаны в аниме.",
   "ripples_balls.config.enableSpoilerStands.tooltip2": "Примечание: Данная настройка влияет на каждого игрока на сервере",
+  "ripples_balls.options.common.spin": "Вращение",
+  "ripples_balls.config.spinExpMultiplier": "Множитель Опыта Вращения",
+  "ripples_balls.config.spinExpMultiplier.tooltip": "Преумножает получаемый опыт от способностей Вращения.",
 
   "ripples_balls.wip": "%s ещё не сделано",
   "item.jojo_ripples.stand_disc.stand_author": "Стенд создан: %s",

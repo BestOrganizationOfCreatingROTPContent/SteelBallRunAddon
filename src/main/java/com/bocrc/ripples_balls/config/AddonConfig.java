@@ -6,6 +6,7 @@ import com.bocrc.ripples_balls.network.toClient.RefreshAddonTabPacket;
 import com.bocrc.ripples_balls.util.AddonUtil;
 import com.github.standobyte.jojo.config.core.types.ClientConfigKeyBinding;
 import com.github.standobyte.jojo.config.core.types.ConfigBool;
+import com.github.standobyte.jojo.config.core.types.ConfigFloat;
 import com.github.standobyte.jojo.config.internal.ConfigEventHandler;
 import com.github.standobyte.jojo.config.internal.ConfigNetworkFunctions;
 import com.github.standobyte.jojo.core.JojoRegistries;
@@ -43,5 +44,7 @@ public class AddonConfig {
                         RefreshAddonTabPacket.refreshTab();
                     }
                 }, true);
+
+        public final ConfigFloat spinExpMultiplier = new ConfigFloat(1.0f);
     }
 }

@@ -1,11 +1,7 @@
 package com.bocrc.ripples_balls.client;
 
 import com.bocrc.ripples_balls.RipplesAddon;
-import com.bocrc.ripples_balls.client.entityrenderer.CorpseRenderer;
-import com.bocrc.ripples_balls.client.entityrenderer.KamikazeBeltLayer;
-import com.bocrc.ripples_balls.client.entityrenderer.NailProjectileRenderer;
-import com.bocrc.ripples_balls.client.entityrenderer.VoidEntityRenderer;
-import com.bocrc.ripples_balls.client.entityrenderer.WormholeEntityRenderer;
+import com.bocrc.ripples_balls.client.entityrenderer.*;
 import com.bocrc.ripples_balls.client.renderitem.SteelBallRenderer;
 import com.bocrc.ripples_balls.client.ui.ActSelectionWheel;
 import com.bocrc.ripples_balls.client.ui.screen_jojomenu.SBRMenuTabs;
@@ -145,6 +141,9 @@ public class ClientSetUp {
                     spoilerButton.tooltip.setTitle(spoilerMessage.copy().withStyle(ChatFormatting.BOLD));
                     spoilerButton.tooltip.body.add(Component.translatable("ripples_balls.config.enableSpoilerStands.tooltip2")
                             .withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
+
+                    helper.addCategoryTitle(Component.translatable("ripples_balls.options.common.spin"));
+                    helper.addNumericField(RipplesAddon.config.getCommon().spinExpMultiplier, ModConfigType.COMMON, null);
                 }
                 case STANDS -> {
                     if (standInStandTab instanceof ActedStandType actedStand) {
