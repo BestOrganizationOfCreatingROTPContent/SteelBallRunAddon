@@ -145,7 +145,7 @@
   },
   "bnrwk_bomb_pop": {
     "subtitle": "ripples_balls.subtitle.bnrwk_bomb_pop",
-    "sounds": [ { "name": "minecraft:entity.chicken.egg", "type": "event" } ]
+    "sounds": [ "ripples_balls:bnrwk/bomb_pop" ]
   },
   "wired_shot": {
     "subtitle": "ripples_balls.subtitle.wired_shot",
