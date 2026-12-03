@@ -1,7 +1,6 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.entity;
 
 import com.bocrc.ripples_balls.init.AddonSoundEvents;
-import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.ProjectileWithTracer;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.ability.InfiniteRotationBarrageAbility;
@@ -11,6 +10,7 @@ import com.bocrc.ripples_balls.util.AddonUtil;
 import com.github.standobyte.jojo.customobjects.entity_projectile.ModdedProjectileEntity;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.subsystems.target.ActionTarget;
+import net.minecraft.core.Direction;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.entity.EntityType;
@@ -53,7 +53,7 @@ public class NailProjectile extends ModdedProjectileEntity implements Projectile
     }
 
     public void setSpinCharge(int spinCharge){
-        RipplesAddon.getLogger().debug("Set spinCharge to {}", spinCharge);
+//        RipplesAddon.getLogger().debug("Set spinCharge to {}", spinCharge);
         this.spinCharge = spinCharge;
     }
 
@@ -87,13 +87,13 @@ public class NailProjectile extends ModdedProjectileEntity implements Projectile
         if (isGoldenRectangle && !leftHole && !level().isClientSide() && getOwner() != null
                 && ActDataStandEffect.currentAct(StandPower.get(getOwner())) == 1) {
             leftHole = true;
-            spawnVoid(entityRayTraceResult.getLocation());
+            spawnVoid(entityRayTraceResult.getLocation(), null);
         }
         super.onHitEntity(entityRayTraceResult);
     }
 
-    private void spawnVoid(Vec3 landedAt) {
-        VoidEntity voidEntity = new VoidEntity(getOwner(), level(), landedAt);
+    private void spawnVoid(Vec3 landedAt, Direction face) {
+        VoidEntity voidEntity = new VoidEntity(getOwner(), level(), landedAt, face);
         StandPower standPower = StandPower.get(getOwner());
         if (standPower != null) {
             AddonUtil.applyStandStatsToProjectile(standPower, voidEntity);
@@ -115,7 +115,9 @@ public class NailProjectile extends ModdedProjectileEntity implements Projectile
             int act = ActDataStandEffect.currentAct(StandPower.get(getOwner()));
             if (act == 1) {
                 leftHole = true;
-                spawnVoid(blockRayTraceResult.getLocation());
+                spawnVoid(blockRayTraceResult.getLocation(), blockRayTraceResult.getDirection());
+                discard();
+                return;
             }
             else if (act == 2) {
                 leftHole = true;

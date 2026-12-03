@@ -4,6 +4,7 @@ import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.client.entityrenderer.CorpseRenderer;
 import com.bocrc.ripples_balls.client.entityrenderer.KamikazeBeltLayer;
 import com.bocrc.ripples_balls.client.entityrenderer.NailProjectileRenderer;
+import com.bocrc.ripples_balls.client.entityrenderer.VoidEntityRenderer;
 import com.bocrc.ripples_balls.client.entityrenderer.WormholeEntityRenderer;
 import com.bocrc.ripples_balls.client.renderitem.SteelBallRenderer;
 import com.bocrc.ripples_balls.client.ui.ActSelectionWheel;
@@ -233,11 +234,7 @@ public class ClientSetUp {
                 .initResourceModel(RipplesAddon.resLoc("wormhole"), SimpleEntityModel::new, true)
                 .initTexture(RipplesAddon.resLoc("textures/entity/wormhole.png"), true)
                 .setDefaultSkinId(AddonStands.TUSK.getId()));
-        // todo separate model for the void
-        event.registerEntityRenderer(AddonEntityTypes.VOID.get(), ctx -> new WormholeEntityRenderer<>(ctx)
-                .initResourceModel(RipplesAddon.resLoc("wormhole"), SimpleEntityModel::new, true)
-                .initTexture(RipplesAddon.resLoc("textures/entity/wormhole.png"), true)
-                .setDefaultSkinId(AddonStands.TUSK.getId()));
+        event.registerEntityRenderer(AddonEntityTypes.VOID.get(), VoidEntityRenderer::new);
         event.registerEntityRenderer(AddonEntityTypes.EXPLOSIVE.get(), ctx -> new ThrownItemRenderer<>(ctx, 1f, false));
         event.registerEntityRenderer(AddonEntityTypes.CHOCO_SPIKE_NEEDLE.get(), ctx -> new SimpleEntityRenderer<>(ctx)
                 .initResourceModel(RipplesAddon.resLoc("choco_spike_needle"), SimpleEntityModel::new, false)
