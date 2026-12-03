@@ -15,6 +15,7 @@ import com.github.standobyte.jojo.powersystem.playerpower.PlayerPower;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Saddleable;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.ProjectileDeflection;
 import net.minecraft.world.item.DyeItem;
@@ -29,7 +30,10 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
 import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingHealEvent;
+import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.event.tick.EntityTickEvent;
 
 import java.util.Optional;
 import java.util.UUID;
@@ -37,11 +41,15 @@ import java.util.UUID;
 @EventBusSubscriber
 public class SpinGameplayEventHandler {
 
-    public static boolean knowsSteelBallCreationTechnique(Optional<PlayerPower> power) {
+    public static boolean hasSpin(Optional<PlayerPower> power) {
         return power.isPresent()
                 && power.get().getPowerType() == AddonPlayerPowers.SPIN.get()
-                && (power.get().getCurTypeData() != null
-                && power.get().getCurTypeData().isSkillUnlocked("ball_creation"));
+                && (power.get().getCurTypeData() != null);
+    }
+
+    public static boolean knowsSteelBallCreationTechnique(Optional<PlayerPower> power) {
+        return hasSpin(power)
+                && power.get().getCurTypeData().isSkillUnlocked("ball_creation");
     }
 
     public static boolean itemsCanBeCraftedToSteelBall(ItemStack mainHandStack, ItemStack offHandStack) {
@@ -101,6 +109,7 @@ public class SpinGameplayEventHandler {
         }
 
     }
+
     @SubscribeEvent
     public static void ricochetProjectile(ProjectileImpactEvent event) {
         HitResult result = event.getRayTraceResult();
@@ -118,5 +127,45 @@ public class SpinGameplayEventHandler {
             }
         }
     }
+
+    // TODO add mastery when entity nearby heal
+    @SubscribeEvent
+    public static void gainMasteryFromSelfHeals(LivingHealEvent event) {
+        LivingEntity livingEntity = event.getEntity();
+        if (livingEntity.level().isClientSide()) return;
+        Optional<PlayerPower> power = PlayerPower.getOptional(livingEntity);
+        if (hasSpin(power)) {
+            SpinData data = PlayerPower.get(livingEntity).getCurTypeData(AddonPlayerPowers.SPIN).orElse(null);
+            if (data == null) return;
+            data.addSpinMastery(livingEntity, Math.clamp(event.getAmount(), 0, 100));
+        }
+    }
+
+    // TODO add mastery when entity nearby survives effect
+    @SubscribeEvent
+    public static void gainMasteryFromSurvivingEffect(MobEffectEvent.Expired event) {
+        LivingEntity livingEntity = event.getEntity();
+        if (livingEntity.level().isClientSide()) return;
+        Optional<PlayerPower> power = PlayerPower.getOptional(livingEntity);
+        if (hasSpin(power)) {
+            SpinData data = PlayerPower.get(livingEntity).getCurTypeData(AddonPlayerPowers.SPIN).orElse(null);
+            if (data == null || event.getEffectInstance() == null || event.getEffectInstance().getEffect().value().isBeneficial()) return;
+            data.addSpinMastery(livingEntity, Math.clamp((int)Math.ceil(event.getEffectInstance().duration/1200f), 0, 100));
+        }
+    }
+
+    @SubscribeEvent
+    public static void gainMasteryFromRidingMount(EntityTickEvent.Post event) {
+        Entity entity = event.getEntity();
+        if (entity.level().isClientSide()) return;
+        if (entity instanceof Saddleable && entity instanceof LivingEntity livingEntity) {
+            if (livingEntity.getControllingPassenger() == null) return;
+            SpinData data = PlayerPower.get(livingEntity.getControllingPassenger()).getCurTypeData(AddonPlayerPowers.SPIN).orElse(null);
+            if (data == null
+                    || livingEntity.getKnownMovement().length() <= 0.15f) return;
+            data.addSpinMastery(livingEntity.getControllingPassenger(), 1f);
+        }
+    }
+
 
 }
