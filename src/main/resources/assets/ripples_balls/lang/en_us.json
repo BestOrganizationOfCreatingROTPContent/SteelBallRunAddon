@@ -3,7 +3,7 @@
 
   "ripples_balls.config.title": "Steel Ball Run Addon",
   "ripples_balls.spoiler_warning.title": "Spoiler Stands",
-  "ripples_balls.spoiler_warning.desc": "Some stands of this addon come from the parts of Steel Ball Run the anime hasn't shown yet. Do you want to play with them?\n\nYou can change it later in the RotP settings: Steel Ball Run Addon -> Common tab -> Enable Spoiler Stands.",
+  "ripples_balls.spoiler_warning.desc": "Some stands of this addon come from the parts of Steel Ball Run the anime hasn't shown yet. Do you want to disable them?\n\nYou can change it later in the RotP settings: Steel Ball Run Addon -> Common tab -> Enable Spoiler Stands.",
   "ripples_balls.spoiler_warning.yes": "Play with spoilers",
   "ripples_balls.spoiler_warning.no": "No spoilers",
   "ripples_balls.spoiler_warning.creative_tab": "Spoiler stands are disabled",
@@ -35,10 +35,10 @@
   "jojo_ripples.species.dinosaur": "Dinosaur",
 
   "stand.ripples_balls.ball_breaker": "Ball Breaker",
-  "stand.ripples_balls.ball_breaker.desc": "The ultimate form of the Spin, born from a perfect rotation",
+  "stand.ripples_balls.ball_breaker.desc": "The ultimate form of the Spin, born from a perfect rotation.",
 
   "stand.ripples_balls.bnrwk": "Boku no Rhythm wo Kiitekure",
-  "stand.ripples_balls.bnrwk.desc": "A mid-ranged stand which can put bombs into any material he touches",
+  "stand.ripples_balls.bnrwk.desc": "A mid-ranged stand which can put bombs into any material he touches.",
   "entity.ripples_balls.bnrwk_bomb": "Bomb",
 
   "item.ripples_balls.explosive": "Explosive",
@@ -51,7 +51,7 @@
   "tooltip.ripples_balls.has_bombs": "Has bombs",
 
   "stand.ripples_balls.catch_tr": "Catch the Rainbow",
-  "stand.ripples_balls.catch_tr.desc": "A power-type mask Stand that allows its user to manipulate the raindrops to its own purposes being able even of meld with the rain",
+  "stand.ripples_balls.catch_tr.desc": "A power-type mask Stand that allows its user to manipulate the raindrops to its own purposes being able even of meld with the rain.",
   "item.ripples_balls.rain_knife": "Rain blade",
   "death.attack.ripplez_rain": "%s's been rained to death",
   "death.attack.ripplez_rain.player": "%s was rained to death by %s",
@@ -59,13 +59,13 @@
   "death.attack.ripplez_rain.entity.item": "%s was rained by %s using %s",
 
   "stand.ripples_balls.chocolate_disco": "Chocolate Disco",
-  "stand.ripples_balls.chocolate_disco.desc": "An armlet Stand that projects a coordinate grid on the ground. By pressing buttons on the armlet, the user can instantly teleport any flying projectile or object to the cell, redirecting attacks with absolute precision",
+  "stand.ripples_balls.chocolate_disco.desc": "An armlet Stand that projects a coordinate grid on the ground. By pressing buttons on the armlet, the user can instantly teleport any flying projectile or object to the cell, redirecting attacks with absolute precision.",
 
   "stand.ripples_balls.civil_war": "Civil War",
   "stand.ripples_balls.civil_war.desc": "Brings back everything its victims have abandoned and feel guilty about, burying them under their own guilt",
 
   "stand.ripples_balls.cream_starter": "Cream Starter",
-  "stand.ripples_balls.cream_starter.desc": "A power-type item Stand, this spray can can turn meat into a type of cream that allows its user to use it in the most convenient way. Unlike other stands it can be seen and used by no-Stand Users",
+  "stand.ripples_balls.cream_starter.desc": "A power-type item Stand, this spray can can turn meat into a type of cream that allows its user to use it in the most convenient way. Unlike other stands it can be seen and used by no-Stand Users.",
   "item.ripples_balls.cream_starter": "Cream Starter",
   "item.ripples_balls.meat_mask": "Meat Mask",
   "item.ripples_balls.meat_mask_used": "Meat Mask of %s",
@@ -80,10 +80,10 @@
   "death.attack.ripplez_rotten.entity.item": "%s's meat has been rotted by %s using %s",
 
   "stand.ripples_balls.d4c": "Dirty Deeds Done Dirt Cheap",
-  "stand.ripples_balls.d4c.desc": "Lets the user travel between parallel worlds when caught between two objects",
+  "stand.ripples_balls.d4c.desc": "Lets the user travel between parallel worlds when caught between two objects.",
 
   "stand.ripples_balls.hey_ya": "Hey Ya!",
-  "stand.ripples_balls.hey_ya.desc": "It has no combat ability and does nothing but cheer its user on - yet absurd luck follows them everywhere",
+  "stand.ripples_balls.hey_ya.desc": "It has no combat ability and does nothing but cheer its user on - yet absurd luck follows them everywhere.",
   "ripples_balls.hey_ya.save": "You're still standing!",
 
   "stand.ripples_balls.mandom": "Mandom",
@@ -94,11 +94,11 @@
   "ripples_balls.scary_monsters.no_full_form": "Full Form is not unlocked yet",
   "entity.ripples_balls.scary_monsters_walkable_minion": "Dinosaur",
   "entity.ripples_balls.scary_monsters_flyable_minion": "Dimorphodon",
-  "entity.ripples_balls.scary_monsters_swimmable_minion": "Spinosaur",
+  "entity.ripples_balls.scary_monsters_swimmable_minion": "Spinosaurus",
   "item.ripples_balls.dino_item.tooltip": "Dinosaurified",
 
   "stand.ripples_balls.silent_way": "In a Silent Way",
-  "stand.ripples_balls.silent_way.desc": "An humanoid Stand type with the ability to store sound and create sound constructs that can be used as hazards",
+  "stand.ripples_balls.silent_way.desc": "An humanoid Stand type with the ability to store sound and create sound constructs that can be used as hazards.",
   "ripples_balls.screen.sound_selection_wheel": "Select Sound",
   "ripples_balls.wae.sounds.none": "None",
   "ripples_balls.wae.sounds.burn": "Burn",
@@ -114,13 +114,13 @@
   "ripples_balls.sound_amount": "Amount: %s",
 
   "stand.ripples_balls.sugar_mountain": "Sugar Mountain",
-  "stand.ripples_balls.sugar_mountain.desc": "A spring that returns more than you threw in, as long as you spend it all before sunset",
+  "stand.ripples_balls.sugar_mountain.desc": "A spring that returns more than you threw in, as long as you spend it all before sunset.",
 
   "stand.ripples_balls.tattoo_you": "Tattoo You!",
-  "stand.ripples_balls.tattoo_you.desc": "A tattoo shared by a group of users, letting them pass through each other's bodies",
+  "stand.ripples_balls.tattoo_you.desc": "A tattoo shared by a group of users, letting them pass through each other's bodies.",
 
   "stand.ripples_balls.ticket_to_ride": "Ticket to Ride",
-  "stand.ripples_balls.ticket_to_ride.desc": "A phenomenon around the Saint's Corpse that turns misfortune somewhere else",
+  "stand.ripples_balls.ticket_to_ride.desc": "A phenomenon around the Saint's Corpse that turns misfortune somewhere else.",
 
   "stand.ripples_balls.tomb_of_the_boom": "Tomb of the Boom",
   "stand.ripples_balls.tomb_of_the_boom.desc": "A mid-ranged stand that seems to have power of magnetism. They have control over metal and even can control it contained in such finely dispersed particles as sand.",
@@ -131,10 +131,10 @@
   "ripples_balls.gui.totb_disguise.confirm": "Confirm",
 
   "stand.ripples_balls.tubular_bells": "Tubular Bells",
-  "stand.ripples_balls.tubular_bells.desc": "Turns metal objects into balloon animals that come back as metal when they reach their target",
+  "stand.ripples_balls.tubular_bells.desc": "Turns metal objects into balloon animals that come back as metal when they reach their target.",
 
   "stand.ripples_balls.tusk": "Tusk",
-  "stand.ripples_balls.tusk.desc": "A Stand awakened by the Spin that grows through four Acts. It fires its user's fingernails as spinning bullets",
+  "stand.ripples_balls.tusk.desc": "A Stand awakened by the Spin that grows through four Acts. It fires its user's fingernails as spinning bullets.",
   "ripples_balls.screen.act_selection_wheel": "Select Act",
   "ripples_balls.act_wheel.locked": "Locked",
   "ripples_balls.message.act_locked": "This act is not unlocked yet",
@@ -190,7 +190,7 @@
   "ripples_balls.subtitle.twenty_redirect": "Redirect Damage",
 
   "stand.ripples_balls.wired": "Wired",
-  "stand.ripples_balls.wired.desc": "Two hooked cables in the mouth. Can also be sent through water cauldron and used to fish",
+  "stand.ripples_balls.wired.desc": "Two hooked cables in the mouth. Can also be sent through water cauldron and used to fish.",
   "ripples_balls.message.hook_busy": "This hook is already in use",
   "ripples_balls.message.hook_holding": "A hook is holding something",
   "ripples_balls.message.no_bait_spot": "Nothing like that bait is lying around",
