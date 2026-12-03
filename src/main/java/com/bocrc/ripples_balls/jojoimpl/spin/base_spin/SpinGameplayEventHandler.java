@@ -159,11 +159,11 @@ public class SpinGameplayEventHandler {
         Entity entity = event.getEntity();
         if (entity.level().isClientSide()) return;
         if (entity instanceof Saddleable && entity instanceof LivingEntity livingEntity) {
-            if (livingEntity.getControllingPassenger() == null || PlayerPower.get(livingEntity.getControllingPassenger()) == null) return;
-            SpinData data = PlayerPower.get(livingEntity.getControllingPassenger()).getCurTypeData(AddonPlayerPowers.SPIN).orElse(null);
-            if (data == null
-                    || livingEntity.getKnownMovement().length() <= 0.15f) return;
-            data.addSpinMastery(livingEntity.getControllingPassenger(), 1f);
+            LivingEntity controllingPassenger = livingEntity.getControllingPassenger();
+            if (controllingPassenger == null || livingEntity.getKnownMovement().length() <= 0.15f) return;
+            PlayerPower.getOptional(controllingPassenger)
+                    .flatMap(power -> power.getCurTypeData(AddonPlayerPowers.SPIN))
+                    .ifPresent(data -> data.addSpinMastery(controllingPassenger, 1f));
         }
     }
 
