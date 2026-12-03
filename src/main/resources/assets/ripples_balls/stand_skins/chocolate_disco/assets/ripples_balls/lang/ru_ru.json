@@ -1,0 +1,11 @@
+{
+  "stand_skin.name": "Chocolate Disco",
+  "stand_skin.desc": "Базовый скин",
+
+  "jojo_ripples.ability.cs_select_grid": "Выбрать Ячейку",
+  "jojo_ripples.skill.cs_select_grid": "Выбрать Ячейку",
+  "jojo_ripples.skill.cs_select_grid.desc": "Прицельтесь на поле для создания клетки, к которой будут перемещаться объекты. Прицельтесь вне поля для его перегенерации.",
+  "jojo_ripples.ability.cs_select_entity": "Выбрать Цель",
+  "jojo_ripples.skill.cs_select_entity": "Выбрать Цель",
+  "jojo_ripples.skill.cs_select_entity.desc": "Прицельтесь на существо, чтобы отметить его. Отмеченная клетка будет следовать за целью. Прицельтесь в воздух для отмены."
+}
