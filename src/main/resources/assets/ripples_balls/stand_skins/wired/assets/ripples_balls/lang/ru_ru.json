@@ -1,0 +1,65 @@
+{
+  "stand_skin.name": "Wired",
+  "stand_skin.desc": "Базовый скин",
+
+  "jojo_ripples.ability.wired_hook": "Левая Леска",
+  "jojo_ripples.ability.wired_hook_right": "Правая Леска",
+  "jojo_ripples.skill.wired_hook": "Леска",
+  "jojo_ripples.skill.wired_hook.desc": "Швыряет леску изо рта. Она цепляет мобов и предметы. Также, можно ею рыбачить",
+  "jojo_ripples.skill.wired_hook.controls": "\uEAFD левая леска, \uEAFE правая леска",
+
+  "jojo_ripples.ability.wired_reel": "Подсечь Левую Леску",
+  "jojo_ripples.ability.wired_reel_right": "Подсечь Правую Леску",
+  "jojo_ripples.skill.wired_reel": "Подсечь",
+  "jojo_ripples.skill.wired_reel.desc": "Подсекает или растягивает леску",
+  "jojo_ripples.skill.wired_reel.controls": "Удерживайте \uEAFD / \uEAFE + колёсико мыши (ВВЕРХ - растянуть, ВНИЗ - подсечь)",
+
+  "jojo_ripples.ability.wired_slap": "Взмах Левой Лески",
+  "jojo_ripples.ability.wired_slap_right": "Взмах Правой Лески",
+  "jojo_ripples.skill.wired_slap": "Взмах Лески",
+  "jojo_ripples.skill.wired_slap.desc": "Взмахивает леской перед вами",
+  "jojo_ripples.skill.wired_slap.controls": "Присяд + \uEAFD / \uEAFE",
+
+  "jojo_ripples.skill.wired_pot": "\"Рыбалка\" в Котле",
+  "jojo_ripples.skill.wired_pot.desc": "Бросьте предмет в котёл для использование их в качестве наживки для подцепа существ",
+  "jojo_ripples.skill.wired_pot.controls": "Бросьте предмет в котёл и закиньте леску",
+
+  "jojo_ripples.skill.wired_bait_items": "Наживка: Раскиданные Предметы",
+  "jojo_ripples.skill.wired_bait_items.desc": "Леска исходит из предметов, разбросанных на земле",
+  "jojo_ripples.skill.wired_bait_items.controls": "Пассивная",
+
+  "jojo_ripples.skill.wired_bait_holders": "Наживка: Экипировка",
+  "jojo_ripples.skill.wired_bait_holders.desc": "Леска исходит из предметов, которые удерживает существо или из рамок",
+  "jojo_ripples.skill.wired_bait_holders.controls": "Пассивная",
+
+  "jojo_ripples.skill.wired_bait_mob_drops": "Наживка: Лут с Существ",
+  "jojo_ripples.skill.wired_bait_mob_drops.desc": "Леска исходит из существ, из которых выпадает наживка: фантом - мембрана, крипер - порох, зомби - гнилая плоть, ...",
+  "jojo_ripples.skill.wired_bait_mob_drops.controls": "Пассивная",
+
+  "jojo_ripples.skill.wired_bait_eggs": "Наживка: Яйца Призыва",
+  "jojo_ripples.skill.wired_bait_eggs.desc": "Не ломай мне ЯЙЦА? Ну, раз уж они уцелели, ты можешь изучить эту способность...",
+  "jojo_ripples.skill.wired_bait_eggs.controls": "Пассивная",
+
+  "jojo_ripples.skill.wired_bait_inventories": "Наживка: Инвентарь",
+  "jojo_ripples.skill.wired_bait_inventories.desc": "Теперь любой предмет из инвентаря считается за наживку, а не только видимые",
+  "jojo_ripples.skill.wired_bait_inventories.controls": "Пассивная",
+
+  "jojo_ripples.skill.wired_bait_containers": "Наживка: Хранилища",
+  "jojo_ripples.skill.wired_bait_containers.desc": "Леска исходит из хранилищ, содержащих предмет-наживку",
+  "jojo_ripples.skill.wired_bait_containers.controls": "Пассивная",
+
+  "jojo_ripples.skill.wired_bait_ender_chests": "Наживка: Эндер-Сундук",
+  "jojo_ripples.skill.wired_bait_ender_chests.desc": "Леска исходит из эндер-сундуков",
+  "jojo_ripples.skill.wired_bait_ender_chests.controls": "Пассивная",
+
+  "jojo_ripples.ability.wired_next_bait": "Сменить Наживку",
+  "jojo_ripples.skill.wired_next_bait": "Сменить Наживку",
+  "jojo_ripples.skill.wired_next_bait.desc": "Переключается между предметами-наживками",
+  "jojo_ripples.skill.wired_next_bait.controls": "Особая способность",
+
+  "jojo_ripples.ability.wired_send_away": "Протащить через Воду (Левая Леска)",
+  "jojo_ripples.ability.wired_send_away_right": "Протащить через Воду (Правая Леска)",
+  "jojo_ripples.skill.wired_send_away": "Протащить через Воду",
+  "jojo_ripples.skill.wired_send_away.desc": "Подтаскивает сущность, на которую вы смотрите, через воду с последующим перемещением к предмету-наживке",
+  "jojo_ripples.skill.wired_send_away.controls": "Ctrl + \uEAFD для левой лески, Ctrl + \uEAFE для правой лески. Требует зрительного контакта с целью"
+}
