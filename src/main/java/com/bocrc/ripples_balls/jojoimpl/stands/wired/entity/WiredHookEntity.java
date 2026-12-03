@@ -3,6 +3,7 @@ package com.bocrc.ripples_balls.jojoimpl.stands.wired.entity;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.WiredUtil;
 import com.github.standobyte.jojo.customobjects.entity_projectile.ModdedProjectileEntity;
+import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.util.functions.FriendlyFireCheck;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -189,6 +190,7 @@ public class WiredHookEntity extends ModdedProjectileEntity {
             if (toPortal.length() < 1.6) {
                 rootEntity.teleportTo(portalExitPos.x, portalExitPos.y, portalExitPos.z);
                 rootEntity.setDeltaMovement(Vec3.ZERO);
+                StandPower.addExp(owner, .2F);
                 rootEntity.hurtMarked = true;
                 rootEntity.resetFallDistance();
                 level().playSound(null, BlockPos.containing(portalExitPos), SoundEvents.FISHING_BOBBER_SPLASH, getSoundSource(), 0.9F, 1);
@@ -235,6 +237,7 @@ public class WiredHookEntity extends ModdedProjectileEntity {
             for (LivingEntity hitTarget : level().getEntitiesOfClass(LivingEntity.class, new AABB(prevPos, position()).inflate(0.6), e -> canHookEntity(e, owner) && FriendlyFireCheck.isAllowedToHurt(owner, e))) {
                 if (hitTarget.hurt(damageSource, 4)) {
                     hitTarget.knockback(0.7, -swingDir.x, -swingDir.z);
+                    StandPower.addExp(owner, .1F);
                     level().playSound(null, hitTarget.blockPosition(), SoundEvents.CHAIN_HIT, getSoundSource(), 0.9F, 0.9F);
                 }
             }
@@ -312,6 +315,16 @@ public class WiredHookEntity extends ModdedProjectileEntity {
 
         if (hookedEntity != null) {
             Entity rootEntity = hookedEntity.getRootVehicle();
+            StandPower power = StandPower.get(owner);
+            float hitbox = rootEntity.getBbWidth() * rootEntity.getBbWidth() * rootEntity.getBbHeight();
+            if (power != null && !power.consumeStamina(1.5F + hitbox * 4, true)) {
+                release();
+                return;
+            }
+            if (power != null && hookedEntity instanceof LivingEntity) {
+                power.addExp(.002F * hitbox);
+            }
+
             setPos(WiredUtil.getAttachPos(rootEntity));
             Vec3 toOwner = owner.position().subtract(rootEntity.position());
             double distance = toOwner.length();

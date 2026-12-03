@@ -3,6 +3,7 @@ package com.bocrc.ripples_balls.jojoimpl.stands.wired.entity;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.WiredPortalEffect;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.WiredUtil;
+import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -108,6 +109,14 @@ public class WiredPotHookEntity extends Entity {
             }
 
             Entity rootEntity = hookedEntity.getRootVehicle();
+            StandPower power = StandPower.get(user);
+            float hitbox = rootEntity.getBbWidth() * rootEntity.getBbWidth() * rootEntity.getBbHeight();
+            if (power != null && !power.consumeStamina(1.5f + hitbox * 4, true)) {
+                release();
+                return;
+            }
+            if (power != null && hookedEntity instanceof LivingEntity) power.addExp(.002f * hitbox);
+
             setPos(WiredUtil.getAttachPos(hookedEntity));
 
             boolean isBaitEntity = portal.exitEntity == rootEntity;
@@ -119,6 +128,8 @@ public class WiredPotHookEntity extends Entity {
                 rootEntity.setDeltaMovement((user.getX() - outPos.x) * 0.08, 0.45, (user.getZ() - outPos.z) * 0.08);
                 rootEntity.hurtMarked = true;
                 rootEntity.resetFallDistance();
+                if (power != null)
+                    power.addExp(rootEntity instanceof LivingEntity? .2f: .05f);
                 ((ServerLevel) level()).sendParticles(ParticleTypes.SPLASH, outPos.x, outPos.y, outPos.z, 30, 0.3, 0.1, 0.3, 0);
                 level().playSound(null, portal.pos, SoundEvents.PLAYER_SPLASH, getSoundSource(), 0.9f, 1);
                 discard();
