@@ -1,5 +1,6 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.wired;
 
+import com.bocrc.ripples_balls.init.AddonSoundEvents;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.entity.WiredPotHookEntity;
 import com.bocrc.ripples_balls.network.toClient.WiredViewPacket;
 import com.github.standobyte.jojo.entityattachment.custom_effect.EntityCustomEffectType;
@@ -436,6 +437,7 @@ public class WiredPortalEffect extends StandEffectInstance {
 
         hook.aimAt(targetPos, aimedEntity);
         level.playSound(null, BlockPos.containing(exitPos), SoundEvents.FISHING_BOBBER_THROW, user.getSoundSource(), 0.7F, 0.8F);
+        level.playSound(null, user.blockPosition(), AddonSoundEvents.WIRED_SHOT.get(), user.getSoundSource(), 1, 0.9F + user.getRandom().nextFloat() * 0.2F);
     }
 
     @Override

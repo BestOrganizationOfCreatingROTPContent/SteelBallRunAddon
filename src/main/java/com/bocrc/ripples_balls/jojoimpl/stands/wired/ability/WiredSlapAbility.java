@@ -1,12 +1,12 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.wired.ability;
 
+import com.bocrc.ripples_balls.init.AddonSoundEvents;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.WiredPortalEffect;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.WiredUtil;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.entity.WiredHookEntity;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 
@@ -36,6 +36,6 @@ public class WiredSlapAbility extends WiredAbility {
         }
 
         hook.startSlap(slot == 0);
-        level.playSound(null, user.blockPosition(), SoundEvents.FISHING_BOBBER_THROW, user.getSoundSource(), 0.7F, 0.8F);
+        level.playSound(null, user.blockPosition(), AddonSoundEvents.WIRED_SHOT.get(), user.getSoundSource(), 1, 0.9F + user.getRandom().nextFloat() * 0.2F);
     }
 }

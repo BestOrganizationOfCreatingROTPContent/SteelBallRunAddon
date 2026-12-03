@@ -2,10 +2,13 @@ package com.bocrc.ripples_balls.jojoimpl.stands.wired.client.renderer;
 
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.config.AddonConfig;
+import com.bocrc.ripples_balls.init.AddonSoundEvents;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.WiredUtil;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.entity.WiredHookEntity;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.entity.WiredPotHookEntity;
 import com.github.standobyte.jojo.client.entityanim.IHumanoidAnimModel;
+import com.github.standobyte.jojo.client.sound.ClientsideSoundsHelper;
+import com.github.standobyte.jojo.client.sound.sounds.EntityStoppableSoundInstance;
 import com.github.standobyte.jojo.client.entityanim.player.PlayerAnimRigLoad;
 import com.github.standobyte.jojo.client.entityrender.ModelPartWithName;
 import com.github.standobyte.jojo.client.entityrender.ModelWithExtraFeatures;
@@ -25,6 +28,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -88,6 +92,7 @@ public class WiredMouthLayer<T extends LivingEntity, M extends HumanoidModel<T>>
 
             MouthState state = MOUTH_STATES.computeIfAbsent(player.getId(), id -> new MouthState());
             state.tick(wiredSummoned, cableLengths.containsKey(player.getId()), cableLengths.get(player.getId()));
+            state.tickReelSound(player);
         }
 
         MOUTH_STATES.int2ObjectEntrySet().removeIf(entry ->
@@ -177,6 +182,8 @@ public class WiredMouthLayer<T extends LivingEntity, M extends HumanoidModel<T>>
         private boolean hasCables;
         private Vec3 drumOffset;
         private int drumTick;
+        private boolean reeling;
+        private int reelIdleTicks;
 
         public void tick(boolean wiredSummoned, boolean hasCables, double totalLength) {
             this.hasCables = hasCables;
@@ -192,6 +199,22 @@ public class WiredMouthLayer<T extends LivingEntity, M extends HumanoidModel<T>>
             float step = Mth.clamp(this.drumSpeed, -1.6f, 1.6f);
             this.drumAngle.set(this.drumAngle.get() + step, true);
             this.drumSpeed -= step;
+        }
+
+        public void tickReelSound(Player player) {
+            reelIdleTicks = Math.abs(this.drumAngle.get() - this.drumAngle.prevValue) > 0.3f? 0: reelIdleTicks + 1;
+            if (reelIdleTicks > 4) reeling = false;
+            else if (!reeling && reelIdleTicks == 0) {
+                reeling = true;
+                playReelSound(player, AddonSoundEvents.WIRED_REEL_START.get(), false);
+                playReelSound(player, AddonSoundEvents.WIRED_REEL_LOOP.get(), true);
+            }
+        }
+
+        private void playReelSound(Player player, SoundEvent sound, boolean looping) {
+            ClientsideSoundsHelper.playNonVanillaClassSound(new EntityStoppableSoundInstance(sound, player.getSoundSource(),
+                    0.7F, 1, looping, player, player.getRandom().nextLong(),
+                    () -> !reeling || player.isRemoved() || MOUTH_STATES.get(player.getId()) != this));
         }
 
         public boolean canRemove() {

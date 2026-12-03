@@ -146,5 +146,17 @@
   "bnrwk_bomb_pop": {
     "subtitle": "ripples_balls.subtitle.bnrwk_bomb_pop",
     "sounds": [ { "name": "minecraft:entity.chicken.egg", "type": "event" } ]
+  },
+  "wired_shot": {
+    "subtitle": "ripples_balls.subtitle.wired_shot",
+    "sounds": [ "ripples_balls:wired/shot" ]
+  },
+  "wired_reel_start": {
+    "subtitle": "ripples_balls.subtitle.wired_reel_start",
+    "sounds": [ "ripples_balls:wired/reel_start" ]
+  },
+  "wired_reel_loop": {
+    "subtitle": "ripples_balls.subtitle.wired_reel_loop",
+    "sounds": [ "ripples_balls:wired/reel_loop" ]
   }
 }

@@ -1,5 +1,6 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.wired.ability;
 
+import com.bocrc.ripples_balls.init.AddonSoundEvents;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.WiredPortalEffect;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.WiredUtil;
 import com.bocrc.ripples_balls.jojoimpl.stands.wired.entity.WiredHookEntity;
@@ -13,7 +14,6 @@ import com.github.standobyte.jojo.subsystems.target.ActionTarget;
 import com.github.standobyte.jojo.subsystems.target.HitResultUtil;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
@@ -68,6 +68,6 @@ public class WiredHookAbility extends WiredAbility {
                     ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, user, user.getAttributeValue(ModEntityAttributes.STAND_PRECISION));
             hook.aimAt(aimed.getClipPos().orElse(user.getEyePosition().add(lookVec.scale(32))), aimed.getEntity());
         }
-        level.playSound(null, user.blockPosition(), SoundEvents.FISHING_BOBBER_THROW, user.getSoundSource(), 0.6F, 1.1F);
+        level.playSound(null, user.blockPosition(), AddonSoundEvents.WIRED_SHOT.get(), user.getSoundSource(), 1, 0.9F + user.getRandom().nextFloat() * 0.2F);
     }
 }

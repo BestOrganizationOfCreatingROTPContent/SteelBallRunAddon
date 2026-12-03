@@ -1,0 +1,6 @@
+{
+  "stand_summon": {
+    "replace": true,
+    "sounds": [ "ripples_balls:wired/summon1", "ripples_balls:wired/summon2", "ripples_balls:wired/summon3" ]
+  }
+}
