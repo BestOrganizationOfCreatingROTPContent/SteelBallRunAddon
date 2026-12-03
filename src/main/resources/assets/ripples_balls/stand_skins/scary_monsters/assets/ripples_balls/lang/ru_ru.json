@@ -1,0 +1,24 @@
+{
+  "stand_skin.name": "Scary Monsters",
+  "stand_skin.desc": "Базовый скин",
+
+  "jojo_ripples.skill.dinosaur_form": "Dinosaur Form",
+  "jojo_ripples.skill.dinosaur_form.desc": "Opening the Stand HUD turns you into a raptor hybrid.",
+  "jojo_ripples.skill.dinosaur_form.controls": "Stand HUD",
+  "jojo_ripples.skill.full_form": "Full Form",
+  "jojo_ripples.skill.full_form.desc": "You are able to fully transform yourself into a dinosaur.",
+  "jojo_ripples.skill.full_form.controls": "Summon Stand",
+  "jojo_ripples.ability.sm_claw_slash": "Claw Slash",
+  "jojo_ripples.ability.sm_claw_barrage": "Claw Barrage",
+  "jojo_ripples.ability.sm_punch": "Punch",
+  "jojo_ripples.ability.sm_barrage": "Barrage",
+  "jojo_ripples.ability.sm_bite": "Bite",
+  "jojo_ripples.ability.sm_tail_swipe": "Tail Swipe",
+  "jojo_ripples.ability.sm_claw_strike": "Claw Strike",
+  "jojo_ripples.ability.sm_carry": "Carry",
+  "jojo_ripples.ability.sm_make_minion": "Make Minion",
+  "jojo_ripples.ability.sm_make_item_minion": "Make Minion From Item",
+  "jojo_ripples.ability.sm_revert_minion": "Revert Minion",
+  "jojo_ripples.skill.sm_carry": "Carry",
+  "jojo_ripples.skill.sm_carry.desc": "Put the entity you are looking at on your back. Use again to drop it"
+}

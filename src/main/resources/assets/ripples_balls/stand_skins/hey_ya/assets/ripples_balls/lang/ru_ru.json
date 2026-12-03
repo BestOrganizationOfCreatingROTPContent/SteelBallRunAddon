@@ -1,0 +1,8 @@
+{
+  "stand_skin.name": "Hey Ya!",
+  "stand_skin.desc": "Базовый скин",
+
+  "jojo_ripples.skill.hey_ya_luck": "Дуракам Везёт",
+  "jojo_ripples.skill.hey_ya_luck.desc": "Удача всегда на вашей стороне не взирая ни на что.",
+  "jojo_ripples.skill.hey_ya_luck.controls": "С призванным стендом"
+}
