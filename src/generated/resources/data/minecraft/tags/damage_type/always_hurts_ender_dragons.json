@@ -2,7 +2,7 @@
   "values": [
     "ripples_balls:rotten",
     "ripples_balls:stand_explosion",
-    "ripples_balls:rain",
-    "ripples_balls:infinite_rotation"
+    "ripples_balls:infinite_rotation",
+    "ripples_balls:rain"
   ]
 }

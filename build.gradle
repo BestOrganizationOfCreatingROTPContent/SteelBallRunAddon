@@ -93,6 +93,13 @@ neoForge {
     }
 }
 
+tasks.named('runData') {
+    var cache = file('src/generated/resources/.cache')
+    doFirst {
+        cache.deleteDir()
+    }
+}
+
 tasks.matching { it.name in ['runClient', 'runClient2'] }.configureEach {
     classpathProvider.from(fileTree('run/client-mods') { include '*.jar' })
 }
