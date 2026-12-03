@@ -1,3 +1,8 @@
+import groovy.json.JsonSlurper
+
+import java.time.Duration
+import java.time.Instant
+
 plugins {
     id 'java-library'
     id 'maven-publish'
@@ -64,6 +69,14 @@ neoForge {
             programArguments.addAll '--existing-mod', 'neoforge'
         }
 
+        checkMixins {
+            client()
+            gameDirectory = project.file('runs/mixin-check')
+
+            systemProperty 'mixin.debug.countInjections', 'true'
+            programArguments.addAll '--quickPlayMultiplayer', 'localhost:1'
+        }
+
         configureEach {
             systemProperty 'forge.logging.markers', 'REGISTRIES'
             logLevel = org.slf4j.event.Level.DEBUG
@@ -77,6 +90,71 @@ neoForge {
         "${mod_id}" {
             sourceSet(sourceSets.main)
         }
+    }
+}
+
+tasks.named('runData') {
+    var cache = file('src/generated/resources/.cache')
+    doFirst {
+        cache.deleteDir()
+    }
+}
+
+tasks.matching { it.name in ['runClient', 'runClient2'] }.configureEach {
+    classpathProvider.from(fileTree('run/client-mods') { include '*.jar' })
+}
+
+class QuitGameOnLine extends OutputStream {
+    OutputStream out
+    String line
+    Instant startedAfter
+    StringBuilder current = new StringBuilder()
+
+    @Override
+    void write(int b) {
+        out.write(b)
+        if (b != '\n' as char) {
+            current.append((char) b)
+            return
+        }
+        if (current.toString().contains(line)) {
+            ProcessHandle.current().descendants()
+                    .filter { it.info().command().orElse('').contains('java') && it.info().startInstant().map { !it.isBefore(startedAfter) }.orElse(false) }
+                    .forEach { it.destroy() }
+        }
+        current.setLength(0)
+    }
+}
+
+tasks.named('runCheckMixins', JavaExec) {
+    ignoreExitValue = true as JavaExecSpec
+    timeout = Duration.ofMinutes(10)
+
+    var gameDir = file('runs/mixin-check')
+    var mixinConfig = file('src/main/resources/ripples_balls.mixins.json')
+    var reachedMenu = 'Connecting to localhost, 1'
+
+    doFirst {
+        new File(gameDir, 'logs/debug.log').delete()
+        new File(gameDir, 'crash-reports').deleteDir()
+        standardOutput = new QuitGameOnLine(out: System.out, line: reachedMenu, startedAfter: Instant.now())
+    }
+
+    doLast {
+        var log = new File(gameDir, 'logs/debug.log')
+        var text = log.exists() ? log.getText('UTF-8') : ''
+        var errors = text.readLines().findAll { it =~ /Mixin apply failed|Injection validation failed|Critical injection failure|MixinTransformerError|InvalidMixinException/ }
+        errors.unique().take(20).each { println "MIXIN ERROR: ${it.take(500)}" }
+
+        var config = new JsonSlurper().parse(mixinConfig)
+        var applied = (text =~ /Mixing (\S+) from ripples_balls\.mixins\.json/).collect { it[1] } as Set
+        var notLoaded = (config.mixins + config.client).findAll { !applied.contains(it) }
+        println "mixins applied: ${applied.size()}, not loaded (not checked): ${notLoaded.size()}"
+        notLoaded.each { println "  not checked: $it" }
+
+        if (!errors.isEmpty()) throw new GradleException("${errors.unique().size()} mixin errors, check  $log")
+        if (new File(gameDir, 'crash-reports').list()) throw new GradleException("game crashd, check ${new File(gameDir, 'crash-reports')}")
+        if (!text.contains(reachedMenu)) throw new GradleException("game never got to the main menu, check  $log")
     }
 }
 

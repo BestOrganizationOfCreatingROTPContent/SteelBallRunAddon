@@ -3,6 +3,7 @@ package com.bocrc.ripples_balls.init.power.stands;
 import com.bocrc.ripples_balls.init.power.AddonStandAbilities;
 import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.abilities.ChaseEntityAbility;
 import com.bocrc.ripples_balls.powersystem.standpower.type.TombOfTheBoomPowerType;
+import com.github.standobyte.jojo.client.ClientProxy;
 import com.github.standobyte.jojo.client.standskin.StandSkin;
 import com.github.standobyte.jojo.client.standskin.sprites.AbilityIconSprites;
 import com.github.standobyte.jojo.client.ui.skill_tree.StandSkillIconRenderer;
@@ -14,7 +15,6 @@ import com.github.standobyte.jojo.powersystem.ability.controls.InputMethod;
 import com.github.standobyte.jojo.powersystem.standpower.StandStats;
 import com.github.standobyte.jojo.powersystem.standpower.StandUnlockableSkill;
 import com.github.standobyte.jojo.powersystem.unlockableskill.UnlockableSkill;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.ApiStatus;
@@ -78,7 +78,7 @@ public class StandInitTombOfTheBoom {
                         @Override
                         public void drawSkillIcon(UnlockableSkill skill, AbilityIconSprites abilityIconSprites, StandSkin standSkin,
                                                   GuiGraphics guiGraphics, int x, int y, boolean drawAsSilhouette) {
-                            ChaseEntityAbility.cl_renderStand(standSkin, Minecraft.getInstance().player, guiGraphics, x, y,
+                            ChaseEntityAbility.cl_renderStand(standSkin, ClientProxy.getClientPlayer(), guiGraphics, x, y,
                                     StandSkillIconRenderer.skillSpriteColor(drawAsSilhouette));
                             StandSkillIconRenderer.super.drawSkillIcon(skill, abilityIconSprites, standSkin, guiGraphics, x, y, drawAsSilhouette);
                         }

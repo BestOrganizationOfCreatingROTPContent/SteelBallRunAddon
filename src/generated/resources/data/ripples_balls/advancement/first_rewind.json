@@ -1,33 +1,33 @@
 {
-    "parent": "ripples_balls:root",
-    "criteria": {
-        "done": {
-            "trigger": "minecraft:impossible"
-        }
+  "parent": "ripples_balls:root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.ripples_balls.first_rewind.description"
     },
-    "display": {
-        "description": {
-            "translate": "advancements.ripples_balls.first_rewind.description"
-        },
-        "hidden": true,
-        "icon": {
-            "components": {
-                "ripples_balls:achievement_icon": {
-                    "id": "ripples_balls:mandom",
-                    "stand_icon": true
-                }
-            },
-            "count": 1,
-            "id": "ripples_balls:achievement_icon"
-        },
-        "title": {
-            "translate": "advancements.ripples_balls.first_rewind.title"
+    "hidden": true,
+    "icon": {
+      "components": {
+        "ripples_balls:achievement_icon": {
+          "id": "ripples_balls:mandom",
+          "stand_icon": true
         }
+      },
+      "count": 1,
+      "id": "ripples_balls:achievement_icon"
     },
-    "requirements": [
-        [
-            "done"
-        ]
-    ],
-    "sends_telemetry_event": true
+    "title": {
+      "translate": "advancements.ripples_balls.first_rewind.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
 }

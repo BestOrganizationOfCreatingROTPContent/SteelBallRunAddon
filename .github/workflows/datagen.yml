@@ -1,0 +1,43 @@
+name: Datagen checker
+
+on:
+  push:
+  pull_request:
+  workflow_call:
+    inputs:
+      ripples_version:
+        type: string
+        default: ''
+
+jobs:
+  datagen:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Run datagen
+        run: |
+          chmod +x ./gradlew
+          VERSION_ARG=""
+          if [ -n "${{ inputs.ripples_version }}" ]; then VERSION_ARG="-Pripples_version=${{ inputs.ripples_version }}"; fi
+          ./gradlew runData $VERSION_ARG
+
+      - name: Check generated files are up to date
+        run: |
+          git add -A src/generated
+          if ! git diff --cached --quiet --ignore-cr-at-eol -- src/generated; then
+            echo "::error::src/generated is out of date, run ./gradlew runData and commit the result"
+            git diff --cached --stat -- src/generated
+            git diff --cached -- src/generated | head -200
+            exit 1
+          fi
