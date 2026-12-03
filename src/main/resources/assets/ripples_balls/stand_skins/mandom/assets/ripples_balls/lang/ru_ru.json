@@ -1,0 +1,9 @@
+{
+  "stand_skin.name": "Mandom",
+  "stand_skin.desc": "Базовый скин",
+
+  "jojo_ripples.skill.time_rewind": "Отмотать Время",
+  "jojo_ripples.skill.time_rewind.desc": "Mandom отматывает время на 6 секунд, возвращая всё в состояние того, каким оно было 6 секунд назад.",
+  "jojo_ripples.skill.time_rewind.controls": "Особая способность",
+  "jojo_ripples.ability.time_rewind": "Отмотать Время"
+}

@@ -3,7 +3,7 @@
   "stand_skin.desc": "Basic stand skin",
 
   "jojo_ripples.skill.time_rewind": "Time Rewind",
-  "jojo_ripples.skill.time_rewind.desc": "Mandom will rewind time by 6 seconds returning everything to how it was 6 seconds ago",
+  "jojo_ripples.skill.time_rewind.desc": "Mandom will rewind time by 6 seconds returning everything to how it was 6 seconds ago.",
   "jojo_ripples.skill.time_rewind.controls": "Special ability",
   "jojo_ripples.ability.time_rewind": "Time Rewind"
 }

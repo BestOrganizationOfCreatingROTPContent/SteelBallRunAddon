@@ -1,0 +1,21 @@
+{
+  "stand_skin.name": "Boku no Rhythm wo Kiitekure",
+  "stand_skin.desc": "Базовый скин",
+
+  "jojo_ripples.ability.place_bomb": "Заминировать",
+  "jojo_ripples.skill.place_bomb": "Заминировать",
+  "jojo_ripples.skill.place_bomb.desc": "Минирует цель.",
+  "jojo_ripples.skill.place_bomb.controls": "\uEAFE",
+
+  "jojo_ripples.ability.place_item_bomb": "Заминировать Предмет",
+  "jojo_ripples.skill.place_item_bomb": "Заминировать Предмет",
+  "jojo_ripples.skill.place_item_bomb.desc": "Минирует предмет.",
+  "jojo_ripples.skill.place_item_bomb.controls": "Ctrl + \uEAFE с предметом во второстепенной руке или I на предмете в инвентаре",
+
+  "jojo_ripples.ability.place_particle_bomb": "Заминировать Частицу",
+  "jojo_ripples.skill.place_particle_bomb": "Заминировать Частицу",
+  "jojo_ripples.skill.place_particle_bomb.desc": "Минирует любую частицу.",
+  "jojo_ripples.skill.place_particle_bomb.controls": "\uEAFE на частице",
+
+  "jojo_ripples.ability.place_inventory_item_bomb": "Заминировать Предмет"
+}

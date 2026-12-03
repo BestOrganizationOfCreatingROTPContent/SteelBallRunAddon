@@ -5,35 +5,35 @@
   "jojo_ripples.ability.wired_hook": "Use Left Hook",
   "jojo_ripples.ability.wired_hook_right": "Use Right Hook",
   "jojo_ripples.skill.wired_hook": "Use Hook",
-  "jojo_ripples.skill.wired_hook.desc": "Throws a hook on a cable from your mouth. It hooks a mob, items. Also you can fish if you hook on water",
+  "jojo_ripples.skill.wired_hook.desc": "Throws a hook on a cable from your mouth. It hooks a mob, items. Also you can fish if you hook on water.",
   "jojo_ripples.skill.wired_hook.controls": "\uEAFD left hook, \uEAFE right hook",
 
   "jojo_ripples.ability.wired_reel": "Reel Left Hook",
   "jojo_ripples.ability.wired_reel_right": "Reel Right Hook",
   "jojo_ripples.skill.wired_reel": "Reel",
-  "jojo_ripples.skill.wired_reel.desc": "Reels a hook in or out",
+  "jojo_ripples.skill.wired_reel.desc": "Reels a hook in or out.",
   "jojo_ripples.skill.wired_reel.controls": "Hold \uEAFD / \uEAFE + mouse wheel (UP - out, DOWN - in)",
 
   "jojo_ripples.ability.wired_slap": "Left Hook Swing",
   "jojo_ripples.ability.wired_slap_right": "Right Hook Swing",
   "jojo_ripples.skill.wired_slap": "Hook Swing",
-  "jojo_ripples.skill.wired_slap.desc": "Swings the hook in front  of you",
+  "jojo_ripples.skill.wired_slap.desc": "Swings the hook in front  of you.",
   "jojo_ripples.skill.wired_slap.controls": "Sneak + \uEAFD / \uEAFE",
 
   "jojo_ripples.skill.wired_pot": "Hooks Into Water",
-  "jojo_ripples.skill.wired_pot.desc": "Throw an item into a water cauldron near you to use baits to hook someone",
+  "jojo_ripples.skill.wired_pot.desc": "Throw an item into a water cauldron near you to use baits to hook someone.",
   "jojo_ripples.skill.wired_pot.controls": "Drop an item into a water cauldron and use hooks",
 
   "jojo_ripples.skill.wired_bait_items": "Bait: Dropped Items",
-  "jojo_ripples.skill.wired_bait_items.desc": "Hooks come out of the same items as the bait lying on the ground",
+  "jojo_ripples.skill.wired_bait_items.desc": "Hooks come out of the same items as the bait lying on the ground.",
   "jojo_ripples.skill.wired_bait_items.controls": "Passive",
 
   "jojo_ripples.skill.wired_bait_holders": "Bait: Held Items",
-  "jojo_ripples.skill.wired_bait_holders.desc": "Hooks come out above anyone who holds or wears the bait item, and at item frames with it",
+  "jojo_ripples.skill.wired_bait_holders.desc": "Hooks come out above anyone who holds or wears the bait item, and at item frames with it.",
   "jojo_ripples.skill.wired_bait_holders.controls": "Passive",
 
   "jojo_ripples.skill.wired_bait_mob_drops": "Bait: Mob Drops",
-  "jojo_ripples.skill.wired_bait_mob_drops.desc": "The hooks also come out above mobs that drop the bait item: a phantom for a membrane, a creeper for gunpowder, a zombie for rotten flesh",
+  "jojo_ripples.skill.wired_bait_mob_drops.desc": "The hooks also come out above mobs that drop the bait item: a phantom for a membrane, a creeper for gunpowder, a zombie for rotten flesh.",
   "jojo_ripples.skill.wired_bait_mob_drops.controls": "Passive",
 
   "jojo_ripples.skill.wired_bait_eggs": "Bait: Spawn Eggs",
@@ -41,25 +41,25 @@
   "jojo_ripples.skill.wired_bait_eggs.controls": "Passive",
 
   "jojo_ripples.skill.wired_bait_inventories": "Bait: Inventories",
-  "jojo_ripples.skill.wired_bait_inventories.desc": "The bait item anywhere in a player's or a mob's inventory counts too, not only in the hands",
+  "jojo_ripples.skill.wired_bait_inventories.desc": "The bait item anywhere in a player's or a mob's inventory counts too, not only in the hands.",
   "jojo_ripples.skill.wired_bait_inventories.controls": "Passive",
 
   "jojo_ripples.skill.wired_bait_containers": "Bait: Chests",
-  "jojo_ripples.skill.wired_bait_containers.desc": "Hooks come out from chests, barrels, shulker boxes and other containers that have the bait item, and at chest minecarts and boats",
+  "jojo_ripples.skill.wired_bait_containers.desc": "Hooks come out from chests, barrels, shulker boxes and other containers that have the bait item, and at chest minecarts and boats.",
   "jojo_ripples.skill.wired_bait_containers.controls": "Passive",
 
   "jojo_ripples.skill.wired_bait_ender_chests": "Bait: Ender Chests",
-  "jojo_ripples.skill.wired_bait_ender_chests.desc": "Hooks come out from enderchests",
+  "jojo_ripples.skill.wired_bait_ender_chests.desc": "Hooks come out from enderchests.",
   "jojo_ripples.skill.wired_bait_ender_chests.controls": "Passive",
 
   "jojo_ripples.ability.wired_next_bait": "Switch Bait",
   "jojo_ripples.skill.wired_next_bait": "Switch Bait",
-  "jojo_ripples.skill.wired_next_bait.desc": "Switches to another place where the same item as the bait lies",
+  "jojo_ripples.skill.wired_next_bait.desc": "Switches to another place where the same item as the bait lies.",
   "jojo_ripples.skill.wired_next_bait.controls": "Special ability",
 
   "jojo_ripples.ability.wired_send_away": "Drag Through Water (Left Hook)",
   "jojo_ripples.ability.wired_send_away_right": "Drag Through Water (Right Hook)",
   "jojo_ripples.skill.wired_send_away": "Drag Through Water",
-  "jojo_ripples.skill.wired_send_away.desc": "Hooks an entity you look at, drags it into the cauldron and moves out at the bait",
+  "jojo_ripples.skill.wired_send_away.desc": "Hooks an entity you look at, drags it into the cauldron and moves out at the bait.",
   "jojo_ripples.skill.wired_send_away.controls": "Ctrl + \uEAFD left hook, Ctrl + \uEAFE right hook, look at the target"
 }

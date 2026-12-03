@@ -3,17 +3,17 @@
   "stand_skin.desc": "Basic stand skin",
 
   "jojo_ripples.ability.wae_screen": "Sound Selection",
-  "jojo_ripples.skill.wae_screen.desc": "Open an menu where you can select the sound you are gonna use",
+  "jojo_ripples.skill.wae_screen.desc": "Open an menu where you can select the sound you are gonna use.",
   "jojo_ripples.skill.wae_screen": "Sound Selection",
-  "jojo_ripples.skill.barrage.desc": "An extremely fast flurry of jabs, if you have a sound selected you store the sound in your target",
+  "jojo_ripples.skill.barrage.desc": "An extremely fast flurry of jabs, if you have a sound selected you store the sound in your target.",
   "jojo_ripples.skill.wae_screen.controls": "Hold Special",
   "jojo_ripples.ability.wae_inventory": "Sound Storage Item",
   "jojo_ripples.skill.wae_inventory": "Sound Storage Item",
-  "jojo_ripples.skill.wae_inventory.desc": "Store a sound into an item that is in your main hand or your mouse is over in your inventory",
+  "jojo_ripples.skill.wae_inventory.desc": "Store a sound into an item that is in your main hand or your mouse is over in your inventory.",
   "jojo_ripples.skill.wae_inventory.controls": "Special/Inventory",
   "jojo_ripples.ability.wae_offhand": "Sound Storage Item",
   "jojo_ripples.skill.wae_delete_sounds": "Delete Stored Sounds",
-  "jojo_ripples.skill.wae_delete_sounds.desc": "Remove all the sounds you have stored on any entity, item and block",
+  "jojo_ripples.skill.wae_delete_sounds.desc": "Remove all the sounds you have stored on any entity, item and block.",
   "jojo_ripples.skill.wae_delete_sounds.controls": "Special",
   "jojo_ripples.ability.wae_delete_sounds": "Delete Stored Sounds"
 }
