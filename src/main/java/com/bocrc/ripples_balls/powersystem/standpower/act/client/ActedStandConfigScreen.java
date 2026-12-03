@@ -69,23 +69,25 @@ public class ActedStandConfigScreen {
                     }, -78 + list.getWidth() / 2, 6));
         }
 
-        int actCount = standType.getMaxAct() + 1;
-        int buttonWidth = 38;
-        EntryWithButtons actButtons = new EntryWithButtons();
-        int x = list.getWidth() / 2 - 6 - actCount * (buttonWidth + 2) + 2;
-        for (int i = 0; i < actCount; i++) {
-            int buttonAct = i;
-            Button button = Button.builder(Component.literal("ACT " + (i + 1)), b -> {
-                        _selectedAct = buttonAct;
-                        screen.switchStand(null);
-                        screen.switchStand(standType);
-                    })
-                    .size(buttonWidth, 20)
-                    .build();
-            button.active = i != act;
-            actButtons.add(button, x + i * (buttonWidth + 2), 0);
+        if (standType.getMaxAct() > 0) {
+            int actCount = standType.getMaxAct() + 1;
+            int buttonWidth = 38;
+            EntryWithButtons actButtons = new EntryWithButtons();
+            int x = list.getWidth() / 2 - 6 - actCount * (buttonWidth + 2) + 2;
+            for (int i = 0; i < actCount; i++) {
+                int buttonAct = i;
+                Button button = Button.builder(Component.literal("ACT " + (i + 1)), b -> {
+                            _selectedAct = buttonAct;
+                            screen.switchStand(null);
+                            screen.switchStand(standType);
+                        })
+                        .size(buttonWidth, 20)
+                        .build();
+                button.active = i != act;
+                actButtons.add(button, x + i * (buttonWidth + 2), 0);
+            }
+            list.addEntry(actButtons);
         }
-        list.addEntry(actButtons);
 
         screen.addConfigWidget(list);
         helper.list = list;

@@ -47,6 +47,7 @@
     "ServerItemCooldownsMixin",
     "ServerLevelMixin",
     "ServerPlayerMixin",
+    "SpoilerActLearnAllMixin",
     "SpoilerActSkillMixin",
     "StandPowerMixin",
     "StoryCharacterMixin",

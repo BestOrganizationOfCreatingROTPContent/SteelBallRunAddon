@@ -19,7 +19,8 @@ public class ActedCosmeticStandStats extends StandStatsRenderer.CosmeticStandSta
     }
 
     public Component standName(StandPower standData) {
-        if (standData.getPowerType() instanceof ActedStandType){
+        if (standData.getPowerType() instanceof ActedStandType actedStandType){
+            if (actedStandType.getMaxAct() == 0) return CorpseData.withTemporaryMark(standData, standData.getPowerType().getName(standData));
             int act = ActDataStandEffect.currentAct(standData);
             return CorpseData.withTemporaryMark(standData, standData.getPowerType().getName(standData).copy().append(" ACT " + (act + 1)));
         }

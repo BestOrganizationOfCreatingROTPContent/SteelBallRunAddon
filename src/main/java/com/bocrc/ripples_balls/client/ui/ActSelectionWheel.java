@@ -29,6 +29,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -167,7 +168,11 @@ public class ActSelectionWheel extends Screen implements ScreenLetsUseWASD {
         if (hoveredIndex < 0 || hoveredIndex >= acts.size()) return;
 
         ActSelectAbility act = acts.get(hoveredIndex);
-        tooltipLines.add(act.getName(standPower).copy().withStyle(ChatFormatting.BLACK));
+        MutableComponent name = act.getName(standPower).copy().withStyle(ChatFormatting.BLACK);
+        if (((ActedStandType) standPower.getPowerType()).getMaxAct() == 0) {
+            name.withStyle(ChatFormatting.OBFUSCATED);
+        }
+        tooltipLines.add(name);
         if (act.getAct() > maxUnlockedAct) {
             tooltipLines.add(Component.translatable("ripples_balls.act_wheel.locked").withStyle(ChatFormatting.DARK_GRAY));
         }
