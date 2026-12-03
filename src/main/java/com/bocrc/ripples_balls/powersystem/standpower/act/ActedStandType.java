@@ -25,6 +25,21 @@ public class ActedStandType extends EntityStandType {
         return actStats.length-1;
     }
 
+    public int getSkillAct(String skillName) {
+        if (skillName.startsWith("act_")) {
+            return Integer.parseInt(skillName.substring(4)) - 1;
+        }
+        int act = 0;
+        for (String prerequisite : getUnlockableSkills().get(skillName).prerequisiteSkills) {
+            act = Math.max(act, getSkillAct(prerequisite));
+        }
+        return act;
+    }
+
+    public boolean isSpoilerSkill(String skillName) {
+        return getSkillAct(skillName) > getMaxAct();
+    }
+
     public ActedStandType(StandStats[] baseStats, MovesetBuilder moveset, EntityType<? extends ActedStandEntity> standEntityType, ResourceLocation id) {
         super(baseStats[0], moveset, standEntityType, id);
         actStats = baseStats;

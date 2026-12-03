@@ -1,6 +1,7 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.ability;
 
 import com.bocrc.ripples_balls.powersystem.standpower.act.ActDataStandEffect;
+import com.bocrc.ripples_balls.powersystem.standpower.act.ActedStandType;
 import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
@@ -22,6 +23,11 @@ public class ActSelectAbility extends TuskAbility {
 
     public int getAct() {
         return act;
+    }
+
+    @Override
+    public boolean isAbilityAvailable(Power<?> context) {
+        return super.isAbilityAvailable(context) && act <= ((ActedStandType) context.getPowerType()).getMaxAct();
     }
 
     @Override

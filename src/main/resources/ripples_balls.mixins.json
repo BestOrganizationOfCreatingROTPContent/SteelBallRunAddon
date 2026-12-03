@@ -47,6 +47,7 @@
     "ServerItemCooldownsMixin",
     "ServerLevelMixin",
     "ServerPlayerMixin",
+    "SpoilerActSkillMixin",
     "StandPowerMixin",
     "StoryCharacterMixin",
     "compat.firstaid.FirstAidEventHandlerMixin"
