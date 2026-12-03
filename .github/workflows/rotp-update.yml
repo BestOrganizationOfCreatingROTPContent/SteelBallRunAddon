@@ -1,0 +1,56 @@
+name: RotP checker
+
+on:
+  schedule:
+    - cron: '0 0 */3 * *'
+  workflow_dispatch:
+
+jobs:
+  detect:
+    runs-on: ubuntu-latest
+    outputs:
+      current: ${{ steps.versions.outputs.current }}
+      latest: ${{ steps.versions.outputs.latest }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compare versions
+        id: versions
+        run: |
+          CURRENT=$(grep '^ripples_version=' gradle.properties | cut -d= -f2 | tr -d '\r')
+          LATEST=$(curl -fsSL https://raw.githubusercontent.com/StandoByte/RotP-maven/1.21.1/standobyte/jojo/ROTP-NeoForge/maven-metadata.xml | sed -n 's:.*<latest>\(.*\)</latest>.*:\1:p')
+          echo "current $CURRENT, latest $LATEST"
+          echo "current=$CURRENT" >> "$GITHUB_OUTPUT"
+          if [ -n "$LATEST" ] && [ "$LATEST" != "$CURRENT" ]; then
+            echo "latest=$LATEST" >> "$GITHUB_OUTPUT"
+          fi
+
+  build:
+    needs: detect
+    if: needs.detect.outputs.latest != ''
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Compile
+        run: |
+          chmod +x ./gradlew
+          ./gradlew compileJava -Pripples_version=${{ needs.detect.outputs.latest }}
+
+  datagen:
+    needs: detect
+    if: needs.detect.outputs.latest != ''
+    uses: ./.github/workflows/datagen.yml
+    with:
+      ripples_version: ${{ needs.detect.outputs.latest }}
