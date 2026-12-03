@@ -93,7 +93,7 @@ public class ActDataStandEffect extends StandEffectInstance {
     @Override
     protected void tick() {
         if (!level.isClientSide() && userPower != null && userPower.getPowerType() instanceof ActedStandType && userPower.getUser() != null) {
-            if (currentAct != 0 && !canChangeAct(userPower)) {
+            if (currentAct != 0 && (!canChangeAct(userPower) || currentAct > getMaxAct())) {
                 if (userPower.getSummonedStandEntity() instanceof ActedStandEntity actedStand) {
                     if (actedStand.isManuallyControlled()) {
                         StandEntityManualControlToggle.off(level, actedStand, false);

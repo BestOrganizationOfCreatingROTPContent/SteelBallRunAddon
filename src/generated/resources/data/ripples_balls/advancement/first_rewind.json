@@ -9,6 +9,7 @@
         "description": {
             "translate": "advancements.ripples_balls.first_rewind.description"
         },
+        "hidden": true,
         "icon": {
             "components": {
                 "ripples_balls:achievement_icon": {

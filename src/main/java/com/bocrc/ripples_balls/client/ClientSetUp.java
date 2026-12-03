@@ -45,6 +45,7 @@ import com.bocrc.ripples_balls.powersystem.standpower.act.client.ActedCosmeticSt
 import com.bocrc.ripples_balls.powersystem.standpower.act.client.ActedStandConfigScreen;
 import com.bocrc.ripples_balls.powersystem.standpower.act.client.ActedStandRenderer;
 import com.bocrc.ripples_balls.powersystem.standpower.act.client.ActedStandSkinView;
+import com.bocrc.ripples_balls.util.AddonUtil;
 import com.github.standobyte.jojo.adventure.npc.client.CharacterMobRenderer;
 import com.github.standobyte.jojo.client.ClientPowerCache;
 import com.github.standobyte.jojo.client.entityrender.entities.BulletRenderer;
@@ -187,7 +188,7 @@ public class ClientSetUp {
         ScrolleableButtonList standsList = new ScrolleableButtonList(mc, screen.width - 50, 33, 50, screen.height - 66, 18);
         for (ResourceLocation standId : ConfigEventHandler.ALL_CONFIGS.getAllConfigsFromMod(modId).standConfigs.keySet()) {
             StandType standType = JojoRegistries.DEFAULT_STANDS_REG.get(standId);
-            if (standType == null || FMLLoader.isProduction() && isExperimental(standType)) continue;
+            if (standType == null || FMLLoader.isProduction() && isExperimental(standType) || !AddonUtil.isSpoilerStandEnabled(standType)) continue;
             StandSkin standSkin = StandSkinsLoader.getInstance().getDefaultSkin(standId);
             standsList.addEntry(new ScrolleableButtonList.EntryWithButtons().add(new ClientModSettingsScreen.StandSelectionButton(screen, standType, standSkin), 20, 0));
         }
