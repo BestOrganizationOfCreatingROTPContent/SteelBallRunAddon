@@ -1,0 +1,19 @@
+{
+  "stand_skin.name": "In a Silent Way",
+  "stand_skin.desc": "Базовый скин",
+
+  "jojo_ripples.ability.wae_screen": "Выбор Звука",
+  "jojo_ripples.skill.wae_screen.desc": "Открывает меню для выбора звука.",
+  "jojo_ripples.skill.wae_screen": "Выбор Звука",
+  "jojo_ripples.skill.barrage.desc": "Скоростные удары, если выбран звук, он записывается на цели.",
+  "jojo_ripples.skill.wae_screen.controls": "Удерживайте Особую способность",
+  "jojo_ripples.ability.wae_inventory": "Записать на Предмете",
+  "jojo_ripples.skill.wae_inventory": "Записать на Предмете",
+  "jojo_ripples.skill.wae_inventory.desc": "Записывает звук на предмете в основной руке или в инвентаре.",
+  "jojo_ripples.skill.wae_inventory.controls": "Особая способность/Инвентарь",
+  "jojo_ripples.ability.wae_offhand": "Записать на Предмете",
+  "jojo_ripples.skill.wae_delete_sounds": "Стереть Запись",
+  "jojo_ripples.skill.wae_delete_sounds.desc": "Стирает записи с существа, блока или предмета.",
+  "jojo_ripples.skill.wae_delete_sounds.controls": "Особая способность",
+  "jojo_ripples.ability.wae_delete_sounds": "Стереть Запись"
+}
