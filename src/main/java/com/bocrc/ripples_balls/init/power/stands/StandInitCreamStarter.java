@@ -2,6 +2,7 @@ package com.bocrc.ripples_balls.init.power.stands;
 
 import com.bocrc.ripples_balls.init.power.AddonStandAbilities;
 import com.bocrc.ripples_balls.powersystem.standpower.type.CreamStarterType;
+import com.github.standobyte.jojo.client.ui.utils.Orientation;
 import com.github.standobyte.jojo.init.power.ModStands;
 import com.github.standobyte.jojo.powersystem.MovesetBuilder;
 import com.github.standobyte.jojo.powersystem.ability.controls.InputKey;
@@ -63,6 +64,22 @@ public class StandInitCreamStarter {
                         .addSkill(StandUnlockableSkill.unlockableAbility("cs_fill_item",100).prerequisiteSkill("cs_fill_entities"))
                         .addSkill(StandUnlockableSkill.unlockableAbility("cs_auto_heal",150).prerequisiteSkill("cs_mode"))
                         .addSkill(StandUnlockableSkill.unlockableAbility("meat_mask",150))
+                        .generateSkillTreeUI(layout ->{
+                            layout.setPosition("cs_self_deform",98,107);
+                            layout.setPosition("cs_deform",98,63);
+                            layout.setPosition("cs_item",150,40);
+                            layout.setConnectivityDirection("cs_deform","cs_item", Orientation.HORIZONTAL);
+
+                            layout.setPosition("cs_mode",46,93);
+                            layout.setPosition("cs_auto_heal",46,125);
+
+                            layout.setPosition("cs_fill_entities",150,93);
+                            layout.setPosition("cs_fill_item",150,125);
+
+                            layout.setPosition("cs_shot",98,176);
+                            layout.setPosition("meat_mask",50,150);
+                            layout.setPosition("cs_put_effect",146,150);
+                        })
                 ,id)
                 .init(stand -> stand.discStoryPartPriority = 33);
     }

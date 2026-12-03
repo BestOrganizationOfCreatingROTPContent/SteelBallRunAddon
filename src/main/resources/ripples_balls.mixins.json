@@ -77,8 +77,8 @@
     "client.PlayerItemInHandLayerMixin",
     "client.PlayerRendererMixin",
     "client.PowerHudMixin",
-    "client.StandSkinActIconMixin",
     "client.StandSkinActAnimMixin",
+    "client.StandSkinActIconMixin",
     "client.StandSkinsScreenActMixin",
     "client.TuskSummonSoundMixin",
     "client.accessor.AgeableListModelAccessor",
@@ -90,6 +90,7 @@
     "client.accessor.ParticleEngineAccessor",
     "client.firstperson.ItemInHandRendererMixin",
     "client.item_rotation.ItemInHandRendererSpinMixin",
-    "client.item_rotation.ItemRendererMixin"
+    "client.item_rotation.ItemRendererMixin",
+    "client._1_VanillaRmbPriorityMixin"
   ]
 }

@@ -30,50 +30,50 @@ public class MeatMaskItem extends Item {
         super(properties.stacksTo(1));
 
     }
+
     @Override
     public @NotNull InteractionResult interactLivingEntity(ItemStack stack, Player player, LivingEntity interactionTarget, InteractionHand usedHand) {
         MeatMaskComponent data = stack.get(AddonItemComponents.MEAT_MASK.get());
         boolean side = player.level().isClientSide;
-        if(stack.get(DataComponents.PROFILE) == null && data == null){
+        if (stack.get(DataComponents.PROFILE) == null && data == null) {
             String displayName = "item.ripples_balls.meat_mask_used";
-            if(interactionTarget instanceof Player target){
-                if(!side){
+            if (interactionTarget instanceof Player target) {
+                if (!side) {
                     ResolvableProfile profile = new ResolvableProfile(target.getGameProfile());
                     ItemStack newStack = stack.copyAndClear();
-                    newStack.set(DataComponents.PROFILE,profile);
-                    player.setItemInHand(usedHand,newStack);
+                    newStack.set(DataComponents.PROFILE, profile);
+                    player.setItemInHand(usedHand, newStack);
                     newStack.set(DataComponents.ITEM_NAME, Component.translatable(displayName, target.getDisplayName()));
                 }
 
-            }else {
-                if(!interactionTarget.getType().is(AddonTags.EntityTypes.NO_MEAT)){
-                    if(!side){
-                        MeatMaskComponent meatMaskComponent = new MeatMaskComponent(interactionTarget.getType().getDescriptionId(),interactionTarget.getClassification(false)==MobCategory.MONSTER);
+            } else {
+                if (!interactionTarget.getType().is(AddonTags.EntityTypes.NO_MEAT)) {
+                    if (!side) {
+                        MeatMaskComponent meatMaskComponent = new MeatMaskComponent(interactionTarget.getType().getDescriptionId(), interactionTarget.getClassification(false) == MobCategory.MONSTER);
                         ItemStack newStack = stack.copyAndClear();
-                        newStack.set(AddonItemComponents.MEAT_MASK.get(),meatMaskComponent);
-                        player.setItemInHand(usedHand,newStack);
+                        newStack.set(AddonItemComponents.MEAT_MASK.get(), meatMaskComponent);
+                        player.setItemInHand(usedHand, newStack);
                         newStack.set(DataComponents.ITEM_NAME, Component.translatable(displayName, interactionTarget.getDisplayName()));
-                    }else {
+                    } else {
                         Minecraft mc = Minecraft.getInstance();
                         EntityRenderDispatcher entityRendererManager = mc.getEntityRenderDispatcher();
                         EntityRenderer<Entity> renderer = (EntityRenderer<Entity>) entityRendererManager.getRenderer(interactionTarget);
-                        if(!(renderer instanceof HumanoidMobRenderer<?,?>)){
+                        if (!(renderer instanceof HumanoidMobRenderer<?, ?>)) {
                             boolean main = usedHand == InteractionHand.MAIN_HAND;
                             PacketDistributor.sendToServer(new DeleteNonHumanoidModels(main));
-                            return  InteractionResult.FAIL;
+                            return InteractionResult.FAIL;
                         }
                     }
-                }else {
-                    return  InteractionResult.FAIL;
+                } else {
+                    return InteractionResult.FAIL;
                 }
 
 
             }
-            return InteractionResult.sidedSuccess(side);
+            return InteractionResult.PASS;
         }
         return super.interactLivingEntity(stack, player, interactionTarget, usedHand);
     }
-
 
 
     @Override
