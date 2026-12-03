@@ -40,7 +40,7 @@ public class AddonAdvancementProvider extends AdvancementProvider {
                     .save(saver, RipplesAddon.resLoc("root").toString());
 
             // <=== Stands ===>
-            achievement(saver, root, "first_rewind", icon(AchievementIconComponent.stand(AddonStands.MANDOM.getId())), AdvancementType.TASK);
+            achievement(saver, root, "first_rewind", icon(AchievementIconComponent.stand(AddonStands.MANDOM.getId())), AdvancementType.TASK, true);
 
             // <=== Spin ===>
             achievement(saver, root, "spin", SteelBallItem.withDefaultUUID(20f, 0x74E400), AdvancementType.TASK);
