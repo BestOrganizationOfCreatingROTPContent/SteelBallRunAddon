@@ -1,5 +1,6 @@
 package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item;
 
+import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.init.AddonItems;
 import net.minecraft.core.component.DataComponents;
@@ -17,7 +18,7 @@ public class WreckingBallItem extends SteelBallItem {
     public ItemStack getDefaultInstance() {
         ItemStack ball = WreckingBallItem.withSpinCharge(0);
         ItemSpinCharge noId = ball.get(AddonItemComponents.SPIN_CHARGE).copy();
-        noId.setId(new UUID(0, 0));
+        noId.setId(RipplesAddon.DEFAULT_UUID);
         ball.set(AddonItemComponents.SPIN_CHARGE, noId);
         return ball;
     }
