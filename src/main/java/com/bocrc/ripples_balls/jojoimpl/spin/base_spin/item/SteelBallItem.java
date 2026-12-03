@@ -3,6 +3,7 @@ package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item;
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.init.AddonItems;
+import com.bocrc.ripples_balls.init.AddonSoundEvents;
 import com.bocrc.ripples_balls.init.power.AddonPlayerPowers;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.SteelBallProjectile;
 import com.github.standobyte.jojo.powersystem.playerpower.PlayerPower;
@@ -101,10 +102,10 @@ public class SteelBallItem extends Item implements ProjectileItem {
                 player.getX(),
                 player.getY(),
                 player.getZ(),
-                SoundEvents.EGG_THROW,
+                AddonSoundEvents.STEEL_BALL_FLYING.get(),
                 SoundSource.PLAYERS,
-                0.5F,
-                0.4F / (level.getRandom().nextFloat() * 0.4F + 0.5F)
+                1,
+                0.9F + level.getRandom().nextFloat() * 0.2F
         );
         if (!level.isClientSide) {
             SteelBallProjectile steelBall = new SteelBallProjectile(player, level, itemstack.copyWithCount(1), SteelBallProjectile.BallThrow.BASE_THROW);

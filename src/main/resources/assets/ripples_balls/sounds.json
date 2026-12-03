@@ -106,5 +106,37 @@
   "winchester_reload": {
     "subtitle": "ripples_balls.subtitle.winchester_reload",
     "sounds": [ "ripples_balls:gun/winchester_reload" ]
+  },
+  "steel_ball_catch": {
+    "subtitle": "ripples_balls.subtitle.steel_ball_catch",
+    "sounds": [ "ripples_balls:spin/ball_catch" ]
+  },
+  "steel_ball_charge": {
+    "subtitle": "ripples_balls.subtitle.steel_ball_charge",
+    "sounds": [ "ripples_balls:spin/ball_charger" ]
+  },
+  "steel_ball_charge_long": {
+    "subtitle": "ripples_balls.subtitle.steel_ball_charge_long",
+    "sounds": [ "ripples_balls:spin/ball_charge_long" ]
+  },
+  "steel_ball_spinning": {
+    "subtitle": "ripples_balls.subtitle.steel_ball_spinning",
+    "sounds": [ "ripples_balls:spin/ball_spinning" ]
+  },
+  "steel_ball_flying": {
+    "subtitle": "ripples_balls.subtitle.steel_ball_flying",
+    "sounds": [ "ripples_balls:spin/ball_flying" ]
+  },
+  "steel_ball_hit": {
+    "subtitle": "ripples_balls.subtitle.steel_ball_hit",
+    "sounds": [ "ripples_balls:spin/ball_hit", "ripples_balls:spin/ball_hit2", "ripples_balls:spin/ball_hit3", "ripples_balls:spin/ball_hit4", "ripples_balls:spin/ball_hit5" ]
+  },
+  "steel_ball_impact": {
+    "subtitle": "ripples_balls.subtitle.steel_ball_impact",
+    "sounds": [ "ripples_balls:spin/ball_impact", "ripples_balls:spin/ball_impact2", "ripples_balls:spin/ball_impact3", "ripples_balls:spin/ball_impact4", "ripples_balls:spin/ball_impact5", "ripples_balls:spin/ball_impact6", "ripples_balls:spin/ball_impact7", "ripples_balls:spin/ball_impact8", "ripples_balls:spin/ball_impact9", "ripples_balls:spin/ball_impact10" ]
+  },
+  "steel_ball_damaged": {
+    "subtitle": "ripples_balls.subtitle.steel_ball_damaged",
+    "sounds": [ "ripples_balls:spin/ball_damaged" ]
   }
 }

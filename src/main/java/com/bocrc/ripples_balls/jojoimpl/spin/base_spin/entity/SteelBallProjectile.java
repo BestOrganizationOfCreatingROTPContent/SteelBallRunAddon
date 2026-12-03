@@ -4,6 +4,7 @@ import com.bocrc.ripples_balls.init.AddonDamageType;
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.init.AddonItemComponents;
+import com.bocrc.ripples_balls.init.AddonSoundEvents;
 import com.bocrc.ripples_balls.init.power.AddonPlayerPowers;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.SpinData;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.attachments.BlockTransparencyTracker;
@@ -32,6 +33,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
@@ -190,6 +192,7 @@ public class SteelBallProjectile extends ModdedProjectileEntity implements ItemS
             setReturning(true);
         }
         if (getSpinCharge() <= 0){
+            playBallSound(AddonSoundEvents.STEEL_BALL_DAMAGED.get());
             this.discard();
             dropTheBall();
         }
@@ -223,6 +226,7 @@ public class SteelBallProjectile extends ModdedProjectileEntity implements ItemS
     protected void onHitEntity(EntityHitResult entityRayTraceResult) {
         super.onHitEntity(entityRayTraceResult);
         Entity hitEntity = entityRayTraceResult.getEntity();
+        if (!level().isClientSide()) playBallSound(AddonSoundEvents.STEEL_BALL_HIT.get());
         if (hitEntity instanceof LivingEntity hitLivingEntity) {
             if (!level().isClientSide() && getItem().getItem() instanceof WreckingBallItem) {
                 HemispatialNeglectEffect.apply(hitLivingEntity);
@@ -261,6 +265,7 @@ public class SteelBallProjectile extends ModdedProjectileEntity implements ItemS
         BlockPos pos = blockHitResult.getBlockPos();
         Level level = this.level();
         BlockTransparencyTracker transparencyTracker = level.getData(AddonDataAttachmentTypes.SCAN);
+        if (!level.isClientSide()) playBallSound(AddonSoundEvents.STEEL_BALL_IMPACT.get());
         switch (isReturning() ? BallThrow.BASE_THROW : ballThrow) {
             case VIBRATION_SENSING_THROW:
                 if (level.isClientSide()) return;
@@ -335,7 +340,10 @@ public class SteelBallProjectile extends ModdedProjectileEntity implements ItemS
             this.setDeltaMovement(this.getDeltaMovement().scale(0.3F).add(rotationsToOwner.scale(0.7F)));
             if (!level().isClientSide() && vectorToOwner.length() <= 0.75F) {
                 this.discard();
-                if (!catchTheBallWith(InteractionHand.MAIN_HAND) && !catchTheBallWith(InteractionHand.OFF_HAND)) {
+                if (catchTheBallWith(InteractionHand.MAIN_HAND) || catchTheBallWith(InteractionHand.OFF_HAND)) {
+                    playBallSound(AddonSoundEvents.STEEL_BALL_CATCH.get());
+                }
+                else {
                     dropTheBall();
                 }
             }
@@ -447,6 +455,10 @@ public class SteelBallProjectile extends ModdedProjectileEntity implements ItemS
         isReturning = returning;
         if (!this.level().isClientSide()) PacketDistributor.sendToPlayersTrackingEntityAndSelf(this, new SteelBallProjectileSyncPacket(this.getId(), returning));
         this.setDeltaMovement(new Vec3(0, 0, 0));
+    }
+
+    private void playBallSound(SoundEvent sound) {
+        level().playSound(null, getX(), getY(), getZ(), sound, SoundSource.PLAYERS, 1, 0.9F + random.nextFloat() * 0.2F);
     }
 
     //This somehow crashes

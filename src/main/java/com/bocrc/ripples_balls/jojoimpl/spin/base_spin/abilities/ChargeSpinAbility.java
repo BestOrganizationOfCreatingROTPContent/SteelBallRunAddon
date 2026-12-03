@@ -3,11 +3,14 @@ package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.abilities;
 import com.bocrc.ripples_balls.init.power.AddonPlayerPowers;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.SpinData;
 import com.bocrc.ripples_balls.init.AddonItemComponents;
+import com.bocrc.ripples_balls.init.AddonSoundEvents;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.npc.SpinMaster;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.util.SpinUtil;
 import com.bocrc.ripples_balls.network.toClient.AnimIDPacket;
+import com.github.standobyte.jojo.client.sound.ClientsideSoundsHelper;
+import com.github.standobyte.jojo.client.sound.sounds.EntityStoppableSoundInstance;
 import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
@@ -15,10 +18,12 @@ import com.github.standobyte.jojo.powersystem.ability.AbilityUsageGroup;
 import com.github.standobyte.jojo.powersystem.ability.condition.ConditionCheck;
 import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
+import com.github.standobyte.jojo.powersystem.entityaction.LivingComponentAction;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
 import com.github.standobyte.jojo.powersystem.playerpower.PlayerPower;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.FastColor;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
@@ -108,8 +113,13 @@ public class ChargeSpinAbility extends SpinActionAbility {
             }
         }
 
+        private boolean soundPlayed;
         @Override
         public void actionTick() {
+            if (level().isClientSide() && getPhase() == ActionPhase.PERFORM && !soundPlayed) {
+                soundPlayed = true;
+                playChargeSound(AddonSoundEvents.STEEL_BALL_CHARGE.get());
+            }
             if (performer != null && PlayerPower.get(performer) != null && PlayerPower.get(performer).getPowerType() == AddonPlayerPowers.SPIN.get()) {
                 // Charge steel balls
                 boolean rightHanded = performer.getMainArm() == HumanoidArm.RIGHT;
@@ -148,6 +158,15 @@ public class ChargeSpinAbility extends SpinActionAbility {
             }
         }
 
+
+        private void playChargeSound(SoundEvent sound) {
+            ClientsideSoundsHelper.playNonVanillaClassSound(new EntityStoppableSoundInstance(sound, performer.getSoundSource(),
+                    1, 1, false, performer, performer.getRandom().nextLong(), this::chargeStopped));
+        }
+
+        private boolean chargeStopped() {
+            return getPhase() != ActionPhase.PERFORM || LivingComponentAction.getCurEntityAction(performer) != this;
+        }
 
         @Override
         public void onButtonStopHold() {

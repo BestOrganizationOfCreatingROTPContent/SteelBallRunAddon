@@ -1,5 +1,6 @@
 package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.abilities;
 
+import com.bocrc.ripples_balls.init.AddonSoundEvents;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.SteelBallProjectile;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
 import com.bocrc.ripples_balls.network.toClient.AnimIDPacket;
@@ -10,6 +11,7 @@ import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -85,6 +87,8 @@ public class BallThrowAbility extends SpinActionAbility {
                     projectile.shootFromRotation(performer, 2.0F, 0.0F);
                 }
                 level().addFreshEntity(projectile);
+                level().playSound(null, performer.getX(), performer.getEyeY(), performer.getZ(), AddonSoundEvents.STEEL_BALL_FLYING.get(),
+                        SoundSource.PLAYERS, 1, 0.9F + performer.getRandom().nextFloat() * 0.2F);
             }
         }
 

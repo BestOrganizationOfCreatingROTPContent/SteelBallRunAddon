@@ -39,4 +39,13 @@ public class AddonSoundEvents {
 	public static final DeferredHolder<SoundEvent, SoundEvent> WINCHESTER_SHOT = SOUNDS.register("winchester_shot", SoundEvent::createVariableRangeEvent);
 	public static final DeferredHolder<SoundEvent, SoundEvent> WINCHESTER_NO_AMMO = SOUNDS.register("winchester_no_ammo", SoundEvent::createVariableRangeEvent);
 	public static final DeferredHolder<SoundEvent, SoundEvent> WINCHESTER_RELOAD = SOUNDS.register("winchester_reload", SoundEvent::createVariableRangeEvent);
+
+	public static final DeferredHolder<SoundEvent, SoundEvent> STEEL_BALL_CATCH = SOUNDS.register("steel_ball_catch", SoundEvent::createVariableRangeEvent);
+	public static final DeferredHolder<SoundEvent, SoundEvent> STEEL_BALL_CHARGE = SOUNDS.register("steel_ball_charge", SoundEvent::createVariableRangeEvent);
+	public static final DeferredHolder<SoundEvent, SoundEvent> STEEL_BALL_CHARGE_LONG = SOUNDS.register("steel_ball_charge_long", SoundEvent::createVariableRangeEvent);
+	public static final DeferredHolder<SoundEvent, SoundEvent> STEEL_BALL_SPINNING = SOUNDS.register("steel_ball_spinning", SoundEvent::createVariableRangeEvent);
+	public static final DeferredHolder<SoundEvent, SoundEvent> STEEL_BALL_FLYING = SOUNDS.register("steel_ball_flying", SoundEvent::createVariableRangeEvent);
+	public static final DeferredHolder<SoundEvent, SoundEvent> STEEL_BALL_HIT = SOUNDS.register("steel_ball_hit", SoundEvent::createVariableRangeEvent);
+	public static final DeferredHolder<SoundEvent, SoundEvent> STEEL_BALL_IMPACT = SOUNDS.register("steel_ball_impact", SoundEvent::createVariableRangeEvent);
+	public static final DeferredHolder<SoundEvent, SoundEvent> STEEL_BALL_DAMAGED = SOUNDS.register("steel_ball_damaged", SoundEvent::createVariableRangeEvent);
 }
