@@ -55,4 +55,6 @@ public class AddonSoundEvents {
 	public static final DeferredHolder<SoundEvent, SoundEvent> WIRED_SHOT = SOUNDS.register("wired_shot", SoundEvent::createVariableRangeEvent);
 	public static final DeferredHolder<SoundEvent, SoundEvent> WIRED_REEL_START = SOUNDS.register("wired_reel_start", SoundEvent::createVariableRangeEvent);
 	public static final DeferredHolder<SoundEvent, SoundEvent> WIRED_REEL_LOOP = SOUNDS.register("wired_reel_loop", SoundEvent::createVariableRangeEvent);
+
+	public static final DeferredHolder<SoundEvent, SoundEvent> CHOCOLATE_DISCO_SLOT_CHANGE = SOUNDS.register("chocolate_disco_slot_change", SoundEvent::createVariableRangeEvent);
 }

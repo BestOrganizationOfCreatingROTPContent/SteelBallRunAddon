@@ -1,6 +1,7 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.chocolate_disco.ability;
 
 import com.bocrc.ripples_balls.client.entityanim._animbase.FirstPersonParts;
+import com.bocrc.ripples_balls.init.AddonSoundEvents;
 import com.bocrc.ripples_balls.init.power.AddonStandEffects;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
@@ -14,6 +15,7 @@ import com.github.standobyte.jojo.powersystem.entityaction.HeldInput;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
@@ -66,6 +68,8 @@ public class CSSelectGrid extends EntityActionAbility implements FirstPersonPart
                     ? blockHit.getLocation().distanceToSqr(eyePos)
                     : maxSelectRange * maxSelectRange;
 
+            int oldLetter = effect.getSelectedLetter();
+            int oldNumber = effect.getSelectedNumber();
             boolean selected = false;
             effect.setTrackedEntity(null);
 
@@ -84,6 +88,10 @@ public class CSSelectGrid extends EntityActionAbility implements FirstPersonPart
             }
 
             effect.placeGridInFront(user);
+            // FIXME sound spams, I think we need better sounds here
+            if (effect.getSelectedLetter() != oldLetter || effect.getSelectedNumber() != oldNumber) {
+//                level.playSound(null, user.blockPosition(), AddonSoundEvents.CHOCOLATE_DISCO_SLOT_CHANGE.get(), SoundSource.PLAYERS, 1.0F, 1.0F);
+            }
         });
     }
 

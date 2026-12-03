@@ -158,5 +158,9 @@
   "wired_reel_loop": {
     "subtitle": "ripples_balls.subtitle.wired_reel_loop",
     "sounds": [ "ripples_balls:wired/reel_loop" ]
+  },
+  "chocolate_disco_slot_change": {
+    "subtitle": "ripples_balls.subtitle.chocolate_disco_slot_change",
+    "sounds": [ "ripples_balls:chocolate_disco/slot_change" ]
   }
 }

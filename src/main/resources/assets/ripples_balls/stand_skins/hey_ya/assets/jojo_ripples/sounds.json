@@ -1,14 +1,10 @@
 {
   "stand_summon": {
     "replace": true,
-    "sounds": [
-      "ripples_balls:twenty_century_boy/summon"
-    ]
+    "sounds": [ "ripples_balls:hey_ya/summon1", "ripples_balls:hey_ya/summon2" ]
   },
   "stand_unsummon": {
     "replace": true,
-    "sounds": [
-      "ripples_balls:twenty_century_boy/unsummon"
-    ]
+    "sounds": [ "ripples_balls:hey_ya/unsummon1", "ripples_balls:hey_ya/unsummon2" ]
   }
 }
