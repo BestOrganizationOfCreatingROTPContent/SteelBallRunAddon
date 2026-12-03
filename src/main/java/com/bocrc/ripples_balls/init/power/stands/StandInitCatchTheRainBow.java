@@ -39,8 +39,8 @@ public class StandInitCatchTheRainBow {
                         .makeControlScheme("hotbar")
                         .bind("ctr_rain_blade", InputMethod.CLICK, InputKey.LMB)
                         .bind("ctr_rain_punch", InputMethod.HOLD,InputKey.LMB)
+                        .bind("ctr_shield", InputMethod.HOLD, InputKey.MMB)
                         .makeHotbar(0, ModStands.USE_SPECIAL, ModStands.SWITCH_SPECIAL)
-                        .addToHotbar("ctr_shield",0,InputMethod.HOLD)
                         .addToHotbar("ctr_over_shield",0,InputMethod.HOLD)
                         .addToHotbar("ctr_rain_walk",0, InputMethod.HOLD)
                         .addToHotbar("ctr_tp",0, InputMethod.HOLD)
@@ -50,7 +50,7 @@ public class StandInitCatchTheRainBow {
 
                         .finalizeControlScheme()
                         .addSkill(StandUnlockableSkill.startingAbility("ctr_rain_blade"))
-                        .addSkill(StandUnlockableSkill.unlockableAbility("ctr_rain_jail",150).prerequisiteSkill("ctr_rain_blade"))
+                        .addSkill(StandUnlockableSkill.unlockableAbility("ctr_rain_jail",150).prerequisiteSkill("ctr_rain_blade").withAbility("ctr_unjail"))
                         .addSkill(StandUnlockableSkill.unlockableAbility("ctr_over_shield",50))
                         .addSkill(StandUnlockableSkill.unlockableAbility("ctr_shield",125).prerequisiteSkill("ctr_over_shield"))
                         .addSkill(StandUnlockableSkill.unlockableAbility("ctr_rain_punch",50))

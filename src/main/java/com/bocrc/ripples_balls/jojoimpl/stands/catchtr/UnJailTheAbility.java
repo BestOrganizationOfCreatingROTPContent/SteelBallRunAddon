@@ -29,12 +29,15 @@ public class UnJailTheAbility extends CatchTheAbility{
 
 
     @Override
-    public ConditionCheck checkSpecificConditions(Power<?> context) {
+    public boolean isAbilityAvailable(Power<?> context) {
         StandPower standPower = PowerClass.STAND.cast(context);
-        if(standPower != null && standPower.userStandEffects.getEffectsOfType(AddonStandAbilities.RAIN_JAILING.get()).findAny().isPresent()){
-            return ConditionCheck.GREEN_HIGHLIGHT;
-        }
-        return super.checkSpecificConditions(context);
+        return super.isAbilityAvailable(context) && standPower != null
+                && standPower.userStandEffects.getEffectsOfType(AddonStandAbilities.RAIN_JAILING.get()).findAny().isPresent();
+    }
+
+    @Override
+    public ConditionCheck checkSpecificConditions(Power<?> context) {
+        return ConditionCheck.POSITIVE;
     }
 
     @Override

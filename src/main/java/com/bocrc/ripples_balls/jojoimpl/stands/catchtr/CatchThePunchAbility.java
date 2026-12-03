@@ -9,6 +9,9 @@ import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
+import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntity;
+import com.github.standobyte.jojo.powersystem.standpower.entity.StandStatFormulas;
+import net.minecraft.world.entity.player.Player;
 import com.github.standobyte.jojo.subsystems.hitboxes.ExtendableOBB;
 import com.github.standobyte.jojo.subsystems.hitboxes.OBBCollisionUtil;
 import com.github.standobyte.jojo.subsystems.hitboxes.OrientedBoundingBox;
@@ -31,7 +34,6 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import org.jetbrains.annotations.Nullable;
 
 public class CatchThePunchAbility extends CatchTheAbility{
-
     public CatchThePunchAbility(AbilityType<?> abilityType, AbilityId abilityId) {
         super(abilityType, abilityId,PunchRain::new);
         usageGroup = AbilityUsageGroup.COMBAT;
@@ -66,25 +68,24 @@ public class CatchThePunchAbility extends CatchTheAbility{
                     HitResult result = level().clip(new ClipContext(extendableOBB().rotatableHitbox().center, endPos, ClipContext.Block.COLLIDER, ClipContext.Fluid.ANY, CollisionContext.empty()));
                     if (!level().isClientSide()){
                         OBBCollisionUtil.getEntitiesInOBB(level(), this.extendableOBB().rotatableHitbox(),
-                                entity -> entity != getPerformer() && entity != getPowerUser() && entity.distanceToSqr(endPos)<4
-                        ).forEach(entity -> {
-                            target = entity;
+                                entity -> entity != getPerformer() && entity != getPowerUser() && entity.isAlive() && entity.distanceToSqr(endPos)<4
+                                && !(entity instanceof StandEntity stand && stand.getUser() == performer)
+                                && performer.hasLineOfSight(entity)
+                        ).stream().findFirst().ifPresent(entity -> {
                             ItemStack stack = performer.getItemInHand(InteractionHand.MAIN_HAND);
-                            if(!level().isClientSide){
-                                float f = (float)performer.getAttributeValue(Attributes.ATTACK_DAMAGE);
-                                DamageSource damagesource = performer.damageSources().generic();
-                                f = EnchantmentHelper.modifyDamage((ServerLevel) level(), stack, target, damagesource, f);
-                                target.hurt(damagesource,f);
-                                target = null;
-                                StandPower standPower = StandPower.get(performer);
-                                if(standPower != null){
-                                    standPower.addExp(.1F);
-                                }
+                            StandPower standPower = StandPower.get(performer);
+                            float f = standPower != null && standPower.getPowerType() != null
+                                    ? StandStatFormulas.getHeavyAttackDamage(standPower.getPowerType().getStandStats().power()) * .7F
+                                    : 4;
+                            f = Math.max(f, (float) performer.getAttributeValue(Attributes.ATTACK_DAMAGE));
+                            DamageSource damagesource = performer instanceof Player player? performer.damageSources().playerAttack(player): performer.damageSources().mobAttack(performer);
+                            f = EnchantmentHelper.modifyDamage((ServerLevel) level(), stack, entity, damagesource, f);
+                            if(entity.hurt(damagesource, f) && standPower != null){
+                                standPower.addExp(.1F);
                             }
                             setPhaseStart(ActionPhase.PERFORM);
                             syncPhaseChanges();
                             this.extendableOBB().forceRetract(level(),performer,id);
-                            return;
                         });
                     }
                     if (result instanceof BlockHitResult blockHitResult){

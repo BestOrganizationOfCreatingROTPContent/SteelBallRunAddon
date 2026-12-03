@@ -12,6 +12,7 @@ import com.github.standobyte.jojo.subsystems.hitboxes.ExtendableOBB;
 import com.github.standobyte.jojo.subsystems.hitboxes.OBBCollisionUtil;
 import com.github.standobyte.jojo.subsystems.hitboxes.OrientedBoundingBox;
 import com.github.standobyte.jojo.util.functions.MathUtil;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
@@ -40,7 +41,7 @@ public class CatchTheTeleportAbility extends CatchTheAbility{
         public void onActionSet(@Nullable EntityActionInstance prevAction) {
             float lifespan = phasesLength.getFloat(ActionPhase.PERFORM)+ phasesLength.getFloat(ActionPhase.BUTTON_CHARGE)+phasesLength.getFloat(ActionPhase.RECOVERY);
             OrientedBoundingBox obb = new OrientedBoundingBox(new Vec3(0, 1.35, 0), 0.25d, 0.25d, 1d, getPerformer().getYRot(), getPerformer().getXRot());
-            this.box = new ExtendableOBB(obb, .92F, (int) lifespan, (int) phasesLength.getFloat(ActionPhase.BUTTON_CHARGE), new Vec3(0, 1.35, 0));
+            this.box = new ExtendableOBB(obb, 1.1F, (int) lifespan, (int) phasesLength.getFloat(ActionPhase.BUTTON_CHARGE), new Vec3(0, 1.35, 0));
         }
 
         @Override
@@ -57,9 +58,11 @@ public class CatchTheTeleportAbility extends CatchTheAbility{
                     HitResult result = level().clip(new ClipContext(extendableOBB().rotatableHitbox().center, endPos, ClipContext.Block.COLLIDER, ClipContext.Fluid.ANY, CollisionContext.empty()));
                     if (!level().isClientSide()){
                         OBBCollisionUtil.getEntitiesInOBB(level(), this.extendableOBB().rotatableHitbox(),
-                                entity -> entity != getPerformer() && entity != getPowerUser()
-                        ).forEach(entity -> {
-                            retainPos = entity.position();
+                                entity -> entity instanceof LivingEntity && entity.isAlive() && !entity.isSpectator() && entity != getPerformer() && entity != getPowerUser()
+                                && getPerformer().getLookAngle().dot(entity.getBoundingBox().getCenter().subtract(getPerformer().getEyePosition())) > 0
+                                && performer.hasLineOfSight(entity)
+                        ).stream().findFirst().ifPresent(entity -> {
+                            retainPos = entity.position().subtract(getPerformer().getLookAngle().multiply(1, 0, 1).normalize().scale(entity.getBbWidth() / 2 + performer.getBbWidth() / 2 + .1));
                             setPhaseStart(ActionPhase.PERFORM);
                             syncPhaseChanges();
                         });
@@ -84,15 +87,13 @@ public class CatchTheTeleportAbility extends CatchTheAbility{
 
         @Override
         public void onSetPhase(ActionPhase newPhase) {
-            if(newPhase == ActionPhase.PERFORM && retainPos != null){
-                if(!level().isClientSide){
-                    performer.teleportTo(retainPos.x,retainPos.y,retainPos.z);
-                    retainPos = null;
-                    StandPower power = StandPower.get(performer);
-                    if(power != null){
-                        power.addExp(.05F);
-                    }
-                }
+            if(newPhase != ActionPhase.PERFORM) return;
+            StandPower power = StandPower.get(performer);
+            if(power != null) power.consumeStamina(60, true);
+            if(!level().isClientSide && retainPos != null){
+                performer.teleportTo(retainPos.x,retainPos.y,retainPos.z);
+                retainPos = null;
+                if(power != null) power.addExp(.05F);
             }
         }
 

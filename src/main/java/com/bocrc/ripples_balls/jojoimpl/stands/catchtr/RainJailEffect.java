@@ -25,31 +25,27 @@ public class RainJailEffect extends StandEffectInstance {
 
     @Override
     protected void tick() {
-        if(userPower != null){
-            userPower.consumeStamina(3,true);
-            if(userPower.getStamina()<3){this.remove();}
-            if(getTarget() instanceof LivingEntity target && getStandUser() instanceof LivingEntity user){
-                double distance = userPower.getPowerType().getStandStats().rangeMax();
-                if(user.distanceTo(target)>distance || !level.isRainingAt(target.blockPosition()) || !userPower.isSummoned() || userPower.getStamina() < 2){
-                    this.remove();
-                    return;
-                }
-                Vec3 move = target.getDeltaMovement().multiply(1,target.onGround()?0:1,1);;
-                if(move.length() > 0){
-                    ResourceKey<DamageType> damageTypeKey = AddonDamageType.RAIN;
-                    Vec3 damagePosition = null;
-                    DamageSource damageSource = new DamageSource(DamageUtil.type(level, damageTypeKey), user, user, damagePosition);
-                    DamageSourceModified knockback = (DamageSourceModified) damageSource;
-                    knockback.jojo_ripples$modifyKnockback(0, .35F);
-                    target.hurt(damageSource,0.5f);
-                }
+        if(userPower != null) userPower.consumeStamina(.6F, true);
 
-            } else {
-                this.remove();
-            }
+        if(userPower == null || !(getTarget() instanceof LivingEntity target) || !(getStandUser() instanceof LivingEntity user)){
+            if(!level.isClientSide) this.remove();
+            return;
+        }
 
-        }else {
+        if(!level.isClientSide && (tickCount > 200 || !target.isAlive() || user.distanceTo(target) > userPower.getPowerType().getStandStats().rangeMax() * 1.5
+                || !CatchTheAbility.isInRain(target) || !userPower.isSummoned() || userPower.getStamina() < 5)){
             this.remove();
+            return;
+        }
+
+        if(level.isClientSide || target.invulnerableTime > 10) return;
+        Vec3 move = target.getKnownMovement().multiply(1, target.onGround()? 0: 1, 1);
+        if(move.lengthSqr() > .0004){
+            DamageSource damageSource = new DamageSource(DamageUtil.type(level, AddonDamageType.RAIN), user, user, null);
+            ((DamageSourceModified) damageSource).jojo_ripples$modifyKnockback(0, .35F);
+            if(target.hurt(damageSource, 1 + (float) Math.min(move.length(), 1) * 3)){
+                userPower.addExp(.05F);
+            }
         }
 
     }

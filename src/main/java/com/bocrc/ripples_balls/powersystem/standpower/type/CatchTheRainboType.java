@@ -3,7 +3,11 @@ package com.bocrc.ripples_balls.powersystem.standpower.type;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
+import com.bocrc.ripples_balls.init.power.AddonStandAbilities;
 import com.bocrc.ripples_balls.init.power.AddonStands;
+import com.github.standobyte.jojo.powersystem.standpower.effect.StandEffectInstance;
+import net.minecraft.world.entity.LivingEntity;
+import java.util.stream.Stream;
 import com.github.standobyte.jojo.client.entityanim.pose.AnimFramePose;
 import com.github.standobyte.jojo.client.entityrender.ModelUtil;
 import com.github.standobyte.jojo.client.standskin.StandSkin;
@@ -36,6 +40,17 @@ public class CatchTheRainboType extends StandType {
         super(stats, moveset, id);
     }
 
+
+    @Override
+    public void forceUnsummon(LivingEntity user, StandPower standPower) {
+        super.forceUnsummon(user, standPower);
+        if(user == null || user.level().isClientSide) return;
+
+        Stream.of(AddonStandAbilities.RAIN_WALKING.get(), AddonStandAbilities.RAIN_SHIELDING.get(), AddonStandAbilities.RAIN_JAILING.get(), AddonStandAbilities.RAIN_OVER_HEALING.get())
+                .flatMap(type -> standPower.userStandEffects.getEffectsOfType(type))
+                .toList()
+                .forEach(StandEffectInstance::remove);
+    }
 
     @Override
     @OnlyIn(Dist.CLIENT)

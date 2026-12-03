@@ -34,13 +34,11 @@ public class RainShieldEffect extends StandEffectInstance {
     protected void tick() {
 //        RipplesAddon.getLogger().debug("effect");
         if(userPower != null && getStandUser() != null){
-            if(!level.isRainingAt(getStandUser().blockPosition())){
+            if(!level.isClientSide && (userPower.getStamina() < 10 || !CatchTheAbility.isInRain(getStandUser()) || !userPower.isSummoned())){
                 this.remove();
+                return;
             }
             userPower.consumeStamina(2,true);
-            if(userPower.getStamina() < 2 || !level.isRainingAt(getStandUser().blockPosition()) || !userPower.isSummoned()){
-                this.remove();
-            }
         }
     }
 

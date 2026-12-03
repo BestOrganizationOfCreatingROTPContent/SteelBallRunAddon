@@ -24,9 +24,9 @@ public class RainWalkingEffect extends StandEffectInstance {
         if(userPower != null){
             if(getStandUser() instanceof Player player){
 
-                userPower.consumeStamina(1,true);
+                userPower.consumeStamina(1 + userPower.getPowerType().getStaminaRegen(userPower), true);
                 userPower.addExp(.0001F);
-                if(userPower.getStamina() < 2 || !level.isRainingAt(player.blockPosition()) || !userPower.isSummoned()){
+                if(!level.isClientSide && (userPower.getStamina() < 2 || !CatchTheAbility.isInRain(player) || !userPower.isSummoned())){
                     userPower.userStandEffects.getEffectsOfType(AddonStandAbilities.RAIN_WALKING.get()).forEach(RainWalkingEffect::remove);
                     player.getAbilities().flying = false;
                     if(!player.isCreative() && !player.isSpectator()) player.getAbilities().mayfly = false;
