@@ -42,6 +42,7 @@ public class CatchTheHealthAbility extends CatchTheAbility{
 
         @Override
         public void actionPerformStart() {
+            if (level().isClientSide()) return;
             StandPower standPower = StandPower.get(performer);
             if(standPower != null){
                 RainHealthEffect healthEffect = AddonStandAbilities.RAIN_OVER_HEALING.get().create(level());

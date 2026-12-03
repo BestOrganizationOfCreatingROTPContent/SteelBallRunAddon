@@ -2,6 +2,7 @@ package com.bocrc.ripples_balls.jojoimpl.stands.catchtr.core;
 
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.init.AddonItems;
+import com.bocrc.ripples_balls.jojoimpl.stands.catchtr.CatchTheAbility;
 import com.github.standobyte.jojo.customobjects.entity_projectile.ModdedProjectileEntity;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import net.minecraft.nbt.CompoundTag;
@@ -24,6 +25,14 @@ public class RainBladeEntity extends ModdedProjectileEntity implements ItemSuppl
     public RainBladeEntity(LivingEntity shooter, Level level, ItemStack stack){
         super(AddonEntityTypes.RAIN_KNIFE.get(),shooter,level);
         rainBlade = stack;
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (!level().isClientSide() && isAlive() && !CatchTheAbility.isInRain(this)) {
+            discard();
+        }
     }
 
     @Override

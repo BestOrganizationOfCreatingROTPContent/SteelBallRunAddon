@@ -3,6 +3,7 @@ package com.bocrc.ripples_balls.jojoimpl.stands.catchtr;
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 import com.github.standobyte.jojo.powersystem.ability.AbilityUsageGroup;
+import com.github.standobyte.jojo.powersystem.ability.cooldown.AbilityCooldownTracker;
 import com.github.standobyte.jojo.powersystem.entityaction.ActionOBB;
 import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
@@ -12,6 +13,7 @@ import com.github.standobyte.jojo.subsystems.hitboxes.ExtendableOBB;
 import com.github.standobyte.jojo.subsystems.hitboxes.OBBCollisionUtil;
 import com.github.standobyte.jojo.subsystems.hitboxes.OrientedBoundingBox;
 import com.github.standobyte.jojo.util.functions.MathUtil;
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.state.BlockState;
@@ -47,14 +49,20 @@ public class CatchTheTeleportAbility extends CatchTheAbility{
         @Override
         public void actionTick(){
             if(extendableOBB() != null){
-                //Moving the vine
                 Vec3 pos = getPerformer().position();
                 Vec3 offset = new Vec3(0.0, 1.5, 0)
                         .yRot(-getPerformer().yBodyRot * MathUtil.DEG_TO_RAD);
                 this.extendableOBB().updatePosition(level(), pos, offset, getPerformer().getXRot(), getPerformer().getYRot());
 
                 if(getPhase() == ActionPhase.BUTTON_CHARGE){
-                    Vec3 endPos = retainPos = this.extendableOBB().rotatableHitbox().center.add(getPerformer().getLookAngle().scale(extendableOBB().rotatableHitbox().extent.length()));
+                    Vec3 endPos = this.extendableOBB().rotatableHitbox().center.add(getPerformer().getLookAngle().scale(extendableOBB().rotatableHitbox().extent.length()));
+                    if (!level().isClientSide() && !level().isRainingAt(BlockPos.containing(endPos))){
+                        setPhaseStart(ActionPhase.PERFORM);
+                        syncPhaseChanges();
+                        this.extendableOBB().tick();
+                        return;
+                    }
+                    retainPos = endPos.subtract(0, 1.5, 0);
                     HitResult result = level().clip(new ClipContext(extendableOBB().rotatableHitbox().center, endPos, ClipContext.Block.COLLIDER, ClipContext.Fluid.ANY, CollisionContext.empty()));
                     if (!level().isClientSide()){
                         OBBCollisionUtil.getEntitiesInOBB(level(), this.extendableOBB().rotatableHitbox(),
@@ -71,7 +79,7 @@ public class CatchTheTeleportAbility extends CatchTheAbility{
                         BlockState blockCollision = OBBCollisionUtil.getCollidingBlock(level(), blockHitResult.getBlockPos());
                         if(blockCollision != null){
                             if(!blockCollision.getCollisionShape(level(),blockHitResult.getBlockPos()).isEmpty()){
-                                retainPos =  this.extendableOBB().rotatableHitbox().center.add(getPerformer().getLookAngle().scale(extendableOBB().rotatableHitbox().extent.length()-1));
+                                retainPos =  this.extendableOBB().rotatableHitbox().center.add(getPerformer().getLookAngle().scale(extendableOBB().rotatableHitbox().extent.length()-1)).subtract(0, 1.5, 0);
                                 setPhaseStart(ActionPhase.PERFORM);
                                 syncPhaseChanges();
                             }
@@ -87,14 +95,27 @@ public class CatchTheTeleportAbility extends CatchTheAbility{
 
         @Override
         public void onSetPhase(ActionPhase newPhase) {
-            if(newPhase != ActionPhase.PERFORM) return;
+            if(newPhase != ActionPhase.PERFORM || retainPos == null) return;
             StandPower power = StandPower.get(performer);
             if(power != null) power.consumeStamina(60, true);
-            if(!level().isClientSide && retainPos != null){
-                performer.teleportTo(retainPos.x,retainPos.y,retainPos.z);
-                retainPos = null;
-                if(power != null) power.addExp(.05F);
+            if(!level().isClientSide){
+                Vec3 spot = landingSpot(retainPos);
+                if(spot != null){
+                    performer.teleportTo(spot.x, spot.y, spot.z);
+                    if(power != null) power.addExp(.05F);
+                }
+                AbilityCooldownTracker.setCooldown(performer, ability.getAbilityId(), 20);
             }
+            retainPos = null;
+        }
+
+        @Nullable
+        private Vec3 landingSpot(Vec3 feet) {
+            for (int i = 0; i <= 4; i++) {
+                Vec3 spot = feet.add(0, i * .5, 0);
+                if (level().noCollision(performer, performer.getBoundingBox().move(spot.subtract(performer.position())))) return spot;
+            }
+            return null;
         }
 
         @Override
@@ -105,7 +126,13 @@ public class CatchTheTeleportAbility extends CatchTheAbility{
         @Override
         public void onButtonStopHold() {
             if (getPhase() != ActionPhase.BUTTON_CHARGE) return;
-            setPhaseStart(ActionPhase.PERFORM);
+            if (retainPos == null || retainPos.distanceTo(performer.position()) < 2) {
+                retainPos = null;
+                forceStop();
+            }
+            else {
+                setPhaseStart(ActionPhase.PERFORM);
+            }
             syncPhaseChanges();
         }
 

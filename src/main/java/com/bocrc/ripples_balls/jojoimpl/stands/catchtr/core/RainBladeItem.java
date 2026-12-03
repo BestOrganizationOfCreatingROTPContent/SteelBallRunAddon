@@ -1,20 +1,34 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.catchtr.core;
 
+import com.bocrc.ripples_balls.RipplesAddon;
+import com.bocrc.ripples_balls.init.AddonItems;
+import com.bocrc.ripples_balls.jojoimpl.stands.catchtr.CatchTheAbility;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.component.Tool;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.player.PlayerContainerEvent;
 
 import java.util.List;
 
+@EventBusSubscriber(modid = RipplesAddon.MOD_ID)
 public class RainBladeItem extends Item {
     public static int max_steel = 16;
 
@@ -43,6 +57,33 @@ public class RainBladeItem extends Item {
     }
 
 
+
+    @Override
+    public void inventoryTick(ItemStack stack, Level level, Entity entity, int slotId, boolean isSelected) {
+        if (level.isClientSide() || CatchTheAbility.isInRain(entity)) return;
+        stack.setCount(0);
+    }
+
+    @Override
+    public boolean onEntityItemUpdate(ItemStack stack, ItemEntity entity) {
+        if (entity.level().isClientSide() || CatchTheAbility.isInRain(entity)) return false;
+        entity.discard();
+        return true;
+    }
+
+    @Override
+    public boolean canFitInsideContainerItems() {
+        return false;
+    }
+
+    @SubscribeEvent
+    public static void meltStored(PlayerContainerEvent.Open event) {
+        for (Slot slot : event.getContainer().slots) {
+            if (slot.container != event.getEntity().getInventory() && slot.getItem().is(AddonItems.RAIN_BLADE)) {
+                slot.set(ItemStack.EMPTY);
+            }
+        }
+    }
 
     @Override
     public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {

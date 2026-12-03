@@ -54,6 +54,7 @@ public class RainWalkAbility extends CatchTheAbility {
 
         @Override
         public void actionPerformStart() {
+            if (level().isClientSide()) return;
             StandPower power = StandPower.get(performer);
             if(power != null){
                 if(active){

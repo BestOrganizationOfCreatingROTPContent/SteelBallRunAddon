@@ -66,7 +66,11 @@ public class CatchThePunchAbility extends CatchTheAbility{
                 if(getPhase() == ActionPhase.BUTTON_CHARGE){
                     Vec3 endPos = this.extendableOBB().rotatableHitbox().center.add(getPerformer().getLookAngle().scale(extendableOBB().rotatableHitbox().extent.length()));
                     HitResult result = level().clip(new ClipContext(extendableOBB().rotatableHitbox().center, endPos, ClipContext.Block.COLLIDER, ClipContext.Fluid.ANY, CollisionContext.empty()));
-                    if (!level().isClientSide()){
+                    if (!level().isClientSide() && !level().isRainingAt(BlockPos.containing(endPos))){
+                        setPhaseStart(ActionPhase.RECOVERY);
+                        syncPhaseChanges();
+                    }
+                    else if (!level().isClientSide()){
                         OBBCollisionUtil.getEntitiesInOBB(level(), this.extendableOBB().rotatableHitbox(),
                                 entity -> entity != getPerformer() && entity != getPowerUser() && entity.isAlive() && entity.distanceToSqr(endPos)<4
                                 && !(entity instanceof StandEntity stand && stand.getUser() == performer)
