@@ -3,13 +3,23 @@ package com.bocrc.ripples_balls.init.power.stands;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.init.power.AddonStandAbilities;
 import com.bocrc.ripples_balls.powersystem.standpower.type.TuskPowerType;
+import com.github.standobyte.jojo.client.ClientProxy;
+import com.github.standobyte.jojo.client.standskin.StandSkin;
+import com.github.standobyte.jojo.client.standskin.sprites.AbilityIconSprites;
+import com.github.standobyte.jojo.client.ui.skill_tree.StandSkillIconRenderer;
 import com.github.standobyte.jojo.client.ui.utils.Orientation;
 import com.github.standobyte.jojo.init.power.ModStands;
 import com.github.standobyte.jojo.powersystem.MovesetBuilder;
 import com.github.standobyte.jojo.powersystem.ability.controls.InputKey;
 import com.github.standobyte.jojo.powersystem.ability.controls.InputMethod;
+import com.github.standobyte.jojo.powersystem.standpower.StandInstance;
 import com.github.standobyte.jojo.powersystem.standpower.StandStats;
 import com.github.standobyte.jojo.powersystem.standpower.StandUnlockableSkill;
+import com.github.standobyte.jojo.powersystem.unlockableskill.UnlockableSkill;
+import com.github.standobyte.jojoimpl.stands._entitybase.StandEntityManualControlToggle;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 
 public class StandInitTusk {
@@ -64,6 +74,10 @@ public class StandInitTusk {
                 .addAbility("barrage", AddonStandAbilities.TUSK_BARRAGE)
                 .addAbility("heavy_punch", AddonStandAbilities.TUSK_HEAVY_PUNCH)
                 .addAbility("heavy_charged", AddonStandAbilities.TUSK_HEAVY_CHARGED)
+                .addAbility("finisher", AddonStandAbilities.TUSK_HEAVY_PUNCH, punch -> {
+                    punch.initIsFinisher();
+                })
+                .addAbility("block_toss", AddonStandAbilities.TUSK_BLOCK_TOSS)
                 .addAbility("manual_control", AddonStandAbilities.TUSK_MANUAL_CONTROL)
                 .addAbility("act4_mode", AddonStandAbilities.ACT4_MODE)
                 .addAbility("guard", AddonStandAbilities.TUSK_GUARD)
@@ -98,6 +112,7 @@ public class StandInitTusk {
                 .bind("heavy_charged", InputMethod.HOLD, InputKey.RMB)
                 .bind("guard", InputMethod.CLICK, InputKey.MMB)
                 .bind("grab", InputMethod.CLICK, InputKey.RMB.withModifier(InputKey.Modifier.CONTROL))
+                .bind("block_toss", InputMethod.HOLD, InputKey.LMB)
 //                .bind("guard", InputMethod.CLICK, InputKey.MMB)
                 .bind("act4_mode", InputMethod.CLICK, InputKey.MMB.withModifier(InputKey.Modifier.CONTROL))
 
@@ -121,7 +136,7 @@ public class StandInitTusk {
                 .addSkill(StandUnlockableSkill.startingAbility("charge_nail_spin").prerequisiteSkill("act_1"))
                 .addSkill(StandUnlockableSkill.startingAbility("shoot_nail").prerequisiteSkill("act_1"))
                 .addSkill(StandUnlockableSkill.startingAbility("nail_scratch").prerequisiteSkill("act_1", "charge_nail_spin"))
-                .addSkill(StandUnlockableSkill.unlockableAbility("nail_barrage", 20).prerequisiteSkill("act_1", "charge_nail_spin", "nail_scratch"))
+                .addSkill(StandUnlockableSkill.startingAbility("nail_barrage").prerequisiteSkill("act_1", "charge_nail_spin", "nail_scratch"))
 
                 // Act 2
                 .addSkill(StandUnlockableSkill.unlockableAbility("act_2", 75).prerequisiteSkill("act_1"))
@@ -139,10 +154,31 @@ public class StandInitTusk {
                 .addSkill(StandUnlockableSkill.unlockableAbility("infinite_rotation_nail", 250).prerequisiteSkill("act_4", "create_wormhole"))
                 .addSkill(StandUnlockableSkill.unlockableAbility("space_distortion", 150).prerequisiteSkill("infinite_rotation_nail"))
                 .addSkill(StandUnlockableSkill.unlockableAbility("punch", 0).prerequisiteSkill("act_4"))
-                .addSkill(StandUnlockableSkill.unlockableAbility("heavy_punch", 0).prerequisiteSkill("punch"))
-                .addSkill(StandUnlockableSkill.unlockableAbility("barrage", 0).prerequisiteSkill("heavy_punch"))
-                .addSkill(StandUnlockableSkill.unlockableAbility("grab", 0).prerequisiteSkill("barrage"))
+                .addSkill(StandUnlockableSkill.unlockableAbility("barrage", 0).prerequisiteSkill("punch"))
+                .addSkill(StandUnlockableSkill.unlockableAbility("heavy_punch", 0).prerequisiteSkill("barrage"))
+                .addSkill(StandUnlockableSkill.unlockableAbility("heavy_charged", 0).prerequisiteSkill("heavy_punch"))
+                .addSkill(StandUnlockableSkill.unlockableAbility("finisher", 0).prerequisiteSkill("heavy_charged"))
+                .addSkill(StandUnlockableSkill.unlockableAbility("grab", 0).prerequisiteSkill("finisher"))
                 .addSkill(StandUnlockableSkill.unlockableAbility("guard", 0).prerequisiteSkill("grab"))
+                .addSkill(StandUnlockableSkill.unlockableAbility("item_use", 0).prerequisiteSkill("guard"))
+                .addSkill(StandUnlockableSkill.unlockableAbility("block_toss", 0).prerequisiteSkill("item_use"))
+                .addSkill(new StandUnlockableSkill("manual_control") {
+                    @Override
+                    public MutableComponent getSkillControlsHint(StandInstance standWithSkin) {
+                        return Component.keybind("jojo_ripples.key.stand_remote_control");
+                    }
+                }.withAbility("manual_control").prerequisiteSkill("block_toss")
+                .withIconRender(new StandSkillIconRenderer() {
+                    @Override
+                    public void drawSkillIcon(UnlockableSkill skill, AbilityIconSprites abilityIconSprites, StandSkin standSkin,
+                            GuiGraphics guiGraphics, int x, int y, boolean drawAsSilhouette) {
+                        StandEntityManualControlToggle.renderManualControlSkillIcon(guiGraphics,
+                                x, y, StandSkillIconRenderer.skillSpriteColor(drawAsSilhouette), false,
+                                standSkin, ClientProxy.getClientPlayer());
+                    }
+                }))
+                .addSkill(StandUnlockableSkill.unlockableAbility("leap", 0).prerequisiteSkill("manual_control").setNotYetImplemented())
+                .addSkill(StandUnlockableSkill.unlockableAbility("ledge_grab", 0).prerequisiteSkill("leap").setNotYetImplemented())
 
                 // 200x200, skill box 26х26, for default abilities 26 + 10 and for humanoid skills 26 + 5
                 // com/bocrc/ripples_balls/init/power/stands/StandInitTombOfTheBoom.java:91 for hot-swaps
@@ -179,19 +215,34 @@ public class StandInitTusk {
                     // 172 акт 4, 190 правая часть и 154 левая часть, ровно и вкусно
                     layout.setConnectivityDirection("act_4", "punch", Orientation.VERTICAL);
                     layout.setPosition("punch", 				 190, 39);
-                    layout.setPosition("heavy_punch", 				 190, 70);
-                    layout.setConnectivityDirection("heavy_punch", "punch", Orientation.VERTICAL);
-                    layout.setPosition("barrage", 				 190, 101);
+                    layout.setPosition("barrage", 				 190, 70);
+                    layout.setConnectivityDirection("punch", "barrage", Orientation.VERTICAL);
+                    layout.setPosition("heavy_punch", 				 190, 101);
                     layout.setConnectivityDirection("barrage", "heavy_punch", Orientation.VERTICAL);
-                    layout.setPosition("grab", 				 190, 132);
-                    layout.setPosition("guard", 				 190, 163);
-                    layout.setConnectivityDirection("guard", "grab", Orientation.VERTICAL);
+                    layout.setPosition("heavy_charged", 				 190, 132);
+                    layout.setConnectivityDirection("heavy_punch", "heavy_charged", Orientation.VERTICAL);
+                    layout.setPosition("finisher", 				 190, 163);
+                    layout.setConnectivityDirection("heavy_charged", "finisher", Orientation.VERTICAL);
+                    layout.setPosition("grab", 				 190, 198);
+                    layout.setConnectivityDirection("finisher", "grab", Orientation.VERTICAL);
+                    layout.setPosition("guard", 				 154, 198);
+                    layout.setConnectivityDirection("grab", "guard", Orientation.HORIZONTAL);
+                    layout.setPosition("item_use", 				 123, 198);
+                    layout.setConnectivityDirection("guard", "item_use", Orientation.HORIZONTAL);
+                    layout.setPosition("block_toss", 				 92, 198);
+                    layout.setConnectivityDirection("item_use", "block_toss", Orientation.HORIZONTAL);
+                    layout.setPosition("manual_control", 				 61, 198);
+                    layout.setConnectivityDirection("block_toss", "manual_control", Orientation.HORIZONTAL);
+                    layout.setPosition("leap", 				 30, 198);
+                    layout.setConnectivityDirection("manual_control", "leap", Orientation.HORIZONTAL);
+                    layout.setPosition("ledge_grab", 				 30, 163);
+                    layout.setConnectivityDirection("leap", "ledge_grab", Orientation.HORIZONTAL);
 
                     layout.setPosition("infinite_rotation_nail", 				 154, 39);
                     layout.setConnectivityDirection("act_4", "infinite_rotation_nail", Orientation.VERTICAL);
                     layout.setPosition("space_distortion", 				 154, 75);
                     layout.setConnectivityDirection("infinite_rotation_nail", "space_distortion", Orientation.VERTICAL);
-                })
+                }, true)
                 , AddonEntityTypes.ACTED_STAND.get(),
                 id)
                 .init(stand -> stand.discStoryPartPriority = 0 /* 26 */);

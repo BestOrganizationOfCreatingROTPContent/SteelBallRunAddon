@@ -226,6 +226,13 @@ public final class AddonStandAbilities {
 					return super.isAbilityAvailable(context) && ActDataStandEffect.currentAct(StandPower.get(context.getUser())) == 3 && !TuskAbility.isAct4ShootMode(context.getUser());
 				}
 			}));
+	public static final DeferredHolder<AbilityType<?>, AbilityType<StandEntityBlockTossAbility>> TUSK_BLOCK_TOSS = ABILITY_TYPES.register(
+			"tusk_block_toss", key -> new AbilityType<>(key, (AbilityType<StandEntityBlockTossAbility> abilityType, AbilityId abilityId) -> new StandEntityBlockTossAbility(abilityType, abilityId) {
+				@Override
+				public boolean isAbilityAvailable(Power<?> context) {
+					return super.isAbilityAvailable(context) && ActDataStandEffect.currentAct(StandPower.get(context.getUser())) == 3 && !TuskAbility.isAct4ShootMode(context.getUser());
+				}
+			}));
 
     // <================================== Boku No Rhythm Wo Kiitekure ==================================>
     public static final DeferredHolder<AbilityType<?>, AbilityType<BNRWKPlaceBombAbility>> BNRWK_BOMB = ABILITY_TYPES.register(

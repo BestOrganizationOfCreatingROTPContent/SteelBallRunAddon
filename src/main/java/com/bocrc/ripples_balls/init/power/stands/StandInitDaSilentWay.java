@@ -86,7 +86,7 @@ public class StandInitDaSilentWay {
                         .addSkill(StandUnlockableSkill.startingAbility("guard").setIncomplete())
                         .addSkill(StandUnlockableSkill.unlockableAbility("leap", 250).setNotYetImplemented())
 //                        .addSkill(StandUnlockableSkill.startingAbility("ledge_grab").setNotYetImplemented())
-                        .addSkill(StandUnlockableSkill.startingAbility("manual_control"))
+                        .addManualControlSkill()
 //                        .addSkill(StandUnlockableSkill.startingAbility("grab"))
                         .addSkill(StandUnlockableSkill.startingAbility("wae_screen"))
                         .addSkill(new StandUnlockableSkill("item_use").setIsStartingSkill())

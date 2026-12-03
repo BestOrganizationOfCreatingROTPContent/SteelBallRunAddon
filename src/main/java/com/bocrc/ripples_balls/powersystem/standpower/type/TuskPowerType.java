@@ -33,17 +33,16 @@ public class TuskPowerType extends ActedStandType {
         return PlayerPower.getPowerData(user, AddonPlayerPowers.SPIN).isPresent();
     }
 
+    public static final List<String> ACT_4_SKILLS = List.of("punch", "heavy_punch", "barrage", "grab", "guard", "item_use",
+            "heavy_charged", "finisher", "block_toss", "manual_control");
+
     @Override
     public StandTypePersistentData newDataInstance() {
         return new StandTypePersistentData(this) {
             @Override
             public boolean _setSkillUnlocked(UnlockableSkill skill, boolean unlocked) {
                 if (skill.skillName.equals("act_4")) {
-                    _setSkillUnlocked("punch", unlocked);
-                    _setSkillUnlocked("heavy_punch", unlocked);
-                    _setSkillUnlocked("barrage", unlocked);
-                    _setSkillUnlocked("grab", unlocked);
-                    _setSkillUnlocked("guard", unlocked);
+                    ACT_4_SKILLS.forEach(name -> _setSkillUnlocked(name, unlocked));
                 }
                 return super._setSkillUnlocked(skill, unlocked);
             }
@@ -52,11 +51,7 @@ public class TuskPowerType extends ActedStandType {
             public void deserializeNBT(HolderLookup.Provider provider, CompoundTag nbt) {
                 super.deserializeNBT(provider, nbt);
                 boolean act4 = isSkillUnlocked("act_4");
-                _setSkillUnlocked("punch", act4);
-                _setSkillUnlocked("heavy_punch", act4);
-                _setSkillUnlocked("barrage", act4);
-                _setSkillUnlocked("grab", act4);
-                _setSkillUnlocked("guard", act4);
+                ACT_4_SKILLS.forEach(name -> _setSkillUnlocked(name, act4));
             }
         };
     }
