@@ -48,4 +48,7 @@ public class AddonSoundEvents {
 	public static final DeferredHolder<SoundEvent, SoundEvent> STEEL_BALL_HIT = SOUNDS.register("steel_ball_hit", SoundEvent::createVariableRangeEvent);
 	public static final DeferredHolder<SoundEvent, SoundEvent> STEEL_BALL_IMPACT = SOUNDS.register("steel_ball_impact", SoundEvent::createVariableRangeEvent);
 	public static final DeferredHolder<SoundEvent, SoundEvent> STEEL_BALL_DAMAGED = SOUNDS.register("steel_ball_damaged", SoundEvent::createVariableRangeEvent);
+
+	public static final DeferredHolder<SoundEvent, SoundEvent> BNRWK_BOMB_TICKING = SOUNDS.register("bnrwk_bomb_ticking", SoundEvent::createVariableRangeEvent);
+	public static final DeferredHolder<SoundEvent, SoundEvent> BNRWK_BOMB_POP = SOUNDS.register("bnrwk_bomb_pop", SoundEvent::createVariableRangeEvent);
 }

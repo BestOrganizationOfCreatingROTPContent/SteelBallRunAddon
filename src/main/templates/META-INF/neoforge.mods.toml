@@ -6,12 +6,13 @@ license="GNU GPL v3.0 (code), All Rights Reserved (assets)"
 modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
-authors="Weever (Weever1337), TiltoZavrium (HK47Bit), MakutaZeml, DikiyTechies"
+authors="Weever (Weever1337), TiltoZavrium (HK47Bit), MakutaZeml, DikiyTechies, StandoByte"
 logoFile="icon.png"
 credits='''StandoByte - creator of the ROTP, a lot of help with SBR addon
     AugustDR - modeller for this addon
     TheDoGGyS - help with ideas, assets, tests
     YarickTT - help with tests
+    Lefarius - sound designer
 '''
 description='''
     An addon thats adds Steel Ball Run related content for the Ripples of the Past mod.

@@ -2,6 +2,7 @@ package com.bocrc.ripples_balls.jojoimpl.stands.bnrwk;
 
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonItemComponents;
+import com.bocrc.ripples_balls.init.AddonSoundEvents;
 import com.bocrc.ripples_balls.init.power.AddonStandEffects;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.powersystem.standpower.effect.StandEffectInstance;
@@ -9,6 +10,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
@@ -65,6 +67,7 @@ public class BombUtil {
     public static void bombJump(Level level, BNRWKBombEntity bombEntity){
         Vec3 jumpVec = new Vec3(bombEntity.getJumpDirection().step()).scale(0.25).add(level.random.nextDouble() * 0.2 - 0.1, level.random.nextDouble() * 0.2 - 0.1, level.random.nextDouble() * 0.2 - 0.1);
         bombEntity.setDeltaMovement(jumpVec);
+        level.playSound(null, bombEntity.getX(), bombEntity.getY(), bombEntity.getZ(), AddonSoundEvents.BNRWK_BOMB_POP.get(), SoundSource.PLAYERS, 1, 0.9F + level.random.nextFloat() * 0.2F);
     }
 
     @SubscribeEvent
