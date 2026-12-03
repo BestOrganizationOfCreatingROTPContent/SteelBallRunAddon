@@ -4,9 +4,15 @@ import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.SteelBallProjectil
 import com.github.standobyte.jojo.powersystem.ability.AbilityId;
 import com.github.standobyte.jojo.powersystem.ability.AbilityType;
 import com.github.standobyte.jojo.powersystem.ability.AbilityUsageGroup;
+import com.github.standobyte.jojo.powersystem.ability.controls.InputMethod;
+import com.github.standobyte.jojo.powersystem.ability.input.ActionInputBuffer.BufferingState;
 import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
+import com.github.standobyte.jojo.powersystem.entityaction.HeldInput;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 
 public class RedirectingThrowAbility extends SpinActionAbility {
     public RedirectingThrowAbility(AbilityType<?> abilityType, AbilityId abilityId) {
@@ -20,6 +26,11 @@ public class RedirectingThrowAbility extends SpinActionAbility {
     @Override
     protected boolean requireSteelBall(){
         return true;
+    }
+
+    @Override
+    public HeldInput onKeyPress(Level level, LivingEntity user, FriendlyByteBuf extraClientInput, InputMethod inputMethod, float clickHoldResolveTime, BufferingState bufferingState) {
+        return super.onKeyPress(level, user, extraClientInput, inputMethod, clickHoldResolveTime, BufferingState.clickOnly());
     }
 
     public static class RedirectingThrow extends BallThrowAbility.BallThrow {

@@ -78,6 +78,7 @@
     "client.PlayerItemInHandLayerMixin",
     "client.PlayerRendererMixin",
     "client.PowerHudMixin",
+    "client.SewingMachineScreenMixin",
     "client.StandSkinActAnimMixin",
     "client.StandSkinActIconMixin",
     "client.StandSkinsScreenActMixin",
