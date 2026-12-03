@@ -12,7 +12,7 @@ import org.joml.Vector3f;
 import java.util.List;
 
 public class ShotgunItem extends GunItem {
-    public static final int MAX_AMMO = 8;
+    public static final int MAX_AMMO = 2;
     private static final FireMode NORMAL_FIRE = new FireMode(1.5f, 5, 15, 6, 8);
 
     public ShotgunItem(Properties properties) {
