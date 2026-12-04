@@ -5,6 +5,7 @@ import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.BNRWKBombEffect;
 import com.bocrc.ripples_balls.jojoimpl.stands.chocolate_disco.ChocolateDiscoStandEffect;
 import com.bocrc.ripples_balls.jojoimpl.stands.silent_way.OwnSoundEffect;
 import com.bocrc.ripples_balls.jojoimpl.stands.silent_way.SoundCloudEffect;
+import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.effect.InfiniteRotationEffect;
 import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.effects.BlademailEffect;
 import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.effects.EntityMagnetsEffect;
 import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.effects.MagnetBindingEffect;
@@ -36,6 +37,8 @@ public final class AddonStandEffects {
 
     public static final DeferredHolder<EntityCustomEffectType<?>, EntityCustomEffectType<ActDataStandEffect>> ACT_DATA = STAND_EFFECT_TYPES.register(
             "act_data", key -> new EntityCustomEffectType<>(key, ActDataStandEffect::new));
+    public static final DeferredHolder<EntityCustomEffectType<?>, EntityCustomEffectType<InfiniteRotationEffect>> INFINITE_ROTATION = STAND_EFFECT_TYPES.register(
+            "infinite_rotation", key -> new EntityCustomEffectType<>(key, InfiniteRotationEffect::new));
 
 	public static final DeferredHolder<EntityCustomEffectType<?>, EntityCustomEffectType<ChocolateDiscoStandEffect>> CHOCOLATE_DISCO = STAND_EFFECT_TYPES.register(
 			"chocolate_disco", key -> new EntityCustomEffectType<>(key, ChocolateDiscoStandEffect::new));

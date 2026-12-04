@@ -5,6 +5,7 @@ import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.ProjectileWithTracer;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.ability.InfiniteRotationBarrageAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.NailData;
+import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.effect.InfiniteRotationEffect;
 import com.bocrc.ripples_balls.powersystem.standpower.act.ActDataStandEffect;
 import com.bocrc.ripples_balls.util.AddonUtil;
 import com.github.standobyte.jojo.customobjects.entity_projectile.ModdedProjectileEntity;
@@ -78,8 +79,13 @@ public class NailProjectile extends ModdedProjectileEntity implements Projectile
     @Override
     protected void onHitEntity(EntityHitResult entityRayTraceResult) {
         if (infiniteRotation) {
-            if (!level().isClientSide() && getOwner() != null) {
-                InfiniteRotationBarrageAbility.unleash(getOwner(), entityRayTraceResult.getEntity(), null, getDeltaMovement());
+            if (!level().isClientSide() && getOwner() != null && entityRayTraceResult.getEntity() instanceof LivingEntity living) {
+                StandPower power = StandPower.get(getOwner());
+                InfiniteRotationEffect infiniteRotation = new InfiniteRotationEffect(living);
+                infiniteRotation.withStand(power);
+                infiniteRotation.withTarget(living);
+                power.userStandEffects.addEffect(infiniteRotation);
+//                InfiniteRotationBarrageAbility.unleash(getOwner(), entityRayTraceResult.getEntity(), null, getDeltaMovement());
                 discard();
             }
             return;
