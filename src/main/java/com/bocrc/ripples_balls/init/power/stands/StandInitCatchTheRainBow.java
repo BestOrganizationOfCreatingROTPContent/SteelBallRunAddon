@@ -1,8 +1,7 @@
 package com.bocrc.ripples_balls.init.power.stands;
 
 import com.bocrc.ripples_balls.init.power.AddonStandAbilities;
-import com.bocrc.ripples_balls.powersystem.standpower.type.CatchTheRainboType;
-import com.github.standobyte.jojo.client.ui.utils.Orientation;
+import com.bocrc.ripples_balls.powersystem.standpower.type.CatchTheRainbowType;
 import com.github.standobyte.jojo.init.power.ModStands;
 import com.github.standobyte.jojo.powersystem.MovesetBuilder;
 import com.github.standobyte.jojo.powersystem.ability.controls.InputKey;
@@ -15,8 +14,8 @@ import org.jetbrains.annotations.ApiStatus;
 public class StandInitCatchTheRainBow {
 
     @ApiStatus.Internal
-    public static CatchTheRainboType create(ResourceLocation id){
-        return new CatchTheRainboType(
+    public static CatchTheRainbowType create(ResourceLocation id){
+        return new CatchTheRainbowType(
                 new StandStats.Builder()
                 .power(9)
                 .speed(9)

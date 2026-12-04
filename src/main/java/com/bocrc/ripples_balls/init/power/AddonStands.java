@@ -69,7 +69,7 @@ public class AddonStands {
     public static final DeferredHolder<StandType, ScaryMonstersPowerType> SCARY_MONSTERS = STANDS.register("scary_monsters", StandInitScaryMonsters::create);
     public static final DeferredHolder<StandType, CreamStarterType> CREAM_STARTER = STANDS.register("cream_starter", StandInitCreamStarter::create);
     public static final DeferredHolder<StandType, MandomPowerType> MANDOM = STANDS.register("mandom", StandInitMandom::create);
-    public static final DeferredHolder<StandType, CatchTheRainboType> CTR = STANDS.register("catch_tr",StandInitCatchTheRainBow::create);
+    public static final DeferredHolder<StandType, CatchTheRainbowType> CTR = STANDS.register("catch_tr",StandInitCatchTheRainBow::create);
     public static final DeferredHolder<StandType, EntityStandType> SILENT_WAE = STANDS.register("silent_way", StandInitDaSilentWay::create);
     public static final DeferredHolder<StandType, SugarMountainPowerType> SUGAR_MOUNTAIN = STANDS.register("sugar_mountain", StandInitSugarMountain::create);
     public static final DeferredHolder<StandType, TattooYouPowerType> TATTOO_YOU = STANDS.register("tattoo_you", StandInitTattooYou::create);

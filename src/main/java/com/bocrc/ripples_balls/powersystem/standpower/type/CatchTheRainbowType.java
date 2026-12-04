@@ -8,7 +8,7 @@ import com.bocrc.ripples_balls.init.power.AddonStands;
 import com.github.standobyte.jojo.powersystem.standpower.effect.StandEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import java.util.stream.Stream;
-import com.github.standobyte.jojo.client.entityanim.pose.AnimFramePose;
+
 import com.github.standobyte.jojo.client.entityrender.ModelUtil;
 import com.github.standobyte.jojo.client.standskin.StandSkin;
 import com.github.standobyte.jojo.client.standskin.StandSkinsScreen;
@@ -35,8 +35,8 @@ import org.joml.Quaternionf;
 
 import java.util.Optional;
 
-public class CatchTheRainboType extends StandType {
-    public CatchTheRainboType(StandStats stats, MovesetBuilder moveset, ResourceLocation id) {
+public class CatchTheRainbowType extends StandType {
+    public CatchTheRainbowType(StandStats stats, MovesetBuilder moveset, ResourceLocation id) {
         super(stats, moveset, id);
     }
 
@@ -125,7 +125,7 @@ public class CatchTheRainboType extends StandType {
                     Component.translatable("item.jojo_ripples.stand_disc.addon_author", "SBR Team")
                             .withStyle(ChatFormatting.ITALIC).withColor(0x00b0b0));
             discExtraTooltip.add(
-                    Component.translatable("item.jojo_ripples.stand_disc.stand_author", "Makuta Zeml")
+                    Component.translatable("item.jojo_ripples.stand_disc.stand_author", "Makuta Zeml, Weever")
                             .withStyle(ChatFormatting.ITALIC).withColor(0x008E3C));
         }
     }

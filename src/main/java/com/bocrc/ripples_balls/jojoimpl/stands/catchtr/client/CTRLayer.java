@@ -1,7 +1,7 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.catchtr.client;
 
 import com.bocrc.ripples_balls.RipplesAddon;
-import com.bocrc.ripples_balls.powersystem.standpower.type.CatchTheRainboType;
+import com.bocrc.ripples_balls.powersystem.standpower.type.CatchTheRainbowType;
 import com.github.standobyte.jojo.client.entityrender.ModelUtil;
 import com.github.standobyte.jojo.client.entityrender.parsemodel.loader.ResourceModelEntry;
 import com.github.standobyte.jojo.client.entityrender.parsemodel.loader.RotpGeckoModelLoader;
@@ -34,7 +34,7 @@ public class CTRLayer <T extends LivingEntity, M extends HumanoidModel<T>> exten
             return;
         }
         StandPower standData = StandPower.get(t);
-        if(standData != null && standData.getPowerType() instanceof CatchTheRainboType && standData.isSummoned()) {
+        if(standData != null && standData.getPowerType() instanceof CatchTheRainbowType && standData.isSummoned()) {
             boolean slim = ModelUtil.isSlimModel(t);
             StandSkin standSkin = StandSkinsLoader.getInstance().getSkin(standData);
             M parentModel = getParentModel();
