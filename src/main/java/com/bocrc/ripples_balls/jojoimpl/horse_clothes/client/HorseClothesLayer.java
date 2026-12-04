@@ -8,6 +8,7 @@ import com.bocrc.ripples_balls.jojoimpl.horse_clothes.StoryCharacterJpName;
 import com.github.standobyte.jojo.client.entityrender.parsemodel.loader.RotpGeckoModelLoader;
 import com.github.standobyte.jojo.core.JojoRegistries;
 import com.github.standobyte.jojo.init.ModItemDataComponents;
+import com.github.standobyte.jojo.mechanics.clothes.itemdata.ClothesDataComponent;
 import com.github.standobyte.jojo.mechanics.clothes.itemdata.ClothesPiece;
 import com.github.standobyte.jojo.mechanics.clothes.itemdata.ClothesSet;
 import com.github.standobyte.jojo.mechanics.clothes.itemdata.StoryCharacter;
@@ -95,8 +96,9 @@ public class HorseClothesLayer<T extends AbstractHorse, M extends HorseModel<T>>
     }
 
     public static ClothesPiece getPiece(ItemStack item) {
-        if (item.isEmpty()) return null;
-        ClothesPiece piece = item.get(ModItemDataComponents.CLOTHES_PIECE).getPiece();
+        ClothesDataComponent clothes = item.get(ModItemDataComponents.CLOTHES_PIECE);
+        if (clothes == null) return null;
+        ClothesPiece piece = clothes.getPiece();
         return piece == null || piece.modelId.equals(ClothesPiece.DEFAULT_SKIN_MODEL) ? null : piece;
     }
 
