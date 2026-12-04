@@ -94,7 +94,10 @@ public class StandInitDaSilentWay {
                         .addSkill(new StandUnlockableSkill("wae_delete_sounds").setIsStartingSkill())
 
                 , id)
-                .init(stand -> stand.discStoryPartPriority = 43);
+                .init(stand -> {
+                    stand.discStoryPartPriority = 43;
+                    stand.discTooltipWIP();
+                });
     }
 
 
