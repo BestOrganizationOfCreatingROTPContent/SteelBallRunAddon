@@ -1,6 +1,5 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.abilities;
 
-import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.SteelBallItem;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.BombUtil;
 import com.bocrc.ripples_balls.jojoimpl.stands.bnrwk.client.BNRWKParticleAim;
 import com.github.standobyte.jojo.client.input.ClientsideAim;
@@ -15,13 +14,12 @@ import com.github.standobyte.jojo.powersystem.entityaction.LivingComponentAction
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntityAbility;
 import com.github.standobyte.jojo.subsystems.target.ActionTarget;
+import com.github.standobyte.jojo.subsystems.target.ActionTargetAim;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.projectile.ThrownEgg;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.Set;
@@ -67,8 +65,11 @@ public class BNRWKPlaceBombAbility extends StandEntityAbility {
 
         @Override
         public void actionPerformStart() {
-//            if (level().isClientSide()) return;
-            ActionTarget aimTarget = LivingComponentAction.getAim(performer).getTarget();
+            if (level().isClientSide()) return;
+            ActionTargetAim aimTargetAim = LivingComponentAction.getAim(performer);
+            if (aimTargetAim == null) return;
+            var aimTarget = aimTargetAim.getTarget();
+
             LivingEntity user = getPowerUser();
             switch (aimTarget.getType()){
                 case ENTITY:
@@ -77,15 +78,14 @@ public class BNRWKPlaceBombAbility extends StandEntityAbility {
                         BombUtil.plantBombOn(user, livingTarget);
                         livingTarget.hurt(user.damageSources().mobAttack(livingTarget), 0.0f);
                     }
-                    return;
+                    break;
                 case BLOCK:
                     BlockPos blockPos = aimTarget.getBlockPos();
                     Direction targetedFace = aimTarget.getFace();
                     Vec3 directionOffset = new Vec3(targetedFace.step());
                     Vec3 pos = Vec3.atCenterOf(blockPos.relative(targetedFace, 1)).add(directionOffset.scale(0.5F).reverse());
                     BombUtil.spawnStaticBomb(level(), pos, user, BombUtil.maxTicksBeforeExplosion, targetedFace);
-                    return;
-                default:
+                    break;
             }
         }
     }
