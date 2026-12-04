@@ -57,9 +57,11 @@ public class AddonItemsCreativeTab extends CreativeModeTab implements CustomRend
         super.buildContents(parameters);
 
         Collection<ItemStack> tabItems = new ArrayList<>(getDisplayItems());
-        this.displayItems = tabItems;
         Set<ItemStack> searchItems = ItemStackLinkedSet.createTypeAndComponentsSet();
         searchItems.addAll(getSearchTabDisplayItems());
+
+        this.displayItems = tabItems;
+        this.displayItemsSearchTab = searchItems;
 
         standsRow = (tabItems.size() - 1) / ROWLEN + 1;
         rowBreak(tabItems, true);
