@@ -37,11 +37,13 @@ public class InfiniteRotationEffect extends StandEffectInstance {
 
     @Override
     protected void tick() {
-        Vec3 targetPos = getTargetLiving().position().add(0, getTargetLiving().getBbHeight() * 0.4f, 0);
+        LivingEntity target = getTargetLiving();
+        if (target == null || applicationPos == null) return;
+        Vec3 targetPos = target.position().add(0, target.getBbHeight() * 0.4f, 0);
         Vec3 toChained = applicationPos.subtract(targetPos);
         if (toChained.length() > safeDistance) {
             Vec3 resistance = toChained.normalize().scale(0.4);
-            TotBUtil.pushOnControllingSide(this.getTargetLiving(), resistance);
+            TotBUtil.pushOnControllingSide(target, resistance);
         }
     }
 
