@@ -4,12 +4,15 @@ import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.power.AddonStandEffects;
 import com.bocrc.ripples_balls.jojoimpl.stands.chocolate_disco.ChocolateDiscoStandEffect;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.blaze3d.vertex.VertexFormat;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderStateShard;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -34,9 +37,18 @@ public class ChocolateDiscoGridRenderer {
     // indexed [letter][number]
     private static double[][] heights = new double[GRID_SIZE][GRID_SIZE];
 
+    private static final RenderType GRID_QUADS = RenderType.create(RipplesAddon.MOD_ID + ":chocolate_disco_grid", DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS, 1536, false, true,
+            RenderType.CompositeState.builder()
+                    .setShaderState(RenderStateShard.POSITION_COLOR_SHADER)
+                    .setTransparencyState(RenderStateShard.TRANSLUCENT_TRANSPARENCY)
+                    .setCullState(RenderStateShard.NO_CULL)
+                    .setWriteMaskState(RenderStateShard.COLOR_WRITE)
+                    .createCompositeState(false));
+
     @SubscribeEvent
     public static void onRenderLevelStage(RenderLevelStageEvent event) {
-        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_BLOCK_ENTITIES) return;
+        boolean beforeWater = event.getStage() == RenderLevelStageEvent.Stage.AFTER_BLOCK_ENTITIES;
+        if (!beforeWater && event.getStage() != RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.level == null) return;
         StandPower viewerPower = StandPower.get(mc.player);
@@ -67,9 +79,11 @@ public class ChocolateDiscoGridRenderer {
 
             poseStack.pushPose();
             poseStack.translate(-cam.x, -cam.y, -cam.z);
-            renderGrid(poseStack.last(), buffers, mc.level, cam, origin, facing, effect.getSelectedLetter(), effect.getSelectedNumber(), time);
-            renderLabels(poseStack, buffers, mc.font, origin, facing, effect.getSelectedLetter(), effect.getSelectedNumber());
+            if (!beforeWater && Minecraft.useShaderTransparency()) mc.levelRenderer.getTranslucentTarget().bindWrite(false);
+            renderGrid(poseStack.last(), buffers, mc.level, cam, origin, facing, effect.getSelectedLetter(), effect.getSelectedNumber(), time, beforeWater);
+            if (beforeWater) renderLabels(poseStack, buffers, mc.font, origin, facing, effect.getSelectedLetter(), effect.getSelectedNumber());
             buffers.endBatch();
+            if (!beforeWater && Minecraft.useShaderTransparency()) mc.getMainRenderTarget().bindWrite(false);
             poseStack.popPose();
         }
     }
@@ -77,13 +91,14 @@ public class ChocolateDiscoGridRenderer {
     private static BlockPos cellPos(BlockPos origin, Direction facing, int letter, int number) { return ChocolateDiscoStandEffect.cellPos(origin, facing, letter, number); }
 
     private static void renderGrid(PoseStack.Pose pose, MultiBufferSource.BufferSource buffers, Level level, Vec3 cam, BlockPos origin,
-                                   Direction facing, int selL, int selN, float time) {
+                                   Direction facing, int selL, int selN, float time, boolean beforeWater) {
         float pulse = 0.75f + 0.25f * Mth.sin(time * 0.35f);
 
-        VertexConsumer quads = buffers.getBuffer(RenderType.debugQuads());
+        VertexConsumer quads = buffers.getBuffer(GRID_QUADS);
         for (int l = 0; l < GRID_SIZE; l++) {
             for (int n = 0; n < GRID_SIZE; n++) {
                 BlockPos cell = cellPos(origin, facing, l, n);
+                if (level.getFluidState(new BlockPos(cell.getX(), (int) Math.ceil(heights[l][n]), cell.getZ())).isEmpty() == beforeWater) continue;
                 double h = heights[l][n] + 0.02;
                 double x = cell.getX();
                 double z = cell.getZ();
@@ -105,7 +120,26 @@ public class ChocolateDiscoGridRenderer {
             }
         }
 
-        buffers.endBatch(RenderType.debugQuads());
+        buffers.endBatch(GRID_QUADS);
+
+        if (!beforeWater) {
+            VertexConsumer beamQuads = buffers.getBuffer(GRID_QUADS);
+            BlockPos sel = cellPos(origin, facing, selL, selN);
+            double selX = sel.getX();
+            double selZ = sel.getZ();
+            double baseY = heights[selL][selN] + 0.02;
+            double topY = baseY + 1.5;
+            double centerX = selX + 0.5;
+            double centerZ = selZ + 0.5;
+            double dx = cam.x - centerX;
+            double dz = cam.z - centerZ;
+            double len = Math.max(Math.sqrt(dx * dx + dz * dz), 0.0001);
+            double rx = -dz / len * 0.3;
+            double rz = dx / len * 0.3;
+            quad(pose, beamQuads, centerX - rx, baseY, centerZ - rz, centerX + rx, baseY, centerZ + rz, centerX + rx, topY, centerZ + rz, centerX - rx, topY, centerZ - rz, new float[]{1.0f, 0.35f, 0.6f, 0.18f * pulse});
+            buffers.endBatch(GRID_QUADS);
+            return;
+        }
 
         VertexConsumer lines = buffers.getBuffer(RenderType.lines());
         for (int l = 0; l < GRID_SIZE; l++) {
@@ -114,7 +148,7 @@ public class ChocolateDiscoGridRenderer {
                 double h = heights[l][n] + 0.04;
                 double x = cell.getX();
                 double z = cell.getZ();
-                float[] c = l == selL && n == selN ? new float[]{1.0f, 0.4f, 0.65f, 1.0f} : new float[]{1.0f, 0.84f, 0.45f, 0.85f};
+                float[] c = l == selL && n == selN ? new float[]{1.0f, 0.4f, 0.65f, 1.0f} : new float[]{1.0f, 0.84f, 0.45f, 1.0f};
 
                 BlockPos floor = new BlockPos(cell.getX(), (int) Math.ceil(heights[l][n]) - 1, cell.getZ());
                 VoxelShape shape = level.getBlockState(floor).getShape(level, floor);
@@ -134,22 +168,6 @@ public class ChocolateDiscoGridRenderer {
         }
 
         buffers.endBatch(RenderType.lines());
-
-        VertexConsumer beamQuads = buffers.getBuffer(RenderType.debugQuads());
-        BlockPos sel = cellPos(origin, facing, selL, selN);
-        double selX = sel.getX();
-        double selZ = sel.getZ();
-        double baseY = heights[selL][selN] + 0.02;
-        double topY = baseY + 1.5;
-        double centerX = selX + 0.5;
-        double centerZ = selZ + 0.5;
-        double dx = cam.x - centerX;
-        double dz = cam.z - centerZ;
-        double len = Math.max(Math.sqrt(dx * dx + dz * dz), 0.0001);
-        double rx = -dz / len * 0.3;
-        double rz = dx / len * 0.3;
-        quad(pose, beamQuads, centerX - rx, baseY, centerZ - rz, centerX + rx, baseY, centerZ + rz, centerX + rx, topY, centerZ + rz, centerX - rx, topY, centerZ - rz, new float[]{1.0f, 0.35f, 0.6f, 0.18f * pulse});
-        buffers.endBatch(RenderType.debugQuads());
     }
 
     private static void renderLabels(PoseStack poseStack, MultiBufferSource buffers, Font font,
