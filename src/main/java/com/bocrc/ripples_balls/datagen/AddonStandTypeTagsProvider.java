@@ -34,7 +34,7 @@ public class AddonStandTypeTagsProvider extends IntrinsicHolderTagsProvider<Stan
     @Override
     protected void addTags(HolderLookup.Provider provider) {
         tag(SPOILER_STANDS)
-                .add(AddonStands.CREAM_STARTER.getKey(), AddonStands.MANDOM.getKey(), AddonStands.CTR.getKey(), AddonStands.SILENT_WAE.getKey(),
+                .add(/*AddonStands.CREAM_STARTER.getKey(),*/ AddonStands.MANDOM.getKey(), AddonStands.CTR.getKey(), AddonStands.SILENT_WAE.getKey(),
                     AddonStands.SUGAR_MOUNTAIN.getKey(), AddonStands.TATTOO_YOU.getKey(), AddonStands.TUBULAR_BELLS.getKey(),
                     AddonStands.TWENTY_CENTURY_BOY.getKey(), AddonStands.CIVIL_WAR.getKey(), AddonStands.D4C.getKey(),
                     AddonStands.CHOCOLATE_DISCO.getKey(), AddonStands.TICKET_TO_RIDE.getKey(), AddonStands.BALL_BREAKER.getKey());
