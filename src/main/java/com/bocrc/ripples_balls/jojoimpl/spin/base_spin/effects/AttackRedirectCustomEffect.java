@@ -63,11 +63,16 @@ public class AttackRedirectCustomEffect extends EntityCustomEffect {
 
     @SubscribeEvent
     public static void redirectProjectile(EntityJoinLevelEvent event) {
-        if (event.getEntity() instanceof Projectile projectile && projectile.getOwner() != null && projectile.getOwner() instanceof LivingEntity livingOwner) {
+        if (event.getLevel().isClientSide()) return;
+        if (event.getEntity() instanceof Projectile projectile && projectile.getOwner() instanceof LivingEntity livingOwner) {
             if (getActualAttackRedirectEffect(livingOwner, false) != null) {
-            EntityHitResult hitResult = new EntityHitResult(projectile.getOwner());
-            ((ProjectileOnEntityHitAccessor) projectile).invokeOnHitEntity(hitResult);
-            projectile.addDeltaMovement(new Vec3(-projectile.getDeltaMovement().x(), 0, -projectile.getDeltaMovement().z()));
+                EntityHitResult hitResult = new EntityHitResult(livingOwner);
+                ((ProjectileOnEntityHitAccessor) projectile).invokeOnHitEntity(hitResult);
+                if (projectile.isRemoved()) {
+                    event.setCanceled(true);
+                    return;
+                }
+                projectile.addDeltaMovement(new Vec3(-projectile.getDeltaMovement().x(), 0, -projectile.getDeltaMovement().z()));
             }
         }
     }
