@@ -15,6 +15,7 @@ import com.github.standobyte.jojo.powersystem.standpower.StandUtil;
 import com.github.standobyte.jojo.powersystem.standpower.entity.EntityStandType;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntity;
 import com.github.standobyte.jojo.util.functions.DamageUtil;
+import com.github.standobyte.jojo.util.functions.JojoModUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -92,6 +93,10 @@ public class InfiniteRotationBarrageAbility extends TuskAbility {
                 } else if (targetBlock != null) {
                     BlockState state = level().getBlockState(targetBlock);
                     if (!state.isAir()) {
+                        if (!JojoModUtil.canEntityDestroy(level(), targetBlock, state, stand)) {
+                            startRecovery();
+                            return;
+                        }
                         level().destroyBlock(targetBlock, state.getDestroySpeed(level(), targetBlock) >= 0 && !isUserCreative(), stand);
                         ((ServerLevel) level()).sendParticles(ParticleTypes.CRIT, targetBlock.getX() + 0.5, targetBlock.getY() + 0.5, targetBlock.getZ() + 0.5, 6, 0.3, 0.3, 0.3, 0.2);
                         StandUtil.broadcastSound((ServerLevel) level(), Vec3.atCenterOf(targetBlock), ModSoundEvents.STAND_PUNCH_LIGHT, true, StandPower.get(getPowerUser()), stand.getSoundSource(), 1, 1);
