@@ -17,6 +17,7 @@ import net.neoforged.neoforge.common.util.INBTSerializable;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 import javax.annotation.Nullable;
+import java.util.EnumMap;
 
 public class CorpseData implements INBTSerializable<CompoundTag>, SynchronizablePlayerData {
     protected final Player player;
@@ -24,7 +25,7 @@ public class CorpseData implements INBTSerializable<CompoundTag>, Synchronizable
     private final CorpseInventory corpseInventory = new CorpseInventory(this, CorpseInventory.CorpseParts.values().length - 1);
     private boolean hadCorpse;
     public String tempStand = "";
-    public int tempStandSlot = -1;
+    public EnumMap<CorpseInventory.CorpseParts, String> rolledStands = new EnumMap<>(CorpseInventory.CorpseParts.class);
 
     public CorpseData(Player player) {
         this.player = player;
@@ -50,7 +51,7 @@ public class CorpseData implements INBTSerializable<CompoundTag>, Synchronizable
         if (wasDeath) newData.getInventory().copyFrom(this.corpseInventory);
         newData.setHadCorpse(this.hadCorpse);
         newData.tempStand = this.tempStand;
-        newData.tempStandSlot = this.tempStandSlot;
+        newData.rolledStands.putAll(this.rolledStands);
     }
 
     @Override
@@ -73,7 +74,9 @@ public class CorpseData implements INBTSerializable<CompoundTag>, Synchronizable
         nbt.put("Inventory", this.corpseInventory.serializeNBT(provider));
         nbt.putBoolean("HadCorpse", this.hadCorpse);
         nbt.putString("TempStand", this.tempStand);
-        nbt.putInt("TempStandSlot", this.tempStandSlot);
+        CompoundTag rolled = new CompoundTag();
+        this.rolledStands.forEach((part, stand) -> rolled.putString(part.name(), stand));
+        nbt.put("RolledStands", rolled);
 
         return nbt;
     }
@@ -82,7 +85,13 @@ public class CorpseData implements INBTSerializable<CompoundTag>, Synchronizable
     public void deserializeNBT(HolderLookup.Provider provider, CompoundTag compoundTag) {
         this.hadCorpse = compoundTag.getBoolean("HadCorpse");
         this.tempStand = compoundTag.getString("TempStand");
-        this.tempStandSlot = compoundTag.getInt("TempStandSlot");
+        this.rolledStands.clear();
+        CompoundTag rolled = compoundTag.getCompound("RolledStands");
+        for (CorpseInventory.CorpseParts part : CorpseInventory.CorpseParts.values()) {
+            if (rolled.contains(part.name())) {
+                this.rolledStands.put(part, rolled.getString(part.name()));
+            }
+        }
         this.corpseInventory.deserializeNBT(provider, compoundTag.getCompound("Inventory"));
 
         updateAttributes();

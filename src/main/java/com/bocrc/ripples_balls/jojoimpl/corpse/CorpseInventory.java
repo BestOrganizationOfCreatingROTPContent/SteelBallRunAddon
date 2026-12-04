@@ -80,18 +80,15 @@ public class CorpseInventory extends ItemStackHandler implements IItemHandlerMod
         cache[slot] = newStack.copy();
         super.onContentsChanged(slot);
 
-        if (!data.player.level().isClientSide && !data.tempStand.equals("") && slot == data.tempStandSlot && newStack.isEmpty()) {
+        if (!data.player.level().isClientSide && !data.tempStand.equals("") && newStack.isEmpty()) {
             StandPower standPower = StandPower.get(data.player);
-            if (standPower != null && standPower.getPowerType() != null && standPower.getPowerType().getId().toString().equals(data.tempStand)) {
-                if (standPower.getPowerType() == AddonStands.TUSK.get() && ActDataStandEffect.maxUnlockedAct(standPower) >= 1) {
-                    data.tempStand = "";
-                } else {
-                    standPower.setStand(null);
-                    data.tempStand = "";
-                    data.player.displayClientMessage(Component.translatable("ripples_balls.message.corpse_stand_lost"), true);
-                }
-            } else {
+            if (standPower == null || standPower.getPowerType() == null || !standPower.getPowerType().getId().toString().equals(data.tempStand)
+                    || standPower.getPowerType() == AddonStands.TUSK.get() && ActDataStandEffect.maxUnlockedAct(standPower) >= 1) {
                 data.tempStand = "";
+            } else if (stacks.stream().noneMatch(stack -> stack.getItem() instanceof CorpsePartItem part && CorpsePartItem.canGiveStand(data.player, part.getType(), standPower.getPowerType()))) {
+                standPower.setStand(null);
+                data.tempStand = "";
+                data.player.displayClientMessage(Component.translatable("ripples_balls.message.corpse_stand_lost"), true);
             }
         }
         if (data.player instanceof ServerPlayer serverPlayer) {

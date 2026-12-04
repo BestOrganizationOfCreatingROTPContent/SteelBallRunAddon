@@ -6,27 +6,30 @@ import com.bocrc.ripples_balls.client.ui.screen_jojomenu.container.CorpseMenu;
 import com.bocrc.ripples_balls.entity.CorpseEntity;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.init.AddonItems;
-import com.bocrc.ripples_balls.item.CorpsePartItem;
+import com.bocrc.ripples_balls.jojoimpl.corpse.CorpseInventory;
 import com.github.standobyte.jojo.client.ui.screen_jojomenu.IJojoMenuScreen;
 import com.github.standobyte.jojo.client.ui.screen_jojomenu.Tab;
 import com.github.standobyte.jojo.client.ui.screen_jojomenu.TabCategory;
 import com.github.standobyte.jojo.client.ui.utils.BlitFloat;
+import com.github.standobyte.jojo.client.ui.utils.tooltip.TooltipParams;
 import com.mojang.blaze3d.platform.Lighting;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.TextColor;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.SlotItemHandler;
-import net.neoforged.neoforge.registries.DeferredItem;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
 import org.joml.Quaternionf;
@@ -73,10 +76,28 @@ public class CorpseScreen extends AbstractContainerScreen<CorpseMenu> implements
     @Override
     public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
         super.render(guiGraphics, mouseX, mouseY, partialTick);
-
-        // for some reason ts doesn't render
         if (hoveredSlot != null)
             renderTooltip(guiGraphics, mouseX, mouseY);
+    }
+
+    @Override
+    protected void renderTooltip(GuiGraphics guiGraphics, int x, int y) {
+        if (!menu.getCarried().isEmpty() || hoveredSlot == null || !hoveredSlot.hasItem()) return;
+        List<Component> lines = getTooltipFromContainerItem(hoveredSlot.getItem()).stream().map(line -> {
+            MutableComponent paper = Component.empty();
+            for (Component part : line.toFlatList()) {
+                TextColor color = part.getStyle().getColor();
+                paper.append(color == null || color.getValue() == 0xFFFFFF? part.copy().withStyle(ChatFormatting.BLACK)
+                        : color.getValue() == 0xAAAAAA? part.copy().withStyle(ChatFormatting.DARK_GRAY)
+                        : color.getValue() == 0xFFFF55? part.copy().withStyle(ChatFormatting.GOLD)
+                        : part);
+            }
+            return (Component) paper;
+        }).toList();
+        int width = lines.stream().mapToInt(font::width).max().orElse(0);
+        TooltipParams.set(TooltipParams.paperStyle(1));
+        guiGraphics.renderTooltip(font, lines, hoveredSlot.getItem().getTooltipImage(), hoveredSlot.getItem(),
+                leftPos + hoveredSlot.x + 8 < getWindowX(this) + getWindowWidth() / 2? Math.max(getWindowX(this) - width - 6, 4) - 12: getWindowX(this) + getWindowWidth() - 7, y);
     }
 
     @Override
@@ -89,24 +110,24 @@ public class CorpseScreen extends AbstractContainerScreen<CorpseMenu> implements
                 width, height, 20, 20, BlitFloat.NO_TINT);
 
         if (slot.hasItem() || !(slot instanceof SlotItemHandler handlerSlot)) return;
-        ItemStack part = missingPart(handlerSlot.getSlotIndex());
-        if (part.isEmpty()) return;
+
+        ItemStack part = switch (handlerSlot.getSlotIndex()) {
+            case 0 -> AddonItems.SAINTS_SKULL.toStack();
+            case 1 -> AddonItems.SAINTS_EYE.toStack();
+            case 2 -> AddonItems.SAINTS_BODY.toStack();
+            case 3 -> AddonItems.SAINTS_SPINE.toStack();
+            case 4 -> AddonItems.SAINTS_HEART.toStack();
+            case 5 -> AddonItems.SAINTS_RIGHT_ARM.toStack();
+            case 6 -> AddonItems.SAINTS_LEFT_ARM.toStack();
+            case 7 -> AddonItems.SAINTS_RIGHT_LEG.toStack();
+            case 8 -> AddonItems.SAINTS_LEFT_LEG.toStack();
+            default -> ItemStack.EMPTY;
+        };
         guiGraphics.renderFakeItem(part, slot.x, slot.y);
         guiGraphics.pose().pushPose();
         guiGraphics.pose().translate(0, 0, 200);
         guiGraphics.fill(slot.x, slot.y, slot.x + 16, slot.y + 16, 0xA0EEF0F2);
         guiGraphics.pose().popPose();
-    }
-
-    private static ItemStack missingPart(int slotIndex) {
-        for (DeferredItem<CorpsePartItem> item : List.of(AddonItems.SAINTS_SKULL, AddonItems.SAINTS_EYE, AddonItems.SAINTS_BODY,
-                AddonItems.SAINTS_SPINE, AddonItems.SAINTS_HEART, AddonItems.SAINTS_RIGHT_ARM, AddonItems.SAINTS_LEFT_ARM,
-                AddonItems.SAINTS_RIGHT_LEG, AddonItems.SAINTS_LEFT_LEG)) {
-            if (item.get().getType().ordinal() - 1 == slotIndex) {
-                return item.toStack();
-            }
-        }
-        return ItemStack.EMPTY;
     }
 
     @Override
@@ -133,7 +154,6 @@ public class CorpseScreen extends AbstractContainerScreen<CorpseMenu> implements
 
     @Override
     public void renderTransparentBackground(GuiGraphics guiGraphics) {
-        // nearly represents menu, IDK how this is different when both Tabs and This screens use Screen.renderTransparentBackGround()
         guiGraphics.fillGradient(0, 0, this.width, this.height, 0x40000000, 0x40000000);
     }
 
@@ -166,8 +186,6 @@ public class CorpseScreen extends AbstractContainerScreen<CorpseMenu> implements
 
     @SuppressWarnings("unchecked")
     protected void renderCorpse(GuiGraphics guiGraphics, float windowPosX, float windowPosY, float scale, int mouseX, int mouseY) {
-        PoseStack poseStack = guiGraphics.pose();
-
         windowPosX = Math.clamp(windowPosX, 0, getWindowWidth());
         windowPosY = Math.clamp(windowPosY, 0, getWindowHeight());
         float posX = windowPosX + getWindowX(this);
@@ -184,20 +202,37 @@ public class CorpseScreen extends AbstractContainerScreen<CorpseMenu> implements
             rotation.nlerpIterative(finalRotation, dot * 0.02f, 0.1f);
         }
 
-        poseStack.pushPose();
-        poseStack.translate(posX, posY, 50);
-        poseStack.scale(scale, -scale, scale);
-        poseStack.mulPose(rotation);
         guiGraphics.flush();
         Lighting.setupForEntityInInventory();
         EntityRenderDispatcher renderManager = Minecraft.getInstance().getEntityRenderDispatcher();
         CorpseRenderer renderer = (CorpseRenderer) renderManager.renderers.get(AddonEntityTypes.CORPSE.get());
-        RenderSystem.runAsFancy(() -> renderer.render(this.corpse, 0, 1, poseStack,
-                Minecraft.getInstance().renderBuffers().bufferSource(), 15728880)); // magic number
-        guiGraphics.flush();
-        Lighting.setupFor3DItems();
+        drawCorpse(guiGraphics, renderer, posX, posY, scale);
 
+        if (hoveredSlot instanceof SlotItemHandler handlerSlot && hoveredSlot.hasItem()) {
+            CorpseRenderer.onlyPart = CorpseInventory.CorpseParts.values()[handlerSlot.getSlotIndex() + 1];
+            CorpseRenderer.flatColor = 0xFF000000;
+            drawCorpse(guiGraphics, renderer, posX - 1, posY, scale);
+            drawCorpse(guiGraphics, renderer, posX + 1, posY, scale);
+            drawCorpse(guiGraphics, renderer, posX, posY - 1, scale);
+            drawCorpse(guiGraphics, renderer, posX, posY + 1, scale);
+            CorpseRenderer.flatColor = 0;
+            drawCorpse(guiGraphics, renderer, posX, posY, scale);
+            CorpseRenderer.onlyPart = null;
+        }
+
+        Lighting.setupFor3DItems();
         renderManager.setRenderShadow(true);
+    }
+
+    private void drawCorpse(GuiGraphics guiGraphics, CorpseRenderer renderer, float posX, float posY, float scale) {
+        PoseStack poseStack = guiGraphics.pose();
+        poseStack.pushPose();
+        poseStack.translate(posX, posY, 50);
+        poseStack.scale(scale, -scale, scale);
+        poseStack.mulPose(rotation);
+        RenderSystem.runAsFancy(() -> renderer.render(this.corpse, 0, 1, poseStack,
+                Minecraft.getInstance().renderBuffers().bufferSource(), 15728880));
+        guiGraphics.flush();
         poseStack.popPose();
     }
 
