@@ -153,7 +153,7 @@ public class StandInitTusk {
 
                 // Act 4
                 .addSkill(StandUnlockableSkill.unlockableAbility("act_4", 350).prerequisiteSkill("act_1","act_2", "act_3", "create_wormhole"))
-                .addSkill(StandUnlockableSkill.unlockableAbility("infinite_rotation_nail", 250).prerequisiteSkill("act_4", "create_wormhole", "golden_rectangle", "charge_nail_spin"))
+                .addSkill(StandUnlockableSkill.unlockableAbility("infinite_rotation_nail", 250).prerequisiteSkill("act_4", "create_wormhole", "golden_rectangle", "charge_nail_spin").setIncomplete())
                 .addSkill(StandUnlockableSkill.unlockableAbility("space_distortion", 150).prerequisiteSkill("infinite_rotation_nail"))
                 .addSkill(StandUnlockableSkill.unlockableAbility("punch", 0).prerequisiteSkill("act_4"))
                 .addSkill(StandUnlockableSkill.unlockableAbility("barrage", 0).prerequisiteSkill("punch"))
