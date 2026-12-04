@@ -34,8 +34,8 @@ import java.util.Optional;
 public class ChocolateDiscoStandEffect extends StandEffectInstance implements SyncedDataHolderExtended {
     // some statics for grid
     public static final int maxGridSize = 11;
-    public static final int maxStepUp = 1;
-    public static final int maxSurfaceScanDown = 16;
+    public static final int maxSurfaceScanUp = 10;
+    public static final int maxSurfaceScanDown = 64;
     private static final int maxGroundSnapRange = 64;
     private static final int maxCatchHeightAbove = 10;
     private static final int maxCatchDepthBelow = 2;
@@ -255,11 +255,15 @@ public class ChocolateDiscoStandEffect extends StandEffectInstance implements Sy
 
     private static int findFloorY(BlockGetter level, int x, int z, int fromY) {
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
-        boolean freeAbove = isFree(level, pos.set(x, fromY + maxStepUp + 1, z));
-        for (int y = fromY + maxStepUp; y >= fromY - maxSurfaceScanDown; y--) {
-            boolean free = isFree(level, pos.set(x, y, z));
-            if (!free && freeAbove) return y;
-            freeAbove = free;
+        if (isFree(level, pos.set(x, fromY, z))) {
+            for (int y = fromY - 1; y >= fromY - maxSurfaceScanDown; y--) {
+                if (!isFree(level, pos.set(x, y, z))) return y;
+            }
+        }
+        else {
+            for (int y = fromY; y < fromY + maxSurfaceScanUp; y++) {
+                if (isFree(level, pos.set(x, y + 1, z))) return y;
+            }
         }
         return NO_FLOOR;
     }
