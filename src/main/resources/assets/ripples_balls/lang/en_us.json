@@ -418,10 +418,6 @@
   "character.ripples_balls.gyro_zeppeli.short": "Gyro",
   "character.ripples_balls.valkyrie": "Valkyrie",
   "character.ripples_balls.valkyrie.short": "Valkyrie",
-  "character.ripples_balls.slow_dancer": "Slow Dancer",
-  "character.ripples_balls.slow_dancer.short": "Slow Dancer",
-  "character.ripples_balls.silver_bullet": "Silver Bullet",
-  "character.ripples_balls.silver_bullet.short": "Silver Bullet",
   "character.ripples_balls.urmds_camel": "Urmd's Camel",
   "character.ripples_balls.urmds_camel.short": "Urmd's Camel",
 
@@ -429,8 +425,6 @@
   "clothes.ripples_balls.gyro_zeppeli": "Gyro Zeppeli's clothes",
   "clothes.ripples_balls.johnny_joestar": "Johnny Joestar's clothes",
   "clothes.ripples_balls.valkyrie": "Valkyrie's horse clothes",
-  "clothes.ripples_balls.slow_dancer": "Slow Dancer's horse clothes",
-  "clothes.ripples_balls.silver_bullet": "Silver Bullet's horse clothes",
   "clothes.ripples_balls.urmds_camel": "Urmd's Camel's clothes",
 
   "item.ripples_balls.hot_pants_head": "Hot Pants' hat",
@@ -451,14 +445,6 @@
   "item.ripples_balls.valkyrie_head": "Valkyrie's bridle",
   "item.ripples_balls.valkyrie_chest": "Valkyrie's blanket",
   "item.ripples_balls.valkyrie_legs": "Valkyrie's leg wraps",
-
-  "item.ripples_balls.slow_dancer_head": "Slow Dancer's bridle",
-  "item.ripples_balls.slow_dancer_chest": "Slow Dancer's blanket",
-  "item.ripples_balls.slow_dancer_legs": "Slow Dancer's leg wraps",
-
-  "item.ripples_balls.silver_bullet_head": "Silver Bullet's bridle",
-  "item.ripples_balls.silver_bullet_chest": "Silver Bullet's blanket",
-  "item.ripples_balls.silver_bullet_legs": "Silver Bullet's beg wraps",
 
   "item.ripples_balls.number_plate": "Number Plate",
   "item.ripples_balls.number_plate.valkyrie": "Valkyrie's Number Plate",

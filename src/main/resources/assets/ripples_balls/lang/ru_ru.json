@@ -419,10 +419,6 @@
   "character.ripples_balls.gyro_zeppeli.short": "Джайро",
   "character.ripples_balls.valkyrie": "Valkyrie",
   "character.ripples_balls.valkyrie.short": "Valkyrie",
-  "character.ripples_balls.slow_dancer": "Slow Dancer",
-  "character.ripples_balls.slow_dancer.short": "Slow Dancer",
-  "character.ripples_balls.silver_bullet": "Silver Bullet",
-  "character.ripples_balls.silver_bullet.short": "Silver Bullet",
   "character.ripples_balls.urmds_camel": "Верблюд Urmd",
   "character.ripples_balls.urmds_camel.short": "Верблюд Urmd",
 
@@ -430,8 +426,6 @@
   "clothes.ripples_balls.gyro_zeppeli": "Гоночная одежда Джайро Цеппели",
   "clothes.ripples_balls.johnny_joestar": "Гоночная одежда Джонни Джостара",
   "clothes.ripples_balls.valkyrie": "Гоночная одежда Valkyrie",
-  "clothes.ripples_balls.slow_dancer": "Гоночная одежда Slow Dancer",
-  "clothes.ripples_balls.silver_bullet": "Гоночная одежда Silver Bullet",
   "clothes.ripples_balls.urmds_camel": "Гоночная одежда верблюда Urmd",
 
   "item.ripples_balls.hot_pants_head": "Шляпа Hot Pants",
@@ -452,14 +446,6 @@
   "item.ripples_balls.valkyrie_head": "Узда Valkyrie",
   "item.ripples_balls.valkyrie_chest": "Покров Valkyrie",
   "item.ripples_balls.valkyrie_legs": "Повязки Valkyrie",
-
-  "item.ripples_balls.slow_dancer_head": "Узда Slow Dancer",
-  "item.ripples_balls.slow_dancer_chest": "Покров Slow Dancer",
-  "item.ripples_balls.slow_dancer_legs": "Повязки Slow Dancer",
-
-  "item.ripples_balls.silver_bullet_head": "Узда Silver Bullet",
-  "item.ripples_balls.silver_bullet_chest": "Покров Silver Bullet",
-  "item.ripples_balls.silver_bullet_legs": "Повязки Silver Bullet",
 
   "item.ripples_balls.number_plate": "Номер",
   "item.ripples_balls.number_plate.valkyrie": "Номер Valkyrie",
