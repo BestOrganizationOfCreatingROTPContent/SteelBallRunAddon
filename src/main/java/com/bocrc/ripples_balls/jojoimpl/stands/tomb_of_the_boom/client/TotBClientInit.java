@@ -1,6 +1,7 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.client;
 
 import com.bocrc.ripples_balls.RipplesAddon;
+import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.client.InfiniteRotationTargetLayer;
 import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.client.layers.SpikesLayer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.EntityModel;
@@ -38,5 +39,6 @@ public class TotBClientInit {
 
     private static <T extends LivingEntity, M extends EntityModel<T>> void addLayers(LivingEntityRenderer<T, M> renderer) {
         renderer.addLayer(new SpikesLayer<>(renderer));
+        renderer.addLayer(new InfiniteRotationTargetLayer<>(renderer));
     }
 }

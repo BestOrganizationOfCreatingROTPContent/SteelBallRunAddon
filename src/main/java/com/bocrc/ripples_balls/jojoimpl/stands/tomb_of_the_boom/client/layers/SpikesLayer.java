@@ -32,7 +32,7 @@ import net.minecraft.world.phys.Vec3;
 import org.joml.Quaternionf;
 
 import java.util.LinkedHashSet;
-
+// TODO abstract model part getter
 public class SpikesLayer<T extends LivingEntity, M extends EntityModel<T>> extends RenderLayer<T, M> {
     private static final ResourceLocation TEXTURE_ID = RipplesAddon.resLoc("textures/entity/spike.png");
     private static final ResourceLocation MODEL_ID = RipplesAddon.resLoc("spike");
