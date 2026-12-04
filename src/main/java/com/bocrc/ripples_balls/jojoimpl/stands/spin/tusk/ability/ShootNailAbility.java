@@ -59,10 +59,9 @@ public class ShootNailAbility extends TuskAbility {
             WormholeEntity arm = WormholeEntity.armOf(user);
             if (arm != null) {
                 arm.useArmNail();
-                Vec3 aimAt = WormholeEntity.aimPoint(user, 64);
-                Vec3 from = arm.position().add(arm.armDirection().scale(0.8));
-                nail.setPos(from);
-                nail.shoot(aimAt.x - from.x, aimAt.y - from.y, aimAt.z - from.z, 1, 0);
+                Vec3 dir = arm.armDirection();
+                nail.setPos(arm.position().add(dir.scale(.8)).subtract(0, nail.getBbHeight() / 2, 0));
+                nail.shoot(dir.x, dir.y, dir.z, 1, 0);
             } else {
                 int act = ActDataStandEffect.currentAct(StandPower.get(user));
                 shootFromFinger(user, nail, 1, act == 0 ? 2 : act == 1 ? 1F : .5F);

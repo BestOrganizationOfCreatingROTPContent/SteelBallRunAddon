@@ -152,6 +152,11 @@ public class SeveredPartEntity extends PathfinderMob {
 		return entityData.get(CARRIED);
 	}
 
+	@Override
+	public Vec3 getLightProbePosition(float partialTicks) {
+		return getVehicle() != null && !isCarried() ? getVehicle().getLightProbePosition(partialTicks) : super.getLightProbePosition(partialTicks);
+	}
+
 	@Nullable
 	public LivingEntity getOwner() {
 		if (level().isClientSide()) {

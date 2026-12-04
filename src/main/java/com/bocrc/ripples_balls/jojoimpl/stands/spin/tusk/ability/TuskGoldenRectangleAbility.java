@@ -3,6 +3,7 @@ package com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.ability;
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.util.SpinUtil;
+import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.NailData;
 import com.bocrc.ripples_balls.powersystem.standpower.act.ActDataStandEffect;
 import com.bocrc.ripples_balls.powersystem.standpower.type.TuskPowerType;
 import com.github.standobyte.jojo.client.input.ClientsideAim;
@@ -33,19 +34,27 @@ public class TuskGoldenRectangleAbility extends TuskAbility {
 
     @Override
     public boolean isAbilityAvailable(Power<?> context) {
-        int act = ActDataStandEffect.currentAct(StandPower.get(context.getUser()));
-        return super.isAbilityAvailable(context) && act >= 1;
+        return super.isAbilityAvailable(context) && ActDataStandEffect.currentAct(StandPower.get(context.getUser())) >= 1
+                && (ActDataStandEffect.currentAct(StandPower.get(context.getUser())) != 2 || hasWormholes(context.getUser()));
+    }
+
+    public static boolean hasWormholes(LivingEntity user) {
+        var standPower = StandPower.get(user);
+        return standPower != null && standPower.getCurTypeData() != null
+                && standPower.getCurTypeData().isSkillUnlocked("create_wormhole");
     }
 
     @Override
     public ConditionCheck checkSpecificConditions(Power<?> context) {
         ConditionCheck goldenRatio = goldenRatioCheck(context.getUser());
         if (!goldenRatio.positive()) return goldenRatio;
-        if (ActDataStandEffect.currentAct(StandPower.get(context.getUser())) < 3
-                && !context.getUser().getData(AddonDataAttachmentTypes.NAILS.get()).hasNailToShoot()) {
-            return ConditionCheck.createNegative(Component.translatable("ripples_balls.message.no_nails"));
-        }
-        return super.checkSpecificConditions(context);
+        int act = ActDataStandEffect.currentAct(StandPower.get(context.getUser()));
+        if (act >= 3) return super.checkSpecificConditions(context);
+
+        NailData nails = context.getUser().getData(AddonDataAttachmentTypes.NAILS.get());
+        return nails.goldenNails() >= (act == 2? 2: 1)? ConditionCheck.createNegative(Component.translatable("ripples_balls.message.golden_nails_charged"))
+                : !nails.hasPlainNailToShoot()? ConditionCheck.createNegative(Component.translatable("ripples_balls.message.no_nails"))
+                : super.checkSpecificConditions(context);
     }
 
     public static ConditionCheck goldenRatioCheck(LivingEntity user) {

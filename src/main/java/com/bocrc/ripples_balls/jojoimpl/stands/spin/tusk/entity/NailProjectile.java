@@ -4,6 +4,7 @@ import com.bocrc.ripples_balls.init.AddonSoundEvents;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.entity.ProjectileWithTracer;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.ability.InfiniteRotationBarrageAbility;
+import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.ability.TuskGoldenRectangleAbility;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.NailData;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.effect.InfiniteRotationEffect;
 import com.bocrc.ripples_balls.powersystem.standpower.act.ActDataStandEffect;
@@ -125,7 +126,7 @@ public class NailProjectile extends ModdedProjectileEntity implements Projectile
                 discard();
                 return;
             }
-            else if (act == 2) {
+            else if (act == 2 && TuskGoldenRectangleAbility.hasWormholes(getOwner())) {
                 leftHole = true;
                 WormholeEntity.openWormhole(getOwner(), blockRayTraceResult.getLocation().add(Vec3.atLowerCornerOf(blockRayTraceResult.getDirection().getNormal()).scale(0.02)), blockRayTraceResult.getDirection());
                 discard();

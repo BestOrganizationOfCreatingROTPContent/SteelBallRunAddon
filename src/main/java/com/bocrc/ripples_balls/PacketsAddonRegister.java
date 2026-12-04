@@ -41,7 +41,6 @@ public class PacketsAddonRegister {
         PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToServer, new BNRWKParticleBombMovePacket.Handler(RipplesAddon.resLoc("bnrwk_particle_bomb_move")));
         PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToServer, new SelectOwnSoundScreenPacket.Handler(RipplesAddon.resLoc("sound_screen")));
         PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToServer, new TotBDisguiseNicknamePacket.Handler(RipplesAddon.resLoc("totb_disguise_nickname")));
-        PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToServer, new TuskWormholeMovePacket.Handler(RipplesAddon.resLoc("tusk_exit_move")));
         PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToServer, new WiredReelPacket.Handler(RipplesAddon.resLoc("wired_reel")));
 
         PacketsAddonRegister.registerPacket(registrar, PayloadRegistrar::playToClient, new BombSyncPacket.Handler(RipplesAddon.resLoc("bomb_ticks")));

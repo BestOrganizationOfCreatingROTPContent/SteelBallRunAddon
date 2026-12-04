@@ -1,7 +1,7 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.entity;
 
-import com.bocrc.ripples_balls.init.AddonSoundEvents;
 import com.bocrc.ripples_balls.init.AddonEntityTypes;
+import com.bocrc.ripples_balls.init.AddonSoundEvents;
 import com.bocrc.ripples_balls.init.power.AddonStands;
 import com.bocrc.ripples_balls.jojoimpl.body_parts.BodyPartType;
 import com.bocrc.ripples_balls.jojoimpl.body_parts.LivingBodyPartsData;
@@ -9,10 +9,10 @@ import com.bocrc.ripples_balls.jojoimpl.body_parts.SeveredPartEntity;
 import com.github.standobyte.jojo.customobjects.EntityWithStandSkin;
 import com.github.standobyte.jojo.init.ModEntityAttributes;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
+import com.github.standobyte.jojo.powersystem.standpower.StandUtil;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntity;
 import com.github.standobyte.jojo.subsystems.target.ActionTarget;
 import com.github.standobyte.jojo.subsystems.target.HitResultUtil;
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -29,14 +29,11 @@ import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
-import java.util.Optional;
-import java.util.UUID;
+import java.util.*;
 
 public class WormholeEntity extends Entity implements EntityWithStandSkin {
     private static final EntityDataAccessor<Optional<UUID>> OWNER = SynchedEntityData.defineId(WormholeEntity.class, EntityDataSerializers.OPTIONAL_UUID);
@@ -45,8 +42,6 @@ public class WormholeEntity extends Entity implements EntityWithStandSkin {
     private static final EntityDataAccessor<Boolean> ENTER = SynchedEntityData.defineId(WormholeEntity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Integer> ARM_NAILS = SynchedEntityData.defineId(WormholeEntity.class, EntityDataSerializers.INT);
     private static final StandSkinPath SKIN = new StandSkinPath(AddonStands.TUSK.getId(), Optional.empty());
-
-    public static final int NAILS_THROUGH_HOLE = 5;
 
     public long createdAt;
     public int lifeLeft = 1200;
@@ -65,18 +60,20 @@ public class WormholeEntity extends Entity implements EntityWithStandSkin {
 
     public static void openWormhole(LivingEntity owner, Vec3 pos, Direction face) {
         WormholeEntity wormhole = new WormholeEntity(owner, pos, face);
-        WormholeEntity enter = null;
-        for (WormholeEntity hole : holesOf(owner)) {
-            if (hole.pair() == null && hole.isEnter()) {
-                enter = hole;
-            }
+        List<WormholeEntity> holes = holesOf(owner);
+        WormholeEntity enter = holes.isEmpty() ? null : holes.getLast();
+
+        if (enter != null) {
+            if (enter.pair() != null) enter.pair().entityData.set(PAIR, -1);
+            enter.entityData.set(PAIR, -1);
+            enter.releaseParts();
+            enter.entityData.set(ENTER, true);
+            enter.entityData.set(ARM_NAILS, 0);
+            enter.lifeLeft = Math.max(enter.lifeLeft, 1200);
         }
-        if (enter == null) {
-            for (WormholeEntity hole : holesOf(owner)) {
-                hole.discard();
-            }
-            wormhole.entityData.set(ENTER, true);
-        }
+        holes.stream().filter(hole -> hole != enter).forEach(Entity::discard);
+
+        wormhole.entityData.set(ENTER, enter == null);
         owner.level().addFreshEntity(wormhole);
         if (enter != null) {
             enter.entityData.set(PAIR, wormhole.getId());
@@ -92,11 +89,10 @@ public class WormholeEntity extends Entity implements EntityWithStandSkin {
         return holes;
     }
 
-    @Nullable
-    public static WormholeEntity holeWith(LivingEntity owner, BodyPartType part) {
+    public static WormholeEntity armOf(LivingEntity owner) {
         for (WormholeEntity wormhole : holesOf(owner)) {
             for (Entity passenger : wormhole.getPassengers()) {
-                if (passenger instanceof SeveredPartEntity severed && severed.getPartType() == part) {
+                if (passenger instanceof SeveredPartEntity severed && severed.getPartType() == BodyPartType.fromArm(owner.getMainArm())) {
                     return wormhole;
                 }
             }
@@ -104,34 +100,33 @@ public class WormholeEntity extends Entity implements EntityWithStandSkin {
         return null;
     }
 
-    @Nullable
-    public static WormholeEntity armOf(LivingEntity owner) {
-        return holeWith(owner, BodyPartType.fromArm(owner.getMainArm()));
-    }
-
-    @Nullable
     public static SeveredPartEntity partThrough(LivingEntity owner, BodyPartType part) {
-        WormholeEntity wormhole = holeWith(owner, part);
-        if (wormhole == null) return null;
-        for (Entity passenger : wormhole.getPassengers()) {
-            if (passenger instanceof SeveredPartEntity severed && severed.getPartType() == part) {
-                return severed;
+        for (WormholeEntity wormhole : holesOf(owner)) {
+            for (Entity passenger : wormhole.getPassengers()) {
+                if (passenger instanceof SeveredPartEntity severed && severed.getPartType() == part) {
+                    return severed;
+                }
             }
         }
         return null;
     }
 
-    @Nullable
     public static WormholeEntity aimedHole(LivingEntity owner) {
-        Vec3 aimAt = aimPoint(owner, 32);
+        SeveredPartEntity head = partThrough(owner, BodyPartType.HEAD);
+        Vec3 eye = head != null ? head.getEyePosition() : owner.getEyePosition();
         WormholeEntity aimed = null;
-        double closest = 4;
+        double closest = Double.MAX_VALUE;
+
         for (WormholeEntity wormhole : holesOf(owner)) {
-            double distance = wormhole.position().distanceToSqr(aimAt);
-            if (distance < closest) {
-                closest = distance;
-                aimed = wormhole;
-            }
+            double along = wormhole.position().subtract(eye).dot(owner.getLookAngle());
+            double off = wormhole.position().subtract(eye).subtract(owner.getLookAngle().scale(along)).length();
+            if (along < 0 || along > 32 || off > 1 + along * .05 || off >= closest
+                    || HitResultUtil.clipBlocks(new ClipContext(eye, wormhole.position().add(Vec3.atLowerCornerOf(wormhole.getFace().getNormal()).scale(.1)),
+                    ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, owner), owner.level()).getType() != HitResult.Type.MISS)
+                continue;
+
+            closest = off;
+            aimed = wormhole;
         }
         return aimed;
     }
@@ -139,20 +134,20 @@ public class WormholeEntity extends Entity implements EntityWithStandSkin {
     public static Vec3 aimPoint(LivingEntity owner, double reach) {
         SeveredPartEntity head = partThrough(owner, BodyPartType.HEAD);
         Vec3 eye = head != null ? head.getEyePosition() : owner.getEyePosition();
-        Vec3 look = owner.getLookAngle();
-        ActionTarget aimed = HitResultUtil.clip(eye, look, reach, reach, owner.level(),
-                e -> e != owner && e != head && !e.isSpectator() && e.isPickable()
-                        && !(e instanceof Projectile) && !(e instanceof WormholeEntity) && !(e.getVehicle() instanceof WormholeEntity)
-                        && !(e instanceof StandEntity stand && stand.getUser() == owner),
+        StandEntity ownStand = StandUtil.getSummonedStand(owner);
+        ActionTarget aimed = HitResultUtil.clip(eye, owner.getLookAngle(), reach, reach, owner.level(),
+                entity -> entity != owner && entity != head && entity != ownStand
+                        && !entity.isSpectator() && entity.isPickable()
+                        && !(entity instanceof Projectile) && !(entity instanceof WormholeEntity) && !(entity.getVehicle() instanceof WormholeEntity)
+                        && !(entity instanceof StandEntity stand && stand.getUser() == owner),
                 ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, head != null ? head : owner, owner.getAttributeValue(ModEntityAttributes.STAND_PRECISION));
-        return aimed.getClipPos().orElse(eye.add(look.scale(reach)));
+        return aimed.getClipPos().orElse(eye.add(owner.getLookAngle().scale(reach)));
     }
 
     public boolean isOwnedBy(LivingEntity owner) {
         return entityData.get(OWNER).isPresent() && entityData.get(OWNER).get().equals(owner.getUUID());
     }
 
-    @Nullable
     public WormholeEntity pair() {
         return level().getEntity(entityData.get(PAIR)) instanceof WormholeEntity pair && !pair.isRemoved() ? pair : null;
     }
@@ -177,145 +172,78 @@ public class WormholeEntity extends Entity implements EntityWithStandSkin {
         entityData.set(ARM_NAILS, Math.max(0, getArmNails() - 1));
     }
 
-    public void makeEnter() {
-        WormholeEntity pair = pair();
-        if (isEnter() || pair == null) return;
-        entityData.set(ENTER, true);
-        pair.entityData.set(ENTER, false);
-        for (Entity passenger : new ArrayList<>(getPassengers())) {
-            passenger.startRiding(pair, true);
-        }
-        pair.entityData.set(ARM_NAILS, getArmNails());
-    }
-
     public void sendThrough(SeveredPartEntity part) {
-        makeEnter();
         WormholeEntity exit = pair();
-        if (exit != null && part.startRiding(exit, true)) {
+        if (exit == null) return;
+
+        if (!isEnter()) {
+            this.entityData.set(ENTER, true);
+            exit.entityData.set(ENTER, false);
+            for (Entity passenger : new ArrayList<>(getPassengers())) {
+                passenger.startRiding(exit, true);
+            }
+            exit.entityData.set(ARM_NAILS, getArmNails());
+        }
+
+        if (part.startRiding(exit, true)) {
             exit.lifeLeft = Math.max(exit.lifeLeft, 600);
-            lifeLeft = Math.max(lifeLeft, 600);
-            if (part.getPartType() != BodyPartType.HEAD) {
-                exit.entityData.set(ARM_NAILS, NAILS_THROUGH_HOLE);
-            }
+            this.lifeLeft = Math.max(this.lifeLeft, 600);
+            if (part.getPartType() != BodyPartType.HEAD) exit.entityData.set(ARM_NAILS, 5);
         }
-    }
-
-    @Nullable
-    public static WormholeEntity exitOf(LivingEntity owner) {
-        for (WormholeEntity wormhole : holesOf(owner)) {
-            if (!wormhole.isEnter() && wormhole.pair() != null) {
-                return wormhole;
-            }
-        }
-        return null;
-    }
-
-    public void slideByInput(Player player, float forward, float left) {
-        Vec3 look = player.getLookAngle();
-        Vec3 up = player.getUpVector(1);
-        Vec3 right = look.cross(up);
-        slide(look.add(up).scale(Mth.clamp(forward, -1, 1)).add(right.scale(-Mth.clamp(left, -1, 1))));
-    }
-
-    public void slideTo(Vec3 pos) {
-        Vec3 delta = pos.subtract(position());
-        if (delta.lengthSqr() < 1) {
-            trySlide(delta);
-        }
-    }
-
-    public void slide(Vec3 move) {
-        Vec3 normal = Vec3.atLowerCornerOf(getFace().getNormal());
-        Vec3 along = move.subtract(normal.scale(move.dot(normal)));
-        if (along.lengthSqr() < 0.000001) return;
-        along = along.normalize().scale(0.25);
-        if (!trySlide(along) && !trySlide(new Vec3(along.x, 0, 0)) && !trySlide(new Vec3(0, along.y, 0))) {
-            trySlide(new Vec3(0, 0, along.z));
-        }
-    }
-
-    private boolean trySlide(Vec3 delta) {
-        if (delta.lengthSqr() < 0.000001) return false;
-        Vec3 normal = Vec3.atLowerCornerOf(getFace().getNormal());
-        Vec3 to = position().add(delta);
-        BlockPos behind = BlockPos.containing(to.subtract(normal.scale(0.1)));
-        BlockPos front = BlockPos.containing(to.add(normal.scale(0.1)));
-        Player owner = owner();
-        if (owner == null || to.distanceToSqr(owner.position()) > 64 * 64
-                || !level().getBlockState(behind).isFaceSturdy(level(), behind, getFace())
-                || level().getBlockState(front).isCollisionShapeFullBlock(level(), front)) {
-            return false;
-        }
-        setPos(to);
-        return true;
-    }
-
-    @Nullable
-    private Player owner() {
-        return entityData.get(OWNER).isPresent() ? level().getPlayerByUUID(entityData.get(OWNER).get()) : null;
     }
 
     public Vec3 armDirection() {
-        Player owner = owner();
-        if (owner == null) return Vec3.atLowerCornerOf(getFace().getNormal());
+        Vec3 normal = Vec3.atLowerCornerOf(getFace().getNormal());
+        if (this.entityData.get(OWNER).isEmpty() || level().getPlayerByUUID(this.entityData.get(OWNER).get()) == null)
+            return normal;
 
-        Vec3 dir = aimPoint(owner, 64).subtract(position());
-        if (dir.lengthSqr() < 0.0001) {
-            return Vec3.atLowerCornerOf(getFace().getNormal());
-        }
-        return dir.normalize();
+        Vec3 dir = aimPoint(level().getPlayerByUUID(this.entityData.get(OWNER).get()), 64).subtract(position());
+        if (dir.lengthSqr() < .0001) return normal;
+
+        dir = dir.normalize();
+        Vec3 along = dir.subtract(normal.scale(dir.dot(normal)));
+        return dir.dot(normal) >= .4 ? dir
+                : along.lengthSqr() < .0001 ? normal
+                : along.normalize().scale(Math.sqrt(1 - .4 * .4)).add(normal.scale(.4));
+    }
+
+    @Override
+    public Vec3 getLightProbePosition(float partialTicks) {
+        return getPosition(partialTicks).add(Vec3.atLowerCornerOf(getFace().getNormal()).scale(.25));
     }
 
     @Override
     public void tick() {
         super.tick();
-        if (!level().isClientSide()) {
-            lifeLeft--;
-            boolean partReturning = false;
-            for (Entity passenger : getPassengers()) {
-                if (passenger instanceof SeveredPartEntity part && part.isReturning()) {
-                    partReturning = true;
-                }
-            }
-            if (lifeLeft <= 0 || partReturning || entityData.get(OWNER).isEmpty() || ((ServerLevel) level()).getEntity(entityData.get(OWNER).get()) == null
-                    || entityData.get(PAIR) != -1 && pair() == null) {
-                discard();
-            }
-            else if (isEnter() && pair() != null) {
-                for (Entity entity : level().getEntities(this, getBoundingBox().inflate(0.4),
-                        entity -> entity instanceof ItemEntity || entity instanceof Player player && player.isShiftKeyDown() && !player.isSpectator())) {
-                    passThrough(entity);
-                }
-            }
-        }
-    }
+        if (level().isClientSide()) return;
 
-    private void passThrough(Entity entity) {
+        lifeLeft--;
+        if (lifeLeft <= 0 || this.entityData.get(OWNER).isEmpty() || ((ServerLevel) level()).getEntity(this.entityData.get(OWNER).get()) == null
+                || hasPair() && pair() == null
+                || getPassengers().stream().anyMatch(passenger -> passenger instanceof SeveredPartEntity part && part.isReturning())) {
+            this.discard();
+            return;
+        }
+        if (!isEnter() || pair() == null) return;
+
         WormholeEntity exit = pair();
-        Direction face = exit.getFace();
-        Vec3 normal = Vec3.atLowerCornerOf(face.getNormal());
-        Vec3 out = exit.position();
-        if (face == Direction.UP) {
-            out = out.add(0, 0.05, 0);
-        }
-        else if (face == Direction.DOWN) {
-            out = out.subtract(0, entity.getBbHeight() + 0.1, 0);
-        }
-        else {
-            out = out.add(normal.scale(entity.getBbWidth() / 2 + 0.1)).subtract(0, entity.getBbHeight() * 0.5, 0);
-        }
-        entity.teleportTo(out.x, out.y, out.z);
-        entity.setDeltaMovement(normal.scale(Math.max(entity.getDeltaMovement().length(), 0.2)));
-        entity.hurtMarked = true;
-        if (entity instanceof LivingEntity living && !isTuskUser(living)) {
-            living.hurt(level().damageSources().magic(), living.getMaxHealth() * 0.5F);
-        }
-        level().playSound(null, out.x, out.y, out.z, AddonSoundEvents.TUSK_WORMHOLE_OPEN.get(), getSoundSource(), 0.6F, 1.4F);
-    }
+        Vec3 normal = Vec3.atLowerCornerOf(exit.getFace().getNormal());
+        level().getEntities(this, getBoundingBox().inflate(.4),
+                entity -> entity instanceof ItemEntity
+                        || entity instanceof Player player && player.isShiftKeyDown() && !player.isSpectator()
+        ).forEach(entity -> {
+            Vec3 out = exit.getFace() == Direction.UP ? exit.position().add(0, .05, 0)
+                    : exit.getFace() == Direction.DOWN ? exit.position().subtract(0, entity.getBbHeight() + .1, 0)
+                    : exit.position().add(normal.scale(entity.getBbWidth() / 2 + .1)).subtract(0, entity.getBbHeight() * .5, 0);
+            entity.teleportTo(out.x, out.y, out.z);
+            entity.setDeltaMovement(normal.scale(Math.max(entity.getDeltaMovement().length(), .2)));
+            entity.hurtMarked = true;
 
-    private static boolean isTuskUser(LivingEntity entity) {
-        StandPower power = StandPower.get(entity);
-        return power != null && power.getPowerType() == AddonStands.TUSK.get();
+            if (entity instanceof LivingEntity living && !(StandPower.get(living) != null && StandPower.get(living).getPowerType() == AddonStands.TUSK.get())) {
+                living.hurt(level().damageSources().magic(), living.getMaxHealth() * .5F);
+            }
+            level().playSound(null, out.x, out.y, out.z, AddonSoundEvents.TUSK_WORMHOLE_OPEN.get(), getSoundSource(), .6F, 1.4F);
+        });
     }
 
     @Override
@@ -323,19 +251,19 @@ public class WormholeEntity extends Entity implements EntityWithStandSkin {
         float scale = passenger instanceof SeveredPartEntity part && part.getOwner() != null ? part.getOwner().getScale() : 1;
         if (passenger instanceof SeveredPartEntity part && part.getPartType() == BodyPartType.HEAD) {
             Vec3 normal = Vec3.atLowerCornerOf(getFace().getNormal());
-            callback.accept(passenger, getX() + normal.x * 0.3 * scale, getY() + normal.y * 0.3 * scale - 0.25 * scale, getZ() + normal.z * 0.3 * scale);
-            Player owner = owner();
-            if (owner != null) {
-                passenger.setYRot(owner.getYRot());
-                passenger.setXRot(owner.getXRot());
-                passenger.setYHeadRot(owner.getYHeadRot());
+            callback.accept(passenger, getX() + normal.x * .3 * scale, getY() + normal.y * .3 * scale - .25 * scale, getZ() + normal.z * .3 * scale);
+            if (this.entityData.get(OWNER).isPresent() && level().getPlayerByUUID(this.entityData.get(OWNER).get()) != null) {
+                passenger.setYRot(level().getPlayerByUUID(this.entityData.get(OWNER).get()).getYRot());
+                passenger.setXRot(level().getPlayerByUUID(this.entityData.get(OWNER).get()).getXRot());
+                passenger.setYHeadRot(level().getPlayerByUUID(this.entityData.get(OWNER).get()).getYHeadRot());
             }
             return;
         }
+
         Vec3 dir = armDirection();
-        double d0 = getX() + dir.x * 0.375 * scale;
-        double d1 = getY() + dir.y * 0.375 * scale - 0.375 * scale;
-        double d2 = getZ() + dir.z * 0.375 * scale;
+        double d0 = getX() + dir.x * .375 * scale;
+        double d1 = getY() + dir.y * .375 * scale - .375 * scale;
+        double d2 = getZ() + dir.z * .375 * scale;
         callback.accept(passenger, d0, d1, d2);
         passenger.setYRot((float) (Mth.atan2(-dir.x, dir.z) * Mth.RAD_TO_DEG));
         passenger.setXRot((float) (-Mth.atan2(dir.y, dir.horizontalDistance()) * Mth.RAD_TO_DEG));
@@ -344,19 +272,12 @@ public class WormholeEntity extends Entity implements EntityWithStandSkin {
 
     @Override
     public void remove(RemovalReason reason) {
-        if (!level().isClientSide() && reason.shouldDestroy()) {
-            level().playSound(null, getX(), getY(), getZ(), AddonSoundEvents.TUSK_WORMHOLE_CLOSE.get(), getSoundSource(), 1, 1);
-        }
         if (!level().isClientSide()) {
-            Player owner = entityData.get(OWNER).isPresent() ? level().getServer().getPlayerList().getPlayer(entityData.get(OWNER).get()) : null;
-            for (Entity passenger : new ArrayList<>(getPassengers())) {
-                if (passenger instanceof SeveredPartEntity part) {
-                    if (owner != null) {
-                        LivingBodyPartsData.get(owner).reattach(part.getPartType());
-                    }
-                    part.discard();
-                }
+            if (reason.shouldDestroy()) {
+                level().playSound(null, getX(), getY(), getZ(), AddonSoundEvents.TUSK_WORMHOLE_CLOSE.get(), getSoundSource(), 1, 1);
             }
+            releaseParts();
+
             WormholeEntity pair = pair();
             entityData.set(PAIR, -1);
             if (pair != null) {
@@ -365,6 +286,16 @@ public class WormholeEntity extends Entity implements EntityWithStandSkin {
             }
         }
         super.remove(reason);
+    }
+
+    private void releaseParts() {
+        Player owner = this.entityData.get(OWNER).isPresent() ? level().getServer().getPlayerList().getPlayer(this.entityData.get(OWNER).get()) : null;
+        for (Entity passenger : new ArrayList<>(getPassengers())) {
+            if (passenger instanceof SeveredPartEntity part) {
+                if (owner != null) LivingBodyPartsData.get(owner).reattach(part.getPartType());
+                part.discard();
+            }
+        }
     }
 
     @Override

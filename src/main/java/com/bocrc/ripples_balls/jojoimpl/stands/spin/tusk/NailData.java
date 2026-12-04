@@ -97,11 +97,29 @@ public class NailData implements INBTSerializable<CompoundTag>, TickingEntityDat
         return false;
     }
 
+    public boolean hasPlainNailToShoot() {
+        for (Nail nail : nails) {
+            if (nail.readyToShoot() && !nail.isGoldenRectangle()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public int goldenNails() {
+        int goldenOnes = 0;
+        for (Nail nail : nails) {
+            if (nail.readyToShoot() && nail.isGoldenRectangle())
+                goldenOnes++;
+        }
+        return goldenOnes;
+    }
+
     public int chargeNextWithGoldenRatio(int count) {
         int charged = 0;
         for (Nail nail : nails) {
             if (charged >= count) break;
-            if (nail.readyToShoot()) {
+            if (nail.readyToShoot() && !nail.isGoldenRectangle()) {
                 nail.setGoldenRectangle(true);
                 charged++;
             }
@@ -121,7 +139,7 @@ public class NailData implements INBTSerializable<CompoundTag>, TickingEntityDat
     public NailProjectile nailToShoot() {
         for (int i = 0; i < nails.length; i++) {
             Nail nail = nails[i];
-            if (nail != null && nail.readyToShoot()) {
+            if (nail != null && nail.readyToShoot() && (goldenNails() == 0 || nail.isGoldenRectangle())) {
                 NailProjectile nailProjectile = new NailProjectile(thisLivingEntity, thisLivingEntity.level(), nail);
                 int act = Mth.clamp(ActDataStandEffect.currentAct(StandPower.get(thisLivingEntity)), 0, NAIL_RECHARGE_TIME.length - 1);
                 nail.setTicksUntilRegrowth(nail.isGoldenRectangle() ? GOLDEN_NAIL_RECHARGE_TIME : NAIL_RECHARGE_TIME[act]);

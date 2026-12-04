@@ -66,7 +66,6 @@ public class StandInitTusk {
                 .addAbility("shoot_yourself", AddonStandAbilities.SHOOT_YOURSELF)
                 .addAbility("nail_scratch", AddonStandAbilities.NAIL_SCRATCH)
                 .addAbility("nail_barrage", AddonStandAbilities.NAIL_BARRAGE)
-                .addAbility("create_wormhole", AddonStandAbilities.CREATE_WORMHOLE)
                 .addAbility("arm_wormhole", AddonStandAbilities.ARM_WORMHOLE)
                 .addAbility("head_wormhole", AddonStandAbilities.HEAD_WORMHOLE)
                 .addAbility("infinite_rotation_nail", AddonStandAbilities.INFINITE_ROTATION_NAIL)
@@ -126,7 +125,6 @@ public class StandInitTusk {
 
                 // Act 3
                 .makeHotbar(2, ModStands.USE_SPECIAL, ModStands.SWITCH_SPECIAL)
-                .addToHotbar("create_wormhole", 2, InputMethod.CLICK)
                 .addToHotbar("arm_wormhole", 2, InputMethod.CLICK)
                 .addToHotbar("head_wormhole", 2, InputMethod.CLICK)
 
@@ -151,7 +149,7 @@ public class StandInitTusk {
                 .addSkill(StandUnlockableSkill.unlockableAbility("act_3", 100).prerequisiteSkill("act_1","act_2", "golden_rectangle", "voids"))
                 .addSkill(StandUnlockableSkill.unlockableAbility("create_wormhole", 75).prerequisiteSkill("act_3", "golden_rectangle", "voids"))
                 .addSkill(StandUnlockableSkill.unlockableAbility("arm_wormhole", 50).prerequisiteSkill("create_wormhole", "act_3"))
-                .addSkill(StandUnlockableSkill.unlockableAbility("head_wormhole", 50).prerequisiteSkill("create_wormhole", "act_3"))
+                .addSkill(StandUnlockableSkill.unlockableAbility("head_wormhole", 50).prerequisiteSkill("create_wormhole", "act_3").setNotYetImplemented())
 
                 // Act 4
                 .addSkill(StandUnlockableSkill.unlockableAbility("act_4", 350).prerequisiteSkill("act_1","act_2", "act_3", "create_wormhole"))

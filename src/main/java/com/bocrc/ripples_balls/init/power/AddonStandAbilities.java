@@ -156,9 +156,6 @@ public final class AddonStandAbilities {
 	public static final DeferredHolder<AbilityType<?>, AbilityType<NailBarrageAbility>> NAIL_BARRAGE = ABILITY_TYPES.register(
 			"nail_barrage", key -> new AbilityType<>(key, NailBarrageAbility::new));
 
-	public static final DeferredHolder<AbilityType<?>, AbilityType<CreateWormholeAbility>> CREATE_WORMHOLE = ABILITY_TYPES.register(
-			"create_wormhole", key -> new AbilityType<>(key, CreateWormholeAbility::new));
-
 	public static final DeferredHolder<AbilityType<?>, AbilityType<PartWormholeAbility>> ARM_WORMHOLE = ABILITY_TYPES.register(
 			"arm_wormhole", key -> new AbilityType<>(key, (AbilityType<PartWormholeAbility> abilityType, AbilityId abilityId) -> new PartWormholeAbility(abilityType, abilityId, false)));
 
