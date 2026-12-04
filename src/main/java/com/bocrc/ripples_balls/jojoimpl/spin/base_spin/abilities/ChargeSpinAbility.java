@@ -21,6 +21,7 @@ import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.LivingComponentAction;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
 import com.github.standobyte.jojo.powersystem.playerpower.PlayerPower;
+import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.sounds.SoundEvent;
@@ -47,12 +48,18 @@ public class ChargeSpinAbility extends SpinActionAbility {
     @Override
     public void renderAbilityIcon(Power<?> context, GuiGraphics guiGraphics, TextureAtlasSprite sprite, float x, float y, int color) {
         LivingEntity user = context.getUser();
-        int alpha = FastColor.ARGB32.alpha(color);
+        float alpha = FastColor.ARGB32.alpha(color) / 255F;
         if (checkSpecificConditions(context) == ConditionCheck.POSITIVE) {
             for (InteractionHand hand : InteractionHand.values()) {
                 ItemStack itemToThrow = user.getItemInHand(hand);
                 if (!itemToThrow.isEmpty()) {
+                    RenderSystem.setShaderColor(
+                            FastColor.ARGB32.red(color) / 255F * alpha,
+                            FastColor.ARGB32.green(color) / 255F * alpha,
+                            FastColor.ARGB32.blue(color) / 255F * alpha, 1);
                     guiGraphics.renderItem(itemToThrow, (int) x, (int) y, 0, 20);
+                    guiGraphics.flush();
+                    RenderSystem.setShaderColor(1, 1, 1, 1);
                     break;
                 }
             }
