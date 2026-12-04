@@ -134,12 +134,14 @@ public class WiredHookEntity extends ModdedProjectileEntity {
         if (owner == null) return;
 
         release();
-        Vec3 lookVec = Vec3.directionFromRotation(0, owner.getYRot());
+        Vec3 lookVec = Vec3.directionFromRotation(Mth.clamp(owner.getXRot(), -70, 70), owner.getYRot());
+        Vec3 rightVec = Vec3.directionFromRotation(0, owner.getYRot() + 90);
+        Vec3 upVec = rightVec.cross(lookVec);
         Vec3 offset = position().subtract(getMouthOrigin(owner));
-        double sideways = offset.x * -lookVec.z + offset.z * lookVec.x;
-        double forward = offset.x * lookVec.x + offset.z * lookVec.z;
-        this.slapStartRadius = (float) Math.hypot(offset.x, offset.z);
-        this.slapStartY = (float) offset.y;
+        double sideways = offset.dot(rightVec);
+        double forward = offset.dot(lookVec);
+        this.slapStartRadius = (float) Math.hypot(sideways, forward);
+        this.slapStartY = (float) offset.dot(upVec);
         this.slapStartAngle = slapStartRadius > 0.5 ? (float) Math.toDegrees(Math.atan2(sideways, forward)) : leftHook ? -30 : 30;
         this.slapEndAngle = slapStartAngle > 0 ? -80 : 80;
         this.slapTicks = 8;
@@ -224,12 +226,13 @@ public class WiredHookEntity extends ModdedProjectileEntity {
             float progress = 1 - slapTicks / 8F;
             progress = progress * progress * (3 - 2 * progress);
             float angle = Mth.lerp(progress, slapStartAngle, slapEndAngle) * Mth.DEG_TO_RAD;
-            Vec3 lookVec = Vec3.directionFromRotation(0, owner.getYRot());
-            Vec3 rightVec = new Vec3(-lookVec.z, 0, lookVec.x);
+            Vec3 lookVec = Vec3.directionFromRotation(Mth.clamp(owner.getXRot(), -70, 70), owner.getYRot());
+            Vec3 rightVec = Vec3.directionFromRotation(0, owner.getYRot() + 90);
+            Vec3 upVec = rightVec.cross(lookVec);
             float radiusProgress = Math.min(progress * 2, 1);
             Vec3 prevPos = position();
             setPos(mouthPos);
-            move(MoverType.SELF, lookVec.scale(Mth.cos(angle)).add(rightVec.scale(Mth.sin(angle))).scale(Mth.lerp(radiusProgress, slapStartRadius, Math.min(this.ropeLength, 7))).add(0, Mth.lerp(radiusProgress, slapStartY, -0.3F), 0));
+            move(MoverType.SELF, lookVec.scale(Mth.cos(angle)).add(rightVec.scale(Mth.sin(angle))).scale(Mth.lerp(radiusProgress, slapStartRadius, Math.min(this.ropeLength, 7))).add(upVec.scale(Mth.lerp(radiusProgress, slapStartY, -0.3F))));
 
             Vec3 swingDir = rightVec.scale(Mth.cos(angle)).subtract(lookVec.scale(Mth.sin(angle)));
             if (slapEndAngle < slapStartAngle) swingDir = swingDir.reverse();
