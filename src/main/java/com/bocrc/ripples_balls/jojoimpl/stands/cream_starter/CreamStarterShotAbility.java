@@ -67,7 +67,7 @@ public class CreamStarterShotAbility extends CreamStarterAbility{
                                 if(data.getEffect() != ItemStack.EMPTY){
                                     meatHarm.setItem(data.getEffect());
                                 }
-                                meatHarm.shootFromRotation(performer,Math.round(speed)+.4F,.5F);
+                                CreamStarterUtil.shootFromCan(performer, meatHarm, Math.round(speed)+.4F,.5F);
                                 if(data.getEffect().getItem() instanceof PotionItem){
                                     meatHarm.setItem(data.getEffect());
                                 }
@@ -78,7 +78,7 @@ public class CreamStarterShotAbility extends CreamStarterAbility{
                             if(!level().isClientSide) {
                                 double speed = performer.position().multiply(1,0,1).distanceTo(prevPos)*1.2;
                                 MeatHealEntity healEntity = new MeatHealEntity(performer, level());
-                                healEntity.shootFromRotation(performer,Math.round(speed)+.4F,.5F);
+                                CreamStarterUtil.shootFromCan(performer, healEntity, Math.round(speed)+.4F,.5F);
                                 level().addFreshEntity(healEntity);
                             }
                         }

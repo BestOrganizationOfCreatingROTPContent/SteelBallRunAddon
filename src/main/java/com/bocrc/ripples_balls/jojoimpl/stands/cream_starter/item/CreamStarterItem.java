@@ -4,6 +4,7 @@ import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.init.AddonSoundEvents;
 import com.bocrc.ripples_balls.init.AddonTags;
+import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.CreamStarterUtil;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.component.CreamStarterData;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile.MeatHarmEntity;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.projectile.MeatHealEntity;
@@ -51,7 +52,7 @@ public class CreamStarterItem extends Item {
                 if(!level.isClientSide){
                     MeatHarmEntity meatHarm = new MeatHarmEntity(livingEntity,level);
                     double speed = livingEntity.position().multiply(1,0,1).distanceTo(prevPos)*1.2;
-                    meatHarm.shootFromRotation(livingEntity,Math.round(speed)+.4F,.5F);
+                    CreamStarterUtil.shootFromCan(livingEntity, meatHarm, Math.round(speed)+.4F,.5F);
                     level.addFreshEntity(meatHarm);
                     if(!data.getEffect().isEmpty()){
                         meatHarm.setItem(data.getEffect());
@@ -61,7 +62,7 @@ public class CreamStarterItem extends Item {
                 if(!level.isClientSide) {
                     double speed = livingEntity.position().multiply(1,0,1).distanceTo(prevPos)*1.2;
                     MeatHealEntity healEntity = new MeatHealEntity(livingEntity, level);
-                    healEntity.shootFromRotation(livingEntity,Math.round(speed)+.4F,.5F);
+                    CreamStarterUtil.shootFromCan(livingEntity, healEntity, Math.round(speed)+.4F,.5F);
                     level.addFreshEntity(healEntity);
                 }
             }

@@ -1,14 +1,15 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.cream_starter;
 
-import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.init.AddonItems;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.component.CreamStarterData;
 import com.github.standobyte.jojo.customobjects.entity_projectile.ModdedProjectileEntity;
+import com.github.standobyte.jojo.init.ModEntityAttributes;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.subsystems.itemtracking.ItemTracker;
 import com.github.standobyte.jojo.subsystems.itemtracking.ItemTracking;
+import com.github.standobyte.jojo.subsystems.target.HitResultUtil;
 import com.github.standobyte.jojo.util.functions.DamageUtil;
 import net.minecraft.Util;
 import net.minecraft.core.component.DataComponents;
@@ -24,9 +25,11 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.Fox;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.EventHooks;
 import net.neoforged.neoforge.event.entity.EntityTeleportEvent;
@@ -97,6 +100,29 @@ public class CreamStarterUtil {
             return user.getItemInHand(InteractionHand.MAIN_HAND).get(AddonItemComponents.CREAM_STARTER) != null;
         }
         return user.getItemInHand(InteractionHand.MAIN_HAND).get(AddonItemComponents.CREAM_STARTER) == null;
+    }
+
+    public static void shootFromCan(LivingEntity user, ModdedProjectileEntity projectile, float velocity, float inaccuracy) {
+        Vec3 eye = user.getEyePosition();
+        Vec3 right = Vec3.directionFromRotation(0, user.getYRot() + 90);
+        Vec3 add = eye.add(right.scale((isLeft(user) ? -.35F : .35F) * user.getScale()))
+                .add(right.cross(user.getLookAngle()).scale(-.3F * user.getScale()))
+                .add(user.getLookAngle().scale(.6F * user.getScale()));
+
+        Vec3 aimAt = HitResultUtil.clip(eye, user.getLookAngle(), 64, 64, user.level(),
+                        entity -> entity != user
+                                && !entity.isSpectator()
+                                && entity.isPickable()
+                                && !(entity instanceof Projectile),
+                        ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, user, user.getAttributeValue(ModEntityAttributes.STAND_PRECISION))
+                .getClipPos().orElse(eye.add(user.getLookAngle().scale(64)));
+
+        Vec3 from = eye.distanceTo(aimAt) <= eye.distanceTo(add) + .5F ? eye : add;
+        projectile.setPos(from.subtract(0, projectile.getBbHeight() / 2, 0));
+        projectile.shoot(aimAt.x - from.x, aimAt.y - from.y, aimAt.z - from.z, velocity, inaccuracy);
+
+        projectile.setDeltaMovement(projectile.getDeltaMovement()
+                .add(user.getKnownMovement().x, user.onGround() ? 0 : user.getKnownMovement().y, user.getKnownMovement().z));
     }
 
     public static void applyEffects(@Nullable LivingEntity user,LivingEntity target, ItemStack stack){

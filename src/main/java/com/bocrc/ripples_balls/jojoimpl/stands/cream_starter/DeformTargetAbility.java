@@ -65,7 +65,7 @@ public class DeformTargetAbility extends CreamStarterAbility{
                             itemStack.set(DataComponents.POTION_CONTENTS, meatPotion);
                             meatHarm.setItem(itemStack);
                         }
-                        meatHarm.shootFromRotation(performer, Math.round(speed) + .4F, .5F);
+                        CreamStarterUtil.shootFromCan(performer, meatHarm, Math.round(speed) + .4F, .5F);
                         level().addFreshEntity(meatHarm);
                         if (data.getUser().isPresent()) {
                             Entity owner = ((ServerLevel) level()).getEntity(data.getUser().get());
