@@ -6,6 +6,7 @@ import com.bocrc.ripples_balls.init.power.AddonStands;
 import com.bocrc.ripples_balls.jojoimpl.body_parts.BodyPartType;
 import com.bocrc.ripples_balls.jojoimpl.body_parts.LivingBodyPartsData;
 import com.bocrc.ripples_balls.jojoimpl.body_parts.SeveredPartEntity;
+import com.bocrc.ripples_balls.powersystem.standpower.act.ActDataStandEffect;
 import com.github.standobyte.jojo.customobjects.EntityWithStandSkin;
 import com.github.standobyte.jojo.init.ModEntityAttributes;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
@@ -40,7 +41,6 @@ public class WormholeEntity extends Entity implements EntityWithStandSkin {
     private static final EntityDataAccessor<Integer> FACE = SynchedEntityData.defineId(WormholeEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> PAIR = SynchedEntityData.defineId(WormholeEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> ENTER = SynchedEntityData.defineId(WormholeEntity.class, EntityDataSerializers.BOOLEAN);
-    private static final EntityDataAccessor<Integer> ARM_NAILS = SynchedEntityData.defineId(WormholeEntity.class, EntityDataSerializers.INT);
     private static final StandSkinPath SKIN = new StandSkinPath(AddonStands.TUSK.getId(), Optional.empty());
 
     public long createdAt;
@@ -68,7 +68,6 @@ public class WormholeEntity extends Entity implements EntityWithStandSkin {
             enter.entityData.set(PAIR, -1);
             enter.releaseParts();
             enter.entityData.set(ENTER, true);
-            enter.entityData.set(ARM_NAILS, 0);
             enter.lifeLeft = Math.max(enter.lifeLeft, 1200);
         }
         holes.stream().filter(hole -> hole != enter).forEach(Entity::discard);
@@ -164,14 +163,6 @@ public class WormholeEntity extends Entity implements EntityWithStandSkin {
         return Direction.from3DDataValue(entityData.get(FACE));
     }
 
-    public int getArmNails() {
-        return entityData.get(ARM_NAILS);
-    }
-
-    public void useArmNail() {
-        entityData.set(ARM_NAILS, Math.max(0, getArmNails() - 1));
-    }
-
     public void sendThrough(SeveredPartEntity part) {
         WormholeEntity exit = pair();
         if (exit == null) return;
@@ -182,13 +173,11 @@ public class WormholeEntity extends Entity implements EntityWithStandSkin {
             for (Entity passenger : new ArrayList<>(getPassengers())) {
                 passenger.startRiding(exit, true);
             }
-            exit.entityData.set(ARM_NAILS, getArmNails());
         }
 
         if (part.startRiding(exit, true)) {
             exit.lifeLeft = Math.max(exit.lifeLeft, 600);
             this.lifeLeft = Math.max(this.lifeLeft, 600);
-            if (part.getPartType() != BodyPartType.HEAD) exit.entityData.set(ARM_NAILS, 5);
         }
     }
 
@@ -218,7 +207,9 @@ public class WormholeEntity extends Entity implements EntityWithStandSkin {
         if (level().isClientSide()) return;
 
         lifeLeft--;
-        if (lifeLeft <= 0 || this.entityData.get(OWNER).isEmpty() || ((ServerLevel) level()).getEntity(this.entityData.get(OWNER).get()) == null
+        if (lifeLeft <= 0 || this.entityData.get(OWNER).isEmpty() || !(((ServerLevel) level()).getEntity(this.entityData.get(OWNER).get()) instanceof LivingEntity owner)
+                || StandPower.get(owner) == null || StandPower.get(owner).getSummonedStandEntity() == null
+                || ActDataStandEffect.currentAct(StandPower.get(owner)) != 2
                 || hasPair() && pair() == null
                 || getPassengers().stream().anyMatch(passenger -> passenger instanceof SeveredPartEntity part && part.isReturning())) {
             this.discard();
@@ -324,7 +315,6 @@ public class WormholeEntity extends Entity implements EntityWithStandSkin {
         builder.define(FACE, Direction.UP.get3DDataValue());
         builder.define(PAIR, -1);
         builder.define(ENTER, false);
-        builder.define(ARM_NAILS, 0);
     }
 
     @Override

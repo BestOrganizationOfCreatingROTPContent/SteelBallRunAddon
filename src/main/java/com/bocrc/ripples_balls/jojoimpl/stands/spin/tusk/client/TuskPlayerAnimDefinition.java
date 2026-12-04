@@ -37,11 +37,14 @@ public class TuskPlayerAnimDefinition extends PlayerAnimDefinition {
 
         EntityActionInstance action = TuskAbility.getNailAction(player, power.getSummonedStandEntity());
         NailData nails = player.getData(AddonDataAttachmentTypes.NAILS.get());
+        if (action instanceof ShootNailAbility.ShootNail && !LivingBodyPartsData.hasPart(player, BodyPartType.fromArm(nails.lastShotFromOffHand ? player.getMainArm().getOpposite() : player.getMainArm()))) {
+            action = null;
+        }
         if (action instanceof ShootNailAbility.ShootNail || action instanceof ShootYourselfAbility.ShootYourself) {
             arm = nails.lastShotFromOffHand ? player.getMainArm().getOpposite() : player.getMainArm();
         }
         else {
-            arm = !nails.hasNailOnHand(false) && nails.hasNailOnHand(true) ? player.getMainArm().getOpposite() : player.getMainArm();
+            arm = !nails.hasNailOnHand(false) && nails.hasNailOnHand(true) || !LivingBodyPartsData.hasPart(player, BodyPartType.fromArm(player.getMainArm())) ? player.getMainArm().getOpposite() : player.getMainArm();
         }
         if (!LivingBodyPartsData.hasPart(player, BodyPartType.fromArm(arm))) {
             return false;

@@ -32,12 +32,12 @@ public class ShootNailAbility extends TuskAbility {
 
     @Override
     public ConditionCheck checkSpecificConditions(Power<?> context) {
-        WormholeEntity arm = WormholeEntity.armOf(context.getUser());
-        if (arm != null && arm.getArmNails() <= 0) {
-            return ConditionCheck.createNegative(Component.translatable("ripples_balls.message.no_nails_through_wormhole"));
-        }
         if (!context.getUser().getData(AddonDataAttachmentTypes.NAILS.get()).hasNailToShoot()) {
             return ConditionCheck.createNegative(Component.translatable("ripples_balls.message.no_nails"));
+        }
+        WormholeEntity arm = WormholeEntity.armOf(context.getUser());
+        if (arm != null && !context.getUser().getData(AddonDataAttachmentTypes.NAILS.get()).hasNailOnHand(false) && !context.getUser().getData(AddonDataAttachmentTypes.NAILS.get()).hasNailOnHand(true)) {
+            return ConditionCheck.createNegative(Component.translatable("ripples_balls.message.no_nails_through_wormhole"));
         }
         return super.checkSpecificConditions(context);
     }
@@ -54,11 +54,14 @@ public class ShootNailAbility extends TuskAbility {
         }
 
         public static void shoot(LivingEntity user) {
-            NailProjectile nail = user.getData(AddonDataAttachmentTypes.NAILS.get()).nailToShoot();
-            if (user.level().isClientSide() || nail == null) return;
+            if (user.level().isClientSide()) return;
             WormholeEntity arm = WormholeEntity.armOf(user);
-            if (arm != null) {
-                arm.useArmNail();
+            boolean throughArm = arm != null && user.getData(AddonDataAttachmentTypes.NAILS.get()).hasNailOnHand(false);
+            NailProjectile nail = throughArm? user.getData(AddonDataAttachmentTypes.NAILS.get()).nailFromHand(false)
+                    : arm != null? user.getData(AddonDataAttachmentTypes.NAILS.get()).nailFromHand(true)
+                    : user.getData(AddonDataAttachmentTypes.NAILS.get()).nailToShoot();
+            if (nail == null) return;
+            if (throughArm) {
                 Vec3 dir = arm.armDirection();
                 nail.setPos(arm.position().add(dir.scale(.8)).subtract(0, nail.getBbHeight() / 2, 0));
                 nail.shoot(dir.x, dir.y, dir.z, 1, 0);

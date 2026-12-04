@@ -1,6 +1,7 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk;
 
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.entity.NailProjectile;
+import com.bocrc.ripples_balls.network.toClient.NailSyncPacket;
 import com.bocrc.ripples_balls.powersystem.standpower.act.ActDataStandEffect;
 import com.bocrc.ripples_balls.powersystem.standpower.type.TuskPowerType;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
@@ -15,6 +16,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.common.util.INBTSerializable;
+import net.neoforged.neoforge.network.PacketDistributor;
 
 public class NailData implements INBTSerializable<CompoundTag>, TickingEntityData, SynchronizablePlayerData {
     private LivingEntity thisLivingEntity;
@@ -146,6 +148,35 @@ public class NailData implements INBTSerializable<CompoundTag>, TickingEntityDat
                 lastShotFromOffHand = i >= 5;
                 nail.setSpinCharge(0);
                 nail.setGoldenRectangle(false);
+                if (!thisLivingEntity.level().isClientSide()) {
+                    PacketDistributor.sendToPlayersTrackingEntityAndSelf(thisLivingEntity,
+                            new NailSyncPacket(thisLivingEntity.getId(), serializeNBT(thisLivingEntity.registryAccess()), lastShotFromOffHand));
+                }
+                return nailProjectile;
+            }
+        }
+        return null;
+    }
+
+    public NailProjectile nailFromHand(boolean offHand) {
+        int goldenOnes = 0;
+        for (int i = offHand? 5: 0; i < (offHand? 10: 5); i++) {
+            if (nails[i].readyToShoot() && nails[i].isGoldenRectangle()) goldenOnes++;
+        }
+
+        for (int i = offHand? 5: 0; i < (offHand? 10: 5); i++) {
+            Nail nail = nails[i];
+            if (nail != null && nail.readyToShoot() && (goldenOnes == 0 || nail.isGoldenRectangle())) {
+                NailProjectile nailProjectile = new NailProjectile(thisLivingEntity, thisLivingEntity.level(), nail);
+                int act = Mth.clamp(ActDataStandEffect.currentAct(StandPower.get(thisLivingEntity)), 0, NAIL_RECHARGE_TIME.length - 1);
+                nail.setTicksUntilRegrowth(nail.isGoldenRectangle()? GOLDEN_NAIL_RECHARGE_TIME: NAIL_RECHARGE_TIME[act]);
+                lastShotFromOffHand = offHand;
+                nail.setSpinCharge(0);
+                nail.setGoldenRectangle(false);
+                if (!thisLivingEntity.level().isClientSide()) {
+                    PacketDistributor.sendToPlayersTrackingEntityAndSelf(thisLivingEntity,
+                            new NailSyncPacket(thisLivingEntity.getId(), serializeNBT(thisLivingEntity.registryAccess()), lastShotFromOffHand));
+                }
                 return nailProjectile;
             }
         }
