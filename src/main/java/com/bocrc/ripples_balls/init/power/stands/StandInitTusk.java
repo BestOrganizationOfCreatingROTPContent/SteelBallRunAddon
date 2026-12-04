@@ -52,7 +52,7 @@ public class StandInitTusk {
                         .precision(10)
                         .build(),
                 new StandStats.Builder()
-                        .power(16)
+                        .power(18.5)
                         .speed(14)
                         .range(8, 12)
                         .durability(16)
