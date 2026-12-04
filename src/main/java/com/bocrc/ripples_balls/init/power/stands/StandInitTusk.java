@@ -16,8 +16,12 @@ import com.github.standobyte.jojo.powersystem.standpower.StandInstance;
 import com.github.standobyte.jojo.powersystem.standpower.StandStats;
 import com.github.standobyte.jojo.powersystem.standpower.StandUnlockableSkill;
 import com.github.standobyte.jojo.powersystem.unlockableskill.UnlockableSkill;
-import com.github.standobyte.jojoimpl.stands._entitybase.StandEntityManualControlToggle;
+import com.github.standobyte.jojo.client.ui.utils.GuiIcon;
+import com.github.standobyte.jojo.client.util.functions.ClientUtil;
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.util.FastColor.ARGB32;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
@@ -141,17 +145,17 @@ public class StandInitTusk {
                 // Act 2
                 .addSkill(StandUnlockableSkill.unlockableAbility("act_2", 75).prerequisiteSkill("act_1"))
                 .addSkill(StandUnlockableSkill.unlockableAbility("golden_rectangle", 50).prerequisiteSkill("act_2", "charge_nail_spin"))
-                .addSkill(StandUnlockableSkill.unlockableAbility("voids", 50).prerequisiteSkill("golden_rectangle"))
+                .addSkill(StandUnlockableSkill.unlockableAbility("voids", 100).prerequisiteSkill("golden_rectangle", "act_2"))
 
                 // Act 3
-                .addSkill(StandUnlockableSkill.unlockableAbility("act_3", 100).prerequisiteSkill("act_1","act_2"))
-                .addSkill(StandUnlockableSkill.unlockableAbility("create_wormhole", 75).prerequisiteSkill("act_3", "golden_rectangle"))
-                .addSkill(StandUnlockableSkill.unlockableAbility("arm_wormhole", 100).prerequisiteSkill("create_wormhole"))
-                .addSkill(StandUnlockableSkill.unlockableAbility("head_wormhole", 100).prerequisiteSkill("create_wormhole"))
+                .addSkill(StandUnlockableSkill.unlockableAbility("act_3", 100).prerequisiteSkill("act_1","act_2", "golden_rectangle", "voids"))
+                .addSkill(StandUnlockableSkill.unlockableAbility("create_wormhole", 75).prerequisiteSkill("act_3", "golden_rectangle", "voids"))
+                .addSkill(StandUnlockableSkill.unlockableAbility("arm_wormhole", 50).prerequisiteSkill("create_wormhole", "act_3"))
+                .addSkill(StandUnlockableSkill.unlockableAbility("head_wormhole", 50).prerequisiteSkill("create_wormhole", "act_3"))
 
                 // Act 4
-                .addSkill(StandUnlockableSkill.unlockableAbility("act_4", 350).prerequisiteSkill("act_1","act_2", "act_3"))
-                .addSkill(StandUnlockableSkill.unlockableAbility("infinite_rotation_nail", 250).prerequisiteSkill("act_4", "create_wormhole"))
+                .addSkill(StandUnlockableSkill.unlockableAbility("act_4", 350).prerequisiteSkill("act_1","act_2", "act_3", "create_wormhole"))
+                .addSkill(StandUnlockableSkill.unlockableAbility("infinite_rotation_nail", 250).prerequisiteSkill("act_4", "create_wormhole", "golden_rectangle", "charge_nail_spin"))
                 .addSkill(StandUnlockableSkill.unlockableAbility("space_distortion", 150).prerequisiteSkill("infinite_rotation_nail"))
                 .addSkill(StandUnlockableSkill.unlockableAbility("punch", 0).prerequisiteSkill("act_4"))
                 .addSkill(StandUnlockableSkill.unlockableAbility("barrage", 0).prerequisiteSkill("punch"))
@@ -172,9 +176,23 @@ public class StandInitTusk {
                     @Override
                     public void drawSkillIcon(UnlockableSkill skill, AbilityIconSprites abilityIconSprites, StandSkin standSkin,
                             GuiGraphics guiGraphics, int x, int y, boolean drawAsSilhouette) {
-                        StandEntityManualControlToggle.renderManualControlSkillIcon(guiGraphics,
-                                x, y, StandSkillIconRenderer.skillSpriteColor(drawAsSilhouette), false,
-                                standSkin, ClientProxy.getClientPlayer());
+                        int color = StandSkillIconRenderer.skillSpriteColor(drawAsSilhouette);
+                        PoseStack poseStack = guiGraphics.pose();
+                        guiGraphics.enableScissor(x, y, x + 16, y + 16);
+                        poseStack.pushPose();
+                        poseStack.scale(0.5F, 0.5F, 1);
+                        poseStack.translate(x, y, 0);
+                        RenderSystem.enableBlend();
+                        RenderSystem.defaultBlendFunc();
+                        ClientUtil.renderEntityFace(poseStack, x + 16, y, ClientProxy.getClientPlayer(), drawAsSilhouette ? color : ARGB32.multiply(color, 0x60FFFFFF), false);
+                        poseStack.popPose();
+                        GuiIcon standIcon = standSkin.getStandIcon();
+                        GuiIcon act4Icon = new GuiIcon(standSkin.getTexture(standSkin.standTypeId.withPath("textures/ability/act_4.png"), standIcon.file), 16, 16);
+                        RenderSystem.enableBlend();
+                        RenderSystem.defaultBlendFunc();
+                        act4Icon.render(poseStack, x - 2, y, color);
+                        RenderSystem.disableBlend();
+                        guiGraphics.disableScissor();
                     }
                 }))
                 .addSkill(StandUnlockableSkill.unlockableAbility("leap", 0).prerequisiteSkill("manual_control").setNotYetImplemented())
@@ -193,11 +211,11 @@ public class StandInitTusk {
                     layout.setPosition("charge_nail_spin", 				 0, 39);
                     layout.setConnectivityDirection("act_1", "charge_nail_spin", Orientation.VERTICAL);
 //                    layout.setConnectivityDirection("charge_nail_spin", "golden_rectangle", Orientation.VERTICAL);
-                    layout.setPosition("shoot_nail", 				 0, 75);
+                    layout.setPosition("shoot_nail", 				 0, 70);
                     layout.setConnectivityDirection("act_1", "shoot_nail", Orientation.VERTICAL);
-                    layout.setPosition("nail_scratch", 				 0, 111);
+                    layout.setPosition("nail_scratch", 				 0, 101);
                     layout.setConnectivityDirection("act_1", "nail_scratch", Orientation.VERTICAL);
-                    layout.setPosition("nail_barrage", 				 0, 147);
+                    layout.setPosition("nail_barrage", 				 0, 132);
                     layout.setConnectivityDirection("act_1", "nail_barrage", Orientation.VERTICAL);
 
                     layout.setPosition("golden_rectangle", 				 40, 39);

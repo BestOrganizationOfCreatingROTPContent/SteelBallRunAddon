@@ -1,6 +1,8 @@
 package com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.ability;
 
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
+import com.bocrc.ripples_balls.init.power.AddonStands;
+import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.entity.WormholeEntity;
 import com.bocrc.ripples_balls.powersystem.standpower.act.ActDataStandEffect;
 import com.github.standobyte.jojo.init.ModStatusEffects;
 import com.github.standobyte.jojo.powersystem.Power;
@@ -11,7 +13,13 @@ import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
+import com.github.standobyte.jojo.powersystem.standpower.type.StandTypePersistentData;
+import com.github.standobyte.jojo.subsystems.target.HitResultUtil;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
 
 public class ShootYourselfAbility extends TuskAbility {
     public ShootYourselfAbility(AbilityType<?> abilityType, AbilityId abilityId) {
@@ -50,8 +58,21 @@ public class ShootYourselfAbility extends TuskAbility {
 
                 getPowerUser().hurt(getPowerUser().damageSources().generic(), Math.min(4, getPowerUser().getHealth() - 1));
 
-                if (StandPower.get(getPowerUser()).getCurTypeData() != null && StandPower.get(getPowerUser()).getCurTypeData()._setSkillUnlocked("act_3", true)) {
-                    StandPower.get(getPowerUser()).getCurTypeData().syncUnlockedSkills(getPowerUser());
+                var standPower = StandPower.get(getPowerUser());
+                if (standPower == null || standPower.getPowerType() != AddonStands.TUSK.get()) return;
+                StandTypePersistentData standData = standPower.getCurTypeData();
+                if (standData != null) {
+                    boolean act3 = standData._setSkillUnlocked("act_3", true);
+                    boolean wormhole = standData._setSkillUnlocked("create_wormhole", true);
+                    if (act3 || wormhole) {
+                        standData.syncUnlockedSkills(getPowerUser());
+                    }
+                }
+
+                BlockHitResult ground = HitResultUtil.clipBlocks(new ClipContext(getPowerUser().position().add(0, 0.5, 0), getPowerUser().position().add(0, -3, 0),
+                        ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, getPowerUser()), level());
+                if (ground.getType() == HitResult.Type.BLOCK) {
+                    WormholeEntity.openWormhole(getPowerUser(), ground.getLocation().add(Vec3.atLowerCornerOf(ground.getDirection().getNormal()).scale(0.02)), ground.getDirection());
                 }
                 ActDataStandEffect actData = ActDataStandEffect.get(StandPower.get(getPowerUser()));
                 if (actData != null) {

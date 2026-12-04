@@ -15,6 +15,7 @@ import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
@@ -75,15 +76,27 @@ public class TuskNailsLayer<T extends LivingEntity, M extends HumanoidModel<T>> 
 
         String sideName = side == HumanoidArm.RIGHT ? "right" : "left";
         ModelPart hand = model.root().getChild(sideName + "_nails");
-        NailData.Nail[] nails = entity.getData(AddonDataAttachmentTypes.NAILS.get()).getNails();
+        NailData nailData = entity.getData(AddonDataAttachmentTypes.NAILS.get());
+        NailData.Nail[] nails = nailData.getNails();
+        int firstNail = side == entity.getMainArm() ? 0 : 5;
         for (int i = 0; i < 5; i++) {
-            NailData.Nail nail = nails[(side == entity.getMainArm() ? 0 : 5) + i];
+            NailData.Nail nail = nails[firstNail + i];
             ModelPart nailPart = hand.getChild(sideName + "_nail" + (i + 1));
-            nailPart.visible = nail.nailIsPresent();
+            nailPart.visible = nail.nailIsPresent() && !nail.isGoldenRectangle();
             nailPart.yRot = (side == HumanoidArm.RIGHT ? 1 : -1) * nail.getRotationDegrees(ticks % 1) * Mth.DEG_TO_RAD;
         }
         ResourceLocation texture = skin.getTexture(RipplesAddon.resLoc("textures/entity/finger_nails.png"));
         RenderType renderType = FastColor.ARGB32.alpha(color) == 255 ? RenderType.entityCutoutNoCull(texture) : RenderType.entityTranslucent(texture);
         hand.render(poseStack, buffer.getBuffer(renderType), light, OverlayTexture.NO_OVERLAY, color);
+
+        ResourceLocation goldenTexture = skin.getTexture(RipplesAddon.resLoc("textures/entity/finger_nails_golden.png"));
+        RenderType goldenType = FastColor.ARGB32.alpha(color) == 255 ? RenderType.entityCutoutNoCull(goldenTexture) : RenderType.entityTranslucent(goldenTexture);
+        for (int i = 0; i < 5; i++) {
+            NailData.Nail nail = nails[firstNail + i];
+            if (!nail.nailIsPresent() || !nail.isGoldenRectangle()) continue;
+            ModelPart nailPart = hand.getChild(sideName + "_nail" + (i + 1));
+            hand.getAllParts().forEach(part -> part.visible = part == hand || part == nailPart);
+            hand.render(poseStack, buffer.getBuffer(goldenType), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, color);
+        }
     }
 }

@@ -3,6 +3,7 @@ package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.client.ui;
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.init.power.AddonPlayerPowers;
+import com.bocrc.ripples_balls.init.power.AddonStands;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.SpinData;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.SpinPowerType;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.item.ItemSpinCharge;
@@ -57,7 +58,8 @@ public class SpinChargeBar extends HudElement {
     public boolean shouldRender() {
         if (hud.forContainerMenu.isTrue()) return false;
         SpinPowerType spin = AddonPlayerPowers.SPIN.get();
-        return spin != null && PowerHudControlsElement.controlsHaveTypeAndAbility(PowerClass.PLAYER_POWER, spin);
+        return spin != null && PowerHudControlsElement.controlsHaveTypeAndAbility(PowerClass.PLAYER_POWER, spin)
+                || PowerHudControlsElement.controlsHaveTypeAndAbility(PowerClass.STAND, AddonStands.TUSK.get()) && ClientPowerCache.getPower(PowerClass.PLAYER_POWER).getCurTypeData(AddonPlayerPowers.SPIN).isPresent();
     }
     @Override
     public void renderElement(GuiGraphics guiGraphics, DeltaTracker deltaTracker) {
@@ -66,6 +68,14 @@ public class SpinChargeBar extends HudElement {
         if (spin != null) {
 //            float partialTick = ClientUtil.partialTick(deltaTracker, false);
             if (!(mc.cameraEntity instanceof LivingEntity performer)) return;
+            if (!PowerHudControlsElement.controlsHaveTypeAndAbility(PowerClass.PLAYER_POWER, AddonPlayerPowers.SPIN.get())) {
+                float body = spin.getSpinCharge(null, null);
+                float bodyMax = spin.getMaxSpinCharge(null, null);
+                renderShrinkingHorizontalBar(guiGraphics.pose(), getX() + 8, getY(),
+                        MathUtil.ratioSafe(body, bodyMax), bodyMax / spin.getMaxSpinPossible(),
+                        Bars.BAR_HORIZONTAL_MINI_FILL, HamonPowerType.UI_COLOR, 1, true);
+                return;
+            }
             ItemStack mainHandBall = performer.getItemInHand(InteractionHand.MAIN_HAND);
             ItemStack offHandBall = performer.getItemInHand(InteractionHand.OFF_HAND);
             ItemSpinCharge mainHandBallSpinCharge = mainHandBall.get(AddonItemComponents.SPIN_CHARGE.get());
@@ -82,7 +92,7 @@ public class SpinChargeBar extends HudElement {
             int y = getY();
             renderShrinkingHorizontalBar(guiGraphics.pose(), x, y,
                     ratio, barLength,
-                    Bars.BAR_HORIZONTAL_FILL, HamonPowerType.UI_COLOR, 1);
+                    Bars.BAR_HORIZONTAL_FILL, HamonPowerType.UI_COLOR, 1, false);
         }
     }
 
@@ -128,11 +138,11 @@ public class SpinChargeBar extends HudElement {
 
     public static void renderShrinkingHorizontalBar(PoseStack poseStack, float x, float y,
                                                     float barFill, float barLengthFactor,
-                                                    ResourceLocation barFillSprite, int fillTint, float alpha) {
-        float length = Bars.HORIZONTAL_LENGTH;
-        float width = Bars.HORIZONTAL_WIDTH;
-        ResourceLocation barEmpty = Bars.BAR_HORIZONTAL_EMPTY;
-        ResourceLocation barScale = Bars.BAR_HORIZONTAL_SCALE;
+                                                    ResourceLocation barFillSprite, int fillTint, float alpha, boolean mini) {
+        float length = mini ? Bars.HORIZONTAL_LENGTH_MINI : Bars.HORIZONTAL_LENGTH;
+        float width = mini ? Bars.HORIZONTAL_WIDTH_MINI : Bars.HORIZONTAL_WIDTH;
+        ResourceLocation barEmpty = mini ? Bars.BAR_HORIZONTAL_MINI_EMPTY : Bars.BAR_HORIZONTAL_EMPTY;
+        ResourceLocation barScale = mini ? Bars.BAR_HORIZONTAL_MINI_SCALE : Bars.BAR_HORIZONTAL_SCALE;
         int colorMain = ARGB.white(alpha);
         int colorFill = ARGB.color(alpha, fillTint);
         Minecraft mc = Minecraft.getInstance();

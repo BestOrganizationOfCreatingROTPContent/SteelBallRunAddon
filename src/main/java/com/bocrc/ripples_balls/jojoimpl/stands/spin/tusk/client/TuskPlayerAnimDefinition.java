@@ -3,16 +3,21 @@ package com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.client;
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.client.entityanim._animbase.PlayerAnimDefinition;
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
+import com.bocrc.ripples_balls.init.power.AddonStands;
 import com.bocrc.ripples_balls.jojoimpl.body_parts.BodyPartType;
 import com.bocrc.ripples_balls.jojoimpl.body_parts.LivingBodyPartsData;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.NailData;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.ability.*;
 import com.bocrc.ripples_balls.powersystem.standpower.act.ActDataStandEffect;
 import com.bocrc.ripples_balls.powersystem.standpower.type.TuskPowerType;
+import com.github.standobyte.jojo.client.ClientProxy;
+import com.github.standobyte.jojo.client.ui.hud_power.PowerHudControlsElement;
 import com.github.standobyte.jojo.event.client.ReplacePlayerModelEvent;
+import com.github.standobyte.jojo.powersystem.PowerClass;
 import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
+import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.player.Player;
 
@@ -42,7 +47,7 @@ public class TuskPlayerAnimDefinition extends PlayerAnimDefinition {
         }
 
         if (action == null) {
-            return playAnim(player, "tusk_hold", 0);
+            return (player != ClientProxy.getClientPlayer() || PowerHudControlsElement.controlsHaveTypeAndAbility(PowerClass.STAND, AddonStands.TUSK.get())) && playAnim(player, "tusk_hold", 0);
         }
 
         float seconds = action.getAnimFullTicksPassed(event.partialTick) / 20;
@@ -63,7 +68,7 @@ public class TuskPlayerAnimDefinition extends PlayerAnimDefinition {
         else if (action instanceof ChargeNailSpinAbility.ChargeNailSpin) {
             return recovery ? playAnim(player, "tusk_charge_end", recoverySeconds) : playAnim(player, "tusk_charge", seconds > 0.6f ? 0.2f + (seconds - 0.2f) % 0.4f : seconds);
         }
-        return false;
+        return playAnim(player, "tusk_hold", 0);
     }
 
     private HumanoidArm arm;

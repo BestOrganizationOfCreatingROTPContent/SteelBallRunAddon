@@ -42,9 +42,13 @@ public class NailHudElement extends HudElement {
         ResourceLocation texture = standSkin.getTexture(RipplesAddon.resLoc("textures/gui/nail.png"));
         for (int i = 0; i < 10; i++) {
             NailData.Nail nail = nails.getNails()[i];
+            int u = !nail.nailIsPresent() ? 0
+                    : nail.isGoldenRectangle() ? 15
+                    : nail.getSpinCharge() == NAIL_MAX_SPIN_CHARGE ? 10
+                    : 5;
             guiGraphics.pose().pushPose();
             guiGraphics.pose().rotateAround(Axis.ZP.rotationDegrees(-nail.getRotationDegrees(deltaTracker.getGameTimeDeltaPartialTick(false))), x + 10 * i + 4, y + 4, 0);
-            BlitFloat.blit(guiGraphics.pose(), mc, texture, x + 10 * i, y, 8, 8, 0, (nail.nailIsPresent() ? nail.getSpinCharge() == NAIL_MAX_SPIN_CHARGE ? 10 : 5 : 0), 0, 4, 4, 32, 32, ARGB.white(1));
+            BlitFloat.blit(guiGraphics.pose(), mc, texture, x + 10 * i, y, 8, 8, 0, u, 0, 4, 4, 32, 32, ARGB.white(1));
             guiGraphics.pose().popPose();
         }
     }

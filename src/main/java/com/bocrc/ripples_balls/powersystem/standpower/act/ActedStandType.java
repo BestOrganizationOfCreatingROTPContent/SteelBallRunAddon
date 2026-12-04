@@ -5,6 +5,7 @@ import com.bocrc.ripples_balls.powersystem.standpower.act.client.ActedStandSkinV
 import com.github.standobyte.jojo.config.stand.StandTypeClass;
 import com.github.standobyte.jojo.powersystem.MovesetBuilder;
 import com.github.standobyte.jojo.powersystem.standpower.StandStats;
+import com.github.standobyte.jojo.powersystem.standpower.StandUnlockableSkill;
 import com.github.standobyte.jojo.powersystem.standpower.entity.EntityStandType;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -29,8 +30,10 @@ public class ActedStandType extends EntityStandType {
         if (skillName.startsWith("act_")) {
             return Integer.parseInt(skillName.substring(4)) - 1;
         }
+        StandUnlockableSkill skill = getUnlockableSkills().get(skillName);
+        if (skill == null) return 0;
         int act = 0;
-        for (String prerequisite : getUnlockableSkills().get(skillName).prerequisiteSkills) {
+        for (String prerequisite : skill.prerequisiteSkills) {
             act = Math.max(act, getSkillAct(prerequisite));
         }
         return act;

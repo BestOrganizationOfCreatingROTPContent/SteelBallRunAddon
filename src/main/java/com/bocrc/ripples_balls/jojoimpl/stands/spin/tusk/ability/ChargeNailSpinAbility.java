@@ -2,6 +2,7 @@ package com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.ability;
 
 import com.bocrc.ripples_balls.init.AddonDataAttachmentTypes;
 import com.bocrc.ripples_balls.init.AddonSoundEvents;
+import com.bocrc.ripples_balls.init.power.AddonPlayerPowers;
 import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.NailData;
 import com.bocrc.ripples_balls.powersystem.standpower.type.TuskPowerType;
 import com.github.standobyte.jojo.client.sound.ClientsideSoundsHelper;
@@ -14,6 +15,7 @@ import com.github.standobyte.jojo.powersystem.entityaction.ActionPhase;
 import com.github.standobyte.jojo.powersystem.entityaction.EntityActionInstance;
 import com.github.standobyte.jojo.powersystem.entityaction.LivingComponentAction;
 import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType;
+import com.github.standobyte.jojo.powersystem.playerpower.PlayerPower;
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvent;
@@ -62,6 +64,7 @@ public class ChargeNailSpinAbility extends TuskAbility {
                     nail.consumeSpinCharge(-1);
                 }
             }
+            PlayerPower.getPowerData(getPowerUser(), AddonPlayerPowers.SPIN).ifPresent(spin -> spin.consumeBodySpin(-0.5F));
         }
 
         private void playChargeSound(SoundEvent sound, boolean looping) {
