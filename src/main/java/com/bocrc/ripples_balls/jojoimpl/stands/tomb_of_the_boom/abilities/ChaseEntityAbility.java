@@ -8,7 +8,6 @@ import com.github.standobyte.jojo.client.entityrender.ModelUtil;
 import com.github.standobyte.jojo.client.standskin.StandSkin;
 import com.github.standobyte.jojo.client.standskin.StandSkinsLoader;
 import com.github.standobyte.jojo.client.ui.hud_power.PowerHud;
-import com.github.standobyte.jojo.client.util.functions.ClientUtil;
 import com.github.standobyte.jojo.init.ModEntityAttributes;
 import com.github.standobyte.jojo.powersystem.Power;
 import com.github.standobyte.jojo.powersystem.PowerClass;
@@ -26,7 +25,6 @@ import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntityAbili
 import com.github.standobyte.jojo.subsystems.target.ActionTarget;
 import com.github.standobyte.jojo.subsystems.target.HitResultUtil;
 import com.github.standobyte.v1_21_4_stuff.GuiScissor;
-import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -109,24 +107,16 @@ public class ChaseEntityAbility extends StandEntityAbility {
     private void renderStand(Power<?> context, GuiGraphics guiGraphics, float x, float y, int color) {
         StandPower standPower = PowerClass.STAND.cast(context);
         if (standPower != null) {
-            cl_renderStand(StandSkinsLoader.getInstance().getSkin(standPower), standPower.getUser(), guiGraphics, x, y, color);
+            cl_renderStand(StandSkinsLoader.getInstance().getSkin(standPower), guiGraphics, x, y, ABILITY_ICON_BLIT_OFFSET, color);
         }
     }
 
-    public static void cl_renderStand(StandSkin skin, LivingEntity user, GuiGraphics guiGraphics, float x, float y, int color) {
+    public static void cl_renderStand(StandSkin skin, GuiGraphics guiGraphics, float x, float y, float z, int color) {
         PoseStack poseStack = guiGraphics.pose();
         GuiScissor.enableScissor(guiGraphics, (int) x, (int) y, (int) x + 16, (int) y + 16);
         poseStack.pushPose();
-        poseStack.translate(0, 0, ABILITY_ICON_BLIT_OFFSET);
-        RenderSystem.enableBlend();
-        RenderSystem.defaultBlendFunc();
-
-        PowerHud.renderStandIcon(skin, poseStack, (int) x + 4, y - 4, FastColor.ARGB32.multiply(color, 0x90FFFFFF));
-        RenderSystem.enableBlend();
-        RenderSystem.defaultBlendFunc();
-        if (user != null) {
-            ClientUtil.renderEntityFace(poseStack, x + 4, y + 10, user, color, false);
-        }
+        poseStack.translate(0, 0, z);
+        PowerHud.renderStandIcon(skin, poseStack, x + 4, y - 4, FastColor.ARGB32.multiply(color, 0x90FFFFFF));
         poseStack.popPose();
         guiGraphics.disableScissor();
     }

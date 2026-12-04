@@ -3,7 +3,6 @@ package com.bocrc.ripples_balls.init.power.stands;
 import com.bocrc.ripples_balls.init.power.AddonStandAbilities;
 import com.bocrc.ripples_balls.jojoimpl.stands.tomb_of_the_boom.abilities.ChaseEntityAbility;
 import com.bocrc.ripples_balls.powersystem.standpower.type.TombOfTheBoomPowerType;
-import com.github.standobyte.jojo.client.ClientProxy;
 import com.github.standobyte.jojo.client.standskin.StandSkin;
 import com.github.standobyte.jojo.client.standskin.sprites.AbilityIconSprites;
 import com.github.standobyte.jojo.client.ui.skill_tree.StandSkillIconRenderer;
@@ -78,7 +77,7 @@ public class StandInitTombOfTheBoom {
                         @Override
                         public void drawSkillIcon(UnlockableSkill skill, AbilityIconSprites abilityIconSprites, StandSkin standSkin,
                                                   GuiGraphics guiGraphics, int x, int y, boolean drawAsSilhouette) {
-                            ChaseEntityAbility.cl_renderStand(standSkin, ClientProxy.getClientPlayer(), guiGraphics, x, y,
+                            ChaseEntityAbility.cl_renderStand(standSkin, guiGraphics, x, y, 0,
                                     StandSkillIconRenderer.skillSpriteColor(drawAsSilhouette));
                             StandSkillIconRenderer.super.drawSkillIcon(skill, abilityIconSprites, standSkin, guiGraphics, x, y, drawAsSilhouette);
                         }
