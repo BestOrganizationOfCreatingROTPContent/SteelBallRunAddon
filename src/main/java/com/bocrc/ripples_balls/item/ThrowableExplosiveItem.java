@@ -30,7 +30,7 @@ public class ThrowableExplosiveItem extends Item implements ProjectileItem {
                 int toThrow = player.isShiftKeyDown() ? 1 : Math.min(8, stack.getCount());
 
                 for (int i = 0; i < toThrow; i++) {
-                    ExplosiveProjectile explosive = new ExplosiveProjectile(player, level, stack, 90 - (8 * toThrow + i));
+                    ExplosiveProjectile explosive = new ExplosiveProjectile(player, level, stack.copyWithCount(1), 90 - (8 * toThrow + i));
                     explosive.shootFromRotation(player, 1f, 1.2f * toThrow);
                     level.addFreshEntity(explosive);
                 }
@@ -51,6 +51,6 @@ public class ThrowableExplosiveItem extends Item implements ProjectileItem {
 
     @Override
     public Projectile asProjectile(Level level, Position position, ItemStack itemStack, Direction direction) {
-        return new ExplosiveProjectile(null, level, itemStack);
+        return new ExplosiveProjectile(null, level, itemStack.copyWithCount(1));
     }
 }
