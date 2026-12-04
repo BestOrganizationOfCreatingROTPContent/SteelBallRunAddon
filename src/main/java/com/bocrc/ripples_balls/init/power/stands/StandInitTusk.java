@@ -261,6 +261,9 @@ public class StandInitTusk {
                 }, true)
                 , AddonEntityTypes.ACTED_STAND.get(),
                 id)
-                .init(stand -> stand.discStoryPartPriority = 0 /* 26 */);
+                .init(stand -> {
+                    stand.discStoryPartPriority = 0; /* 26 */
+                    stand.discTooltipWIP();
+                });
     }
 }
