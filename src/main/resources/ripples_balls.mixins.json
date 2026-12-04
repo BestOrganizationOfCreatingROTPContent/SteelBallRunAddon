@@ -77,6 +77,7 @@
     "client.PlayerInfoMixin",
     "client.PlayerItemInHandLayerMixin",
     "client.PlayerRendererMixin",
+      "client._Temporary_Fix_AbilityControlSchemeMixin",
     "client.PowerHudMixin",
     "client.SewingMachineScreenMixin",
     "client.StandSkinActAnimMixin",
