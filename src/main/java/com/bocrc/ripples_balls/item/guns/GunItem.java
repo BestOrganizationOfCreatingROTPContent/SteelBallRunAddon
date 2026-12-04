@@ -255,7 +255,9 @@ public abstract class GunItem extends Item {
         }
 
         gun.set(AddonItemComponents.GUN_STATE, state(gun).withShot(level.getGameTime(), level.getGameTime() + mode.cooldownTicks()));
-        gun.set(ModItemDataComponents.GUN_AMMO, getAmmo(gun) - getAmmoPerShot());
+        if (!player.getAbilities().instabuild) {
+            gun.set(ModItemDataComponents.GUN_AMMO, getAmmo(gun) - getAmmoPerShot());
+        }
         if (level.isClientSide()) {
             kickCameraWhenShooting(player, mode);
             return true;
