@@ -157,6 +157,7 @@
   "ripples_balls.message.no_arms_r": "У Вас нет правой руки",
   "ripples_balls.message.no_arms_b": "У Вас не осталось рук",
   "ripples_balls.message.no_infinite_rotation": "Бесконечное Вращение не заряжено",
+  "jojo.message.action_condition.cant_bleed": "Эта сущность не может кровоточить",
   "ripples_balls.subtitle.tusk_shot": "Ногти свистят",
   "ripples_balls.subtitle.gun_shot": "Пули спистят",
   "ripples_balls.subtitle.gun_no_ammo": "Оружие трещит",

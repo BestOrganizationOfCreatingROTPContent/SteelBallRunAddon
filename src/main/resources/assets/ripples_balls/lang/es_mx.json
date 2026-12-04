@@ -157,6 +157,7 @@
   "ripples_balls.message.no_arms_r": "No tienes tu brazo derecho",
   "ripples_balls.message.no_arms_b": "No tienes brazos",
   "ripples_balls.message.no_infinite_rotation": "Sin carga rotacional infinita",
+  "jojo.message.action_condition.cant_bleed": "Esta entidad no puede sangrar",
   "ripples_balls.subtitle.tusk_shot": "Uña disparada",
   "ripples_balls.subtitle.gun_shot": "Pistola disparada",
   "ripples_balls.subtitle.gun_no_ammo": "Pistola haciendo clic",

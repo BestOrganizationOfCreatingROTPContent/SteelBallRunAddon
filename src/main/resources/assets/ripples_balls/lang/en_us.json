@@ -156,6 +156,7 @@
   "ripples_balls.message.no_arms_r": "You don't have right arm",
   "ripples_balls.message.no_arms_b": "You don't have arms",
   "ripples_balls.message.no_infinite_rotation": "No Infinite Rotation charge",
+  "jojo.message.action_condition.cant_bleed": "This entity can't bleed",
   "ripples_balls.subtitle.tusk_shot": "Nail fires",
   "ripples_balls.subtitle.gun_shot": "Gun fires",
   "ripples_balls.subtitle.gun_no_ammo": "Gun clicks",
