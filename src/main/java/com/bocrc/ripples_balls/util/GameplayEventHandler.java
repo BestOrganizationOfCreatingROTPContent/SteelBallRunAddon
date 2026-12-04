@@ -97,6 +97,7 @@ public class GameplayEventHandler {
             var data = CorpseData.get(event.getPlayer());
             var inventory = data.getInventory();
             if (!inventory.getPart(part.getType()).isEmpty()) return;
+            data.setHadCorpse(true);
             inventory.putPart(event.getItemEntity().getItem().copy());
             event.getItemEntity().getItem().shrink(1);
         }
