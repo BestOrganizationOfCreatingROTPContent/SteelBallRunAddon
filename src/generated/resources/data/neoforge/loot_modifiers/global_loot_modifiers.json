@@ -6,7 +6,8 @@
     "ripples_balls:saints_corpse/saints_right_arm",
     "ripples_balls:saints_corpse/saints_left_leg",
     "ripples_balls:saints_corpse/saints_body",
-    "ripples_balls:saints_corpse/saints_skull"
+    "ripples_balls:saints_corpse/saints_skull",
+    "ripples_balls:saints_corpse/saints_right_leg"
   ],
   "replace": false
 }

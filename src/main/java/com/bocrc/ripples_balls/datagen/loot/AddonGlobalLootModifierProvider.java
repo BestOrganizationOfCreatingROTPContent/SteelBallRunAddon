@@ -45,6 +45,8 @@ public class AddonGlobalLootModifierProvider extends GlobalLootModifierProvider 
         addCorpseItem(AddonItems.SAINTS_BODY.getId().getPath(), BuiltInLootTables.BASTION_TREASURE);
 
         addCorpseItem(AddonItems.SAINTS_SKULL.getId().getPath(), BuiltInLootTables.ANCIENT_CITY);
+
+        addCorpseItem(AddonItems.SAINTS_RIGHT_LEG.getId().getPath(), BuiltInLootTables.JUNGLE_TEMPLE);
     }
 
     private void addCorpseItem(String name, ResourceKey<LootTable> lootTable) {
