@@ -338,7 +338,11 @@ public class WiredHookEntity extends ModdedProjectileEntity {
                 return;
             }
             if (distance > this.ropeLength) {
-                rootEntity.setDeltaMovement(rootEntity.getDeltaMovement().add(toOwner.normalize().scale(Mth.clamp((distance - this.ropeLength) * 0.3, 0.1, 1))));
+                Vec3 normalize = toOwner.normalize();
+                double clamp = Mth.clamp((distance - this.ropeLength) * 0.3, 0.1, 1);
+                double dot = rootEntity.getDeltaMovement().dot(normalize);
+                if (dot < clamp)
+                    rootEntity.setDeltaMovement(rootEntity.getDeltaMovement().add(normalize.scale(clamp - dot)));
                 rootEntity.hurtMarked = true;
                 rootEntity.resetFallDistance();
             }
