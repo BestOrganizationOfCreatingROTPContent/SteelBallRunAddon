@@ -11,6 +11,7 @@ import com.bocrc.ripples_balls.jojoimpl.stands.spin.tusk.ability.*;
 import com.bocrc.ripples_balls.powersystem.standpower.act.ActDataStandEffect;
 import com.bocrc.ripples_balls.powersystem.standpower.type.TuskPowerType;
 import com.github.standobyte.jojo.client.ClientProxy;
+import com.github.standobyte.jojo.client.input.InputHandler;
 import com.github.standobyte.jojo.client.ui.hud_power.PowerHudControlsElement;
 import com.github.standobyte.jojo.event.client.ReplacePlayerModelEvent;
 import com.github.standobyte.jojo.powersystem.PowerClass;
@@ -47,7 +48,7 @@ public class TuskPlayerAnimDefinition extends PlayerAnimDefinition {
         }
 
         if (action == null) {
-            return (player != ClientProxy.getClientPlayer() || PowerHudControlsElement.controlsHaveTypeAndAbility(PowerClass.STAND, AddonStands.TUSK.get())) && playAnim(player, "tusk_hold", 0);
+            return (player != ClientProxy.getClientPlayer() || !InputHandler.inputsDisabled && PowerHudControlsElement.controlsHaveTypeAndAbility(PowerClass.STAND, AddonStands.TUSK.get())) && playAnim(player, "tusk_hold", 0);
         }
 
         float seconds = action.getAnimFullTicksPassed(event.partialTick) / 20;
