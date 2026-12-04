@@ -23,6 +23,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.ExplosionDamageCalculator;
 import net.minecraft.world.level.Level;
+import net.minecraft.util.Mth;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -94,7 +96,9 @@ public class ExplosiveProjectile extends ModdedProjectileEntity implements ItemS
 
             float force = explosion.radius();
             Vec3 center = explosion.center();
-            double damageFactor = Math.sqrt(entity.distanceToSqr(center)) / force;
+            AABB box = entity.getBoundingBox();
+            Vec3 closest = new Vec3(Mth.clamp(center.x, box.minX, box.maxX), Mth.clamp(center.y, box.minY, box.maxY), Mth.clamp(center.z, box.minZ, box.maxZ));
+            double damageFactor = closest.distanceTo(center) / force;
             double damage = (1 - damageFactor) * Explosion.getSeenPercent(center, entity);
             return (float)((damage * damage + damage) / 2.0 * 7.0 * force + 1);
         }
