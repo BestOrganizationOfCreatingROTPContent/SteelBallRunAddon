@@ -305,7 +305,9 @@ public class SteelBallProjectile extends ModdedProjectileEntity implements ItemS
 
     protected void afterBlockHit(BlockHitResult blockRayTraceResult, boolean blockDestroyed) {
         if (blockDestroyed) {
-            SpinData data = PlayerPower.get(getOwner()).getCurTypeData(AddonPlayerPowers.SPIN).orElse(null);
+            PlayerPower power = PlayerPower.get(getOwner());
+            if (power == null) return;
+            SpinData data = power.getCurTypeData(AddonPlayerPowers.SPIN).orElse(null);
             if (data == null) return;
             data.addSpinMastery(getOwner(), 0.25f);
         }
