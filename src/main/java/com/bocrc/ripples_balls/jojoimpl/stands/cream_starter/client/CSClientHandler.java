@@ -4,6 +4,7 @@ import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.init.AddonItems;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.component.MeatMaskComponent;
+import com.github.standobyte.jojo.client.firstperson.FirstPersonRender;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -26,6 +27,7 @@ public class CSClientHandler {
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onRender(RenderLivingEvent.Pre renderLivingEvent){
         LivingEntity entity = renderLivingEvent.getEntity();
+        if (FirstPersonRender.isRenderingFirstPersonAnim) return;
         if(renderLivingEvent.getRenderer().getModel() instanceof HumanoidModel<?> model){
             ItemStack head =  entity.getItemBySlot(EquipmentSlot.HEAD);
             MeatMaskComponent data = head.get(AddonItemComponents.MEAT_MASK);

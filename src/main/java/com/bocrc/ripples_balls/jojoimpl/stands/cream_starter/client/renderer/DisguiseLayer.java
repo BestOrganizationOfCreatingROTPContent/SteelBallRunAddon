@@ -4,6 +4,7 @@ import com.bocrc.ripples_balls.init.AddonItemComponents;
 import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.component.MeatMaskComponent;
 import com.github.standobyte.jojo.client.entityanim.IHumanoidAnimModel;
 import com.github.standobyte.jojo.client.firstperson.FirstPersonModelLayer;
+import com.github.standobyte.jojo.client.firstperson.FirstPersonRender;
 import com.github.standobyte.v1_21_4_stuff.renderstate.EntityRenderState;
 import com.github.standobyte.v1_21_4_stuff.renderstate.HumanoidRenderState;
 import com.github.standobyte.v1_21_4_stuff.renderstate.RenderStateCrutches;
@@ -48,6 +49,7 @@ public class DisguiseLayer<T extends LivingEntity, M extends HumanoidModel<T>> e
     @Override
     public void render(PoseStack poseStack, MultiBufferSource buffer, int packedLight, T t, float limbSwing,
                        float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
+        if (FirstPersonRender.isRenderingFirstPersonAnim) return;
         if (t.isInvisible()) {
             return;
         }
