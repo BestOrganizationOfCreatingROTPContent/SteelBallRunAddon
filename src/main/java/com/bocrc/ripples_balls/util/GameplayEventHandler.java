@@ -93,13 +93,15 @@ public class GameplayEventHandler {
 
     private static void pickupCorpse(ItemEntityPickupEvent.Pre event) {
         if (event.getPlayer().isCreative()) return;
-        if (event.getItemEntity().getItem().getItem() instanceof CorpsePartItem part && !event.getItemEntity().hasPickUpDelay()) {
+        ItemStack stack = event.getItemEntity().getItem();
+        if (stack.getItem() instanceof CorpsePartItem part && !event.getItemEntity().hasPickUpDelay()) {
             var data = CorpseData.get(event.getPlayer());
             var inventory = data.getInventory();
             if (!inventory.getPart(part.getType()).isEmpty()) return;
             data.setHadCorpse(true);
+            CorpsePartItem.grantStand(event.getPlayer(), part.getType());
             inventory.putPart(event.getItemEntity().getItem().copy());
-            event.getItemEntity().getItem().shrink(1);
+            stack.shrink(stack.getCount());
         }
     }
 

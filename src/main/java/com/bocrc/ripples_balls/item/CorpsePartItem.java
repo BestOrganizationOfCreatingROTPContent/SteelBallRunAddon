@@ -51,8 +51,14 @@ public class CorpsePartItem extends Item {
             CorpseData.get(player).getInventory().putPart(stack);
         } else CorpseData.get(player).getInventory().putPart(stack.copy());
 
+        grantStand(player, partType);
+
+        return InteractionResultHolder.success(stack);
+    }
+
+    public static void grantStand(Player player, CorpseInventory.CorpseParts partType) {
         StandPower standPower = StandPower.get(player);
-        if (standPower == null || standPower.hasPower()) return InteractionResultHolder.success(stack);
+        if (standPower == null || standPower.hasPower()) return;
 
         StandType pickedStand = null;
         String rolledId = CorpseData.get(player).rolledStands.get(partType);
@@ -73,8 +79,6 @@ public class CorpsePartItem extends Item {
                 CorpseData.get(player).syncToPlayer(serverPlayer);
             }
         }
-
-        return InteractionResultHolder.success(stack);
     }
 
     @Override
