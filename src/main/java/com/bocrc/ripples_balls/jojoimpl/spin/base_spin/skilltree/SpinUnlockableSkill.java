@@ -46,12 +46,19 @@ public class SpinUnlockableSkill extends UnlockableSkill {
         return this;
     }
 
+    public static final ConditionCheck NOT_ENOUGH_MASTERY = ConditionCheck.createNegative(Component.translatable("ripples_balls.spin.menu.not_enough_mastery"));
+    public static final ConditionCheck NOT_TAUGHT = ConditionCheck.createNegative(Component.translatable("ripples_balls.spin.menu.not_taught"));
+
     @Override
     public ConditionCheck canUnlockFromMenu(Power<?> userPower, PowerData data) {
+        return canUnlockFromMenu(userPower, data, true);
+    }
+
+    public ConditionCheck canUnlockFromMenu(Power<?> userPower, PowerData data, boolean needsTeacher) {
         ConditionCheck check = super.canUnlockFromMenu(userPower, data);
         if (!check.positive()) return check;
-        if (!(data instanceof SpinData spinData) || spinData.getSpinMastery() < spinMasteryToUnlock) return ConditionCheck.NEGATIVE;
-        if (!SpinMaster.canTeachASkill(userPower.getUser(), skillName)) return ConditionCheck.NEGATIVE;
+        if (needsTeacher && !SpinMaster.canTeachASkill(userPower.getUser(), skillName)) return NOT_TAUGHT;
+        if (!(data instanceof SpinData spinData) || spinData.getSpinMastery() < spinMasteryToUnlock) return NOT_ENOUGH_MASTERY;
         return ConditionCheck.POSITIVE;
     }
 

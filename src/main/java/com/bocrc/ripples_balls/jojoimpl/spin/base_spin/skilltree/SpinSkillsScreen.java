@@ -2,12 +2,21 @@ package com.bocrc.ripples_balls.jojoimpl.spin.base_spin.skilltree;
 
 import com.bocrc.ripples_balls.init.power.AddonPlayerPowers;
 import com.bocrc.ripples_balls.jojoimpl.spin.base_spin.SpinData;
+import com.github.standobyte.jojo.client.ui.screen_jojomenu.PaperButton;
 import com.github.standobyte.jojo.client.ui.screen_jojomenu.Tab;
 import com.github.standobyte.jojo.client.ui.screen_jojomenu.TabCategory;
 import com.github.standobyte.jojo.powersystem.playerpower.PlayerPower;
 import com.github.standobyte.jojo.powersystem.playerpower.PlayerPowerData;
 import net.minecraft.client.Minecraft;
+import com.github.standobyte.jojo.powersystem.PowerClass;
+import com.github.standobyte.jojo.powersystem.ability.condition.ConditionCheck;
+import com.github.standobyte.jojo.powersystem.unlockableskill.ClLearnSkillPacket;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Player;
+import net.neoforged.neoforge.network.PacketDistributor;
 import net.minecraft.util.Mth;
 
 import java.util.ArrayList;
@@ -93,8 +102,46 @@ public class SpinSkillsScreen extends SpinMenuScreen {
         graphics.fill(x2 - outline, Math.min(y1, y2) - outline, x2 + 1 + outline, Math.max(y1, y2) + 1 + outline, color);
     }
 
+    protected Button resetSkillsButton;
+    protected Button learnAllSkillsButton;
+
+    @Override
+    protected void init() {
+        int x = getWindowX(this);
+        int y = getWindowY(this);
+        resetSkillsButton = addRenderableWidget(resetSkillsButton(x + getWindowWidth() + 4, y + getWindowHeight() - 24));
+        learnAllSkillsButton = addRenderableWidget(learnAllSkillsButton(x + getWindowWidth() + 4, y + getWindowHeight() - 48));
+    }
+
+    public static Button resetSkillsButton(int x, int y) {
+        Button button = new PaperButton(x, y, 70, 20,
+                Component.translatable("jojo_ripples.stand_skills.reset"),
+                __ -> PacketDistributor.sendToServer(ClLearnSkillPacket.resetAll(
+                        PowerClass.PLAYER_POWER, AddonPlayerPowers.SPIN.get().getId())));
+        button.setTooltip(Tooltip.create(Component.translatable("jojo_ripples.note.creative_only")));
+        return button;
+    }
+
+    public static Button learnAllSkillsButton(int x, int y) {
+        Button button = new PaperButton(x, y, 70, 20,
+                Component.translatable("jojo_ripples.stand_skills.learn_all"),
+                __ -> PacketDistributor.sendToServer(ClLearnSkillPacket.learnAll(
+                        PowerClass.PLAYER_POWER, AddonPlayerPowers.SPIN.get().getId())));
+        button.setTooltip(Tooltip.create(Component.translatable("jojo_ripples.note.creative_only")));
+        return button;
+    }
+
+    public static ConditionCheck canUnlock(SpinSkillWidget node, boolean needsTeacher) {
+        Player player = Minecraft.getInstance().player;
+        PlayerPowerData data = spinData();
+        if (player == null || data == null) return ConditionCheck.NEGATIVE;
+        return node.skill.canUnlockFromMenu(PlayerPower.get(player), data, needsTeacher);
+    }
+
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        resetSkillsButton.visible = minecraft.player.isCreative();
+        learnAllSkillsButton.visible = minecraft.player.isCreative();
         super.render(graphics, mouseX, mouseY, partialTick);
         renderTabs(graphics, this);
         renderScreen(graphics, mouseX, mouseY);
@@ -114,11 +161,10 @@ public class SpinSkillsScreen extends SpinMenuScreen {
         drawLinks(graphics, nodes, data, treeX, treeY, hovered);
         for (SpinSkillWidget node : nodes) {
             boolean learned = data != null && data.isSkillUnlocked(node.skill.skillName);
-            boolean available = data != null && node.skill.prerequisiteSkills.stream().allMatch(data::isSkillUnlocked);
-            node.draw(graphics, treeX + node.worldX, treeY + node.worldY, learned, available, selected.equals(node.skill.skillName));
+            node.draw(graphics, treeX + node.worldX, treeY + node.worldY, learned, canUnlock(node, false), selected.equals(node.skill.skillName));
         }
         graphics.disableScissor();
-        if (hovered != null && data instanceof SpinData spin) hovered.renderTooltip(graphics, font, spin, true, mouseX, mouseY);
+        if (hovered != null && data instanceof SpinData spin) hovered.renderTooltip(graphics, font, spin, canUnlock(hovered, false), mouseX, mouseY);
         renderTabTooltip(graphics, this, mouseX, mouseY);
     }
     

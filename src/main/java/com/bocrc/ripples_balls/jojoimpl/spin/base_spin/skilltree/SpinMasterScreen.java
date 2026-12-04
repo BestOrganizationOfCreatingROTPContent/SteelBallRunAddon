@@ -9,6 +9,7 @@ import com.github.standobyte.jojo.powersystem.playerpower.PlayerPowerData;
 import com.github.standobyte.jojo.powersystem.unlockableskill.ClLearnSkillPacket;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -45,8 +46,21 @@ public class SpinMasterScreen extends Screen {
     public int getWindowWidth() { return DEFAULT_WIDTH; }
     public int getWindowHeight() { return DEFAULT_HEIGHT; }
 
+    protected Button resetSkillsButton;
+    protected Button learnAllSkillsButton;
+
+    @Override
+    protected void init() {
+        int x = getWindowX(this);
+        int y = getWindowY(this);
+        resetSkillsButton = addRenderableWidget(resetSkillsButton(x + getWindowWidth() + 4, y + getWindowHeight() - 24));
+        learnAllSkillsButton = addRenderableWidget(learnAllSkillsButton(x + getWindowWidth() + 4, y + getWindowHeight() - 48));
+    }
+
     @Override
     public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
+        resetSkillsButton.visible = minecraft.player.isCreative();
+        learnAllSkillsButton.visible = minecraft.player.isCreative();
         super.render(guiGraphics, mouseX, mouseY, partialTick);
         renderScreen(guiGraphics, mouseX, mouseY);
     }
@@ -65,15 +79,14 @@ public class SpinMasterScreen extends Screen {
         drawLinks(graphics, nodes, data, treeX, treeY, hovered);
         for (SpinSkillWidget node : nodes) {
             boolean learned = data != null && data.isSkillUnlocked(node.skill.skillName);
-            boolean available = data != null && master.teaches(node.skill.skillName) && node.skill.prerequisiteSkills.stream().allMatch(data::isSkillUnlocked);
-            node.draw(graphics, treeX + node.worldX, treeY + node.worldY, learned, available, selected.equals(node.skill.skillName));
+            node.draw(graphics, treeX + node.worldX, treeY + node.worldY, learned, canUnlock(node, true), selected.equals(node.skill.skillName));
         }
         graphics.disableScissor();
         if (data instanceof SpinData spin) {
             renderSpinMasteryBar(graphics, x + 14, y + 214, spin);
             renderSpinMasteryTooltip(graphics, x + 14, y + 214, spin, mouseX, mouseY);
         }
-        if (hovered != null && data instanceof SpinData spin) hovered.renderTooltip(graphics, font, spin, master.teaches(hovered.skill.skillName), mouseX, mouseY);
+        if (hovered != null && data instanceof SpinData spin) hovered.renderTooltip(graphics, font, spin, canUnlock(hovered, true), mouseX, mouseY);
     }
 
     protected void heading(GuiGraphics graphics, Component title, String subtitle) {

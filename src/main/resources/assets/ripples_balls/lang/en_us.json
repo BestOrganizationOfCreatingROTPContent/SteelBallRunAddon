@@ -307,6 +307,7 @@
   "ripples_balls.spin.menu.mastery": "Spin Mastery",
   "ripples_balls.spin.menu.ability": "Ability: %s",
   "ripples_balls.spin.menu.not_taught": "Can't be learned from this teacher",
+  "ripples_balls.spin.menu.not_enough_mastery": "You don't have enough Spin Mastery",
 
   "jojo_ripples.skill.charge_spin": "Charge Spin",
   "jojo_ripples.skill.charge_spin.desc": "Build Spin in your body or steel balls.",

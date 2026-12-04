@@ -308,6 +308,7 @@
   "ripples_balls.spin.menu.mastery": "Совершенство владения Вращением",
   "ripples_balls.spin.menu.ability": "Способность: %s",
   "ripples_balls.spin.menu.not_taught": "Ваш учитель не может обучить этому",
+  "ripples_balls.spin.menu.not_enough_mastery": "Недостаточно мастерства вращения",
 
   "jojo_ripples.skill.charge_spin": "Вращать",
   "jojo_ripples.skill.charge_spin.desc": "Копите Вращение в Вашем теле или шарах.",
