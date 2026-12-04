@@ -40,7 +40,10 @@ public class WiredPowerType extends StandType {
                                     float yRot, float xRot, float xOffsetRatio, float yOffsetRatio) {
                 if (hook == null) {
                     hook = new WiredHookEntity(AddonEntityTypes.WIRED_HOOK.get(), Minecraft.getInstance().level);
+                    hook.setXRot(90);
+                    hook.xRotO = 90;
                 }
+                Vec3 hookEye = new Vec3(0, hook.getBbHeight() / 2, 0).add(hook.getViewVector(1.0F).scale(1 / 16.0));
 
                 Quaternionf rotation = new Quaternionf().rotateX(-xRot).rotateY(-yRot);
                 gui.pose().pushPose();
@@ -56,13 +59,21 @@ public class WiredPowerType extends StandType {
                 renderManager.setRenderShadow(false);
 
                 RenderSystem.runAsFancy(() -> {
-                    renderManager.render(hook, 0.0, 0.0, 0.0, 0.0F, ticks, gui.pose(), gui.bufferSource(), ClientUtil.MAX_LIGHT);
-                    WiredHookRenderer.renderRope(gui.pose(), gui.bufferSource(), new Vec3(0.5, 1.05, 0.0), new Vec3(0.0, 0.14, 0.0), 0.05F, ClientUtil.MAX_LIGHT, 0.035F);
+                    renderManager.render(hook, 0.0, 0.0, 0.0, 90.0F, ticks, gui.pose(), gui.bufferSource(), ClientUtil.MAX_LIGHT);
+                    WiredHookRenderer.renderRope(gui.pose(), gui.bufferSource(), new Vec3(0.5, 1.05, 0.0), hookEye, 0.05F, ClientUtil.MAX_LIGHT, 0.035F);
                 });
                 gui.flush();
                 renderManager.setRenderShadow(true);
                 gui.pose().popPose();
                 Lighting.setupFor3DItems();
+            }
+
+            @Override
+            public void renderInStandInfo(GuiGraphics gui, int mouseX, int mouseY, float ticks, float windowX, float windowY, float scale) {
+                gui.pose().pushPose();
+                gui.pose().translate(0, 0, -100);
+                renderStand(gui, mouseX, mouseY, ticks, false, windowX + 45, windowY + 150, scale, 1, 0, 0, 0, 0);
+                gui.pose().popPose();
             }
         };
     }
