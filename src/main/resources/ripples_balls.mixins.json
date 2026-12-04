@@ -69,6 +69,7 @@
     "client.HumanoidClothesModelMixin",
     "client.HumanoidModelMixin",
     "client.ItemInHandLayerMixin",
+    "client.JojoPoseChatUIMixin",
     "client.LevelRendererMixin",
     "client.LivingEntityRendererMixin",
     "client.MarkerOffsetMixin",

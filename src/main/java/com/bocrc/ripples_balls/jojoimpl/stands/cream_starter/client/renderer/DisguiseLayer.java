@@ -5,6 +5,7 @@ import com.bocrc.ripples_balls.jojoimpl.stands.cream_starter.item.component.Meat
 import com.github.standobyte.jojo.client.entityanim.IHumanoidAnimModel;
 import com.github.standobyte.jojo.client.firstperson.FirstPersonModelLayer;
 import com.github.standobyte.jojo.client.firstperson.FirstPersonRender;
+import com.github.standobyte.jojo.mechanics.jojopose.RenderModelWithPose;
 import com.github.standobyte.v1_21_4_stuff.renderstate.EntityRenderState;
 import com.github.standobyte.v1_21_4_stuff.renderstate.HumanoidRenderState;
 import com.github.standobyte.v1_21_4_stuff.renderstate.RenderStateCrutches;
@@ -12,7 +13,6 @@ import com.mojang.authlib.GameProfile;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.model.AnimationUtils;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.PlayerModel;
@@ -31,6 +31,7 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ResolvableProfile;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Optional;
 
@@ -49,7 +50,6 @@ public class DisguiseLayer<T extends LivingEntity, M extends HumanoidModel<T>> e
     @Override
     public void render(PoseStack poseStack, MultiBufferSource buffer, int packedLight, T t, float limbSwing,
                        float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
-        if (FirstPersonRender.isRenderingFirstPersonAnim) return;
         if (t.isInvisible()) {
             return;
         }
@@ -74,7 +74,6 @@ public class DisguiseLayer<T extends LivingEntity, M extends HumanoidModel<T>> e
                 if (newEntity != null) {
                     EntityRenderer<Entity> renderer = (EntityRenderer<Entity>) entityRendererManager.getRenderer(newEntity);
                     if (renderer instanceof HumanoidMobRenderer<?, ?> humanoidMobRenderer) {
-                        LivingEntity livingEntity = (LivingEntity) newEntity;
                         M humanModel = (M) humanoidMobRenderer.getModel();
 
                         RenderStateCrutches.beforeLivingRender(t, reusedState, humanoidMobRenderer,
@@ -83,17 +82,30 @@ public class DisguiseLayer<T extends LivingEntity, M extends HumanoidModel<T>> e
                             EntityRenderState.resetPose(humanModel);
                         }
 
-                        AnimationUtils.animateZombieArms(parentModel.leftArm, parentModel.rightArm, true, livingEntity.attackAnim, ageInTicks);
                         humanModel.young = false;
                         humanModel.setupAnim((T) newEntity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
+                        parentModel.copyPropertiesTo(humanModel);
 
                         if (humanModel instanceof IHumanoidAnimModel humanoidModel && RenderStateCrutches.currentEntityRenderState instanceof HumanoidRenderState humanoidRS) {
                             humanoidModel.jojo_ripples$setupHumanoidAnim(humanoidRS);
                         }
 
+                        if (FirstPersonRender.isRenderingFirstPersonAnim) {
+                            humanModel.setAllVisible(false);
+                            humanModel.leftArm.visible = parentModel.leftArm.visible;
+                            humanModel.rightArm.visible = parentModel.rightArm.visible;
+                            if (humanModel instanceof PlayerModel<?> playerModel) {
+                                playerModel.leftSleeve.visible = parentModel.leftArm.visible;
+                                playerModel.rightSleeve.visible = parentModel.rightArm.visible;
+                            }
+                        }
+
                         ResourceLocation texture = renderer.getTextureLocation(newEntity);
                         VertexConsumer vertex = buffer.getBuffer(RenderType.entityTranslucent(texture));
                         humanModel.renderToBuffer(poseStack, vertex, packedLight, OverlayTexture.NO_OVERLAY);
+
+                        if (FirstPersonRender.isRenderingFirstPersonAnim)
+                            humanModel.setAllVisible(true);
                     }
                 }
 
@@ -123,6 +135,25 @@ public class DisguiseLayer<T extends LivingEntity, M extends HumanoidModel<T>> e
         model.leftArm.copyFrom(parentModel.leftArm);
         VertexConsumer ivertexbuilder = buffer.getBuffer(RenderType.entityCutoutNoCull(mc.getSkinManager().getInsecureSkin(disguise.gameProfile()).texture()));
         model.renderToBuffer(poseStack, ivertexbuilder, packedLight, OverlayTexture.NO_OVERLAY);
+    }
+
+    public static boolean renderMobInGui(LivingEntity entity, HumanoidModel<?> posedModel, @Nullable HumanoidRenderState renderState, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
+        MeatMaskComponent data = entity.getItemBySlot(EquipmentSlot.HEAD).get(AddonItemComponents.MEAT_MASK);
+        if (data == null) return false;
+        Optional<EntityType<?>> type = EntityType.byString(data.getEntity().replace("entity.", "").replace(".", ":"));
+        if (type.isEmpty()) return false;
+        Entity mob = type.get().create(entity.level());
+        if (mob == null || !(Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(mob) instanceof HumanoidMobRenderer<?, ?> renderer)) return false;
+
+        HumanoidModel mobModel = renderer.getModel();
+        mobModel.young = false;
+        if (renderState != null && mobModel instanceof IHumanoidAnimModel) {
+            RenderModelWithPose.apply(renderState, mobModel);
+        } else
+            posedModel.copyPropertiesTo(mobModel);
+
+        mobModel.renderToBuffer(poseStack, buffer.getBuffer(RenderType.entityTranslucent(((EntityRenderer<Entity>) (EntityRenderer<?>) renderer).getTextureLocation(mob))), packedLight, OverlayTexture.NO_OVERLAY);
+        return true;
     }
 
     public static boolean isSkinSlim(GameProfile profile) {
