@@ -10,6 +10,9 @@
   "ripples_balls.spoiler_warning.creative_tab": "Стенды-спойлеры отключены",
   "ripples_balls.spoiler_warning.creative_tab.hidden": "%s стендов из невышедших серий спрятано",
   "ripples_balls.spoiler_warning.creative_tab.how": "Включить в настройках RotP:\nSteel Ball Run Addon -> Вкладка Common -> Включить Стенды-Спойлеры",
+  "ripples_balls.creative_tab.dev_stands.shown": "Dev стенды показаны: %s",
+  "ripples_balls.creative_tab.dev_stands.hidden": "Dev стенды спрятаны: %s",
+  "ripples_balls.creative_tab.dev_stands.how": "Нажми, чтобы переключить",
   "ripples_balls.config.client.wiredMouth": "Катушка во Рту",
   "ripples_balls.config.client.wiredMouth.tooltip": "Катушка у Вас во рту. При отключении спавнится у Вашего \"рта\"",
   "ripples_balls.config.client.wiredMouth.tooltip2": "Примечание: Другие игроки могут видеть Ваш выбор",
@@ -432,7 +435,7 @@
 
   "item.ripples_balls.hot_pants_head": "Шляпа Hot Pants",
   "item.ripples_balls.hot_pants_chest": "Длинная блузка Hot Pants",
-  "item.ripples_balls.hot_pants_legs": "Шаравары Hot Pants",
+  "item.ripples_balls.hot_pants_legs": "Шаровары Hot Pants",
   "item.ripples_balls.hot_pants_feet": "Сапоги Hot Pants",
 
   "item.ripples_balls.gyro_zeppeli_head": "Шляпа Джайро",
@@ -440,7 +443,7 @@
   "item.ripples_balls.gyro_zeppeli_legs": "Ездовые брюки Джайро",
   "item.ripples_balls.gyro_zeppeli_feet": "Сапоги Джайро",
 
-  "item.ripples_balls.johnny_joestar_head": "Бандана Джонни",
+  "item.ripples_balls.johnny_joestar_head": "Шапка с подковой Джонни",
   "item.ripples_balls.johnny_joestar_chest": "Кофта Джонни",
   "item.ripples_balls.johnny_joestar_legs": "Брюки Джонни",
   "item.ripples_balls.johnny_joestar_feet": "Туфли Джонни",

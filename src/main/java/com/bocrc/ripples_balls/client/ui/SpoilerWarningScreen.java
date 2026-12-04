@@ -2,6 +2,7 @@ package com.bocrc.ripples_balls.client.ui;
 
 import com.bocrc.ripples_balls.RipplesAddon;
 import com.bocrc.ripples_balls.init.AddonItems;
+import com.bocrc.ripples_balls.init.AddonItemsCreativeTab;
 import com.bocrc.ripples_balls.network.toClient.RefreshAddonTabPacket;
 import com.github.standobyte.jojo.config.client.ClientModSettingsScreen;
 import com.github.standobyte.jojo.config.client.ConfigGuiHelper;
@@ -49,6 +50,16 @@ public class SpoilerWarningScreen {
     }
 
     @SubscribeEvent
+    public static void onCreativeTabDevStandsClick(ScreenEvent.MouseButtonPressed.Pre event) {
+        if (event.getScreen() instanceof CreativeModeInventoryScreen && event.getButton() == 0 && AddonItems.ADDON_TAB.get().devStandsToggleHovered) {
+            AddonItemsCreativeTab.showDevStands = !AddonItemsCreativeTab.showDevStands;
+            Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+            RefreshAddonTabPacket.refreshTab();
+            event.setCanceled(true);
+        }
+    }
+
+    @SubscribeEvent
     public static void onCreativeOpening(ScreenEvent.Opening event) {
         if (event.getNewScreen() instanceof CreativeModeInventoryScreen && RefreshAddonTabPacket.tabOutdated) {
             RefreshAddonTabPacket.rebuildTab();
@@ -59,6 +70,7 @@ public class SpoilerWarningScreen {
     public static void onCreativeClosed(ScreenEvent.Closing event) {
         if (event.getScreen() instanceof CreativeModeInventoryScreen) {
             AddonItems.ADDON_TAB.get().spoilerWarningHovered = false;
+            AddonItems.ADDON_TAB.get().devStandsToggleHovered = false;
         }
     }
 }

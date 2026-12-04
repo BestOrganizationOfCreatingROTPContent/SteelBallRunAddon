@@ -39,7 +39,6 @@ import java.util.Collection;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Set;
-import java.util.stream.Stream;
 
 public class AddonItemsCreativeTab extends CreativeModeTab implements CustomRenderCreativeTab {
     protected int standsRow = -1;
@@ -47,6 +46,7 @@ public class AddonItemsCreativeTab extends CreativeModeTab implements CustomRend
     protected int horseClothesRow = -1;
     private final List<HorseSetCell> _horseSetCells = new ArrayList<>();
     private int hiddenSpoilerStands;
+    private int devStands;
 
     public AddonItemsCreativeTab(Builder builder) {
         super(builder);
@@ -66,17 +66,21 @@ public class AddonItemsCreativeTab extends CreativeModeTab implements CustomRend
         standsRow = (tabItems.size() - 1) / ROWLEN + 1;
         rowBreak(tabItems, true);
 
-        Stream<StandType> stands = StandType.getAllEnabledStands()
+        boolean devStandsShown = !FMLLoader.isProduction() && showDevStands;
+        List<StandType> stands = StandType.getAllEnabledStands()
                 .filter(stand -> !ModStands.EXCLUDE_FROM_CREATIVE_TAB.contains(stand)
                         && stand.getId().getNamespace().equals(RipplesAddon.MOD_ID)
-                        && (!FMLLoader.isProduction() || !isExperimental(stand))
-                        && (AddonUtil.isSpoilerStandEnabled(stand)));
+                        && (AddonUtil.isSpoilerStandEnabled(stand)))
+                .toList();
+
+        devStands = FMLLoader.isProduction() ? 0 : (int) stands.stream().filter(AddonItemsCreativeTab::isExperimental).count();
 
         hiddenSpoilerStands = (int) JojoRegistries.DEFAULT_STANDS_REG.stream()
-                .filter(stand -> !AddonUtil.isSpoilerStandEnabled(stand) && (!FMLLoader.isProduction() || !isExperimental(stand)))
+                .filter(stand -> !AddonUtil.isSpoilerStandEnabled(stand) && (devStandsShown || !isExperimental(stand)))
                 .count();
 
-        stands
+        stands.stream()
+                .filter(stand -> devStandsShown || !isExperimental(stand))
                 .map(StandInstance::new)
                 .sorted(discsOrder(parameters.holders()))
                 .map(StandDiscItem::withStand)
@@ -231,16 +235,20 @@ public class AddonItemsCreativeTab extends CreativeModeTab implements CustomRend
     public static final ResourceLocation CATEGORY_HORSE_CLOTHES = JojoMod.resLoc("textures/gui/container/creative_clothes.png");
 
     public boolean spoilerWarningHovered;
+    public boolean devStandsToggleHovered;
+    public static boolean showDevStands = true;
     @Override
     public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick,
                        CreativeModeInventoryScreen screen, int rowScrolled) {
         spoilerWarningHovered = false;
+        devStandsToggleHovered = false;
         if (standsRow >= 0) {
             renderCategoryNameAt(guiGraphics, standsRow - rowScrolled,
                     CATEGORY_STANDS,
                     Component.translatable("item.jojo_ripples.creative_tab.stand_discs"),
                     screen);
             renderSpoilerWarning(guiGraphics, mouseX, mouseY, standsRow - rowScrolled, screen);
+            renderDevStandsToggle(guiGraphics, mouseX, mouseY, standsRow - rowScrolled, screen);
         }
 
         if (clothesRow >= 0) {
@@ -271,6 +279,20 @@ public class AddonItemsCreativeTab extends CreativeModeTab implements CustomRend
                     Component.translatable("ripples_balls.spoiler_warning.creative_tab").withStyle(ChatFormatting.YELLOW),
                     Component.translatable("ripples_balls.spoiler_warning.creative_tab.hidden", hiddenSpoilerStands).withStyle(ChatFormatting.GRAY),
                     Component.translatable("ripples_balls.spoiler_warning.creative_tab.how").withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC)),
+                    mouseX, mouseY);
+        }
+    }
+
+    private void renderDevStandsToggle(GuiGraphics guiGraphics, int mouseX, int mouseY, int row, CreativeModeInventoryScreen screen) {
+        if (devStands == 0 || row < 0 || row > 4) return;
+        int x = screen.getGuiLeft() + 8 + 162 - 17 - (hiddenSpoilerStands > 0 ? 18 : 0);
+        int y = screen.getGuiTop() + 17 + row * 18 + 1;
+        devStandsToggleHovered = mouseX >= x && mouseX < x + 16 && mouseY >= y && mouseY < y + 16;
+        guiGraphics.blitSprite(JojoMod.resLoc("widget/visibility_toggle_" + (showDevStands ? "on" : "off") + (devStandsToggleHovered ? "_hovered" : "")), x + 3, y + 3, 10, 10);
+        if (devStandsToggleHovered) {
+            guiGraphics.renderComponentTooltip(screen.getMinecraft().font, List.of(
+                    Component.translatable(showDevStands ? "ripples_balls.creative_tab.dev_stands.shown" : "ripples_balls.creative_tab.dev_stands.hidden", devStands).withStyle(ChatFormatting.YELLOW),
+                    Component.translatable("ripples_balls.creative_tab.dev_stands.how").withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC)),
                     mouseX, mouseY);
         }
     }
