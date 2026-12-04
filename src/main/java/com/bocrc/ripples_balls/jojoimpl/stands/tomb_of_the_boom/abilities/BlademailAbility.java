@@ -17,6 +17,8 @@ import com.github.standobyte.jojo.powersystem.entityaction.type.EntityActionType
 import com.github.standobyte.jojo.powersystem.standpower.StandPower;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntity;
 import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntityAbility;
+import com.github.standobyte.jojo.subsystems.target.ActionTarget;
+import com.github.standobyte.jojo.subsystems.target.ActionTargetAim;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -63,20 +65,15 @@ public class BlademailAbility extends StandEntityAbility {
     @Override
     public ConditionCheck checkSpecificConditions(Power<?> context) {
         if (context instanceof StandPower power) {
+            if (!power.getUser().level().isClientSide() || InputHandler.getInstance().isModifierKeyPressed(KeyModifier.CONTROL))
+                return super.checkSpecificConditions(context);
+
             LivingEntity aiming = power.getSummonedStandEntity() != null ? power.getSummonedStandEntity() : power.getUser();
-
-            // fixme ts works only on client side (shock) & uncomment this entire method
-//            if (power.getUser().level().isClientSide()) {
-//                if (InputHandler.getInstance().isModifierKeyPressed(KeyModifier.CONTROL)) return super.checkSpecificConditions(context);
-//            }
-            // remove me
-            return super.checkSpecificConditions(context);
-
-//            ActionTargetAim target = LivingComponentAction.getAim(aiming);
-//            if (target != null && target.getTarget().getEntity() instanceof LivingEntity livingEntity &&
-//                    ActionTarget.TargetType.ENTITY.equals(target.getTarget().getType())) {
-//                return super.checkSpecificConditions(context);
-//            }
+            ActionTargetAim target = LivingComponentAction.getAim(aiming);
+            if (target != null && target.getTarget().getEntity() instanceof LivingEntity &&
+                    ActionTarget.TargetType.ENTITY.equals(target.getTarget().getType())) {
+                return super.checkSpecificConditions(context);
+            }
         }
         return ConditionCheck.NEGATIVE;
     }

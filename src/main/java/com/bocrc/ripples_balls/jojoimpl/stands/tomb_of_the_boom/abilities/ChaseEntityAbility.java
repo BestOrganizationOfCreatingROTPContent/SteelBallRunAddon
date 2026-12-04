@@ -25,6 +25,7 @@ import com.github.standobyte.jojo.powersystem.standpower.entity.StandEntityAbili
 import com.github.standobyte.jojo.subsystems.target.ActionTarget;
 import com.github.standobyte.jojo.subsystems.target.HitResultUtil;
 import com.github.standobyte.v1_21_4_stuff.GuiScissor;
+import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -117,6 +118,8 @@ public class ChaseEntityAbility extends StandEntityAbility {
         poseStack.pushPose();
         poseStack.translate(0, 0, z);
         PowerHud.renderStandIcon(skin, poseStack, x + 4, y - 4, FastColor.ARGB32.multiply(color, 0x90FFFFFF));
+        RenderSystem.enableBlend();
+        RenderSystem.defaultBlendFunc();
         poseStack.popPose();
         guiGraphics.disableScissor();
     }
