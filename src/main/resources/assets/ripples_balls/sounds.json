@@ -73,7 +73,7 @@
   },
   "revolver_shot": {
     "subtitle": "ripples_balls.subtitle.revolver_shot",
-    "sounds": [ "ripples_balls:gun/revolver_shot" ]
+    "sounds": [ "ripples_balls:gun/revolver_shot1", "ripples_balls:gun/revolver_shot2", "ripples_balls:gun/revolver_shot3", "ripples_balls:gun/revolver_shot4", "ripples_balls:gun/revolver_shot5", "ripples_balls:gun/revolver_shot6" ]
   },
   "revolver_no_ammo": {
     "subtitle": "ripples_balls.subtitle.revolver_no_ammo",
@@ -81,7 +81,15 @@
   },
   "revolver_reload": {
     "subtitle": "ripples_balls.subtitle.revolver_reload",
-    "sounds": [ "ripples_balls:gun/revolver_reload" ]
+    "sounds": [ "ripples_balls:gun/revolver_reload_open" ]
+  },
+  "revolver_round_load": {
+    "subtitle": "ripples_balls.subtitle.revolver_reload",
+    "sounds": [ "ripples_balls:gun/revolver_round1", "ripples_balls:gun/revolver_round2", "ripples_balls:gun/revolver_round3" ]
+  },
+  "revolver_reload_close": {
+    "subtitle": "ripples_balls.subtitle.revolver_reload",
+    "sounds": [ "ripples_balls:gun/revolver_reload_close" ]
   },
   "shotgun_shot": {
     "subtitle": "ripples_balls.subtitle.shotgun_shot",
@@ -93,11 +101,11 @@
   },
   "shotgun_reload": {
     "subtitle": "ripples_balls.subtitle.shotgun_reload",
-    "sounds": [ "ripples_balls:gun/shotgun_reload" ]
+    "sounds": [ "ripples_balls:gun/shell_load" ]
   },
   "winchester_shot": {
     "subtitle": "ripples_balls.subtitle.winchester_shot",
-    "sounds": [ "ripples_balls:gun/winchester_shot" ]
+    "sounds": [ "ripples_balls:gun/winchester_shot1", "ripples_balls:gun/winchester_shot2" ]
   },
   "winchester_no_ammo": {
     "subtitle": "ripples_balls.subtitle.winchester_no_ammo",
@@ -105,7 +113,11 @@
   },
   "winchester_reload": {
     "subtitle": "ripples_balls.subtitle.winchester_reload",
-    "sounds": [ "ripples_balls:gun/winchester_reload" ]
+    "sounds": [ "ripples_balls:gun/winchester_lever" ]
+  },
+  "winchester_round_load": {
+    "subtitle": "ripples_balls.subtitle.winchester_reload",
+    "sounds": [ "ripples_balls:gun/shell_load" ]
   },
   "steel_ball_catch": {
     "subtitle": "ripples_balls.subtitle.steel_ball_catch",

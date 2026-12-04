@@ -61,6 +61,16 @@ public class RevolverGunItem extends GunItem {
     }
 
     @Override
+    protected SoundEvent getRoundLoadSound() {
+        return AddonSoundEvents.REVOLVER_ROUND_LOAD.get();
+    }
+
+    @Override
+    protected SoundEvent getReloadEndSound() {
+        return AddonSoundEvents.REVOLVER_RELOAD_CLOSE.get();
+    }
+
+    @Override
     public int getMaxAmmo() {
         return MAX_AMMO;
     }

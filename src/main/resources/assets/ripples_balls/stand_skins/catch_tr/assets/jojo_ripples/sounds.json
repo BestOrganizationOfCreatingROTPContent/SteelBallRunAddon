@@ -1,0 +1,10 @@
+{
+  "stand_summon": {
+    "replace": true,
+    "sounds": [ "ripples_balls:catch_tr/summon" ]
+  },
+  "stand_unsummon": {
+    "replace": true,
+    "sounds": [ "ripples_balls:catch_tr/unsummon" ]
+  }
+}

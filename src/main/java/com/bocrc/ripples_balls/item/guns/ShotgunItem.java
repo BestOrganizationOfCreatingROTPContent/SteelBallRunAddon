@@ -30,8 +30,13 @@ public class ShotgunItem extends GunItem {
     }
 
     @Override
-    protected SoundEvent getReloadSound() {
+    protected SoundEvent getRoundLoadSound() {
         return AddonSoundEvents.SHOTGUN_RELOAD.get();
+    }
+
+    @Override
+    protected SoundEvent getReloadEndSound() {
+        return null;
     }
 
     @Override

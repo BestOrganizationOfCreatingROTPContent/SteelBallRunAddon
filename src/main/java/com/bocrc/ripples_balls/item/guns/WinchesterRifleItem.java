@@ -29,7 +29,12 @@ public class WinchesterRifleItem extends GunItem {
     }
 
     @Override
-    protected SoundEvent getReloadSound() {
+    protected SoundEvent getRoundLoadSound() {
+        return AddonSoundEvents.WINCHESTER_ROUND_LOAD.get();
+    }
+
+    @Override
+    protected SoundEvent getReloadEndSound() {
         return AddonSoundEvents.WINCHESTER_RELOAD.get();
     }
 

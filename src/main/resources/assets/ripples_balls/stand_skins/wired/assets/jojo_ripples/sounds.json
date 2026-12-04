@@ -2,5 +2,9 @@
   "stand_summon": {
     "replace": true,
     "sounds": [ "ripples_balls:wired/summon1", "ripples_balls:wired/summon2", "ripples_balls:wired/summon3" ]
+  },
+  "stand_unsummon": {
+    "replace": true,
+    "sounds": [ "ripples_balls:wired/unsummon1", "ripples_balls:wired/unsummon2", "ripples_balls:wired/unsummon3" ]
   }
 }

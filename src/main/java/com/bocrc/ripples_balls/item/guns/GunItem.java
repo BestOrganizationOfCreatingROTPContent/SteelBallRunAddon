@@ -175,6 +175,14 @@ public abstract class GunItem extends Item {
     }
 
     protected SoundEvent getReloadSound() {
+        return null;
+    }
+
+    protected SoundEvent getRoundLoadSound() {
+        return null;
+    }
+
+    protected SoundEvent getReloadEndSound() {
         return AddonSoundEvents.GUN_RELOAD.get();
     }
 
@@ -338,6 +346,9 @@ public abstract class GunItem extends Item {
 
         GunStateComponent state = state(gun).withReloadStart(player.level().getGameTime());
         gun.set(AddonItemComponents.GUN_STATE, isServer ? state.withReloadTicks(getReloadTicks(gun)) : state);
+        if (isServer) {
+            playReloadSound(player, getReloadSound());
+        }
         return true;
     }
 
@@ -377,7 +388,24 @@ public abstract class GunItem extends Item {
             }
         }
         gun.set(ModItemDataComponents.GUN_AMMO, getMaxAmmo());
-        player.level().playSound(null, player.getX(), player.getEyeY(), player.getZ(), getReloadSound(), SoundSource.PLAYERS, 1, 1);
+    }
+
+    private void tickReloadSounds(ItemStack gun, Player player, int tick) {
+        ReloadTiming timing = getReloadTiming();
+        int rounds = getMaxAmmo() - getAmmo(gun);
+        for (int round = 0; round < rounds; round++) {
+            if (tick == Math.round((timing.introSeconds() + round * timing.roundSeconds() + 0.1f) * 20)) {
+                playReloadSound(player, getRoundLoadSound());
+            }
+        }
+        if (tick == Math.round((timing.introSeconds() + rounds * timing.roundSeconds()) * 20)) {
+            playReloadSound(player, getReloadEndSound());
+        }
+    }
+
+    private static void playReloadSound(Player player, SoundEvent sound) {
+        if (sound == null) return;
+        player.level().playSound(null, player.getX(), player.getEyeY(), player.getZ(), sound, SoundSource.PLAYERS, 1, 1);
     }
 
     @Override
@@ -391,6 +419,7 @@ public abstract class GunItem extends Item {
 
         int ticksLeft = state(gun).reloadTicks() - 1;
         gun.set(AddonItemComponents.GUN_STATE, state(gun).withReloadTicks(ticksLeft));
+        tickReloadSounds(gun, player, getReloadTicks(gun) - ticksLeft);
         if (ticksLeft <= 0) {
             finishReload(gun, player);
         }

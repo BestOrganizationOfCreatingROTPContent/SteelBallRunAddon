@@ -33,12 +33,15 @@ public class AddonSoundEvents {
 	public static final DeferredHolder<SoundEvent, SoundEvent> REVOLVER_SHOT = SOUNDS.register("revolver_shot", SoundEvent::createVariableRangeEvent);
 	public static final DeferredHolder<SoundEvent, SoundEvent> REVOLVER_NO_AMMO = SOUNDS.register("revolver_no_ammo", SoundEvent::createVariableRangeEvent);
 	public static final DeferredHolder<SoundEvent, SoundEvent> REVOLVER_RELOAD = SOUNDS.register("revolver_reload", SoundEvent::createVariableRangeEvent);
+	public static final DeferredHolder<SoundEvent, SoundEvent> REVOLVER_ROUND_LOAD = SOUNDS.register("revolver_round_load", SoundEvent::createVariableRangeEvent);
+	public static final DeferredHolder<SoundEvent, SoundEvent> REVOLVER_RELOAD_CLOSE = SOUNDS.register("revolver_reload_close", SoundEvent::createVariableRangeEvent);
 	public static final DeferredHolder<SoundEvent, SoundEvent> SHOTGUN_SHOT = SOUNDS.register("shotgun_shot", SoundEvent::createVariableRangeEvent);
 	public static final DeferredHolder<SoundEvent, SoundEvent> SHOTGUN_NO_AMMO = SOUNDS.register("shotgun_no_ammo", SoundEvent::createVariableRangeEvent);
 	public static final DeferredHolder<SoundEvent, SoundEvent> SHOTGUN_RELOAD = SOUNDS.register("shotgun_reload", SoundEvent::createVariableRangeEvent);
 	public static final DeferredHolder<SoundEvent, SoundEvent> WINCHESTER_SHOT = SOUNDS.register("winchester_shot", SoundEvent::createVariableRangeEvent);
 	public static final DeferredHolder<SoundEvent, SoundEvent> WINCHESTER_NO_AMMO = SOUNDS.register("winchester_no_ammo", SoundEvent::createVariableRangeEvent);
 	public static final DeferredHolder<SoundEvent, SoundEvent> WINCHESTER_RELOAD = SOUNDS.register("winchester_reload", SoundEvent::createVariableRangeEvent);
+	public static final DeferredHolder<SoundEvent, SoundEvent> WINCHESTER_ROUND_LOAD = SOUNDS.register("winchester_round_load", SoundEvent::createVariableRangeEvent);
 
 	public static final DeferredHolder<SoundEvent, SoundEvent> STEEL_BALL_CATCH = SOUNDS.register("steel_ball_catch", SoundEvent::createVariableRangeEvent);
 	public static final DeferredHolder<SoundEvent, SoundEvent> STEEL_BALL_CHARGE = SOUNDS.register("steel_ball_charge", SoundEvent::createVariableRangeEvent);

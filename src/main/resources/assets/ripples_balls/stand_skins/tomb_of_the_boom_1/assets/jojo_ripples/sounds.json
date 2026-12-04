@@ -1,0 +1,10 @@
+{
+  "stand_summon": {
+    "replace": true,
+    "sounds": [ "ripples_balls:tomb_of_the_boom/summon" ]
+  },
+  "stand_unsummon": {
+    "replace": true,
+    "sounds": [ "ripples_balls:tomb_of_the_boom/unsummon" ]
+  }
+}
