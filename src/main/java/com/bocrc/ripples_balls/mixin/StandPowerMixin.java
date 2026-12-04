@@ -44,8 +44,8 @@ public abstract class StandPowerMixin extends Power<StandPower> {
     @Inject(method = "setStand", at = @At("TAIL"), remap = false)
     private void ripples_balls$randomTotBSkin(StandType stand, CallbackInfo ci) {
         if (stand == AddonStands.TOMB_OF_THE_BOOM.get() && user != null && !user.level().isClientSide()) {
-            int i = user.getRandom().nextInt(3);
-            ((StandPower) (Object) this).setSelectedSkin(i == 0 ? Optional.empty()
+            int i = user.getRandom().nextInt(3); // чек-павук краде телифоны (очко сгорело, когда пытался через StandSkinView на сервере делать)
+            ((StandPower) (Object) this).setSelectedSkin(i == 0 ? Optional.empty() // Вот, пожалуйста, чек-пук краде брусчадку (String concat для лохов)
                     : i == 1 ? Optional.of(RipplesAddon.resLoc("tomb_of_the_boom_1"))
                     : Optional.of(RipplesAddon.resLoc("tomb_of_the_boom_2")));
         }
