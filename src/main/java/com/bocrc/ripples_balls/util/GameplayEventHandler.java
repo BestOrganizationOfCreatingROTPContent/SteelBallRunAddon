@@ -72,7 +72,7 @@ public class GameplayEventHandler {
                 if (e instanceof Player p) {
                     StandPower power = StandPower.get(p);
                     return power == null || power.getPowerType() == null ||
-                            CorpseData.get(p).getInventory().getPart(part.getType()).isEmpty();
+                            CorpseData.get(p).getInventory().getPart(part.getType()).getCount() < item.getItem().getMaxStackSize();
                 } return false;
             });
             Player player = AddonUtil.getNearestEntity(nearbyPlayers, item);
@@ -97,11 +97,12 @@ public class GameplayEventHandler {
         if (stack.getItem() instanceof CorpsePartItem part && !event.getItemEntity().hasPickUpDelay()) {
             var data = CorpseData.get(event.getPlayer());
             var inventory = data.getInventory();
-            if (!inventory.getPart(part.getType()).isEmpty()) return;
+            if (inventory.getPart(part.getType()).getCount() >= stack.getMaxStackSize()) return;
+            int left = inventory.insertItem(inventory.getSlot(part.getType()), stack.copy(), false).getCount();
+            if (left == stack.getCount()) return;
             data.setHadCorpse(true);
             CorpsePartItem.grantStand(event.getPlayer(), part.getType());
-            inventory.putPart(event.getItemEntity().getItem().copy());
-            stack.shrink(stack.getCount());
+            stack.setCount(left);
         }
     }
 
