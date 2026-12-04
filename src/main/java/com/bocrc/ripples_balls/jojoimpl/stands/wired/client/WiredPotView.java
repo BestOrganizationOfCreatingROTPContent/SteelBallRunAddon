@@ -533,8 +533,7 @@ public class WiredPotView {
             }
         }
 
-        private static VertexBuffer uploadMesh(BufferBuilder builder) {
-            MeshData mesh = builder.build();
+        private static VertexBuffer uploadMesh(MeshData mesh) {
             if (mesh == null) return null;
             VertexBuffer vbo = new VertexBuffer(VertexBuffer.Usage.STATIC);
             vbo.bind();
@@ -610,7 +609,7 @@ public class WiredPotView {
 
         public void render(Vec3 center) {
             if (!built) {
-                buildMeshes();
+                buildMeshes(center);
                 built = true;
             }
 
@@ -626,7 +625,7 @@ public class WiredPotView {
             RenderSystem.applyModelViewMatrix();
         }
 
-        private void buildMeshes() {
+        private void buildMeshes(Vec3 center) {
             BlockRenderDispatcher blockRenderer = Minecraft.getInstance().getBlockRenderer();
             BlockEntityRenderDispatcher blockEntityRenderer = Minecraft.getInstance().getBlockEntityRenderDispatcher();
             RandomSource random = RandomSource.create();
@@ -677,8 +676,10 @@ public class WiredPotView {
                     }
                 }
 
-                solidBuffer = uploadMesh(solidBuilder);
-                translucentBuffer = uploadMesh(translucentBuilder);
+                solidBuffer = uploadMesh(solidBuilder.build());
+                MeshData translucentMesh = translucentBuilder.build();
+                if (translucentMesh != null) translucentMesh.sortQuads(translucentAlloc, VertexSorting.byDistance((float) (center.x - originX), (float) center.y + WiredPortalEffect.TERRAIN_RADIUS, (float) (center.z - originZ)));
+                translucentBuffer = uploadMesh(translucentMesh);
             }
         }
 
