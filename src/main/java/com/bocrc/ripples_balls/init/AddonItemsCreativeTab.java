@@ -30,6 +30,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackLinkedSet;
 import net.minecraft.world.item.Items;
 import net.neoforged.fml.loading.FMLLoader;
 
@@ -37,6 +38,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Set;
 import java.util.stream.Stream;
 
 public class AddonItemsCreativeTab extends CreativeModeTab implements CustomRenderCreativeTab {
@@ -54,9 +56,10 @@ public class AddonItemsCreativeTab extends CreativeModeTab implements CustomRend
     public void buildContents(CreativeModeTab.ItemDisplayParameters parameters) {
         super.buildContents(parameters);
 
-        this.displayItems = new ArrayList<>(getDisplayItems());
-        Collection<ItemStack> tabItems = getDisplayItems();
-        Collection<ItemStack> searchItems = getSearchTabDisplayItems();
+        Collection<ItemStack> tabItems = new ArrayList<>(getDisplayItems());
+        this.displayItems = tabItems;
+        Set<ItemStack> searchItems = ItemStackLinkedSet.createTypeAndComponentsSet();
+        searchItems.addAll(getSearchTabDisplayItems());
 
         standsRow = (tabItems.size() - 1) / ROWLEN + 1;
         rowBreak(tabItems, true);
