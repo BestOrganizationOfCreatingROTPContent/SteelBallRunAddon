@@ -1,0 +1,8 @@
+{
+  "stand_skin.name": "Hey Ya!",
+  "stand_skin.desc": "Apariencia base del Stand",
+
+  "jojo_ripples.skill.hey_ya_luck": "Suerte-Suertuda",
+  "jojo_ripples.skill.hey_ya_luck.desc": "Y recuerda, la suerte siempre te acompañara, hagas lo que hagas.",
+  "jojo_ripples.skill.hey_ya_luck.controls": "Invocar Stand"
+}
