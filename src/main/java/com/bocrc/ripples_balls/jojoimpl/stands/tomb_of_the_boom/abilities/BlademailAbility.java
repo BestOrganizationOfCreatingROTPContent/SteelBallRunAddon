@@ -51,8 +51,9 @@ public class BlademailAbility extends StandEntityAbility {
             LivingEntity aiming = standPower.getSummonedStandEntity() != null ? standPower.getSummonedStandEntity() : standPower.getUser();
             boolean selfCast = InputHandler.getInstance().isModifierKeyPressed(KeyModifier.CONTROL);
             String self = selfCast? "_self": "";
+            ActionTargetAim aim = aiming == null? null: LivingComponentAction.getAim(aiming);
             Entity target = selfCast? standPower.getUser():
-                    aiming == null? null: LivingComponentAction.getAim(aiming).getTarget().getEntity();
+                    aim == null? null: aim.getTarget().getEntity();
             String state = "";
             if (target instanceof LivingEntity living)
                 state = standPower.userStandEffects.getEffectTargeting(AddonStandEffects.EFFECT_BLADEMAIL.get(), living).isPresent()? "_off": "";
