@@ -20,15 +20,12 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.FenceBlock;
-import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 
 public class SelfDeformAction extends CreamStarterAbility{
-    private static final float angle = 75;
-
     public SelfDeformAction(AbilityType<?> abilityType, AbilityId abilityId) {
         super(abilityType, abilityId, SelfDeform::new);
         usageGroup = AbilityUsageGroup.UTILITY;
@@ -39,13 +36,7 @@ public class SelfDeformAction extends CreamStarterAbility{
 
     @Override
     public ConditionCheck checkSpecificConditions(Power<?> context) {
-        LivingEntity user = context.getUser();
-        Level level = user.level();
-        Vec3 to = user.getLookAngle().normalize().scale(3);
-        BlockHitResult result =  HitResultUtil.clipBlocks(new ClipContext(user.getEyePosition(), user.getEyePosition().add(to) , ClipContext.Block.COLLIDER, ClipContext.Fluid.ANY, CollisionContext.of(user)), level);
-
-        return rightAngleAndTarget(result.getBlockPos(), user) && hasFreeSpace(level,getTargetBlock(user,result.getBlockPos()))?
-                ConditionCheck.POSITIVE:ConditionCheck.NEGATIVE;
+        return findSpot(context.getUser()) == null? ConditionCheck.NEGATIVE: ConditionCheck.POSITIVE;
     }
 
 
@@ -94,91 +85,54 @@ public class SelfDeformAction extends CreamStarterAbility{
         @Override
         public void actionPerformStart() {
             if(!level().isClientSide){
-                Vec3 to = performer.getLookAngle().normalize().scale(3);
+                Vec3 spot = findSpot(performer);
+                if (spot == null) return;
 
-                BlockHitResult result =  HitResultUtil.clipBlocks(new ClipContext(performer.getEyePosition(),  performer.getEyePosition().add(to), ClipContext.Block.COLLIDER, ClipContext.Fluid.ANY, CollisionContext.of(performer)), level());
-                BlockPos target = coolerGetTargetBlock(performer,result.getBlockPos());
-                Vec3 vector3d =  Vec3.atCenterOf(target);
-                float delta = 0;
-                if(level().getBlockState(result.getBlockPos().below()).getBlock() instanceof FenceBlock || level().getBlockState(result.getBlockPos().below()).getBlock() instanceof WallBlock){
-                    delta +=.5F;
-                }
-                performer.teleportTo(vector3d.x, vector3d.y+delta,vector3d.z);
+                performer.teleportTo(spot.x, spot.y, spot.z);
+                performer.setPose(fits(performer, spot, Pose.STANDING) ? Pose.STANDING
+                        : fits(performer, spot, Pose.CROUCHING) ? Pose.CROUCHING
+                        : Pose.SWIMMING);
+
                 StandPower stand = StandPower.get(performer);
-                if(stand != null && StandPower.get(performer).hasPower()){
+                if(stand != null && stand.hasPower()){
                     stand.consumeStamina(50,false);
                     stand.addExp(.15F);
                 }
-                if(level().getBlockState(target.above()).isSolid()){
-                    performer.setPose(Pose.CROUCHING);
-                }else {
-
-                }
             }
+        }
+    }
 
+    private static Vec3 findSpot(LivingEntity user) {
+        Level level = user.level();
+        BlockHitResult result = HitResultUtil.clipBlocks(new ClipContext(user.getEyePosition(), user.getEyePosition().add(user.getLookAngle().scale(3)), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, CollisionContext.of(user)), level);
+        if (result.getType() != HitResult.Type.BLOCK) return null;
+        BlockPos hit = result.getBlockPos();
 
+        if (Math.abs(user.getViewXRot(1)) < 75) {
+            if (!level.getBlockState(hit).is(AddonTags.Blocks.CS_HORIZONTAL)) return null;
+            Vec3 floor = Vec3.atBottomCenterOf(hit.relative(Direction.fromYRot(user.getViewYRot(1))));
+            Vec3 slab = floor.add(0, .5, 0);
+            return fits(user, floor, Pose.STANDING) || fits(user, floor, Pose.CROUCHING) || fits(user, floor, Pose.SWIMMING) ? floor
+                    : fits(user, slab, Pose.STANDING) || fits(user, slab, Pose.CROUCHING) || fits(user, slab, Pose.SWIMMING) ? slab
+                    : null;
+        }
 
+        if (!level.getBlockState(hit).is(AddonTags.Blocks.CS_VERTICAL)) return null;
+        if (user.getViewXRot(1) > 0) {
+            Vec3 standing = Vec3.atBottomCenterOf(hit).subtract(0, user.getDimensions(Pose.STANDING).height(), 0);
+            Vec3 crouching = Vec3.atBottomCenterOf(hit).subtract(0, user.getDimensions(Pose.CROUCHING).height(), 0);
+            Vec3 swimming = Vec3.atBottomCenterOf(hit).subtract(0, user.getDimensions(Pose.SWIMMING).height(), 0);
+            return fits(user, standing, Pose.STANDING) ? standing
+                    : fits(user, crouching, Pose.CROUCHING) ? crouching
+                    : fits(user, swimming, Pose.SWIMMING) ? swimming
+                    : null;
+        } else {
+            Vec3 top = Vec3.atBottomCenterOf(hit.above());
+            return fits(user, top, Pose.STANDING) || fits(user, top, Pose.CROUCHING) || fits(user, top, Pose.SWIMMING)? top: null;
         }
     }
 
-    private boolean rightAngleAndTarget(BlockPos blockPos, LivingEntity user){
-        return isVertical(user,blockPos) || isHorizontal(user,blockPos);
+    private static boolean fits(LivingEntity user, Vec3 pos, Pose pose) {
+        return user.level().noCollision(user, user.getDimensions(pose).makeBoundingBox(pos).deflate(0.0000001));
     }
-
-    private boolean isHorizontal(LivingEntity user, BlockPos blockPos){
-        boolean horizontal = false;
-        if(Math.abs(user.getViewXRot(1))<angle){
-            switch (Direction.fromYRot(user.getViewYRot(1))){
-                case EAST: case WEST: case NORTH: case SOUTH: horizontal = true;
-                    break;
-            }
-        }
-        return user.level().getBlockState(blockPos).is(AddonTags.Blocks.CS_HORIZONTAL) && horizontal;
-    }
-
-    private static boolean isVertical(LivingEntity user, BlockPos blockPos){
-        boolean vertical = Math.abs(user.getViewXRot(1))>angle;
-        return user.level().getBlockState(blockPos).is(AddonTags.Blocks.CS_VERTICAL) && vertical;
-    }
-
-    private static BlockPos getTargetBlock(LivingEntity user, BlockPos blockPos){
-        if(Math.abs(user.getViewXRot(1))<angle){
-            switch (Direction.fromYRot(user.getViewYRot(1))){
-                case SOUTH:return blockPos.south();
-                case NORTH:return blockPos.north();
-                case WEST: return blockPos.west();
-                case EAST: return blockPos.east();
-            }
-        }else {
-            if(user.getViewXRot(1)>0){
-                return blockPos.below();
-            }else {
-                return blockPos.above();
-            }
-        }
-        return blockPos;
-    }
-
-    private static BlockPos coolerGetTargetBlock(LivingEntity user, BlockPos blockPos){
-        if(Math.abs(user.getViewXRot(1))<angle){
-            switch (Direction.fromYRot(user.getViewYRot(1))){
-                case SOUTH:return blockPos.south();
-                case NORTH:return blockPos.north();
-                case WEST: return blockPos.west();
-                case EAST: return blockPos.east();
-            }
-        }else {
-            if(user.getViewXRot(1)>0){
-                return blockPos.below();
-            }else {
-                return blockPos.above(2);
-            }
-        }
-        return blockPos;
-    }
-
-    private boolean hasFreeSpace(Level world, BlockPos blockPos){
-        return !world.getBlockState(blockPos).blocksMotion() || world.getBlockState(blockPos).liquid();
-    }
-
 }
