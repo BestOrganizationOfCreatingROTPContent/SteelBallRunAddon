@@ -83,6 +83,7 @@
     "client.SewingMachineScreenMixin",
     "client.StandSkinActAnimMixin",
     "client.StandSkinActIconMixin",
+      "client._Temporary_Fix_StandSkinStoryPartMixin",
     "client.StandSkinsScreenActMixin",
     "client.TuskSummonSoundMixin",
     "client.accessor.AgeableListModelAccessor",

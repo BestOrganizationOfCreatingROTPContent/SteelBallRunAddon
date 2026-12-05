@@ -38,6 +38,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 
 public class AddonItemsCreativeTab extends CreativeModeTab implements CustomRenderCreativeTab {
@@ -77,7 +78,7 @@ public class AddonItemsCreativeTab extends CreativeModeTab implements CustomRend
 
         hiddenSpoilerStands = (int) JojoRegistries.DEFAULT_STANDS_REG.stream()
                 .filter(stand -> !AddonUtil.isSpoilerStandEnabled(stand) && (devStandsShown || !isExperimental(stand)))
-                .count();
+                .count() + (RipplesAddon.config.getCommon().enableSpoilerStands.getAsBoolean()? 0: 1);
 
         stands.stream()
                 .filter(stand -> devStandsShown || !isExperimental(stand))
@@ -88,6 +89,13 @@ public class AddonItemsCreativeTab extends CreativeModeTab implements CustomRend
                     tabItems.add(item);
                     searchItems.add(item);
                 });
+
+        if (RipplesAddon.config.getCommon().enableSpoilerStands.getAsBoolean()) {
+            StandInstance theWorld = new StandInstance(ModStands.THE_WORLD.get());
+            theWorld.setCustomSkin(Optional.of(RipplesAddon.resLoc("the_world_sbr")));
+            tabItems.add(StandDiscItem.withStand(theWorld));
+            searchItems.add(StandDiscItem.withStand(theWorld));
+        }
 
         clothesRow = (tabItems.size() - 1) / ROWLEN + 1;
         rowBreak(tabItems, true);
