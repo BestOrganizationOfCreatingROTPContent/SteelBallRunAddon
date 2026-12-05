@@ -76,6 +76,7 @@ public class DisguiseLayer<T extends LivingEntity, M extends HumanoidModel<T>> e
                     if (renderer instanceof HumanoidMobRenderer<?, ?> humanoidMobRenderer) {
                         M humanModel = (M) humanoidMobRenderer.getModel();
 
+                        HumanoidRenderState parentState = RenderStateCrutches.currentEntityRenderState;
                         RenderStateCrutches.beforeLivingRender(t, reusedState, humanoidMobRenderer,
                                 Minecraft.getInstance().getEntityRenderDispatcher(), partialTicks);
                         if (humanModel instanceof IHumanoidAnimModel && RenderStateCrutches.currentEntityRenderState instanceof HumanoidRenderState) {
@@ -106,6 +107,11 @@ public class DisguiseLayer<T extends LivingEntity, M extends HumanoidModel<T>> e
 
                         if (FirstPersonRender.isRenderingFirstPersonAnim)
                             humanModel.setAllVisible(true);
+
+                        if (humanModel instanceof IHumanoidAnimModel humanoidModel) {
+                            humanoidModel.jojo_ripples$setupHumanoidPose(null);
+                        }
+                        RenderStateCrutches.currentEntityRenderState = parentState;
                     }
                 }
 
@@ -153,6 +159,9 @@ public class DisguiseLayer<T extends LivingEntity, M extends HumanoidModel<T>> e
             posedModel.copyPropertiesTo(mobModel);
 
         mobModel.renderToBuffer(poseStack, buffer.getBuffer(RenderType.entityTranslucent(((EntityRenderer<Entity>) (EntityRenderer<?>) renderer).getTextureLocation(mob))), packedLight, OverlayTexture.NO_OVERLAY);
+        if (mobModel instanceof IHumanoidAnimModel animModel) {
+            animModel.jojo_ripples$setupHumanoidPose(null);
+        }
         return true;
     }
 
